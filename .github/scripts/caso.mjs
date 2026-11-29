@@ -40,7 +40,7 @@ const ATT = /https:\/\/(?:github\.com\/user-attachments\/assets\/[\w-]+|(?:priva
 const attachments = () => [...new Set(BODY.match(ATT) || [])];
 function imgFields(c) {
   const out = [];
-  for (const o of [c.patient || {}, ...(c.exam || []), ...(c.tests || [])]) {
+  for (const o of [c.room || {}, c.patient || {}, ...(c.exam || []), ...(c.tests || [])]) {
     if (typeof o.img === 'string') out.push([o, null]);
     else if (o.img && typeof o.img === 'object') for (const k of Object.keys(o.img)) out.push([o, k]);
   }

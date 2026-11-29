@@ -54,6 +54,13 @@ Hay tres formas:
 
 El token se guarda solo en el navegador donde lo escribes. No lo pongas en ningún archivo del repositorio.
 
+## Sala del paciente
+
+Arriba del monitor está la sala del paciente, en dos vistas:
+
+- **Ilustración animada (siempre disponible):** el paciente semisentado respira al ritmo de su FR, parpadea y cambia según su estado (palidez, cianosis, fiebre, diaforesis, ojos cerrados si está somnoliento o en paro). El médico se acerca cuando exploras, la enfermera va hacia el paciente con tratamientos y estudios, y aparece un familiar si el caso lo menciona. El equipo aparece según lo indicado: puntas nasales o mascarilla, suero con goteo, bomba de infusión, tubo endotraqueal, parches de desfibrilación (con destello al descargar) y sonda Foley.
+- **Foto realista (opcional):** si el caso tiene `room.img`, la sala muestra esa foto con monitor en vivo, «respiración» de la imagen, tono pálido o cianótico, borde de alarma y etiquetas de hallazgos y equipo. Se sube en «Mi perfil» → «Imágenes» → «Foto de la sala (realista)».
+
 ## Imágenes
 
 Cada hallazgo de exploración, cada estudio y la presentación del paciente pueden llevar una imagen (radiografía, ECG, foto clínica, tomografía). Aparece en el expediente junto al resultado y se amplía con un toque.
@@ -102,6 +109,7 @@ Mándale el material a Claude con esta instrucción:
 | `diagnosis` | `{options: [...], correct: índice}` |
 | `scoring.critical` | `{label, a: [ids], by: minutos, before: id, w: peso}` |
 | `scoring.avoid` | `{state, label}`: estados que el estudiante debe evitar |
+| `room` | Opcional: `{img, cap}` con la foto realista de la sala |
 | `img`, `cap` | En `patient`, `exam[]` y `tests[]`: imagen (texto o una por estado) y su pie |
 | `debrief` | `{summary, points: [...], refs: [...]}` |
 
