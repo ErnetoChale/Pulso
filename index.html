@@ -2755,7 +2755,13 @@ function play(id){
 const cur=()=>S.c.states[S.st];
 /* ---------- Sonido (Web Audio, sin archivos) ---------- */
 const SK='pulso.sound.v1',snd={on:ls.get(SK,true),ctx:null,iv:0,lastBeat:-1,lastAlarm:0,t0:0};
-function actx(){if(!snd.ctx){try{snd.ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(snd.ctx.state==='suspended')snd.ctx.resume().catch(()=>{});return snd.ctx}
+function actx(){if(!snd.ctx){try{snd.ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(snd.ctx.state!=='running')snd.ctx.resume().catch(()=>{});return snd.ctx}
+/* Celulares: el audio solo se habilita dentro de un toque del usuario. Se "desbloquea" en cada toque
+   (reproduce un búfer silencioso) y en iPhone se pide sesión de reproducción para no depender del interruptor de silencio. */
+function unlockAudio(){if(!snd.on)return;try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
+  const c=actx();if(!c)return;try{const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}}
+for(const ev of ['pointerdown','touchend','keydown'])document.addEventListener(ev,unlockAudio,{capture:true,passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&snd.ctx&&snd.ctx.state!=='running')snd.ctx.resume().catch(()=>{})});
 function tone(f,d,type,vol,when){if(!snd.on)return;const c=actx();if(!c)return;const t=c.currentTime+(when||0),o=c.createOscillator(),g=c.createGain();
   o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||.08,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.03)}
 const sfx={
