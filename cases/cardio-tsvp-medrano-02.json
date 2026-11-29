@@ -1,0 +1,252 @@
+{
+  "id": "cardio-tsvp-medrano-02",
+  "v": 1,
+  "title": "Malestar inespecífico y pulso incontable en varón fumador",
+  "specialty": "Cardiología / Urgencias",
+  "level": "Básico",
+  "source": "Medrano A, Moya R, Escota I. Taquicardia supraventricular paroxística (presentación de dos casos). SEMERGEN 2001; 27: 594-596.",
+  "setting": "Urgencias",
+  "patient": {
+    "name": "F.S.P.",
+    "age": 52,
+    "sex": "M",
+    "weight": 80,
+    "cc": "Sensación vaga de malestar general de inicio repentino"
+  },
+  "intro": "Varón de 52 años que consulta a urgencias por sensación vaga de malestar torácico e inquietud, sin disnea franca ni dolor agudo. Se observa ansioso y con pulso radial demasiado rápido para contarlo manualmente.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Ingreso (TSVP muy rápida)",
+      "rhythm": "st",
+      "v": {
+        "hr": 215,
+        "sbp": 100,
+        "dbp": 70,
+        "rr": 20,
+        "spo2": 97,
+        "t": 36.7
+      },
+      "d": "Ansioso, piel ligeramente húmeda, presión arterial limítrofe (100/70 mmHg) pero consciente y sin síncope.",
+      "worse": {
+        "after": 25,
+        "to": "hipotension"
+      }
+    },
+    "hipotension": {
+      "label": "Bajo gasto por frecuencia extrema",
+      "rhythm": "st",
+      "v": {
+        "hr": 220,
+        "sbp": 78,
+        "dbp": 46,
+        "rr": 28,
+        "spo2": 91,
+        "t": 36.4
+      },
+      "d": "Presíncope, palidez marcada, diaforesis fría e hipotensión por acortamiento extremo de la diástole.",
+      "worse": {
+        "after": 15,
+        "to": "muerte"
+      }
+    },
+    "mejor": {
+      "label": "Reversión vagal a ritmo sinusal",
+      "goal": true,
+      "rhythm": "sinus",
+      "v": {
+        "hr": 90,
+        "sbp": 118,
+        "dbp": 74,
+        "rr": 16,
+        "spo2": 98,
+        "t": 36.7
+      },
+      "d": "Reversión inmediata a ritmo sinusal a 90 lpm tras maniobras vagales. Paciente totalmente asintomático."
+    },
+    "muerte": {
+      "label": "Paro cardiorrespiratorio",
+      "end": "muerte",
+      "rhythm": "fv",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 35.9
+      },
+      "d": "Colapso cardiogénico e isquemia miocárdica global."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué siente exactamente y desde hace cuánto tiempo?",
+      "a": "Una sensación extraña y vaga de malestar en el pecho y nerviosismo que empezó de golpe hace unos 20 minutos. Niega dolor punzante, mareo al ponerse de pie o pérdida del conocimiento."
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué antecedentes médicos y hábitos tiene?",
+      "a": "Fumador de una cajetilla diaria desde los 20 años (32 paquetes-año). Niega hipertensión, diabetes, cardiopatías conocidas o alergias."
+    },
+    {
+      "id": "h3",
+      "q": "¿Toma algún medicamento de forma habitual?",
+      "a": "Ningún medicamento habitual."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Cardiovascular",
+      "f": "Frecuencia cardíaca extremadamente rápida (> 200 lpm), completamente rítmica, imposible de contabilizar con precisión por palpación."
+    },
+    {
+      "id": "e2",
+      "n": "Respiratorio",
+      "f": "Campos pulmonares limpios, buena entrada de aire bilateral, sin estertores."
+    },
+    {
+      "id": "e3",
+      "n": "Neurológico",
+      "f": "Alerta, orientado, inquieto por la sensación de malestar."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t1",
+      "n": "Electrocardiograma (ECG) de 12 derivaciones",
+      "min": 5,
+      "r": {
+        "inicial": "Ritmo regular a 210-220 lpm con complejos QRS estrechos normales (< 0.11 s) y alteraciones secundarias inespecíficas de ST y onda T por frecuencia elevada.",
+        "hipotension": "Taquicardia regular de QRS estrecho a 220 lpm con infradesnivel marcado del segmento ST.",
+        "*": "Ritmo sinusal regular a 90 lpm, QRS estrecho, normalización del segmento ST y onda T."
+      }
+    },
+    {
+      "id": "t2",
+      "n": "Troponina cardíaca y electrolitos séricos",
+      "min": 20,
+      "r": {
+        "*": "Troponina negativa, Potasio 4.3 mEq/L, Sodio 140 mEq/L, Magnesio 2.0 mg/dL."
+      }
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r1",
+      "n": "Canalizar vía venosa periférica con suero fisiológico y monitorización ECG continua",
+      "min": 5,
+      "when": [
+        "inicial",
+        "hipotension"
+      ],
+      "delay": 5,
+      "needs": [
+        "t1"
+      ],
+      "note": "Vía venosa asegurada (indispensable por si ocurre bradicardia o pausa tras maniobras vagales) y monitorización ECG activa."
+    },
+    {
+      "id": "r2",
+      "n": "Realizar maniobras vagales (maniobra de Valsalva controlada)",
+      "min": 5,
+      "goto": "mejor",
+      "when": [
+        "inicial"
+      ],
+      "needs": [
+        "t1",
+        "r1"
+      ],
+      "note": "Tras realizar maniobras vagales bajo monitorización, el ritmo revierte bruscamente a ritmo sinusal a 90 lpm y desaparecen los síntomas."
+    },
+    {
+      "id": "r3",
+      "n": "Cardioversión eléctrica sincronizada (100 J)",
+      "min": 5,
+      "goto": "mejor",
+      "when": [
+        "hipotension"
+      ],
+      "needs": [
+        "t1"
+      ],
+      "note": "Reversión eléctrica exitosa ante hipotensión sintomática."
+    },
+    {
+      "id": "r4",
+      "n": "Trombólisis sistémica urgente por alteraciones del ST en el ECG",
+      "min": 10,
+      "harm": {
+        "msg": "Error crítico: Las alteraciones del segmento ST y onda T durante una TSVP a 215 lpm son secundarias a la taquicardia extrema, no a un IAMCEST trombótico. La trombólisis expone a hemorragia grave sin indicación."
+      }
+    },
+    {
+      "id": "r5",
+      "n": "Alta directa sin instrucción de maniobras de Valsalva ni signos de alarma",
+      "min": 5,
+      "harm": {
+        "msg": "Error de manejo: Siempre debe advertirse al paciente sobre posibles recurrencias y enseñarle a realizar maniobras de Valsalva de forma autónoma."
+      }
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Taquicardia supraventricular paroxística (TSVP)",
+      "Síndrome coronario agudo con elevación del ST",
+      "Flutter auricular con conducción 2:1",
+      "Crisis de pánico sin arritmia primaria"
+    ],
+    "correct": 0
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Realizar ECG de 12 derivaciones al ingreso",
+        "a": [
+          "t1"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Canalizar vía venosa y monitorizar antes de maniobras vagales",
+        "a": [
+          "r1"
+        ],
+        "before": "r2"
+      },
+      {
+        "label": "Aplicar maniobras vagales como primera línea de tratamiento",
+        "a": [
+          "r2"
+        ],
+        "by": 20
+      }
+    ],
+    "avoid": [
+      {
+        "state": "hipotension",
+        "label": "Evitó la progresión a hipotensión sintomática"
+      },
+      {
+        "state": "muerte",
+        "label": "Evitó el colapso hemodinámico"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Varón de 52 años con TSVP a 210-220 lpm manifestada únicamente como malestar vago. Las maniobras vagales (especialmente Valsalva) bajo monitorización y vía periférica resolvieron la crisis sin necesidad de fármacos.",
+    "points": [
+      "Las frecuencias muy elevadas en la TSVP pueden provocar infradesniveles del ST e inversión de ondas T secundarios a la taquicardia que normalizan al revertir a ritmo sinusal.",
+      "Es obligatorio tener una vía venosa permeable y monitorización ECG antes de realizar maniobras vagales, ya que pueden inducir bradicardia intensa, pausa sinusal o hipotensión.",
+      "Al alta se debe entrenar al paciente en la maniobra de Valsalva (con la que puede yugular hasta el 50% de futuras crisis) e indicarle seguimiento si las recaídas son frecuentes."
+    ],
+    "refs": [
+      "Medrano A, Moya R, Escota I. Taquicardia supraventricular paroxística (presentación de dos casos). SEMERGEN 2001; 27: 594-596."
+    ]
+  },
+  "author": "Ernesto Chale",
+  "submittedBy": "ErnetoChale"
+}
