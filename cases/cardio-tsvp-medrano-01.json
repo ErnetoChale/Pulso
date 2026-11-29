@@ -1,0 +1,274 @@
+{
+  "id": "cardio-tsvp-medrano-01",
+  "v": 1,
+  "title": "Palpitaciones y ahogo de inicio brusco en paciente hipertensa",
+  "specialty": "Cardiología / Atención Primaria",
+  "level": "Básico",
+  "source": "Medrano A, Moya R, Escota I. Taquicardia supraventricular paroxística (presentación de dos casos). SEMERGEN 2001; 27: 594-596.",
+  "setting": "Urgencias",
+  "patient": {
+    "name": "A.R.L.",
+    "age": 72,
+    "sex": "F",
+    "weight": 68,
+    "cc": "Sensación de palpitaciones y ahogo de inicio brusco"
+  },
+  "intro": "Paciente femenina de 72 años que acude a urgencias por palpitaciones rápidas y sensación de falta de aire de aparición súbita. Se observa ansiosa pero con buen estado general.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Ingreso (TSVP hemodinámicamente estable)",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 150,
+        "sbp": 120,
+        "dbp": 70,
+        "rr": 22,
+        "spo2": 96,
+        "t": 36.6
+      },
+      "d": "Ansiosa, consciente y orientada, buena perfusión periférica, sin datos de bajo gasto.",
+      "worse": {
+        "after": 35,
+        "to": "inestable"
+      }
+    },
+    "inestable": {
+      "label": "Deterioro hemodinámico por taquiarritmia prolongada",
+      "rhythm": "st",
+      "v": {
+        "hr": 165,
+        "sbp": 84,
+        "dbp": 50,
+        "rr": 28,
+        "spo2": 91,
+        "t": 36.5
+      },
+      "d": "Mareo intenso, diaforesis, dolor precordial opresivo e hipotensión sintomática.",
+      "worse": {
+        "after": 20,
+        "to": "muerte"
+      }
+    },
+    "mejor": {
+      "label": "Reversión a ritmo sinusal",
+      "goal": true,
+      "rhythm": "sinus",
+      "v": {
+        "hr": 72,
+        "sbp": 122,
+        "dbp": 74,
+        "rr": 16,
+        "spo2": 98,
+        "t": 36.6
+      },
+      "d": "Reversión brusca a ritmo sinusal estable. Paciente completamente asintomática y tranquila."
+    },
+    "muerte": {
+      "label": "Colapso hemodinámico / Paro",
+      "end": "muerte",
+      "rhythm": "fv",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 36
+      },
+      "d": "Degeneración arrítmica e insuficiencia cardíaca aguda refractaria."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Cómo comenzaron las palpitaciones y cuánto tiempo lleva así?",
+      "a": "Empezaron de forma completamente brusca hace unos 30 minutos mientras estaba sentada en casa, acompañadas de sensación de ahogo."
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué enfermedades padece, qué medicamentos toma y tiene antecedentes familiares similares?",
+      "a": "Hipertensión arterial esencial tratada con enalapril 20 mg/día. Niega asma, atopia o insuficiencia cardíaca. Tiene una hija diagnosticada con taquicardia supraventricular paroxística (TSVP)."
+    },
+    {
+      "id": "h3",
+      "q": "¿Toma betabloqueadores, digoxina o tiene hábitos tóxicos?",
+      "a": "Niega tomar betabloqueadores o digoxina. No fuma ni consume alcohol o estimulantes."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Cardiovascular",
+      "f": "Taquicardia regular muy rápida a 140-150 lpm a la auscultación cardíaca, sin soplos ni extratonos."
+    },
+    {
+      "id": "e2",
+      "n": "Cuello y carótidas",
+      "f": "Sin ingurgitación yugular. Pulsos carotídeos simétricos, sin soplos carotídeos audibles."
+    },
+    {
+      "id": "e3",
+      "n": "Respiratorio",
+      "f": "Murmullo vesicular conservado en ambos campos pulmonares, sin estertores ni sibilancias."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t1",
+      "n": "Electrocardiograma (ECG) de 12 derivaciones",
+      "min": 5,
+      "r": {
+        "inicial": "Taquicardia regular de QRS estrecho (< 0.11 s) a 150 lpm, eje negativo, sin ondas P sinusales visibles (superpuestas en la onda T).",
+        "inestable": "Taquicardia regular de QRS estrecho a 165 lpm con infradesnivel difuso del segmento ST por isquemia demandante.",
+        "*": "Ritmo sinusal regular a 72 lpm, eje conservado, PR normal (0.16 s), sin ondas delta ni alteraciones de repolarización."
+      }
+    },
+    {
+      "id": "t2",
+      "n": "Pulsioximetría y Glucemia capilar",
+      "min": 3,
+      "r": {
+        "*": "SatO2 96% aire ambiente, glucemia capilar 104 mg/dL."
+      }
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r1",
+      "n": "Cateterizar vía venosa periférica con suero fisiológico y monitorización ECG continua",
+      "min": 5,
+      "when": [
+        "inicial",
+        "inestable"
+      ],
+      "delay": 5,
+      "needs": [
+        "t1"
+      ],
+      "note": "Acceso venoso permeable asegurado y monitorización cardíaca continua instalada."
+    },
+    {
+      "id": "r2",
+      "n": "Realizar maniobras vagales (maniobra de Valsalva / masaje del seno carotídeo unilateral por 10 s)",
+      "min": 5,
+      "when": [
+        "inicial"
+      ],
+      "delay": 5,
+      "needs": [
+        "t1",
+        "r1"
+      ],
+      "note": "Maniobras vagales realizadas correctamente tras descartar soplos carotídeos, pero la taquicardia no revierte (eficacia esperada del 20-50%)."
+    },
+    {
+      "id": "r3",
+      "n": "Administrar Verapamilo IV lento (medio vial / 2.5 a 5 mg IV)",
+      "min": 5,
+      "goto": "mejor",
+      "when": [
+        "inicial"
+      ],
+      "needs": [
+        "t1",
+        "r1",
+        "r2"
+      ],
+      "note": "La taquicardia revierte de forma brusca tras la administración de verapamilo IV, instaurándose ritmo sinusal a 72 lpm."
+    },
+    {
+      "id": "r4",
+      "n": "Cardioversión eléctrica sincronizada inmediata (100 J)",
+      "min": 5,
+      "goto": "mejor",
+      "when": [
+        "inestable"
+      ],
+      "needs": [
+        "t1"
+      ],
+      "note": "Ante inestabilidad hemodinámica, la cardioversión eléctrica sincronizada revierte exitosamente a ritmo sinusal."
+    },
+    {
+      "id": "r5",
+      "n": "Realizar masaje carotídeo bilateral simultáneo",
+      "min": 2,
+      "harm": {
+        "msg": "Error grave: Nunca debe realizarse compresión bilateral simultánea de los senos carotídeos por riesgo de isquemia cerebral aguda y asistolia prolongada."
+      }
+    },
+    {
+      "id": "r6",
+      "n": "Administrar Verapamilo IV sin vía periférica ni monitorización ECG previa",
+      "min": 3,
+      "harm": {
+        "msg": "Error de seguridad: Todo fármaco antiarrítmico nodal (adenosina o verapamilo) requiere monitorización ECG continua y vía permeable por riesgo de bradicardia intensa, pausa sinusal o hipotensión."
+      }
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Taquicardia supraventricular paroxística (TSVP) por reentrada nodal",
+      "Taquicardia sinusal secundaria a crisis de ansiedad",
+      "Fibrilación auricular con respuesta ventricular rápida",
+      "Taquicardia ventricular monomorfa sostenida"
+    ],
+    "correct": 0
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Realizar ECG de 12 derivaciones para confirmar ritmo regular de QRS estrecho",
+        "a": [
+          "t1"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Asegurar vía venosa periférica y monitorización ECG antes de intervenir",
+        "a": [
+          "r1"
+        ],
+        "before": "r2"
+      },
+      {
+        "label": "Intentar maniobras vagales como primera línea terapéutica en paciente estable",
+        "a": [
+          "r2"
+        ],
+        "before": "r3"
+      },
+      {
+        "label": "Administrar antiarrítmico IV (verapamilo) tras fracaso de maniobras vagales",
+        "a": [
+          "r3"
+        ],
+        "by": 25
+      }
+    ],
+    "avoid": [
+      {
+        "state": "inestable",
+        "label": "Evitó el deterioro hemodinámico"
+      },
+      {
+        "state": "muerte",
+        "label": "Evitó el colapso cardiovascular"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "La TSVP representa más del 75% de las taquicardias supraventriculares no asociadas a WPW y se debe a un circuito de reentrada en el nodo AV. En pacientes hemodinámicamente estables, el manejo es escalonado: ECG diagnóstico, vía venosa con monitorización, maniobras vagales y, si fracasan, adenosina (primera elección) o verapamilo IV.",
+    "points": [
+      "El ECG muestra una taquicardia completamente regular con QRS estrecho (< 0.11 s) entre 140 y 220 lpm, donde las ondas P suelen quedar ocultas en la onda T.",
+      "Las maniobras vagales (Valsalva o masaje del seno carotídeo unilateral tras descartar estenosis) revierten entre el 20% y 50% de las crisis.",
+      "El verapamilo IV (5-10 mg lentos, o medio vial inicial) tiene una efectividad del 80-90% y es alternativa directa a la adenosina, pero está contraindicado si el paciente toma betabloqueadores o tiene disfunción ventricular."
+    ],
+    "refs": [
+      "Medrano A, Moya R, Escota I. Taquicardia supraventricular paroxística (presentación de dos casos). SEMERGEN 2001; 27: 594-596."
+    ]
+  },
+  "author": "Ernesto Chale",
+  "submittedBy": "ErnetoChale"
+}
