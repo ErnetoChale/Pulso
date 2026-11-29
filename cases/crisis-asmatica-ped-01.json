@@ -477,5 +477,51 @@
       2
     ],
     "why": "Observar 1–3 h tras la última dosis; con crisis grave y hospitalización previa, hospitalizar es razonable."
-  }
+  },
+  "room": {
+    "img": "assets/sala-asma-pediatrica.jpg",
+    "cap": "Box de urgencias pediátricas: niño con nebulización y su mamá",
+    "ratio": "2720/1536",
+    "screen": {
+      "l": 61.65,
+      "t": 4.0,
+      "w": 11.95,
+      "h": 14.8
+    }
+  },
+  "quiz": [
+    {
+      "q": "En una crisis asmática en un niño, ¿cuál es la meta de SpO₂ con oxígeno?",
+      "options": [
+        "88–92 %",
+        "90–94 %",
+        "94–98 %",
+        "100 %"
+      ],
+      "correct": 2,
+      "why": "GINA recomienda en niños una meta de saturación de 94 a 98 %."
+    },
+    {
+      "q": "¿Qué dosis de prednisolona corresponde a un niño de 6 a 11 años con crisis grave?",
+      "options": [
+        "0.5 mg/kg dosis única",
+        "1–2 mg/kg/día, máximo 40 mg",
+        "5 mg/kg/día",
+        "No se usan esteroides sistémicos en niños"
+      ],
+      "correct": 1,
+      "why": "Prednisolona 1–2 mg/kg (máximo 40 mg en 6–11 años) en la primera hora disminuye recaídas y hospitalizaciones."
+    },
+    {
+      "q": "¿Cuál de estos datos indica una crisis que pone en riesgo la vida?",
+      "options": [
+        "Sibilancias espiratorias audibles",
+        "Frecuencia respiratoria de 26",
+        "Tórax silencioso y somnolencia",
+        "Tos productiva"
+      ],
+      "correct": 2,
+      "why": "El tórax silencioso, la somnolencia o la confusión indican agotamiento y riesgo de paro respiratorio."
+    }
+  ]
 }

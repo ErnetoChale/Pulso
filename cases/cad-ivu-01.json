@@ -567,5 +567,51 @@
       4
     ],
     "why": "Requiere infusión de insulina con glucemia horaria y electrolitos cada 2–4 h."
-  }
+  },
+  "room": {
+    "img": "assets/sala-cad.jpg",
+    "cap": "Box de urgencias: mujer joven con puntas nasales y soluciones",
+    "ratio": "2720/1536",
+    "screen": {
+      "l": 44.37,
+      "t": 6.3,
+      "w": 12.0,
+      "h": 14.2
+    }
+  },
+  "quiz": [
+    {
+      "q": "A las 2 h de tratamiento la glucosa es de 230 mg/dL y el K⁺ de 3.2 mEq/L. ¿Cuál es el siguiente paso?",
+      "options": [
+        "Suspender la insulina y reponer potasio hasta K⁺ ≥ 3.5 mEq/L",
+        "Administrar bicarbonato de sodio",
+        "Aumentar la infusión de insulina a 0.2 U/kg/h",
+        "Suspender las soluciones intravenosas"
+      ],
+      "correct": 0,
+      "why": "Con K⁺ < 3.5 mEq/L se detiene la insulina y se repone potasio: la insulina lo mete a la célula y puede causar arritmias."
+    },
+    {
+      "q": "¿Qué define la resolución de la cetoacidosis diabética?",
+      "options": [
+        "Glucosa menor de 200 mg/dL",
+        "pH ≥ 7.30, HCO₃⁻ ≥ 18 mEq/L y cetonemia < 0.6 mmol/L",
+        "Cetonuria negativa",
+        "Brecha aniónica menor de 16 sin importar el pH"
+      ],
+      "correct": 1,
+      "why": "La resolución se define por el cierre de la acidosis y de la cetonemia, no por la glucosa ni por la cetonuria."
+    },
+    {
+      "q": "El K⁺ inicial era de 5.6 mEq/L. ¿Por qué aun así se repone potasio durante el tratamiento?",
+      "options": [
+        "Porque la insulina aumenta la excreción renal de potasio",
+        "Porque el potasio corporal total está bajo y la insulina y la corrección de la acidosis lo desplazan al interior de la célula",
+        "Porque el potasio sérico inicial suele ser un error de laboratorio",
+        "Porque previene la hipoglucemia"
+      ],
+      "correct": 1,
+      "why": "En la CAD hay déficit corporal total de potasio aunque el sérico esté normal o alto por la acidosis y la falta de insulina."
+    }
+  ]
 }

@@ -126,6 +126,20 @@ Puntaje: porcentaje de acciones críticas cumplidas, −10 por cada error con ri
 
 Los casos incluidos son material educativo de ejemplo. No sustituyen guías clínicas ni el juicio médico.
 
+## Claude en GitHub
+
+- **Instrucciones del proyecto:** `CLAUDE.md` explica la arquitectura, el formato y las reglas clínicas para cualquier sesión de Claude.
+- **@claude:** escribe `@claude` en un issue o comentario (por ejemplo, «@claude agrega un caso de preeclampsia con sulfato de magnesio») y Claude abre un pull request. Solo responde al dueño y a colaboradores. Necesita un secreto del repositorio: `CLAUDE_CODE_OAUTH_TOKEN` (con una suscripción de Claude, se genera con `claude setup-token` en Claude Code) o `ANTHROPIC_API_KEY`. También hay que instalar la app de Claude para GitHub en el repo. La forma más sencilla de dejar todo listo es correr `/install-github-app` dentro de Claude Code. Guía oficial: https://code.claude.com/docs/en/github-actions
+- **Mejora semanal:** una tarea programada revisa issues y la app, y deja mejoras como pull request para aprobar.
+
+## App en el celular
+
+En el sitio publicado aparece «Instalar app» (Android y computadora); en iPhone: Compartir → «Agregar a pantalla de inicio». Funciona sin internet con lo ya visitado.
+
+## Preguntas tipo ENARM y repaso con Anki
+
+Al cerrar un caso hay preguntas de opción múltiple sobre el paciente (`quiz`). Las acciones críticas que faltaron, los errores y las preguntas falladas se convierten en tarjetas que se guardan en el perfil y se descargan como `.txt` para Anki (Archivo → Importar), en mazos `Pulso::Especialidad::Caso`.
+
 ## Licencia
 
 MIT

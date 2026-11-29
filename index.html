@@ -276,6 +276,19 @@ footer.foot a{color:var(--ink)}
 .hud{position:absolute;right:10px;bottom:10px;display:grid;grid-template-columns:auto auto;gap:2px 12px;align-items:baseline;background:#030605e6;border:1px solid #2a3532;border-radius:8px;padding:8px 12px;font:700 13px Arial,sans-serif}
 .hud svg{grid-column:1/-1;width:150px;height:30px}.hud b{font-size:24px}
 .photo .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.a-shock .photo .flash{animation:flash .5s 2}
+.quiz,.review{margin-top:34px;border:1px solid var(--line);background:var(--panel);padding:22px}
+.qq{border-top:1px solid var(--line);padding:16px 0}.qq:first-of-type{border-top:0}
+.qn{margin:0 0 10px;font-size:17px}.qn b{font:600 italic 22px var(--disp);color:var(--red);margin-right:6px}
+.qo{display:block;width:100%;text-align:left;border-radius:4px;border-color:var(--line);margin:6px 0;background:var(--bg)}
+.qo:hover:not(:disabled){transform:none;border-color:var(--ink)}
+.qo.ok{border-color:var(--ok);background:light-dark(#e2f5ea,#123222);color:var(--ink);font-weight:700}.qo.bad{border-color:var(--red);background:light-dark(#fde8eb,#3a1218)}
+.qo:disabled{opacity:1;cursor:default}
+.qwhy{margin:8px 0 0;padding:10px 12px;border-left:3px solid var(--ink);background:var(--bg)}
+.review{display:grid;gap:14px}
+.cardlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}.cardlist li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;border:1px solid var(--line);background:var(--bg);padding:10px 12px}
+.cardlist span{color:var(--mute)}
+@media(max-width:640px){.cardlist li{grid-template-columns:minmax(0,1fr)}}
+.deckbox{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid var(--line);border-left:6px solid var(--red);background:var(--panel);padding:14px 16px;margin-top:22px}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 @keyframes fade{from{opacity:0}}
 @keyframes draw{to{stroke-dashoffset:0}}
@@ -291,11 +304,12 @@ footer.foot a{color:var(--ink)}
   <span class="sp"></span>
   <button class="ghost" id="nav-lib">Biblioteca</button>
   <button class="ghost" id="nav-add">Agregar caso</button>
+  <button class="ghost" id="nav-inst" hidden>Instalar app</button>
   <button class="ghost" id="nav-me">Entrar</button>
 </header>
 <main id="app"></main>
 <footer class="foot"><div><b>Pulso</b><p style="margin:6px 0 0">Simulador de casos clínicos de código abierto. Licencia MIT.</p><p style="margin:6px 0 0"><a id="repolink" href="https://github.com/ErnetoChale/Pulso" target="_blank" rel="noopener">Código y biblioteca en GitHub</a></p></div>
-<div><p style="margin:0"><b style="font:700 14px Arial,sans-serif">Uso educativo.</b> Los casos son simulaciones para practicar el razonamiento clínico. No sustituyen las guías clínicas vigentes, el juicio médico ni la supervisión docente. Las dosis y decisiones deben verificarse en fuentes primarias antes de aplicarse a pacientes reales.</p><p style="margin:8px 0 0">Este sitio cuenta visitas y casos jugados de forma anónima con GoatCounter, sin cookies ni datos personales.</p></div></footer>
+<div><p style="margin:0"><b style="font:700 14px Arial,sans-serif">Uso educativo.</b> Los casos son simulaciones para practicar el razonamiento clínico. No sustituyen las guías clínicas vigentes, el juicio médico ni la supervisión docente. Las dosis y decisiones deben verificarse en fuentes primarias antes de aplicarse a pacientes reales.</p><p style="margin:8px 0 0" id="iosinst" hidden><b style="font:700 14px Arial,sans-serif">En iPhone:</b> toca Compartir y luego «Agregar a pantalla de inicio» para usar Pulso como app.</p><p style="margin:8px 0 0">Este sitio cuenta visitas y casos jugados de forma anónima con GoatCounter, sin cookies ni datos personales.</p></div></footer>
 
 <script type="application/json" id="builtin">
 [
@@ -879,7 +893,42 @@ footer.foot a{color:var(--ink)}
 "w": 12.0,
 "h": 14.2
 }
+},
+"quiz": [
+{
+"q": "A las 2 h de tratamiento la glucosa es de 230 mg/dL y el K⁺ de 3.2 mEq/L. ¿Cuál es el siguiente paso?",
+"options": [
+"Suspender la insulina y reponer potasio hasta K⁺ ≥ 3.5 mEq/L",
+"Administrar bicarbonato de sodio",
+"Aumentar la infusión de insulina a 0.2 U/kg/h",
+"Suspender las soluciones intravenosas"
+],
+"correct": 0,
+"why": "Con K⁺ < 3.5 mEq/L se detiene la insulina y se repone potasio: la insulina lo mete a la célula y puede causar arritmias."
+},
+{
+"q": "¿Qué define la resolución de la cetoacidosis diabética?",
+"options": [
+"Glucosa menor de 200 mg/dL",
+"pH ≥ 7.30, HCO₃⁻ ≥ 18 mEq/L y cetonemia < 0.6 mmol/L",
+"Cetonuria negativa",
+"Brecha aniónica menor de 16 sin importar el pH"
+],
+"correct": 1,
+"why": "La resolución se define por el cierre de la acidosis y de la cetonemia, no por la glucosa ni por la cetonuria."
+},
+{
+"q": "El K⁺ inicial era de 5.6 mEq/L. ¿Por qué aun así se repone potasio durante el tratamiento?",
+"options": [
+"Porque la insulina aumenta la excreción renal de potasio",
+"Porque el potasio corporal total está bajo y la insulina y la corrección de la acidosis lo desplazan al interior de la célula",
+"Porque el potasio sérico inicial suele ser un error de laboratorio",
+"Porque previene la hipoglucemia"
+],
+"correct": 1,
+"why": "En la CAD hay déficit corporal total de potasio aunque el sérico esté normal o alto por la acidosis y la falta de insulina."
 }
+]
 },
 {
 "id": "iamcest-01",
@@ -1371,7 +1420,42 @@ footer.foot a{color:var(--ink)}
 "w": 14.6,
 "h": 18.0
 }
+},
+"quiz": [
+{
+"q": "Si el hospital no tuviera hemodinamia y el traslado para ICP tardara 150 minutos, ¿qué está indicado?",
+"options": [
+"Esperar al traslado para ICP primaria",
+"Fibrinólisis en los primeros 10 minutos del diagnóstico y luego traslado a un centro con ICP",
+"Solo anticoagulación y observación",
+"Prueba de esfuerzo al día siguiente"
+],
+"correct": 1,
+"why": "Cuando la ICP primaria no puede hacerse en menos de 120 minutos, se prefiere la fibrinólisis temprana seguida de traslado."
+},
+{
+"q": "En un IAMCEST anterior, ¿dónde esperas los cambios recíprocos?",
+"options": [
+"V1 a V3",
+"I y aVL",
+"II, III y aVF",
+"V5 y V6"
+],
+"correct": 2,
+"why": "La depresión recíproca del ST en derivaciones inferiores acompaña con frecuencia a la elevación anterior."
+},
+{
+"q": "¿Por cuánto tiempo tras tomar sildenafil están contraindicados los nitratos?",
+"options": [
+"6 horas",
+"24 horas",
+"72 horas",
+"No hay contraindicación"
+],
+"correct": 1,
+"why": "Con sildenafil o vardenafil, 24 horas; con tadalafil, 48 horas, por el riesgo de hipotensión grave."
 }
+]
 },
 {
 "id": "choque-septico-nac-01",
@@ -1868,7 +1952,42 @@ footer.foot a{color:var(--ink)}
 "w": 15.75,
 "h": 18.2
 }
+},
+"quiz": [
+{
+"q": "Tras 30 mL/kg de cristaloides la PAM es de 62 mmHg. ¿Cuál es el siguiente paso?",
+"options": [
+"Otro bolo de 30 mL/kg",
+"Iniciar norepinefrina con meta de PAM ≥ 65 mmHg",
+"Iniciar dopamina",
+"Iniciar hidrocortisona y esperar 4 horas"
+],
+"correct": 1,
+"why": "Si la hipotensión persiste tras la reanimación inicial, el vasopresor de primera línea es la norepinefrina."
+},
+{
+"q": "Según Sepsis-3, ¿qué define el choque séptico?",
+"options": [
+"Fiebre, taquicardia y leucocitosis",
+"qSOFA de 2 o más",
+"Necesidad de vasopresor para PAM ≥ 65 mmHg y lactato > 2 mmol/L pese a volumen adecuado",
+"Lactato mayor de 4 mmol/L sin importar la presión"
+],
+"correct": 2,
+"why": "El choque séptico es la sepsis con hipotensión que requiere vasopresor y lactato elevado a pesar de la reanimación con volumen."
+},
+{
+"q": "¿Cuándo se sugiere agregar hidrocortisona en el choque séptico?",
+"options": [
+"Siempre, desde el ingreso",
+"Si requiere norepinefrina ≥ 0.25 µg/kg/min por al menos 4 horas",
+"Solo si el cortisol sérico es bajo",
+"Nunca"
+],
+"correct": 1,
+"why": "La guía sugiere corticoide IV cuando el requerimiento de vasopresor es persistente."
 }
+]
 },
 {
 "id": "crisis-asmatica-ped-01",
@@ -2360,7 +2479,42 @@ footer.foot a{color:var(--ink)}
 "w": 11.95,
 "h": 14.8
 }
+},
+"quiz": [
+{
+"q": "En una crisis asmática en un niño, ¿cuál es la meta de SpO₂ con oxígeno?",
+"options": [
+"88–92 %",
+"90–94 %",
+"94–98 %",
+"100 %"
+],
+"correct": 2,
+"why": "GINA recomienda en niños una meta de saturación de 94 a 98 %."
+},
+{
+"q": "¿Qué dosis de prednisolona corresponde a un niño de 6 a 11 años con crisis grave?",
+"options": [
+"0.5 mg/kg dosis única",
+"1–2 mg/kg/día, máximo 40 mg",
+"5 mg/kg/día",
+"No se usan esteroides sistémicos en niños"
+],
+"correct": 1,
+"why": "Prednisolona 1–2 mg/kg (máximo 40 mg en 6–11 años) en la primera hora disminuye recaídas y hospitalizaciones."
+},
+{
+"q": "¿Cuál de estos datos indica una crisis que pone en riesgo la vida?",
+"options": [
+"Sibilancias espiratorias audibles",
+"Frecuencia respiratoria de 26",
+"Tórax silencioso y somnolencia",
+"Tos productiva"
+],
+"correct": 2,
+"why": "El tórax silencioso, la somnolencia o la confusión indican agotamiento y riesgo de paro respiratorio."
 }
+]
 }
 ]
 </script>
@@ -2895,6 +3049,17 @@ function startMon(){stopMon();startSound();if(reduce.matches){staticDraw();raf=-
 function stopMon(){if(raf>0)cancelAnimationFrame(raf);raf=0;stopSound();stopRT()}
 const ro=new ResizeObserver(()=>{if(S&&$('#cv')){bindCanvas();if(reduce.matches)staticDraw()}});ro.observe(document.body);
 
+/* ---------- Tarjetas para Anki (mazo Pulso::Especialidad::Caso) ---------- */
+const deckOf=c=>['Pulso',String(c.specialty||'General').split(/\s*[·\/,]\s*/)[0]||'General',c.title].map(s=>String(s).replace(/::/g,':').trim()).join('::');
+function caseCards(c,list){const deck=deckOf(c),tag='pulso '+String(c.id).replace(/\s+/g,'_'),dx=c.diagnosis?.options?.[c.diagnosis.correct]||c.title,out=[];
+  const crit=list.filter(x=>!x.avoid);if(crit.some(x=>!x.ok))out.push({front:`${dx}: ¿cuáles son las acciones críticas y en qué tiempo?`,back:[...crit].sort((a,b)=>(a.by??999)-(b.by??999)).map(x=>(x.by!=null?`≤ ${x.by} min: `:'')+x.label+(x.ok?'':' (te faltó)')).join(' · '),deck,tags:tag+' ruta'});
+  for(const x of S.harms)out.push({front:`${dx}: ¿por qué es un error indicar «${x.n}»?`,back:x.msg,deck,tags:tag+' error'});
+  for(const[i,a]of Object.entries(S.quizAns||{})){const q=c.quiz[i];if(q&&a!==q.correct)out.push({front:q.q,back:q.options[q.correct]+(q.why?' — '+q.why:''),deck,tags:tag+' enarm'})}
+  const seen=new Set();return out.filter(k=>!seen.has(k.front)&&seen.add(k.front))}
+const ankiTSV=cs=>'#separator:tab\n#html:false\n#deck column:3\n#tags column:4\n'+cs.map(k=>[k.front,k.back,k.deck,k.tags].map(s=>String(s).replace(/[\t\n]+/g,' ')).join('\t')).join('\n')+'\n';
+function downloadAnki(cs,name,msg){if(!cs.length){if(msg)msg.textContent='No hay tarjetas.';return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ankiTSV(cs)],{type:'text/plain'}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);if(msg)msg.textContent=`${cs.length} tarjeta(s). En Anki: Archivo → Importar.`}
+  catch(e){if(msg)msg.textContent='Tu navegador no permitió la descarga; usa «Copiar».'}}
 /* ---------- Cierre y retroalimentación ---------- */
 let trendRO=null;
 function drawTrend(tr,end){const s=$('#trend');if(!s||!tr.length)return;
@@ -2932,8 +3097,8 @@ function debrief(){
     if(ok&&k.by!=null&&hit.t>k.by){ok=false;why=`lo hiciste a los ${hit.t} min`}
     if(ok&&k.before){const b=when(k.before);if(b&&b.t<hit.t){ok=false;why='lo hiciste después de «'+name(k.before)+'»'}}
     if(!hit&&k.before&&!when(k.before)&&k.a.some(a=>a.startsWith('h'))){}
-    return{label:k.label,ok,why:why||(hit?`a los ${hit.t} min`:'no se hizo'),w:k.w||1}});
-  const avoid=c.scoring.avoid.map(a=>({label:a.label,ok:!S.visited.has(a.state),why:S.visited.has(a.state)?'ocurrió':'',w:a.w||1}));
+    return{label:k.label,ok,why:why||(hit?`a los ${hit.t} min`:'no se hizo'),w:k.w||1,by:k.by}});
+  const avoid=c.scoring.avoid.map(a=>({label:a.label,ok:!S.visited.has(a.state),why:S.visited.has(a.state)?'ocurrió':'',w:a.w||1,avoid:true}));
   const list=[...items,...avoid],tot=list.reduce((a,b)=>a+b.w,0)||1,got=list.filter(i=>i.ok).reduce((a,b)=>a+b.w,0);
   const dxOk=S.dx!=null&&S.dx===c.diagnosis.correct;
   const dpOk=dispOk(c,S.dp);
@@ -2962,6 +3127,10 @@ function debrief(){
     <div class="legend small"><span class="lg" style="--c:var(--c-hr)">FC</span><span class="lg" style="--c:var(--c-bp)">PAS</span><span class="lg" style="--c:var(--c-sp)">SpO₂</span><span class="lg" style="--c:var(--c-rr)">FR</span></div></div>
     <div class="fig" id="trend" role="img" aria-label="Gráfica de signos vitales por minuto"></div>
     <ol class="states">${S.trend.map((p,i)=>i&&p.st===S.trend[i-1].st?'':`<li><span>${hhmm(p.t)}</span>${esc(c.states[p.st]?.label||p.st)}</li>`).join('')}</ol></div>
+  ${(c.quiz||[]).length?`<section class="quiz" id="quiz"><p class="eyebrow" style="margin-bottom:8px">Práctica tipo ENARM</p><h2>Preguntas sobre este paciente <span class="mute" id="qscore"></span></h2>
+    ${c.quiz.map((q,i)=>`<div class="qq" data-q="${i}"><p class="qn"><b>${String(i+1).padStart(2,'0')}</b> ${esc(q.q)}</p>${q.options.map((o,j)=>`<button class="qo" data-o="${j}">${esc(o)}</button>`).join('')}<p class="qwhy" hidden></p></div>`).join('')}</section>`:''}
+  <section class="review"><div><p class="eyebrow" style="margin-bottom:8px">Repaso</p><h2>Tarjetas de este caso</h2><p class="mute small" style="margin-top:-6px">Se arman con lo que faltó, tus errores y las preguntas que fallaste. Se guardan en tu perfil para exportarlas a Anki.</p></div>
+    <div id="cards"></div><div class="row"><button class="pri" id="cdl">Descargar para Anki (.txt)</button><button id="ccp">Copiar</button><span class="small mute" id="cmsg"></span></div></section>
   <div class="two" style="margin-top:28px"><div><h2>Ruta recomendada</h2><ol class="route">${[...c.scoring.critical].sort((a,b)=>(a.by??999)-(b.by??999)).map(k=>`<li><span>${k.by!=null?'≤ '+k.by+' min':'—'}</span>${esc(k.label)}</li>`).join('')}</ol></div>
   <div>${S.notes?`<h2>Tus notas</h2><div class="notesbox">${esc(S.notes)}</div>`:`<h2>Tus notas</h2><p class="mute">No escribiste notas en este caso. Usa la pestaña «Notas» del expediente para tu diagnóstico diferencial.</p>`}</div></div>
   <div class="two" style="margin-top:28px"><div><h2>Puntos clave</h2><ul>${(c.debrief.points||[]).map(p=>`<li style="margin-bottom:6px">${esc(p)}</li>`).join('')}</ul>
@@ -2969,6 +3138,18 @@ function debrief(){
   <div><h2>Tu línea de tiempo</h2><div class="feed" style="max-height:520px">${S.log.map((e,i)=>[e,i]).reverse().map(([e,i])=>entHTML(e,i)).join('')}</div></div></div>
   </section>`;
   drawTrend(S.trend,S.t);bindThumbs(app);
+  S.quizAns=S.quizAns||{};
+  const renderCards=()=>{const cs=caseCards(c,list);$('#cards').innerHTML=cs.length?`<ol class="cardlist">${cs.map(k=>`<li><b>${esc(k.front)}</b><span>${esc(k.back)}</span></li>`).join('')}</ol>`:'<p class="mute">Sin tarjetas: no hubo acciones faltantes, errores ni preguntas falladas. ¡Bien!</p>';
+    if(me()){const p=me();p.cards=p.cards||[];for(const k of cs)if(!p.cards.some(x=>x.front===k.front))p.cards.push(k);saveAll()}return cs};
+  let cards=renderCards();
+  const quizScore=()=>{const n=(c.quiz||[]).length,ok=Object.entries(S.quizAns).filter(([i,a])=>c.quiz[i].correct===a).length,done=Object.keys(S.quizAns).length;if($('#qscore'))$('#qscore').textContent=done?`· ${ok}/${n}`:'';
+    if(done===n&&me()&&S.saved){const e=me().history.find(x=>x.caseId===c.id);if(e){e.quiz=ok+'/'+n;saveAll()}}};
+  app.querySelectorAll('.qq').forEach(box=>{const i=+box.dataset.q,q=c.quiz[i];const show=a=>{box.querySelectorAll('.qo').forEach(b=>{const j=+b.dataset.o;b.disabled=true;b.classList.toggle('ok',j===q.correct);b.classList.toggle('bad',j===a&&a!==q.correct)});const w=box.querySelector('.qwhy');w.hidden=false;w.textContent=(a===q.correct?'Correcto. ':'Incorrecto. ')+(q.why||'')};
+    if(S.quizAns[i]!=null)show(S.quizAns[i]);
+    box.querySelectorAll('.qo').forEach(b=>b.onclick=()=>{S.quizAns[i]=+b.dataset.o;show(+b.dataset.o);a2();quizScore();cards=renderCards()})});
+  const a2=()=>{};quizScore();
+  $('#cdl').onclick=()=>{cards=renderCards();downloadAnki(cards,'pulso-'+c.id+'.txt',$('#cmsg'))};
+  $('#ccp').onclick=async()=>{try{await navigator.clipboard.writeText(ankiTSV(renderCards()));$('#cmsg').textContent='Copiado. En Anki: Archivo → Importar.'}catch(e){$('#cmsg').textContent='No se pudo copiar.'}};
   $('#again').onclick=()=>play(c.id);$('#back').onclick=lib;$('#savecta')&&($('#savecta').onclick=()=>auth('new',()=>{const p=me();p.history=p.history||[];p.history.unshift({caseId:c.id,title:c.title,score,date:new Date().toISOString(),dx:S.dx==null?null:dxOk,harms:S.harms.length,death:S.over==='muerte',min:S.t});saveAll();S.saved=true;debrief()}));scrollTo(0,0);
 }
 
@@ -3079,8 +3260,10 @@ function profile(){
   <div class="two" style="margin-top:28px"><div>
     ${specRows.length?`<h2>Por especialidad</h2><div class="bars">${specRows.map(([k,a,n])=>`<div class="bar"><span>${esc(k)} <small class="mute">${n} caso${n>1?'s':''}</small></span><div class="track"><i style="width:${a}%;background:${a>=80?'var(--ok)':a>=60?'#d99a00':'var(--red)'}"></i></div><b>${a}</b></div>`).join('')}</div>
     <p class="small mute" style="margin-top:6px">Ordenado de menor a mayor promedio: arriba está lo que más conviene repasar.</p>`:''}
+    <div class="deckbox"><div><h2 style="margin:0">Mis tarjetas para repasar</h2><p class="small mute" style="margin:4px 0 0">${(p.cards||[]).length} tarjeta(s) de tus errores, en mazos Pulso › especialidad › caso.</p></div>
+      <div class="row">${(p.cards||[]).length?`<button class="pri" id="pdl">Descargar para Anki</button><button class="ghost" id="pclr">Vaciar</button>`:''}</div></div>
     <h2 style="margin-top:22px">Historial</h2>
-    ${hs.length?`<table class="stack hist"><thead><tr><th>Fecha</th><th>Caso</th><th>Puntaje</th><th>Dx</th><th>Errores</th></tr></thead><tbody>${hs.map(x=>`<tr><td>${fmtD(x.date)}</td><td>${esc(x.title)}${x.death?' <span style="color:var(--red)">(falleció)</span>':''}</td><td class="num"><b>${x.score}</b></td><td>${x.dx===true?'✓':x.dx===false?'✗':'—'}</td><td class="num">${x.harms}</td></tr>`).join('')}</tbody></table>`:'<p class="mute">Aún no resuelves ningún caso. Tus puntajes aparecerán aquí.</p>'}
+    ${hs.length?`<table class="stack hist"><thead><tr><th>Fecha</th><th>Caso</th><th>Puntaje</th><th>Dx</th><th>Errores</th></tr></thead><tbody>${hs.map(x=>`<tr><td>${fmtD(x.date)}</td><td>${esc(x.title)}${x.death?' <span style="color:var(--red)">(falleció)</span>':''}</td><td class="num"><b>${x.score}</b></td><td>${x.dx===true?'✓':x.dx===false?'✗':'—'}</td><td class="num">${x.harms}${x.quiz?` · ENARM ${esc(x.quiz)}`:''}</td></tr>`).join('')}</tbody></table>`:'<p class="mute">Aún no resuelves ningún caso. Tus puntajes aparecerán aquí.</p>'}
   </div><div>
     <h2>Mis casos</h2>
     ${mine.length?`<div class="mycases">${mine.map(c=>`<div class="card" style="--tri:${TRI[c.level]||'#8a8a8a'}"><h3>${esc(c.title)}</h3>
@@ -3116,6 +3299,8 @@ function profile(){
   app.querySelectorAll('[data-gh]').forEach(b=>b.onclick=()=>{const c=mine.find(x=>x.id===b.dataset.gh);say('Subiendo…','var(--ink)');ghSave([c]).then(()=>say('Publicado en GitHub. Aparece para todos en 1–2 min.')).catch(e=>say(e.message,'var(--red)'))});
   app.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.armed){mine=mine.filter(m=>m.id!==b.dataset.del);saveMine();profile()}else{b.dataset.armed=1;b.textContent='¿Seguro?'}});
   $('#pnew').onclick=add;
+  $('#pdl')&&($('#pdl').onclick=()=>downloadAnki(p.cards,'pulso-mis-tarjetas.txt',$('#pm')));
+  $('#pclr')&&($('#pclr').onclick=e=>{if(e.target.dataset.armed){p.cards=[];saveAll();profile()}else{e.target.dataset.armed=1;e.target.textContent='¿Seguro?'}});
   app.querySelectorAll('[data-imgs]').forEach(b=>b.onclick=()=>imgManager(mine.find(x=>x.id===b.dataset.imgs)));
   const chk=async()=>{if(await hashPin(p.id,$('#scur').value)!==p.pin){say('La contraseña actual no es correcta.','var(--red)');$('#scur').focus();return false}return true};
   $('#secf').onsubmit=async e=>{e.preventDefault();if(!await chk())return;const em=$('#sem').value.trim().toLowerCase(),nw=$('#snew').value;
@@ -3239,6 +3424,16 @@ function add(){
 
 $('#nav-lib').onclick=lib;$('#nav-add').onclick=add;$('#nav-me').onclick=()=>me()?profile():auth('in');
 /* Estadísticas anónimas con GoatCounter: solo en el sitio publicado (GitHub Pages). Sin cookies ni datos personales. */
+/* App instalable (PWA): solo en el sitio publicado */
+let installEvt=null;
+if(/github\.io$/i.test(location.hostname)){
+  for(const [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png']]){const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
+  const tm=document.createElement('meta');tm.name='theme-color';tm.content='#0b0b0b';document.head.append(tm);
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;const b=$('#nav-inst');if(b)b.hidden=false});
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone;if(ios){const t=$('#iosinst');if(t)t.hidden=false}
+}
+{const b=$('#nav-inst');if(b)b.onclick=async()=>{if(!installEvt)return;installEvt.prompt();await installEvt.userChoice.catch(()=>{});installEvt=null;b.hidden=true}}
 if(/github\.io$/i.test(location.hostname)){const gs=document.createElement('script');gs.async=true;gs.src='https://gc.zgo.at/count.js';gs.dataset.goatcounter='https://ernestochale.goatcounter.com/count';document.head.append(gs)}
 {const rl=$('#repolink');if(rl)rl.href='https://github.com/'+LIB}nav();openShared().then(ok=>{if(!ok)lib()});loadRepo();
 }

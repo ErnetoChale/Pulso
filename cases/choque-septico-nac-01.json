@@ -482,5 +482,51 @@
       4
     ],
     "why": "Choque séptico con vasopresor: necesita monitoreo invasivo y titulación continua."
-  }
+  },
+  "room": {
+    "img": "assets/sala-choque-septico.jpg",
+    "cap": "Box de urgencias: mujer mayor somnolienta con puntas nasales y soluciones",
+    "ratio": "2720/1536",
+    "screen": {
+      "l": 38.4,
+      "t": 3.1,
+      "w": 15.75,
+      "h": 18.2
+    }
+  },
+  "quiz": [
+    {
+      "q": "Tras 30 mL/kg de cristaloides la PAM es de 62 mmHg. ¿Cuál es el siguiente paso?",
+      "options": [
+        "Otro bolo de 30 mL/kg",
+        "Iniciar norepinefrina con meta de PAM ≥ 65 mmHg",
+        "Iniciar dopamina",
+        "Iniciar hidrocortisona y esperar 4 horas"
+      ],
+      "correct": 1,
+      "why": "Si la hipotensión persiste tras la reanimación inicial, el vasopresor de primera línea es la norepinefrina."
+    },
+    {
+      "q": "Según Sepsis-3, ¿qué define el choque séptico?",
+      "options": [
+        "Fiebre, taquicardia y leucocitosis",
+        "qSOFA de 2 o más",
+        "Necesidad de vasopresor para PAM ≥ 65 mmHg y lactato > 2 mmol/L pese a volumen adecuado",
+        "Lactato mayor de 4 mmol/L sin importar la presión"
+      ],
+      "correct": 2,
+      "why": "El choque séptico es la sepsis con hipotensión que requiere vasopresor y lactato elevado a pesar de la reanimación con volumen."
+    },
+    {
+      "q": "¿Cuándo se sugiere agregar hidrocortisona en el choque séptico?",
+      "options": [
+        "Siempre, desde el ingreso",
+        "Si requiere norepinefrina ≥ 0.25 µg/kg/min por al menos 4 horas",
+        "Solo si el cortisol sérico es bajo",
+        "Nunca"
+      ],
+      "correct": 1,
+      "why": "La guía sugiere corticoide IV cuando el requerimiento de vasopresor es persistente."
+    }
+  ]
 }
