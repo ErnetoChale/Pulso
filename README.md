@@ -59,7 +59,7 @@ El token se guarda solo en el navegador donde lo escribes. No lo pongas en ning�
 Arriba del monitor está la sala del paciente, en dos vistas:
 
 - **Ilustración animada (siempre disponible):** el paciente semisentado respira al ritmo de su FR, parpadea y cambia según su estado (palidez, cianosis, fiebre, diaforesis, ojos cerrados si está somnoliento o en paro). El médico se acerca cuando exploras, la enfermera va hacia el paciente con tratamientos y estudios, y aparece un familiar si el caso lo menciona. El equipo aparece según lo indicado: puntas nasales o mascarilla, suero con goteo, bomba de infusión, tubo endotraqueal, parches de desfibrilación (con destello al descargar) y sonda Foley.
-- **Foto realista:** los pacientes adultos usan por defecto una foto de sala de simulación en la que la pantalla de la pared se reemplaza por el monitor en vivo del caso (ondas, cifras y alarmas). Si el caso tiene su propia `room.img`, la sala muestra esa foto con monitor en vivo, «respiración» de la imagen, tono pálido o cianótico, borde de alarma y etiquetas de hallazgos y equipo. Se sube en «Mi perfil» → «Imágenes» → «Foto de la sala (realista)».
+- **Foto realista:** los pacientes adultos usan por defecto una foto de sala de simulación en la que la pantalla de la pared se reemplaza por el monitor en vivo del caso (ondas, cifras y alarmas). Los casos de infarto y de crisis asmática traen su propia foto. Si el caso tiene su propia `room.img`, la sala muestra esa foto con monitor en vivo, «respiración» de la imagen, tono pálido o cianótico, borde de alarma y etiquetas de hallazgos y equipo. Se sube en «Mi perfil» → «Imágenes» → «Foto de la sala (realista)».
 
 ## Imágenes
 
