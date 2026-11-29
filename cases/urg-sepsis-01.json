@@ -1,0 +1,324 @@
+{
+  "id": "urg-sepsis-01",
+  "v": 1,
+  "title": "Fiebre e hipotensión en paciente diabética",
+  "specialty": "Urgencias / Medicina Interna",
+  "level": "Intermedio",
+  "source": "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock",
+  "setting": "Urgencias",
+  "patient": {
+    "name": "Elena Ramírez",
+    "age": 68,
+    "sex": "F",
+    "weight": 74,
+    "cc": "Fiebre, escalofríos y confusión de 12 horas de evolución"
+  },
+  "intro": "Paciente femenina de 68 años traída por sus familiares porque la encontraron somnolienta, diaforética y con fiebre no cuantificada en casa. Piel pálida, marmórea en rodillas y extremidades frías.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Ingreso (Sepsis)",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 118,
+        "sbp": 92,
+        "dbp": 54,
+        "rr": 26,
+        "spo2": 93,
+        "t": 39.1
+      },
+      "d": "Somnolienta (Glasgow 13), responde al llamado verbal. Mucosas secas, llenado capilar de 4 segundos.",
+      "worse": {
+        "after": 25,
+        "to": "choque"
+      }
+    },
+    "reanimada_parcial": {
+      "label": "Respuesta parcial a volumen",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 106,
+        "sbp": 96,
+        "dbp": 58,
+        "rr": 22,
+        "spo2": 95,
+        "t": 38.6
+      },
+      "d": "Más alerta tras cristaloides, pero persiste con PAM menor a 65 mmHg y oliguria.",
+      "worse": {
+        "after": 20,
+        "to": "choque"
+      }
+    },
+    "choque": {
+      "label": "Choque séptico refractario",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 138,
+        "sbp": 74,
+        "dbp": 40,
+        "rr": 32,
+        "spo2": 88,
+        "t": 39.4
+      },
+      "d": "Estuporosa (Glasgow 9), piel fría y reticulada hasta muslos, anuria.",
+      "worse": {
+        "after": 15,
+        "to": "muerte"
+      }
+    },
+    "mejor": {
+      "label": "Estabilización hemodinámica",
+      "goal": true,
+      "rhythm": "sinus",
+      "v": {
+        "hr": 88,
+        "sbp": 116,
+        "dbp": 70,
+        "rr": 18,
+        "spo2": 97,
+        "t": 37.7
+      },
+      "d": "Alerta, orientada (Glasgow 15), PAM mayor a 65 mmHg con soporte vasopresor a dosis bajas, llenado capilar menor a 2 segundos."
+    },
+    "muerte": {
+      "label": "Paro cardiorrespiratorio",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 36.2
+      },
+      "d": "Colapso cardiovascular irreversible secundario a choque séptico no tratado oportunamente."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué síntomas tuvo antes de ponerse así?",
+      "a": "Su hija refiere que desde hace 3 días se quejaba de ardor al orinar, orina fétida y dolor en la espalda baja del lado derecho."
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué enfermedades padece y qué medicamentos toma?",
+      "a": "Diabetes mellitus tipo 2 desde hace 15 años (toma metformina y glibenclamida) e hipertensión arterial (losartán). Niega alergias a medicamentos."
+    },
+    {
+      "id": "h3",
+      "q": "¿Ha tomado algún antibiótico o analgésico recientemente?",
+      "a": "Solo tomó paracetamol 500 mg hace 6 horas sin mejoría. Niega uso reciente de antibióticos u hospitalizaciones."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Neurológico",
+      "f": "Desorientada en tiempo y espacio, sin rigidez de nuca ni focalización motora."
+    },
+    {
+      "id": "e2",
+      "n": "Cardiopulmonar",
+      "f": "Ruidos cardíacos rítmicos, taquicárdicos, sin soplos. Campos pulmonares bien ventilados sin estertores."
+    },
+    {
+      "id": "e3",
+      "n": "Abdomen y lumbar",
+      "f": "Abdomen blando, doloroso a la palpación profunda en flanco derecho. Giordano derecho francamente positivo."
+    },
+    {
+      "id": "e4",
+      "n": "Piel y perfusión",
+      "f": "Livedo reticularis en rodillas, extremidades frías, llenado capilar de 4 segundos."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t1",
+      "n": "Gasometría arterial con lactato",
+      "min": 10,
+      "r": {
+        "inicial": "pH 7.28, pCO2 26 mmHg, HCO3 14 mEq/L, Lactato 4.6 mmol/L, Glucosa 265 mg/dL.",
+        "choque": "pH 7.14, pCO2 22 mmHg, HCO3 10 mEq/L, Lactato 7.8 mmol/L.",
+        "*": "pH 7.34, pCO2 32 mmHg, HCO3 18 mEq/L, Lactato 2.4 mmol/L."
+      }
+    },
+    {
+      "id": "t2",
+      "n": "Hemocultivos (2 sets) y Urocultivo",
+      "min": 5,
+      "r": {
+        "*": "Muestras tomadas y enviadas a microbiología (resultado preliminar en 24-48 h)."
+      }
+    },
+    {
+      "id": "t3",
+      "n": "Biometría hemática y Química sanguínea",
+      "min": 20,
+      "r": {
+        "*": "Leucocitos 21,400/uL (neutrófilos 89%, bandas 12%), Hb 12.1 g/dL, Plaquetas 115,000/uL, Creatinina 2.1 mg/dL (basal 0.9), Urea 68 mg/dL, PCR 240 mg/L."
+      }
+    },
+    {
+      "id": "t4",
+      "n": "Examen General de Orina (EGO)",
+      "min": 15,
+      "r": {
+        "*": "Turbia, nitritos positivos, esterasa leucocitaria +++, leucocitos incontables por campo, bacteriuria abundante."
+      }
+    },
+    {
+      "id": "t5",
+      "n": "Ultrasonido renal y de vías urinarias",
+      "min": 25,
+      "r": {
+        "*": "Riñón derecho aumentado de tamaño con cambios inflamatorios parenquimatosos compatibles con pielonefritis aguda. Sin hidronefrosis ni litiasis obstructiva."
+      }
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r1",
+      "n": "Oxígeno suplementario (puntas nasales 3 L/min) y acceso venoso periférico doble",
+      "min": 5,
+      "when": [
+        "inicial",
+        "reanimada_parcial",
+        "choque"
+      ],
+      "delay": 5,
+      "note": "SatO2 sube a 96%. Vías permeables listas para infusión."
+    },
+    {
+      "id": "r2",
+      "n": "Reanimación con cristaloides balanceados (Ringer Lactato 30 mL/kg IV en bolo)",
+      "min": 15,
+      "goto": "reanimada_parcial",
+      "when": [
+        "inicial"
+      ],
+      "delay": 10,
+      "note": "Se administran 2,200 mL de solución balanceada. Mejora ligeramente la alerta, pero la PAM sigue en 62 mmHg."
+    },
+    {
+      "id": "r3",
+      "n": "Antibioticoterapia empírica IV (Ceftriaxona 2 g IV dosis única inicial)",
+      "min": 10,
+      "when": [
+        "inicial",
+        "reanimada_parcial",
+        "choque"
+      ],
+      "delay": 15,
+      "needs": [
+        "t2"
+      ],
+      "note": "Antibiótico de amplio espectro administrado dentro de la primera hora tras la toma de cultivos."
+    },
+    {
+      "id": "r4",
+      "n": "Iniciar infusión de Norepinefrina (meta PAM mayor o igual a 65 mmHg)",
+      "min": 10,
+      "goto": "mejor",
+      "when": [
+        "reanimada_parcial",
+        "choque"
+      ],
+      "needs": [
+        "r2",
+        "r3"
+      ],
+      "note": "PAM alcanza 72 mmHg, mejora perfusión distal y uresis."
+    },
+    {
+      "id": "r5",
+      "n": "Administrar Losartán 50 mg VO y Metformina 850 mg VO",
+      "min": 5,
+      "harm": {
+        "msg": "Error crítico: Los antihipertensivos agravan el choque distributivo y la metformina está contraindicada en hipoperfusión por riesgo de acidosis láctica fatal."
+      }
+    },
+    {
+      "id": "r6",
+      "n": "Indicar diurético de asa (Furosemida 40 mg IV) por oliguria",
+      "min": 5,
+      "harm": {
+        "msg": "Error: La oliguria es prerrenal por hipoperfusión e hipovolemia relativa. El diurético empeorará el colapso hemodinámico."
+      }
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Choque séptico secundario a pielonefritis aguda",
+      "Cetoacidosis diabética desencadenada por infección urinaria",
+      "Choque hipovolémico por deshidratación hiperosmolar",
+      "Nefrolitiasis obstructiva complicada con urosepsis"
+    ],
+    "correct": 0
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Medir lactato sérico en los primeros 15 minutos",
+        "a": [
+          "t1"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Tomar hemocultivos antes de iniciar antibióticos",
+        "a": [
+          "t2"
+        ],
+        "before": "r3"
+      },
+      {
+        "label": "Iniciar reanimación con cristaloides 30 mL/kg",
+        "a": [
+          "r2"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Administrar antibiótico IV en la primera hora",
+        "a": [
+          "r3"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Iniciar norepinefrina ante hipotensión persistente",
+        "a": [
+          "r4"
+        ],
+        "by": 60
+      }
+    ],
+    "avoid": [
+      {
+        "state": "choque",
+        "label": "Evitó la progresión a choque séptico refractario"
+      },
+      {
+        "state": "muerte",
+        "label": "Evitó el paro cardiorrespiratorio"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Paciente con sepsis de origen urinario (pielonefritis aguda) que evoluciona a choque séptico al requerir vasopresores para mantener PAM mayor o igual a 65 mmHg y presentar lactato mayor a 2 mmol/L pese a reanimación hídrica.",
+    "points": [
+      "El paquete de la primera hora exige: medir lactato, tomar hemocultivos antes de antibióticos, administrar antibióticos de amplio espectro, iniciar 30 mL/kg de cristaloides y usar norepinefrina si persiste hipotensión.",
+      "Aunque la paciente es diabética y tiene glucosa de 265 mg/dL, la acidosis es láctica (lactato 4.6 mmol/L) y no cetoacidótica.",
+      "Descartar obstrucción de vía urinaria (ultrasonido) es fundamental en pielonefritis séptica, ya que una pionefrosis requeriría derivación quirúrgica urgente."
+    ],
+    "refs": [
+      "Evans L, et al. Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021. Crit Care Med."
+    ]
+  },
+  "author": "Ernesto Chale",
+  "submittedBy": "ErnetoChale"
+}
