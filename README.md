@@ -72,6 +72,15 @@ Cada hallazgo de exploración, cada estudio y la presentación del paciente pued
 
 En el JSON, `img` acepta una ruta `cases/img/…`, una URL `https://` o una imagen incrustada (`data:image/…`), y puede ser un objeto con una imagen por estado (`{"inicial": "…", "*": "…"}`). `cap` es el pie de imagen. Usa solo imágenes propias, de dominio público o con licencia que permita compartirlas, y sin datos que identifiquen al paciente.
 
+## Estadísticas de uso
+
+El sitio publicado en GitHub Pages envía conteos anónimos a GoatCounter (sin cookies ni datos personales). En el panel `https://ernestochale.goatcounter.com` se ven:
+
+- visitas por día, país, dispositivo y de dónde llegan;
+- eventos por caso: `caso/<id>/inicio`, `caso/<id>/objetivo` (llegó al objetivo terapéutico), `caso/<id>/terminado` y `caso/<id>/fallecio`.
+
+No se envían nombres, correos, puntajes ni respuestas. Para usar otro panel, cambia la dirección en `index.html` (busca `goatcounter`).
+
 ## Sonido
 
 El monitor hace un pitido por latido cuyo tono baja con la saturación, como un oxímetro real, y suena alarma media cuando algún signo sale de rango y alarma alta en paro. También hay tonos al recibir resultados, al cometer un error, al alcanzar el objetivo y si el paciente fallece. Se apaga con el botón «Sonido» del monitor. Todo se genera con Web Audio, sin archivos de audio.

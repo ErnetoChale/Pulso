@@ -295,7 +295,7 @@ footer.foot a{color:var(--ink)}
 </header>
 <main id="app"></main>
 <footer class="foot"><div><b>Pulso</b><p style="margin:6px 0 0">Simulador de casos clínicos de código abierto. Licencia MIT.</p><p style="margin:6px 0 0"><a id="repolink" href="https://github.com/ErnetoChale/Pulso" target="_blank" rel="noopener">Código y biblioteca en GitHub</a></p></div>
-<div><p style="margin:0"><b style="font:700 14px Arial,sans-serif">Uso educativo.</b> Los casos son simulaciones para practicar el razonamiento clínico. No sustituyen las guías clínicas vigentes, el juicio médico ni la supervisión docente. Las dosis y decisiones deben verificarse en fuentes primarias antes de aplicarse a pacientes reales.</p></div></footer>
+<div><p style="margin:0"><b style="font:700 14px Arial,sans-serif">Uso educativo.</b> Los casos son simulaciones para practicar el razonamiento clínico. No sustituyen las guías clínicas vigentes, el juicio médico ni la supervisión docente. Las dosis y decisiones deben verificarse en fuentes primarias antes de aplicarse a pacientes reales.</p><p style="margin:8px 0 0">Este sitio cuenta visitas y casos jugados de forma anónima con GoatCounter, sin cookies ni datos personales.</p></div></footer>
 
 <script type="application/json" id="builtin">
 [
@@ -2552,9 +2552,11 @@ function lib(){
 const LF={q:'',sp:'',lv:''};
 
 /* ---------- Simulación ---------- */
+function track(path,title){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path,title,event:true})}catch(e){}}
 function play(id){
   const c=all().find(x=>x.id===id);if(!c)return lib();
   stopRT();app.dataset.view='sim';S={c,st:c.start,t:0,tin:0,done:[],log:[],visited:new Set([c.start]),harms:[],tab:'h',over:null,dx:null,pending:[],trend:[],rt:ls.get(RTK,false)};
+  track('caso/'+c.id+'/inicio',c.title);
   addLog('s',`${c.setting||''}. ${c.intro||''}`,'Llegada',undefined,imgOf(c.patient),c.patient.cap);snap();
   renderSim();startMon();if(S.rt)startRT();scrollTo(0,0);
 }
@@ -2938,6 +2940,7 @@ function debrief(){
   let score=Math.round(100*got/tot)-10*S.harms.length-(S.over==='muerte'?30:0)+(c.diagnosis.options?.length?(dxOk?0:-10):0)+(c.disposition&&S.over!=='muerte'?(dpOk?0:-10):0);
   score=Math.max(0,Math.min(100,score));
   const goal=[...S.visited].some(id=>c.states[id].goal);
+  if(!S.tracked){S.tracked=true;track('caso/'+c.id+'/'+(S.over==='muerte'?'fallecio':goal?'objetivo':'terminado'),c.title)}
   let saved='';if(!S.saved&&me()){const p=me();p.history=p.history||[];p.history.unshift({caseId:c.id,title:c.title,spec:c.specialty||'',score,date:new Date().toISOString(),dx:S.dx==null?null:dxOk,harms:S.harms.length,death:S.over==='muerte',min:S.t});saveAll();S.saved=true}
   saved=me()?'<p class="small mute">Guardado en tu historial.</p>':'<p class="small"><button id="savecta">Crea una cuenta para guardar tus puntajes</button></p>';
   const li=i=>`<li><span class="${i.ok?'y':'n'}">${i.ok?'✓':'✗'}</span><span>${esc(i.label)} <span class="mute small">${esc(i.why)}</span></span></li>`;
@@ -3235,6 +3238,8 @@ function add(){
 }
 
 $('#nav-lib').onclick=lib;$('#nav-add').onclick=add;$('#nav-me').onclick=()=>me()?profile():auth('in');
+/* Estadísticas anónimas con GoatCounter: solo en el sitio publicado (GitHub Pages). Sin cookies ni datos personales. */
+if(/github\.io$/i.test(location.hostname)){const gs=document.createElement('script');gs.async=true;gs.src='https://gc.zgo.at/count.js';gs.dataset.goatcounter='https://ernestochale.goatcounter.com/count';document.head.append(gs)}
 {const rl=$('#repolink');if(rl)rl.href='https://github.com/'+LIB}nav();openShared().then(ok=>{if(!ok)lib()});loadRepo();
 }
 </script>
