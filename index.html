@@ -289,6 +289,44 @@ footer.foot a{color:var(--ink)}
 .cardlist span{color:var(--mute)}
 @media(max-width:640px){.cardlist li{grid-template-columns:minmax(0,1fr)}}
 .deckbox{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid var(--line);border-left:6px solid var(--red);background:var(--panel);padding:14px 16px;margin-top:22px}
+/* ---- Celular ---- */
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+img,svg,canvas,video{max-width:100%}
+@media(max-width:860px){.hero{overflow:hidden}.hero-vis{margin-right:0}}
+@media(max-width:640px){
+  header.top{flex-wrap:nowrap;gap:10px;padding:8px 12px;position:sticky;top:0;z-index:20}
+  header.top .mute{display:none}header.top .sp{display:none}
+  header.top>*{flex:none}header.top b{font-size:22px;margin-right:4px}.logo{width:32px;height:32px}.logo svg{width:32px;height:32px}
+  header.top>.ghost{min-height:36px;padding:4px 10px;font-size:10px;letter-spacing:.08em;flex:none}
+  header.top{overflow-x:auto;scrollbar-width:none}header.top::-webkit-scrollbar{display:none}
+  .band{padding:16px 12px}
+  .hero{padding:32px 0 28px 16px}.hero h1{font-size:44px}.lede{font-size:17px}
+  .libsec{padding:20px 14px 60px}
+  .bento{gap:12px}.bento .card,.bento .card.big{padding:18px}
+  .band-pt{padding:10px 12px;gap:10px}.avatar{width:42px;height:42px;font-size:16px}.who2 h2{font-size:24px}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}.facts dd{font-size:14px}.facts div:nth-child(3){grid-column:1/-1}
+  .mon{position:sticky;top:52px;z-index:15;padding:8px 10px;border-width:3px;border-radius:12px;margin:0 -4px}
+  .mon .wave{display:none}.mon .scr{grid-template-columns:minmax(0,1fr)}
+  .vit{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.v{padding-left:6px;border-left-width:2px}
+  .v small{font-size:9px}.v span{font-size:19px}
+  .monbar{margin-bottom:4px;font-size:11px}.sndbtn{min-height:28px;padding:2px 8px;font-size:9px}
+  .state{padding:12px;font-size:16px}
+  .row:has(> [data-wait]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .row:has(> [data-wait])>.mute{grid-column:1/-1}
+  .row:has(> [data-wait]) button{padding:6px 4px;font-size:14px}
+  .row:has(> [data-wait]) label,.row:has(> [data-wait])>span[style]{grid-column:1/-1}
+  .row:has(> [data-wait]) #fin{grid-column:1/-1}
+  .panel{padding:4px 10px 12px}.acts{max-height:none}
+  .acts button{font-size:15px;padding:8px 12px}
+  .feed{max-height:none}
+  .quiz,.review,.trendbox{padding:14px}
+  .score{font-size:88px}
+  .modal{padding:16px;max-height:92vh}
+  .two{gap:16px}
+}
+.sh2{display:none}
+@media(max-width:640px){.lg2{display:none}.sh2{display:inline}#nav-me{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header.top{overflow-x:visible}header.top b{font-size:20px}}
+@media(max-width:340px){header.top b{display:none}}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 @keyframes fade{from{opacity:0}}
 @keyframes draw{to{stroke-dashoffset:0}}
@@ -302,8 +340,8 @@ footer.foot a{color:var(--ink)}
   <span class="logo"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#c8102e"/><path d="M5 22h7l3-8 5 16 4-12 2 4h6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="22" r="3.2" fill="#fff"/></svg></span>
   <b>Pulso</b><span class="mute small">simulador de casos clínicos · código abierto</span>
   <span class="sp"></span>
-  <button class="ghost" id="nav-lib">Biblioteca</button>
-  <button class="ghost" id="nav-add">Agregar caso</button>
+  <button class="ghost" id="nav-lib" aria-label="Biblioteca"><span class="lg2">Biblioteca</span><span class="sh2">Casos</span></button>
+  <button class="ghost" id="nav-add" aria-label="Agregar caso"><span class="lg2">Agregar caso</span><span class="sh2">Agregar</span></button>
   <button class="ghost" id="nav-inst" hidden>Instalar app</button>
   <button class="ghost" id="nav-me">Entrar</button>
 </header>
