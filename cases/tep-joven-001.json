@@ -1,0 +1,465 @@
+{
+  "id": "tep-joven-001",
+  "v": 1,
+  "title": "Tromboembolia pulmonar extensa en paciente joven",
+  "specialty": "Medicina de Urgencias",
+  "level": "Avanzado",
+  "source": "Vázquez-Ramírez R, Aguilar-Ávila I, Méndez-Jiménez JE, García-Galicia A, Montiel-Jarquín ÁJ, Palacios-Figueroa D. Tromboembolia pulmonar en un paciente joven: reporte de caso. Horiz Med (Lima). 2024;24(4):e2863. https://doi.org/10.24265/horizmed.2024.v24n4.15",
+  "setting": "Servicio de Urgencias y Unidad de Cuidados Intensivos",
+  "patient": {
+    "name": "Paciente masculino",
+    "age": 31,
+    "sex": "M",
+    "weight": 89,
+    "cc": "Dolor precordial súbito y disnea de pequeños esfuerzos"
+  },
+  "intro": "Varón de 31 años que acude a Urgencias por dolor precordial opresivo, de intensidad 10/10, exacerbado con la inspiración profunda. Posteriormente presenta disnea ante pequeños esfuerzos y un episodio sincopal de aproximadamente un minuto, con caída desde su propia altura y contusión en rodilla y cráneo. Tiene antecedente de artroscopia de rodilla derecha por ruptura de menisco realizada un mes antes. A su ingreso presenta saturación de oxígeno de 85% y taquicardia. Debes identificar la causa del cuadro, confirmar el diagnóstico, valorar el riesgo y establecer el tratamiento oportuno.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Ingreso a Urgencias",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 122,
+        "sbp": 108,
+        "dbp": 68,
+        "rr": 26,
+        "spo2": 85,
+        "t": 36.7
+      },
+      "d": "Paciente consciente, con dolor torácico pleurítico intenso, disnea e hipoxemia. Antecedente reciente de artroscopia de rodilla. Se documenta taquicardia sinusal. Requiere evaluación inmediata de causas potencialmente mortales de dolor torácico y disnea.",
+      "worse": {
+        "after": 30,
+        "to": "inestabilidad"
+      }
+    },
+    "confirmado": {
+      "label": "Tromboembolia pulmonar confirmada",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 118,
+        "sbp": 106,
+        "dbp": 66,
+        "rr": 25,
+        "spo2": 92,
+        "t": 36.7
+      },
+      "d": "La angiotomografía confirma trombos en las ramas pulmonares principales, segmentarias y subsegmentarias. Se inicia anticoagulación con enoxaparina y se refiere a una unidad de mayor capacidad resolutiva. El paciente se encuentra inicialmente hemodinámicamente estable, pero requiere vigilancia estrecha.",
+      "worse": {
+        "after": 30,
+        "to": "inestabilidad"
+      }
+    },
+    "inestabilidad": {
+      "label": "Deterioro hemodinámico",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 132,
+        "sbp": 86,
+        "dbp": 54,
+        "rr": 32,
+        "spo2": 88,
+        "t": 36.6
+      },
+      "d": "Durante la evolución hospitalaria presenta inestabilidad hemodinámica, con presión arterial sistólica menor de 90 mmHg. El cuadro es compatible con tromboembolia pulmonar de alto riesgo, con posibilidad de insuficiencia ventricular derecha por sobrecarga aguda de presión. Requiere intervención de reperfusión urgente y valoración multidisciplinaria.",
+      "worse": {
+        "after": 10,
+        "to": "choque"
+      }
+    },
+    "choque": {
+      "label": "Choque obstructivo",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 145,
+        "sbp": 70,
+        "dbp": 42,
+        "rr": 36,
+        "spo2": 82,
+        "t": 36.5
+      },
+      "d": "Choque obstructivo secundario a tromboembolia pulmonar extensa. Existe riesgo inmediato de colapso circulatorio y muerte. Se requiere activar al equipo de respuesta para embolia pulmonar y realizar reperfusión urgente.",
+      "end": "muerte"
+    },
+    "posoperatorio": {
+      "label": "Recuperación posterior a embolectomía",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 88,
+        "sbp": 116,
+        "dbp": 74,
+        "rr": 18,
+        "spo2": 97,
+        "t": 36.6
+      },
+      "d": "Tras la embolectomía quirúrgica, el paciente ingresa a cuidados intensivos para vigilancia posoperatoria. Presenta evolución favorable, estabilidad hemodinámica y recuperación clínica, con posterior egreso hospitalario sin eventualidades.",
+      "goal": true
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Cuáles son las características del dolor torácico?",
+      "a": "Dolor precordial opresivo, de intensidad 10/10, exacerbado con la inspiración profunda, sin atenuantes ni irradiaciones."
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué síntomas acompañan al dolor?",
+      "a": "Disnea ante pequeños esfuerzos y un episodio sincopal de aproximadamente un minuto de duración."
+    },
+    {
+      "id": "h3",
+      "q": "¿Tiene antecedentes quirúrgicos recientes?",
+      "a": "Sí. Artroscopia de rodilla derecha por ruptura de menisco un mes antes del inicio de los síntomas."
+    },
+    {
+      "id": "h4",
+      "q": "¿Presenta antecedentes crónico-degenerativos?",
+      "a": "El paciente niega antecedentes crónico-degenerativos."
+    },
+    {
+      "id": "h5",
+      "q": "¿Presenta antecedentes infectocontagiosos o transfusionales?",
+      "a": "Niega antecedentes infectocontagiosos y transfusionales."
+    },
+    {
+      "id": "h6",
+      "q": "¿Tiene antecedente de tabaquismo?",
+      "a": "Niega tabaquismo."
+    },
+    {
+      "id": "h7",
+      "q": "¿Cuál es su índice de masa corporal?",
+      "a": "30.8 kg/m², correspondiente a obesidad grado I."
+    },
+    {
+      "id": "h8",
+      "q": "¿Cómo ocurrió el síncope?",
+      "a": "Presentó pérdida transitoria de la conciencia durante aproximadamente un minuto, seguida de caída desde su propia altura y contusión en rodilla y cráneo."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Estado neurológico",
+      "f": "Paciente neurológicamente íntegro al ingreso a la unidad de referencia."
+    },
+    {
+      "id": "e2",
+      "n": "Frecuencia cardiaca",
+      "f": "Taquicardia, con frecuencia cardiaca de 122 latidos por minuto al ingreso."
+    },
+    {
+      "id": "e3",
+      "n": "Oxigenación",
+      "f": "Saturación periférica de oxígeno de 85% al ingreso hospitalario."
+    },
+    {
+      "id": "e4",
+      "n": "Estado hemodinámico",
+      "f": "Inicialmente estable en la unidad de referencia; durante la evolución presenta presión arterial sistólica menor de 90 mmHg."
+    },
+    {
+      "id": "e5",
+      "n": "Evaluación cardiopulmonar",
+      "f": "El cuadro clínico sugiere compromiso cardiopulmonar agudo. Debe buscarse evidencia de sobrecarga ventricular derecha."
+    },
+    {
+      "id": "e6",
+      "n": "Evaluación de extremidades",
+      "f": "Antecedente de artroscopia reciente de rodilla derecha por ruptura de menisco, factor predisponente para enfermedad tromboembólica."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t1",
+      "n": "Electrocardiograma de 12 derivaciones",
+      "min": 5,
+      "r": {
+        "inicial": "Taquicardia sinusal a 122 latidos por minuto. Patrón S1Q3T3 (McGinn-White): onda S profunda en DI, onda Q y onda T invertida en DIII.",
+        "confirmado": "Taquicardia sinusal persistente con patrón S1Q3T3.",
+        "*": "Taquicardia sinusal. El patrón S1Q3T3 es un hallazgo de apoyo, pero no confirma por sí mismo la tromboembolia pulmonar."
+      }
+    },
+    {
+      "id": "t2",
+      "n": "Dímero D",
+      "min": 10,
+      "r": {
+        "inicial": "1795 µg/dl, valor reportado en el artículo. Elevación importante que apoya la sospecha clínica en este contexto.",
+        "confirmado": "1795 µg/dl, valor reportado en el artículo.",
+        "*": "Elevación importante del dímero D. El resultado no confirma por sí solo una tromboembolia pulmonar."
+      }
+    },
+    {
+      "id": "t3",
+      "n": "Angiotomografía de arterias pulmonares",
+      "min": 20,
+      "r": {
+        "inicial": "Estudio confirmatorio pendiente. Se identifica la necesidad de realizar angiotomografía ante la sospecha clínica.",
+        "confirmado": "Presencia de tromboembolia pulmonar en ramas pulmonares principales, segmentarias y subsegmentarias. Se observa trombo a nivel de la bifurcación de los grandes vasos pulmonares.",
+        "inestabilidad": "Estudio previamente realizado que documenta tromboembolia pulmonar extensa en ramas principales, segmentarias y subsegmentarias.",
+        "*": "Estudio de elección para confirmar la presencia de trombos en las arterias pulmonares cuando está indicado."
+      }
+    },
+    {
+      "id": "t4",
+      "n": "Creatinfosfoquinasa total y fracción MB",
+      "min": 15,
+      "r": {
+        "*": "CPK: 113 mg/dl y CPK-MB: 17.1 mg/dl, valores reportados en el artículo. Estos resultados deben interpretarse en el contexto clínico y no sustituyen la confirmación por imagen."
+      }
+    },
+    {
+      "id": "t5",
+      "n": "Ecocardiografía transtorácica",
+      "min": 20,
+      "r": {
+        "inicial": "Estudio pendiente. Solicitar para valorar tamaño y función del ventrículo derecho, así como datos de sobrecarga de presión.",
+        "confirmado": "Permite valorar la repercusión hemodinámica y la función ventricular derecha. El artículo no proporciona resultados ecocardiográficos específicos.",
+        "inestabilidad": "Debe realizarse si está disponible sin retrasar la reperfusión urgente. El artículo no describe hallazgos ecocardiográficos.",
+        "*": "Evaluación de función ventricular derecha y repercusión hemodinámica. No se dispone de un resultado específico en el reporte."
+      }
+    },
+    {
+      "id": "t6",
+      "n": "Evaluación de riesgo clínico",
+      "min": 10,
+      "r": {
+        "confirmado": "El paciente presenta tromboembolia pulmonar extensa y requiere estratificación clínica y hemodinámica. El reporte menciona PESI IV.",
+        "inestabilidad": "Presión arterial sistólica menor de 90 mmHg durante la evolución. El reporte clasifica al paciente como PESI IV, correspondiente a riesgo elevado.",
+        "*": "La estratificación debe integrar estado hemodinámico, escalas clínicas y evaluación de la función ventricular derecha."
+      }
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r1",
+      "n": "Administrar oxígeno suplementario y monitorización continua",
+      "min": 2,
+      "when": [
+        "inicial",
+        "confirmado",
+        "inestabilidad",
+        "choque"
+      ],
+      "note": "Priorizar oxigenación, monitorización cardiaca, presión arterial y saturación. El paciente del reporte recibió oxígeno por puntas nasales."
+    },
+    {
+      "id": "r2",
+      "n": "Solicitar electrocardiograma de 12 derivaciones",
+      "min": 5,
+      "needs": [
+        "t1"
+      ],
+      "note": "Permite identificar taquicardia sinusal y posibles signos de sobrecarga derecha. El patrón S1Q3T3 apoya la sospecha, pero no es diagnóstico por sí mismo."
+    },
+    {
+      "id": "r3",
+      "n": "Solicitar angiotomografía pulmonar",
+      "min": 20,
+      "goto": "confirmado",
+      "when": [
+        "inicial"
+      ],
+      "needs": [
+        "t3"
+      ],
+      "note": "Confirma la presencia y extensión de trombos en las arterias pulmonares. No debe retrasar la estabilización de un paciente con compromiso hemodinámico."
+    },
+    {
+      "id": "r4",
+      "n": "Iniciar anticoagulación con enoxaparina",
+      "min": 10,
+      "when": [
+        "inicial",
+        "confirmado"
+      ],
+      "note": "El artículo reporta inicio de anticoagulación con enoxaparina. La elección y dosificación deben individualizarse de acuerdo con el contexto clínico, contraindicaciones y protocolos institucionales."
+    },
+    {
+      "id": "r5",
+      "n": "Referir a unidad de mayor capacidad resolutiva y solicitar valoración multidisciplinaria",
+      "min": 10,
+      "when": [
+        "confirmado",
+        "inestabilidad"
+      ],
+      "note": "Se requiere valoración por equipos con capacidad para decidir estrategias de reperfusión, incluyendo cirugía de tórax, hemodinamia y cuidados intensivos."
+    },
+    {
+      "id": "r6",
+      "n": "Realizar embolectomía quirúrgica urgente",
+      "min": 30,
+      "goto": "posoperatorio",
+      "when": [
+        "inestabilidad",
+        "choque"
+      ],
+      "needs": [
+        "r5",
+        "t3"
+      ],
+      "note": "En el caso reportado, ante el deterioro hemodinámico se realizó trombectomía mecánica quirúrgica. Se extrajo trombo de las ramas principales y la confluencia, sin eventualidades. La selección de reperfusión debe individualizarse según disponibilidad, contraindicaciones y contexto clínico."
+    },
+    {
+      "id": "r7",
+      "n": "Valorar terapia de reperfusión urgente",
+      "min": 10,
+      "when": [
+        "inestabilidad",
+        "choque"
+      ],
+      "note": "La inestabilidad hemodinámica en una tromboembolia pulmonar aguda obliga a valorar reperfusión urgente. Las alternativas incluyen trombólisis sistémica, tratamiento dirigido por catéter o embolectomía quirúrgica, de acuerdo con las características del paciente y los recursos disponibles."
+    },
+    {
+      "id": "r8",
+      "n": "Administrar únicamente analgésicos y dar de alta sin estudiar la causa",
+      "min": 1,
+      "harm": {
+        "msg": "Error crítico: el dolor torácico pleurítico, la disnea, el síncope, la hipoxemia y la cirugía reciente son datos de alarma. No investigar una posible tromboembolia pulmonar puede conducir a deterioro hemodinámico y muerte."
+      },
+      "when": [
+        "inicial"
+      ]
+    },
+    {
+      "id": "r9",
+      "n": "Descartar tromboembolia pulmonar por tratarse de un paciente joven",
+      "min": 1,
+      "harm": {
+        "msg": "Error de razonamiento: la edad joven no excluye tromboembolia pulmonar. La artroscopia reciente de rodilla constituye un factor predisponente relevante."
+      },
+      "when": [
+        "inicial"
+      ]
+    },
+    {
+      "id": "r10",
+      "n": "Considerar el patrón S1Q3T3 como confirmación diagnóstica definitiva",
+      "min": 1,
+      "harm": {
+        "msg": "Error diagnóstico: el patrón S1Q3T3 es un hallazgo electrocardiográfico de apoyo, no una prueba confirmatoria. Se requiere integrar la probabilidad clínica y realizar imagen cuando esté indicada."
+      },
+      "when": [
+        "inicial",
+        "confirmado"
+      ]
+    },
+    {
+      "id": "r11",
+      "n": "Retrasar la reperfusión ante hipotensión persistente",
+      "min": 1,
+      "harm": {
+        "msg": "Error terapéutico: la hipotensión sostenida en una tromboembolia pulmonar indica compromiso hemodinámico grave. Retrasar la valoración y el tratamiento de reperfusión incrementa el riesgo de colapso circulatorio."
+      },
+      "when": [
+        "inestabilidad",
+        "choque"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Síndrome coronario agudo con elevación del segmento ST",
+      "Tromboembolia pulmonar aguda extensa",
+      "Neumotórax espontáneo",
+      "Pericarditis aguda",
+      "Neumonía adquirida en la comunidad"
+    ],
+    "correct": 1
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Reconocer la hipoxemia y comenzar soporte respiratorio y monitorización",
+        "a": [
+          "r1"
+        ],
+        "by": 5
+      },
+      {
+        "label": "Identificar el antecedente quirúrgico reciente como factor predisponente",
+        "a": [
+          "h3"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Solicitar e interpretar el electrocardiograma sin considerarlo confirmatorio",
+        "a": [
+          "r2"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Confirmar la tromboembolia pulmonar mediante angiotomografía cuando el estado clínico lo permita",
+        "a": [
+          "r3"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Iniciar anticoagulación en el contexto indicado",
+        "a": [
+          "r4"
+        ],
+        "by": 40
+      },
+      {
+        "label": "Reconocer el deterioro hemodinámico y activar valoración para reperfusión urgente",
+        "a": [
+          "r7"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Realizar embolectomía quirúrgica en el escenario de deterioro descrito",
+        "a": [
+          "r6"
+        ],
+        "before": "r11"
+      }
+    ],
+    "avoid": [
+      {
+        "state": "inicial",
+        "label": "Dar de alta al paciente sin investigar la causa de dolor torácico, disnea e hipoxemia"
+      },
+      {
+        "state": "inicial",
+        "label": "Descartar tromboembolia pulmonar por edad joven"
+      },
+      {
+        "state": "confirmado",
+        "label": "Interpretar el patrón S1Q3T3 como prueba confirmatoria"
+      },
+      {
+        "state": "inestabilidad",
+        "label": "Retrasar la reperfusión ante hipotensión persistente"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "La tromboembolia pulmonar debe considerarse ante disnea súbita, dolor torácico pleurítico, síncope e hipoxemia, incluso en pacientes jóvenes. En este caso, la artroscopia de rodilla realizada un mes antes constituyó un factor predisponente relevante. El electrocardiograma mostró taquicardia sinusal y patrón S1Q3T3; el dímero D estaba elevado y la angiotomografía confirmó trombos en ramas pulmonares principales, segmentarias y subsegmentarias. Aunque inicialmente se encontraba hemodinámicamente estable, evolucionó con presión arterial sistólica menor de 90 mmHg y requirió embolectomía quirúrgica. La evolución posterior fue favorable.",
+    "points": [
+      "La edad joven no excluye una tromboembolia pulmonar. Deben identificarse los factores predisponentes, incluidos los procedimientos quirúrgicos recientes.",
+      "La artroscopia de rodilla es considerada en el artículo un factor de riesgo moderado para tromboembolia venosa.",
+      "El cuadro clínico puede incluir disnea, dolor torácico, síncope, palpitaciones y hemoptisis; los signos descritos incluyen taquicardia, taquipnea e ingurgitación yugular.",
+      "El patrón de McGinn-White o S1Q3T3 consiste en una onda S profunda en DI, una onda Q en DIII y una onda T invertida en DIII. Se ha reportado en 7% a 19% de los pacientes con tromboembolia pulmonar y no confirma por sí mismo el diagnóstico.",
+      "La angiotomografía pulmonar permite identificar la localización y extensión del trombo.",
+      "La tromboembolia pulmonar puede ocasionar sobrecarga aguda de presión del ventrículo derecho, insuficiencia ventricular derecha y choque obstructivo.",
+      "La estratificación del riesgo es fundamental para orientar el tratamiento. La hipotensión persistente indica compromiso hemodinámico grave y obliga a valorar reperfusión urgente.",
+      "El reporte describe anticoagulación inicial con enoxaparina y posterior embolectomía quirúrgica tras el deterioro hemodinámico, con evolución favorable.",
+      "Las alternativas de reperfusión incluyen trombólisis sistémica, terapias dirigidas por catéter y embolectomía quirúrgica. La elección depende del riesgo, las contraindicaciones y los recursos disponibles."
+    ],
+    "refs": [
+      "Vázquez-Ramírez R, Aguilar-Ávila I, Méndez-Jiménez JE, García-Galicia A, Montiel-Jarquín ÁJ, Palacios-Figueroa D. Tromboembolia pulmonar en un paciente joven: reporte de caso. Horiz Med (Lima). 2024;24(4):e2863. doi:10.24265/horizmed.2024.v24n4.15.",
+      "Konstantinides SV, Meyer G, Becattini C, et al. 2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism developed in collaboration with the European Respiratory Society (ERS). Eur Heart J. 2020;41(4):543-603.",
+      "Kahn SR, De Wit K. Pulmonary Embolism. N Engl J Med. 2022;387(1):45-57.",
+      "Freund Y, Cohen-Aubart F, Bloom B. Acute pulmonary embolism. JAMA. 2022;328(13):1336."
+    ]
+  },
+  "author": "Ernesto Chale",
+  "submittedBy": "ErnetoChale"
+}
