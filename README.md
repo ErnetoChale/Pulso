@@ -79,7 +79,26 @@ El sitio publicado en GitHub Pages envía conteos anónimos a GoatCounter (sin c
 - visitas por día, país, dispositivo y de dónde llegan;
 - eventos por caso: `caso/<id>/inicio`, `caso/<id>/objetivo` (llegó al objetivo terapéutico), `caso/<id>/terminado` y `caso/<id>/fallecio`.
 
-No se envían nombres, correos, puntajes ni respuestas. Para usar otro panel, cambia la dirección en `index.html` (busca `goatcounter`).
+GoatCounter no recibe nombres, correos, puntajes ni respuestas (eso solo va al estudio de aprendizaje si la persona acepta; ver abajo). Para usar otro panel, cambia la dirección en `index.html` (busca `goatcounter`).
+
+## Estudio de aprendizaje (registro anónimo)
+
+Al terminar su primer caso, cada persona ve una invitación para participar en un estudio. Si acepta, elige su etapa (pregrado, internado, servicio social, ENARM, residencia u otro) y desde entonces cada caso cerrado manda un registro anónimo a una hoja de Google:
+
+- **Fila `caso`:** caso, especialidad, puntaje, minutos, desenlace (objetivo, terminado o falleció), si acertó diagnóstico y destino, acciones críticas cumplidas con su minuto, errores con su minuto y la secuencia completa de acciones.
+- **Fila `preguntas`:** aciertos y respuesta elegida en cada pregunta tipo ENARM.
+- **Identificador:** cada navegador recibe un código aleatorio (`participante`) para unir los casos de una misma persona sin saber quién es. No se envían nombre, correo, notas ni contraseña.
+
+Quien no acepta juega igual y no se envía nada. En el pie de página se puede dejar de participar o volver a participar. Solo funciona en el sitio publicado y si `ESTUDIO_URL` tiene dirección; vacío, la función está apagada.
+
+**Activarlo (una vez):**
+
+1. Abre la hoja «Pulso · Estudio de aprendizaje (registros)» (pestaña `Registros`, con los encabezados en la fila 1).
+2. **Extensiones → Apps Script**, borra lo que haya y pega `estudio/apps-script.gs`. Guarda.
+3. **Implementar → Nueva implementación → Aplicación web**. «Ejecutar como»: tú; «Quién tiene acceso»: cualquier usuario. Autoriza.
+4. Copia la URL que termina en `/exec` y ponla en `const ESTUDIO_URL=''` en `index.html`.
+
+Para publicar resultados, consulta antes al comité de ética en investigación de tu institución y prepara un aviso de privacidad. Cualquiera puede enviar datos a la URL, así que revisa la hoja antes de analizarla.
 
 ## Sonido
 
