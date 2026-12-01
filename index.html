@@ -347,7 +347,7 @@ img,svg,canvas,video{max-width:100%}
 </header>
 <main id="app"></main>
 <footer class="foot"><div><b>Pulso</b><p style="margin:6px 0 0">Simulador de casos clínicos de código abierto. Licencia MIT.</p><p style="margin:6px 0 0"><a id="repolink" href="https://github.com/ErnetoChale/Pulso" target="_blank" rel="noopener">Código y biblioteca en GitHub</a></p></div>
-<div><p style="margin:0"><b style="font:700 14px Arial,sans-serif">Uso educativo.</b> Los casos son simulaciones para practicar el razonamiento clínico. No sustituyen las guías clínicas vigentes, el juicio médico ni la supervisión docente. Las dosis y decisiones deben verificarse en fuentes primarias antes de aplicarse a pacientes reales.</p><p style="margin:8px 0 0" id="iosinst" hidden><b style="font:700 14px Arial,sans-serif">En iPhone:</b> toca Compartir y luego «Agregar a pantalla de inicio» para usar Pulso como app.</p><p style="margin:8px 0 0">Este sitio cuenta visitas y casos jugados de forma anónima con GoatCounter, sin cookies ni datos personales.</p></div></footer>
+<div><p style="margin:0"><b style="font:700 14px Arial,sans-serif">Uso educativo.</b> Los casos son simulaciones para practicar el razonamiento clínico. No sustituyen las guías clínicas vigentes, el juicio médico ni la supervisión docente. Las dosis y decisiones deben verificarse en fuentes primarias antes de aplicarse a pacientes reales.</p><p style="margin:8px 0 0" id="iosinst" hidden><b style="font:700 14px Arial,sans-serif">En iPhone:</b> toca Compartir y luego «Agregar a pantalla de inicio» para usar Pulso como app.</p><p style="margin:8px 0 0">Este sitio cuenta visitas y casos jugados de forma anónima con GoatCounter, sin cookies ni datos personales.</p><p style="margin:8px 0 0" hidden><span id="eststate"></span> <button class="linkbtn" id="estlink" type="button"></button></p></div></footer>
 
 <script type="application/json" id="builtin">
 [
@@ -2745,6 +2745,36 @@ const LF={q:'',sp:'',lv:''};
 
 /* ---------- Simulación ---------- */
 function track(path,title){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path,title,event:true})}catch(e){}}
+/* Estudio de aprendizaje: registro anónimo y voluntario de cómo se resuelven los casos.
+   Solo se activa en el sitio publicado y si ESTUDIO_URL tiene la dirección del Apps Script (ver README). */
+const ESTUDIO_URL='https://script.google.com/macros/s/AKfycbx1aYhefgoC2G2G8brftY-fshCv4oC4nXARuvSXQGpbyCpBe3w5XTzcRYrvdAEcEj8JmA/exec';
+const EK='pulso.estudio.v1',NIVELES=['Pregrado: ciclos básicos','Pregrado: ciclos clínicos','Internado','Servicio social','Preparando el ENARM','Residencia','Otro'];
+const estOn=()=>!!ESTUDIO_URL&&/github\.io$/i.test(location.hostname);
+function est(){try{return JSON.parse(localStorage.getItem(EK)||'null')}catch(e){return null}}
+function setEst(o){try{localStorage.setItem(EK,JSON.stringify(o))}catch(e){}}
+const rid=()=>{try{return crypto.randomUUID()}catch(e){return Date.now().toString(36)+Math.random().toString(36).slice(2,10)}};
+let estPend=[];
+function estSend(d){if(!estOn())return;const e=est();if(!e){estPend.push(d);return}if(!e.ok)return;
+  try{fetch(ESTUDIO_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({v:1,fecha:new Date().toISOString(),participante:e.id,nivel:e.nivel||'',...d})}).catch(()=>{})}catch(er){}}
+function estudioModal(){if(!estOn()||document.querySelector('.overlay'))return;const e=est()||{};
+  const ov=document.createElement('div');ov.className='overlay';
+  ov.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="est-t"><p class="eyebrow" style="margin-bottom:8px">Estudio de aprendizaje</p><h2 id="est-t">¿Nos ayudas a mejorar la enseñanza clínica?</h2>
+  <p class="small">Si aceptas, Pulso guarda de forma <b>anónima</b> cómo resuelves cada caso: puntaje, acciones críticas y en qué minuto, errores, diagnóstico, destino y respuestas a las preguntas. <b>No se guardan tu nombre, tu correo ni tus notas.</b> Los datos se usan solo para investigación educativa.</p>
+  <p class="small">Participar es voluntario: puedes jugar igual si no aceptas, y salir cuando quieras desde el pie de página.</p>
+  <p class="small" style="margin:14px 0 4px"><b>¿En qué etapa estás?</b></p>
+  <div>${NIVELES.map((n,i)=>`<label class="opt"><input type="radio" name="est-n" value="${i}" ${e.nivel===n?'checked':''}><span>${n}</span></label>`).join('')}</div>
+  <p class="msg" id="est-m" role="status" style="color:var(--red)"></p>
+  <div class="row" style="margin-top:12px"><button class="ghost" id="est-no">No, gracias</button><span style="flex:1"></span><button class="pri" id="est-si">Sí, participo</button></div></div>`;
+  document.body.append(ov);
+  const done=ok=>{const r=ov.querySelector('input[name=est-n]:checked');
+    if(ok&&!r){ov.querySelector('#est-m').textContent='Elige tu etapa para continuar.';return}
+    setEst({ok,id:e.id||rid(),nivel:ok?NIVELES[+r.value]:'',t:new Date().toISOString()});ov.remove();
+    const p=estPend;estPend=[];if(ok)p.forEach(estSend);estFoot()};
+  ov.querySelector('#est-si').onclick=()=>done(true);ov.querySelector('#est-no').onclick=()=>done(false)}
+function estFoot(){const b=document.getElementById('estlink');if(!b)return;const p=b.parentElement;p.hidden=!estOn();const e=est();
+  document.getElementById('eststate').textContent=e?.ok?'Participas en el estudio de aprendizaje anónimo.':'No participas en el estudio de aprendizaje.';
+  b.textContent=e?.ok?'Dejar de participar':'Participar';
+  b.onclick=()=>{const x=est();if(x?.ok){setEst({...x,ok:false});estFoot()}else estudioModal()}}
 function play(id){
   const c=all().find(x=>x.id===id);if(!c)return lib();
   stopRT();app.dataset.view='sim';S={c,st:c.start,t:0,tin:0,done:[],log:[],visited:new Set([c.start]),harms:[],tab:'h',over:null,dx:null,pending:[],trend:[],rt:ls.get(RTK,false)};
@@ -3150,6 +3180,12 @@ function debrief(){
   score=Math.max(0,Math.min(100,score));
   const goal=[...S.visited].some(id=>c.states[id].goal);
   if(!S.tracked){S.tracked=true;track('caso/'+c.id+'/'+(S.over==='muerte'?'fallecio':goal?'objetivo':'terminado'),c.title)}
+  if(!S.estSent){S.estSent=true;S.sesion=rid();
+    estSend({tipo:'caso',sesion:S.sesion,caso:c.id,especialidad:c.specialty||'',nivel_caso:c.level||'',puntaje:score,minutos:S.t,
+      desenlace:S.over==='muerte'?'fallecio':goal?'objetivo':'terminado',dx_correcto:S.dx==null?'':dxOk,destino_correcto:dpOk==null?'':dpOk,
+      criticas_ok:items.filter(i=>i.ok).length,criticas_total:items.length,criticas:list.map(i=>(i.ok?'✓ ':'✗ ')+i.label+(i.why?' ('+i.why+')':'')).join(' | '),
+      errores_n:S.harms.length,errores:S.harms.map(h=>h.n+' @'+h.t+' min').join(' | '),acciones:S.done.map(d=>d.id+'@'+d.t).join(' ')});
+    if(estOn()&&!est())setTimeout(estudioModal,600)}
   let saved='';if(!S.saved&&me()){const p=me();p.history=p.history||[];p.history.unshift({caseId:c.id,title:c.title,spec:c.specialty||'',score,date:new Date().toISOString(),dx:S.dx==null?null:dxOk,harms:S.harms.length,death:S.over==='muerte',min:S.t});saveAll();S.saved=true}
   saved=me()?'<p class="small mute">Guardado en tu historial.</p>':'<p class="small"><button id="savecta">Crea una cuenta para guardar tus puntajes</button></p>';
   const li=i=>`<li><span class="${i.ok?'y':'n'}">${i.ok?'✓':'✗'}</span><span>${esc(i.label)} <span class="mute small">${esc(i.why)}</span></span></li>`;
@@ -3187,6 +3223,7 @@ function debrief(){
     if(me()){const p=me();p.cards=p.cards||[];for(const k of cs)if(!p.cards.some(x=>x.front===k.front))p.cards.push(k);saveAll()}return cs};
   let cards=renderCards();
   const quizScore=()=>{const n=(c.quiz||[]).length,ok=Object.entries(S.quizAns).filter(([i,a])=>c.quiz[i].correct===a).length,done=Object.keys(S.quizAns).length;if($('#qscore'))$('#qscore').textContent=done?`· ${ok}/${n}`:'';
+    if(done===n&&!S.estQuiz){S.estQuiz=true;estSend({tipo:'preguntas',sesion:S.sesion,caso:c.id,quiz_ok:ok,quiz_total:n,respuestas:c.quiz.map((q,i)=>(S.quizAns[i]===q.correct?'✓ ':'✗ ')+(i+1)+': '+(q.options[S.quizAns[i]]??'')).join(' | ')})}
     if(done===n&&me()&&S.saved){const e=me().history.find(x=>x.caseId===c.id);if(e){e.quiz=ok+'/'+n;saveAll()}}};
   app.querySelectorAll('.qq').forEach(box=>{const i=+box.dataset.q,q=c.quiz[i];const show=a=>{box.querySelectorAll('.qo').forEach(b=>{const j=+b.dataset.o;b.disabled=true;b.classList.toggle('ok',j===q.correct);b.classList.toggle('bad',j===a&&a!==q.correct)});const w=box.querySelector('.qwhy');w.hidden=false;w.textContent=(a===q.correct?'Correcto. ':'Incorrecto. ')+(q.why||'')};
     if(S.quizAns[i]!=null)show(S.quizAns[i]);
@@ -3479,6 +3516,7 @@ if(/github\.io$/i.test(location.hostname)){
 }
 {const b=$('#nav-inst');if(b)b.onclick=async()=>{if(!installEvt)return;installEvt.prompt();await installEvt.userChoice.catch(()=>{});installEvt=null;b.hidden=true}}
 if(/github\.io$/i.test(location.hostname)){const gs=document.createElement('script');gs.async=true;gs.src='https://gc.zgo.at/count.js';gs.dataset.goatcounter='https://ernestochale.goatcounter.com/count';document.head.append(gs)}
+estFoot();
 {const rl=$('#repolink');if(rl)rl.href='https://github.com/'+LIB}nav();openShared().then(ok=>{if(!ok)lib()});loadRepo();
 }
 </script>

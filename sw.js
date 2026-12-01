@@ -1,6 +1,6 @@
 // Pulso: funciona sin internet con lo ya visitado.
 // App y fotos: primero caché. Casos del repositorio: primero red (para ver los nuevos) y caché de respaldo.
-const CACHE = 'pulso-v3';
+const CACHE = 'pulso-v4';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'assets/sala-adulto.jpg', 'assets/sala-cad.jpg', 'assets/sala-iamcest.jpg', 'assets/sala-choque-septico.jpg', 'assets/sala-asma-pediatrica.jpg'];
 
