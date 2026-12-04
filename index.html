@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pulso · casos clínicos</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><rect width='40' height='40' rx='9' fill='%23176b68'/><path d='M5 22h7l3-8 5 16 4-12 2 4h6' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='34' cy='22' r='3.2' fill='%23fff'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><rect width='40' height='40' rx='9' fill='%232857a4'/><path d='M5 22h7l3-8 5 16 4-12 2 4h6' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='34' cy='22' r='3.2' fill='%23fff'/></svg>">
 <style>
 
 :root{
   color-scheme:light dark;
-  --bg:light-dark(#f5f7f7,#10191b);
-  --surface:light-dark(#fff,#182326);
-  --surface-2:light-dark(#eef2f2,#202d30);
-  --line:light-dark(#dce4e4,#344447);
-  --ink:light-dark(#1c2a2d,#e8eeee);
-  --muted:light-dark(#66777a,#a1b1b2);
-  --accent:light-dark(#176b68,#74c6b7);
-  --accent-strong:light-dark(#105754,#91d8ca);
-  --accent-soft:light-dark(#e5f1ef,#203b39);
+  --bg:light-dark(#f4f7fc,#101827);
+  --surface:light-dark(#fff,#172235);
+  --surface-2:light-dark(#edf2fa,#202e43);
+  --line:light-dark(#dce4ef,#34445d);
+  --ink:light-dark(#1d2b40,#eaf0fa);
+  --muted:light-dark(#65758d,#a6b5ca);
+  --accent:light-dark(#2857a4,#8fb5f2);
+  --accent-strong:light-dark(#1d4388,#b3cdf8);
+  --accent-soft:light-dark(#e8effb,#1d2e49);
   --danger:light-dark(#b4474c,#f08083);
   --success:light-dark(#26765c,#72c9a5);
   --warning:light-dark(#a66b24,#e4b66f);
@@ -94,7 +94,7 @@ h3{font-size:20px;line-height:1.25;letter-spacing:-.025em;font-weight:680;margin
 .mini{width:100%;padding:18px 20px;background:#102326;color:#e8f3f0;border:1px solid #2d4a49;border-radius:16px;box-shadow:0 22px 55px #142d2b22}
 .mini .wavebox{height:128px;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:24px 24px;border-radius:8px;overflow:hidden}
 .mini svg{display:block;width:100%;height:128px}
-.mini path{fill:none;stroke:#79d0bb;stroke-width:2.2;stroke-dasharray:none;stroke-dashoffset:0;filter:none;animation:none}
+.mini path{fill:none;stroke:#8fb8f4;stroke-width:2.2;stroke-dasharray:none;stroke-dashoffset:0;filter:none;animation:none}
 .mini .vrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:14px 0 0}
 .mini .vrow div{border-top:1px solid #ffffff2b;padding-top:8px;font:700 clamp(19px,2.2vw,27px)/1.1 var(--mono);white-space:nowrap}
 .mini .vrow small{display:block;margin-bottom:5px;font:600 10px var(--sans);letter-spacing:.09em;color:#a9c5be}
@@ -116,6 +116,15 @@ h3{font-size:20px;line-height:1.25;letter-spacing:-.025em;font-weight:680;margin
 .bento .card.wide{grid-column:span 8}
 .bento .card::before{display:none}
 .bento .card:hover{transform:none;border-color:var(--accent);background:color-mix(in srgb,var(--accent-soft) 28%,var(--surface))}
+.libtools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:var(--content);margin:16px auto 0}
+.libtools select{min-height:38px;padding:6px 34px 6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:13px}
+.bento.list-mode{grid-template-columns:1fr;gap:8px}
+.bento.list-mode .card,.bento.list-mode .card.big,.bento.list-mode .card.wide{grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 16px;min-height:0;padding:15px 17px}
+.bento.list-mode .card>.row:first-child{grid-column:1/-1;margin:0}
+.bento.list-mode .card>.meta,.bento.list-mode .card>h3,.bento.list-mode .card>.mute,.bento.list-mode .card>.intro,.bento.list-mode .card>.small{grid-column:1}
+.bento.list-mode .card>.row:last-child{grid-column:2;grid-row:2 / span 6;align-self:center;justify-content:flex-end}
+.bento.list-mode .card h3{font-size:19px}
+.bento.list-mode .card .intro{display:none}
 .card h3{margin:0;font-size:22px}
 .bento .card.big h3{font-size:clamp(27px,3vw,38px)}
 .card .num,.empty .num{font:700 30px/1 var(--mono);color:var(--accent)}
@@ -399,7 +408,7 @@ footer.foot a{color:var(--accent)}
 <body>
 <header class="top">
   <span class="logo"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#c8102e"/><path d="M5 22h7l3-8 5 16 4-12 2 4h6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="22" r="3.2" fill="#fff"/></svg></span>
-  <b>Pulso</b><span class="mute small">simulador de casos clínicos · código abierto</span>
+  <b>Pulso</b><span class="mute small">simulador de casos clínicos</span>
   <span class="sp"></span>
   <button class="ghost" id="nav-lib" aria-label="Biblioteca"><span class="lg2">Biblioteca</span><span class="sh2">Casos</span></button>
   <button class="ghost" id="nav-add" aria-label="Agregar caso"><span class="lg2">Agregar caso</span><span class="sh2">Agregar</span></button>
@@ -407,7 +416,7 @@ footer.foot a{color:var(--accent)}
   <button class="ghost" id="nav-me">Entrar</button>
 </header>
 <main id="app"></main>
-<footer class="foot"><div><b>Pulso</b><p style="margin:6px 0 0">Simulador de casos clínicos de código abierto. Licencia MIT.</p><p style="margin:6px 0 0"><a id="repolink" href="https://github.com/ErnetoChale/Pulso" target="_blank" rel="noopener">Código y biblioteca en GitHub</a></p></div>
+<footer class="foot"><div><b>Pulso</b><p style="margin:6px 0 0">Simulador de casos clínicos.</p></div>
 <div><p style="margin:0"><b style="font:700 14px Arial,sans-serif">Uso educativo.</b> Los casos son simulaciones para practicar el razonamiento clínico. No sustituyen las guías clínicas vigentes, el juicio médico ni la supervisión docente. Las dosis y decisiones deben verificarse en fuentes primarias antes de aplicarse a pacientes reales.</p><p style="margin:8px 0 0" id="iosinst" hidden><b style="font:700 14px Arial,sans-serif">En iPhone:</b> toca Compartir y luego «Agregar a pantalla de inicio» para usar Pulso como app.</p><p style="margin:8px 0 0">Este sitio cuenta visitas y casos jugados de forma anónima con GoatCounter, sin cookies ni datos personales.</p><p style="margin:8px 0 0" hidden><span id="eststate"></span> <button class="linkbtn" id="estlink" type="button"></button></p></div></footer>
 
 <script type="application/json" id="builtin">
@@ -2766,7 +2775,7 @@ function lib(){
   const cnt={};list.forEach(c=>tags(c).forEach(t=>cnt[t]=(cnt[t]||0)+1));
   const specs=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b,'es'));
   const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  const filtered=()=>list.filter(c=>(!LF.sp||tags(c).includes(LF.sp))&&(!LF.lv||c.level===LF.lv)&&(!LF.q||norm([c.title,c.specialty,c.patient?.cc,c.source,c.intro].join(' ')).includes(norm(LF.q))));
+  const filtered=()=>{const a=list.filter(c=>(!LF.sp||tags(c).includes(LF.sp))&&(!LF.lv||c.level===LF.lv)&&(!LF.q||norm([c.title,c.specialty,c.patient?.cc,c.source,c.intro].join(' ')).includes(norm(LF.q))));const rank=Object.keys(TRI);return a.sort((x,y)=>{if(LF.sort==='title-asc')return String(x.title||'').localeCompare(String(y.title||''),'es');if(LF.sort==='title-desc')return String(y.title||'').localeCompare(String(x.title||''),'es');if(LF.sort==='difficulty')return rank.indexOf(x.level)-rank.indexOf(y.level)||String(x.title||'').localeCompare(String(y.title||''),'es');if(LF.sort==='specialty')return String(x.specialty||'General').localeCompare(String(y.specialty||'General'),'es')||String(x.title||'').localeCompare(String(y.title||''),'es');return 0})};
   const cardsOf=arr=>arr.map((c,i)=>{const own=mine.some(m=>m.id===c.id),b=best(c.id),size=i===0?'big':(i>=3&&i%2===1?'wide':'');return `<article class="card ${size}" style="--i:${i};--tri:${TRI[c.level]||'#8a8a8a'}">
     <div class="row" style="justify-content:space-between;align-items:flex-start"><span class="num">${pad(i+1)}</span><span class="tri"><i></i>${esc(c.level||'')}</span></div>
     <span class="meta">${esc(c.specialty||'General')}</span>
@@ -2780,7 +2789,7 @@ function lib(){
   const done=(me()?.history||[]).length;
   app.innerHTML=`<section class="hero">
     <div class="hero-txt">
-      <p class="eyebrow">Simulador clínico · código abierto</p>
+      <p class="eyebrow">Simulador clínico</p>
       <h1>Casos clínicos para la <em>guardia</em></h1>
       <p class="lede">Interrogas, exploras, pides estudios y tratas. El paciente empeora si tardas o te equivocas, y al final ves qué hiciste bien, qué faltó y por qué.</p>
       <div class="row"><button class="pri" id="rnd">Caso al azar</button><button id="toadd">Agregar un caso</button><span class="small mute" id="lmsg"></span></div>
@@ -2805,7 +2814,8 @@ function lib(){
       <div class="frow"><span class="flabel">Dificultad</span>
         <div class="seg" role="group" aria-label="Dificultad">${['',...Object.keys(TRI)].map(l=>`<button data-lv="${esc(l)}" aria-pressed="${LF.lv===l}" style="--tri:${TRI[l]||'transparent'}">${l?'<i></i>':''}${esc(l||'Todas')}</button>`).join('')}</div></div>
     </div>
-    <div class="bento" id="bento">${cardsOf(filtered())}</div>
+    <div class="libtools"><label class="small mute" for="libsort">Ordenar por <select id="libsort" aria-label="Ordenar casos"><option value="relevance">Orden original</option><option value="title-asc">Nombre: A–Z</option><option value="title-desc">Nombre: Z–A</option><option value="difficulty">Dificultad</option><option value="specialty">Especialidad</option></select></label><div class="seg" role="group" aria-label="Vista de casos"><button type="button" id="view-grid" aria-pressed="${LF.view!=='list'}">Tarjetas</button><button type="button" id="view-list" aria-pressed="${LF.view==='list'}">Lista</button></div></div>
+     <div class="bento ${LF.view==='list'?'list-mode':''}" id="bento">${cardsOf(filtered())}</div>
   </section>`;
   for(const ns of [mine,BUILTIN])for(const c of ns)normalize(c);
   $('#rnd').onclick=()=>{const a=all();play(a[Math.floor(Math.random()*a.length)].id)};
@@ -2816,14 +2826,17 @@ function lib(){
   B.querySelectorAll('[data-keep]').forEach(b=>b.onclick=()=>{const c=shared.find(x=>x.id===b.dataset.keep);if(c){mine.push({...clean(c),_owner:active,_by:c._by||me().name,_pub:false});shared=[];saveMine();lib()}});
   B.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.armed){mine=mine.filter(m=>m.id!==b.dataset.del);saveMine();lib()}else{b.dataset.armed=1;b.textContent='¿Seguro? Toca otra vez'}});
   const cl=$('#clrf');if(cl)cl.onclick=()=>{LF.q='';LF.sp='';LF.lv='';lib();$('#bento').scrollIntoView({block:'start'})}};
-  const refresh=()=>{const f=filtered();$('#bento').innerHTML=cardsOf(f);$('#libn').textContent=pad(f.length);
+  const refresh=()=>{const f=filtered(),B=$('#bento');B.innerHTML=cardsOf(f);B.classList.toggle('list-mode',LF.view==='list');$('#libn').textContent=pad(f.length);$('#libsort').value=LF.sort;
+    $('#view-grid').setAttribute('aria-pressed',LF.view!=='list');$('#view-list').setAttribute('aria-pressed',LF.view==='list');
     app.querySelectorAll('[data-sp]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sp===LF.sp));app.querySelectorAll('[data-lv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===LF.lv));bind()};
   $('#libq').oninput=e=>{LF.q=e.target.value;refresh()};
+  $('#libsort').onchange=e=>{LF.sort=e.target.value;refresh()};
+  $('#view-grid').onclick=()=>{LF.view='grid';refresh()};$('#view-list').onclick=()=>{LF.view='list';refresh()};
   app.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{LF.sp=b.dataset.sp;refresh()});
   app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{LF.lv=b.dataset.lv;refresh()});
   bind();
 }
-const LF={q:'',sp:'',lv:''};
+const LF={q:'',sp:'',lv:'',sort:'relevance',view:'grid'};
 
 /* ---------- Simulación ---------- */
 function track(path,title){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path,title,event:true})}catch(e){}}
