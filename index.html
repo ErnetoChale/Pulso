@@ -484,7 +484,27 @@ footer.foot a:hover{color:#43d6bd}
 }
 
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+(()=> {
+  const labelCells = root => {
+    if (!root || root.nodeType !== 1) return;
+    const cells = [];
+    if (root.matches?.('.stack td:not([data-l])')) cells.push(root);
+    root.querySelectorAll?.('.stack td:not([data-l])').forEach(c => cells.push(c));
+    for (const cell of cells) {
+      let index = 0, prev = cell;
+      while ((prev = prev.previousElementSibling)) index += prev.colSpan || 1;
+      const heading = cell.closest('table')?.rows?.[0]?.cells[index];
+      if (heading) cell.dataset.l = heading.textContent.trim();
+    }
+  };
+  new MutationObserver(records => {
+    for (const record of records) {
+      for (const node of record.addedNodes) labelCells(node);
+    }
+  }).observe(document.body, {childList:true, subtree:true});
+})();
+</script>
 </head>
 <body>
 <header class="top">
