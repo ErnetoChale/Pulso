@@ -317,7 +317,8 @@ footer.foot a{color:var(--accent)}
 .roadmap h3{font-size:17px}
 .roadmap p{margin:0;color:var(--muted);font-size:14px}
 @media(max-width:900px){.plans-grid{grid-template-columns:1fr}.sponsor-panel{grid-template-columns:1fr}}
-@media(max-width:640px){.plans-page{width:calc(100% - 28px);padding:32px 0 54px}.plans-grid{gap:10px}.plan-card{padding:18px}.sponsor-panel{padding:18px}.roadmap{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .top #nav-plans{display:none}.plans-page{width:calc(100% - 28px);padding:32px 0 54px}.plans-grid{gap:10px}.plan-card{padding:18px}.sponsor-panel{padding:18px}.roadmap{grid-template-columns:1fr}}
 
 @media(max-width:900px){
   .hero{grid-template-columns:1fr;gap:28px;padding:46px 0}
@@ -601,7 +602,7 @@ footer.foot a{color:var(--accent)}
   <button class="ghost" id="nav-me">Entrar</button>
 </header>
 <main id="app"></main>
-<footer class="foot"><div><b>Pulso</b><p style="margin:6px 0 0">Simulación clínica para aprender a decidir.</p></div>
+<footer class="foot"><div><b>Pulso</b><p style="margin:6px 0 0">Simulación clínica para aprender a decidir.</p><p style="margin:8px 0 0"><a href="#planes" id="footer-plans">Planes y colaboraciones</a></p></div>
 <div><p style="margin:0"><b style="font:700 14px Arial,sans-serif">Uso educativo.</b> Los casos son simulaciones para practicar el razonamiento clínico. No sustituyen las guías clínicas vigentes, el juicio médico ni la supervisión docente. Las dosis y decisiones deben verificarse en fuentes primarias antes de aplicarse a pacientes reales.</p><p style="margin:8px 0 0" id="iosinst" hidden><b style="font:700 14px Arial,sans-serif">En iPhone:</b> toca Compartir y luego «Agregar a pantalla de inicio» para usar Pulso como app.</p><p style="margin:8px 0 0">Este sitio cuenta visitas y casos jugados de forma anónima con GoatCounter, sin cookies ni datos personales.</p><p style="margin:8px 0 0" hidden><span id="eststate"></span> <button class="linkbtn" id="estlink" type="button"></button></p></div></footer>
 
 <script type="application/json" id="builtin">
@@ -3968,7 +3969,7 @@ function plans(){
   if(a)a.onclick=back;if(b)b.onclick=back;
 }
 
-$('#nav-lib').onclick=lib;$('#nav-notes').onclick=notebook;$('#nav-add').onclick=add;$('#nav-plans').onclick=plans;$('#nav-me').onclick=()=>me()?profile():auth('in');
+$('#nav-lib').onclick=lib;$('#nav-notes').onclick=notebook;$('#nav-add').onclick=add;$('#nav-plans').onclick=plans;const fp=$('#footer-plans');if(fp)fp.onclick=e=>{e.preventDefault();plans()};$('#nav-me').onclick=()=>me()?profile():auth('in');
 /* Estadísticas anónimas con GoatCounter: solo en el sitio publicado (GitHub Pages). Sin cookies ni datos personales. */
 /* App instalable (PWA): solo en el sitio publicado */
 let installEvt=null;
