@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pulso · casos clínicos</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><rect width='40' height='40' rx='9' fill='%232857a4'/><path d='M5 22h7l3-8 5 16 4-12 2 4h6' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='34' cy='22' r='3.2' fill='%23fff'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><rect width='40' height='40' rx='9' fill='%23536b5a'/><path d='M5 22h7l3-8 5 16 4-12 2 4h6' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='34' cy='22' r='3.2' fill='%23fff'/></svg>">
 <style>
 
 :root{
@@ -382,6 +382,146 @@ footer.foot a{color:var(--accent)}
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
 
+
+/* PULSO — identidad editorial premium */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f3f0e9,#171c19);
+  --surface:light-dark(#fbfaf6,#202723);
+  --surface-2:light-dark(#e9e5dc,#29332d);
+  --line:light-dark(#d8d2c6,#3a463e);
+  --ink:light-dark(#202722,#edf0e9);
+  --muted:light-dark(#73786f,#aab3a7);
+  --accent:light-dark(#536b5a,#a9bba8);
+  --accent-strong:light-dark(#3d5545,#c3d0bd);
+  --accent-soft:light-dark(#e4e9df,#2b3a30);
+  --danger:light-dark(#a64e49,#e28b7f);
+  --success:light-dark(#527b60,#9bc4a0);
+  --warning:light-dark(#a87843,#d9b17a);
+  --shadow:0 18px 48px #171c1910;
+  --radius:5px;
+  --radius-sm:4px;
+  --content:1280px;
+  --sans: "Avenir Next",Avenir,"Segoe UI",sans-serif;
+  --serif: "Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;
+}
+body{letter-spacing:.005em}
+header.top{
+  min-height:76px;
+  background:color-mix(in srgb,var(--bg) 92%,transparent);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(18px);
+}
+header.top b{font:600 26px/1 var(--serif);letter-spacing:.015em}
+.logo,.logo svg{width:38px;height:38px}
+.logo svg rect{fill:var(--accent)!important}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.025em}
+h1{font-size:clamp(42px,5.6vw,72px);line-height:1.04}
+h1 em{font-style:italic;color:var(--accent)}
+h2{font-size:clamp(29px,3vw,39px);line-height:1.12}
+h3{font-size:22px;line-height:1.22}
+.eyebrow{font-size:10px;letter-spacing:.19em;font-weight:700;color:var(--accent)}
+.eyebrow::before{width:30px}
+.hero{
+  width:min(100% - 64px,1360px);
+  grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);
+  gap:clamp(36px,6vw,90px);
+  padding:clamp(68px,8vw,112px) 0 88px;
+}
+.hero-txt{max-width:650px}
+.hero h1{max-width:650px;margin-bottom:24px}
+.hero .lede{font-size:17px;line-height:1.8;max-width:50ch}
+.hero .row{gap:12px;margin-top:32px}
+.hero .row button{min-height:48px;padding:12px 20px;border-radius:3px;font-size:13px;letter-spacing:.015em}
+.pri,.pill{background:var(--accent);border-color:var(--accent);color:#fff}
+.pri:hover:not(:disabled),.pill:hover{background:var(--accent-strong);border-color:var(--accent-strong);color:#17221a}
+.who{font-size:13px}
+.hero-vis{min-height:310px}
+.mini{
+  padding:24px 26px 20px;
+  background:#202923;color:#e9eee7;
+  border:1px solid #46534a;border-radius:4px;
+  box-shadow:0 28px 70px #17221a24;
+}
+.mini .monbar{font-size:10px;letter-spacing:.15em;color:#b6c1b3}
+.mini .wavebox{
+  height:150px;border-radius:2px;
+  background-image:linear-gradient(#d5e0d40c 1px,transparent 1px),linear-gradient(90deg,#d5e0d40c 1px,transparent 1px);
+  background-size:27px 27px;
+}
+.mini svg{height:150px}
+.mini path{stroke:#b7c5ad;stroke-width:1.7}
+.mini .vrow{gap:14px;padding-top:18px}
+.mini .vrow div{font-family:var(--mono);font-weight:600;font-size:clamp(18px,2vw,25px)}
+.mini .vrow small{color:#aab9a8;letter-spacing:.14em;font-size:9px}
+.libsec{
+  padding:76px max(32px,calc((100vw - var(--content))/2)) 100px;
+  background:var(--surface);
+  border-top:1px solid var(--line);
+}
+.libhead{gap:32px}
+.libhead h2{font-size:clamp(32px,3.5vw,46px)!important}
+.libhead .eyebrow{margin-bottom:12px}
+.libhead .search{border-radius:3px;background:var(--bg);min-height:50px}
+.search input{font-size:14px}
+.fbar{margin-top:28px;padding:18px 0;border-color:var(--line)}
+.chip{border-radius:3px;background:transparent;min-height:34px;font-size:12px}
+.chip[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+.bento{gap:13px;margin-top:30px}
+.bento .card,.bento .card.big,.bento .card.wide{
+  border-radius:3px;border-color:var(--line);padding:25px;
+  min-height:214px;background:transparent;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.bento .card:hover{
+  background:var(--bg);border-color:var(--accent);
+  transform:translateY(-2px);
+}
+.card h3,.bento .card.big h3{font-family:var(--serif);font-weight:500;letter-spacing:-.02em}
+.card .meta{font-size:9px;letter-spacing:.16em}
+.card .intro{font-size:14px;line-height:1.75}
+.tag{border-radius:2px;background:var(--accent-soft);color:var(--accent);font-size:9px;letter-spacing:.12em}
+button,.pillbtn,.linkbtn,select,.opt,.panel,.state,.modal,.stat,.trendbox,.sec,.notesbox,.band-pt{
+  border-radius:3px;
+}
+button{font-size:13px;letter-spacing:.01em}
+button:hover:not(:disabled){transform:translateY(-1px)}
+.tabs button{border-radius:0}
+.panel,.state,.stat,.trendbox{box-shadow:none}
+.mon{border-radius:3px;background:#202923;border-color:#46534a;box-shadow:none}
+.wave{background-image:linear-gradient(#d5e0d40d 1px,transparent 1px),linear-gradient(90deg,#d5e0d40d 1px,transparent 1px)}
+.sndbtn{border-radius:2px}
+footer.foot{
+  padding-top:42px;padding-bottom:42px;
+  background:var(--bg);border-top:1px solid var(--line);
+  font-size:12px;line-height:1.8;
+}
+footer.foot b{font-family:var(--serif);font-weight:500;font-size:25px;letter-spacing:0}
+footer.foot div>p:first-of-type{max-width:32ch}
+footer.foot a{color:var(--accent)}
+::selection{background:var(--accent-soft);color:var(--ink)}
+@media(max-width:900px){
+ .hero{width:min(100% - 48px,760px);padding:62px 0 64px;gap:34px}
+ .hero-vis{max-width:100%}
+ .libsec{padding:54px 24px 72px}
+}
+@media(max-width:640px){
+ header.top{min-height:60px}
+ header.top b{font-size:23px}
+ .hero{width:calc(100% - 36px);padding:42px 0 42px;gap:25px}
+ .hero h1{font-size:clamp(39px,10.5vw,52px)}
+ .hero .lede{font-size:15px;line-height:1.75}
+ .hero .row button{min-height:44px;padding:10px 13px}
+ .mini{padding:15px}
+ .mini .wavebox,.mini svg{height:106px}
+ .mini .vrow{gap:7px}
+ .mini .vrow div{font-size:17px}
+ .mini .vrow small{font-size:8px}
+ .libsec{padding:38px 16px 58px}
+ .bento .card,.bento .card.big,.bento .card.wide{padding:19px;min-height:0}
+ footer.foot{padding:28px 16px}
+}
+
 </style>
 <script>
 (()=> {
@@ -416,7 +556,7 @@ footer.foot a{color:var(--accent)}
   <button class="ghost" id="nav-me">Entrar</button>
 </header>
 <main id="app"></main>
-<footer class="foot"><div><b>Pulso</b><p style="margin:6px 0 0">Simulador de casos clínicos.</p></div>
+<footer class="foot"><div><b>Pulso</b><p style="margin:6px 0 0">Simulación clínica para aprender a decidir.</p></div>
 <div><p style="margin:0"><b style="font:700 14px Arial,sans-serif">Uso educativo.</b> Los casos son simulaciones para practicar el razonamiento clínico. No sustituyen las guías clínicas vigentes, el juicio médico ni la supervisión docente. Las dosis y decisiones deben verificarse en fuentes primarias antes de aplicarse a pacientes reales.</p><p style="margin:8px 0 0" id="iosinst" hidden><b style="font:700 14px Arial,sans-serif">En iPhone:</b> toca Compartir y luego «Agregar a pantalla de inicio» para usar Pulso como app.</p><p style="margin:8px 0 0">Este sitio cuenta visitas y casos jugados de forma anónima con GoatCounter, sin cookies ni datos personales.</p><p style="margin:8px 0 0" hidden><span id="eststate"></span> <button class="linkbtn" id="estlink" type="button"></button></p></div></footer>
 
 <script type="application/json" id="builtin">
@@ -2790,8 +2930,8 @@ function lib(){
   app.innerHTML=`<section class="hero">
     <div class="hero-txt">
       <p class="eyebrow">Simulador clínico</p>
-      <h1>Casos clínicos para la <em>guardia</em></h1>
-      <p class="lede">Interrogas, exploras, pides estudios y tratas. El paciente empeora si tardas o te equivocas, y al final ves qué hiciste bien, qué faltó y por qué.</p>
+      <h1>Razonamiento clínico, llevado a la <em>práctica</em></h1>
+      <p class="lede">Una experiencia de simulación diseñada para entrenar decisiones clínicas. Explora, solicita estudios, interviene y analiza las consecuencias de cada decisión.</p>
       <div class="row"><button class="pri" id="rnd">Caso al azar</button><button id="toadd">Agregar un caso</button><span class="small mute" id="lmsg"></span></div>
       ${me()?`<p class="who"><b>Hola, ${esc(me().name)}.</b> Llevas ${done} caso${done===1?'':'s'} resuelto${done===1?'':'s'}.</p>`:`<p class="who"><b>Sin cuenta</b> no se guardan tus puntajes. <button id="cta" style="margin-left:6px">Crear cuenta</button></p>`}
     </div>
@@ -2806,7 +2946,7 @@ function lib(){
   </section>
   <svg class="divider" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 L420 50 L440 42 L455 50 L500 50 L510 56 L526 4 L542 66 L552 50 L610 50 L640 34 L670 50 L1200 50 L1200 70 L0 70 Z"/></svg>
   <section class="libsec">
-    <div class="libhead"><div><p class="eyebrow">Biblioteca · <span id="libn">${pad(filtered().length)}</span> de ${pad(list.length)} casos</p><h2 style="font-size:clamp(34px,4vw,52px)">Pacientes esperando en sala</h2></div>
+    <div class="libhead"><div><p class="eyebrow">Biblioteca · <span id="libn">${pad(filtered().length)}</span> de ${pad(list.length)} casos</p><h2 style="font-size:clamp(34px,4vw,52px)">Biblioteca de casos clínicos</h2></div>
     <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="libq" type="search" placeholder="Buscar por diagnóstico, síntoma o fuente" value="${esc(LF.q)}" aria-label="Buscar casos"></label></div>
     <div class="fbar">
       <div class="frow"><span class="flabel">Especialidad</span>
