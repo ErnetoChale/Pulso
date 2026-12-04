@@ -295,6 +295,31 @@ footer.foot a{color:var(--accent)}
 .cardlist span{color:var(--muted)}
 .deckbox{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding:13px 15px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
 .pt-chest{transform:none}
+
+/* Planes, licencias y colaboraciones */
+.plans-page{width:min(100% - 40px,1120px);margin:0 auto;padding:54px 0 76px}
+.plans-intro{max-width:760px;margin-bottom:30px}
+.plans-intro h1{font-size:clamp(38px,5vw,60px)}
+.plans-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 34px}
+.plan-card{display:flex;flex-direction:column;gap:12px;padding:23px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.plan-card.featured{border-color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+.plan-card h2{font-size:24px;margin:0}
+.plan-price{font:750 30px/1.15 var(--sans);letter-spacing:-.04em}
+.plan-card ul,.sponsor-list{display:grid;gap:9px;margin:0;padding-left:19px;color:var(--muted);font-size:14px}
+.plan-card .small{margin-top:auto}
+.plan-state{display:inline-flex;width:max-content;padding:4px 8px;border-radius:5px;background:var(--surface-2);color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+.plan-note{padding:15px 17px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--muted);font-size:13px}
+.sponsor-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.7fr);gap:28px;align-items:center;margin:32px 0;padding:26px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.sponsor-panel h2{margin-bottom:9px}
+.sponsor-panel .pill{width:max-content}
+.roadmap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 30px}
+.roadmap article{padding:17px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.roadmap h3{font-size:17px}
+.roadmap p{margin:0;color:var(--muted);font-size:14px}
+@media(max-width:900px){.plans-grid{grid-template-columns:1fr}.sponsor-panel{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .top #nav-plans{display:none}.plans-page{width:calc(100% - 28px);padding:32px 0 54px}.plans-grid{gap:10px}.plan-card{padding:18px}.sponsor-panel{padding:18px}.roadmap{grid-template-columns:1fr}}
+
 @media(max-width:900px){
   .hero{grid-template-columns:1fr;gap:28px;padding:46px 0}
   .hero-vis{min-height:0;max-width:680px}
@@ -572,11 +597,12 @@ footer.foot a{color:var(--accent)}
   <button class="ghost" id="nav-lib" aria-label="Biblioteca"><span class="lg2">Biblioteca</span><span class="sh2">Casos</span></button>
   <button class="ghost" id="nav-notes" aria-label="Cuaderno de razonamiento"><span class="lg2">Cuaderno</span><span class="sh2">Notas</span></button>
   <button class="ghost" id="nav-add" aria-label="Agregar caso"><span class="lg2">Agregar caso</span><span class="sh2">Agregar</span></button>
+  <button class="ghost" id="nav-plans" aria-label="Planes y colaboraciones"><span class="lg2">Planes</span><span class="sh2">Planes</span></button>
   <button class="ghost" id="nav-inst" hidden>Instalar app</button>
   <button class="ghost" id="nav-me">Entrar</button>
 </header>
 <main id="app"></main>
-<footer class="foot"><div><b>Pulso</b><p style="margin:6px 0 0">Simulación clínica para aprender a decidir.</p></div>
+<footer class="foot"><div><b>Pulso</b><p style="margin:6px 0 0">Simulación clínica para aprender a decidir.</p><p style="margin:8px 0 0"><a href="#planes" id="footer-plans">Planes y colaboraciones</a></p></div>
 <div><p style="margin:0"><b style="font:700 14px Arial,sans-serif">Uso educativo.</b> Los casos son simulaciones para practicar el razonamiento clínico. No sustituyen las guías clínicas vigentes, el juicio médico ni la supervisión docente. Las dosis y decisiones deben verificarse en fuentes primarias antes de aplicarse a pacientes reales.</p><p style="margin:8px 0 0" id="iosinst" hidden><b style="font:700 14px Arial,sans-serif">En iPhone:</b> toca Compartir y luego «Agregar a pantalla de inicio» para usar Pulso como app.</p><p style="margin:8px 0 0">Este sitio cuenta visitas y casos jugados de forma anónima con GoatCounter, sin cookies ni datos personales.</p><p style="margin:8px 0 0" hidden><span id="eststate"></span> <button class="linkbtn" id="estlink" type="button"></button></p></div></footer>
 
 <script type="application/json" id="builtin">
@@ -3869,7 +3895,81 @@ function notebook(){
   render();
 }
 
-$('#nav-lib').onclick=lib;$('#nav-notes').onclick=notebook;$('#nav-add').onclick=add;$('#nav-me').onclick=()=>me()?profile():auth('in');
+
+function plans(){
+  stopMon();stopRT();S=null;app.dataset.view='plans';scrollTo(0,0);
+  app.innerHTML=`<section class="plans-page">
+    <div class="plans-intro">
+      <p class="eyebrow">Pulso · crecimiento y colaboración</p>
+      <h1>Aprender a decidir también puede <em>crecer</em>.</h1>
+      <p class="lede">Pulso busca ampliar el acceso a la simulación clínica mediante una experiencia gratuita, herramientas avanzadas para estudiantes y soluciones académicas para instituciones.</p>
+      <div class="row"><button class="pri" id="plans-cases">Explorar casos</button><span class="small mute">Modelo en desarrollo; los pagos todavía no están habilitados.</span></div>
+    </div>
+    <p class="eyebrow">Planes de acceso</p>
+    <div class="plans-grid">
+      <article class="plan-card">
+        <span class="plan-state">Acceso esencial</span>
+        <h2>Pulso Gratis</h2>
+        <div class="plan-price">Gratis</div>
+        <p class="mute">La experiencia central para practicar razonamiento clínico.</p>
+        <ul><li>Simulación de casos clínicos</li><li>Biblioteca inicial y retroalimentación</li><li>Creación y exploración de casos</li><li>Herramientas básicas de aprendizaje</li></ul>
+        <p class="small mute">La base gratuita seguirá siendo útil por sí misma.</p>
+      </article>
+      <article class="plan-card featured">
+        <span class="plan-state">Propuesta para estudiantes</span>
+        <h2>Pulso Pro</h2>
+        <div class="plan-price">$69 <span class="small mute">MXN / mes*</span></div>
+        <p class="mute">Una experiencia ampliada para quienes quieren entrenar de forma constante.</p>
+        <ul><li>Biblioteca ampliada y casos avanzados</li><li>Rutas de aprendizaje por especialidad</li><li>Estadísticas y seguimiento del desempeño</li><li>Cuaderno de razonamiento con herramientas avanzadas</li><li>Práctica orientada a ENARM y evaluaciones</li></ul>
+        <p class="small mute">*Precio piloto de referencia, sujeto a validación. No representa una suscripción disponible actualmente.</p>
+      </article>
+      <article class="plan-card">
+        <span class="plan-state">Universidades y organizaciones</span>
+        <h2>Pulso Institucional</h2>
+        <div class="plan-price">A cotizar</div>
+        <p class="mute">Herramientas para integrar simulación clínica en cursos y programas formativos.</p>
+        <ul><li>Licencias por grupo, semestre o institución</li><li>Panel docente y seguimiento de cohortes</li><li>Reportes académicos y progreso agregado</li><li>Casos personalizados y rutas curriculares</li><li>Acompañamiento para implementación</li></ul>
+        <p class="small mute">La oferta institucional se diseñará con cada institución.</p>
+      </article>
+    </div>
+    <div class="plan-note"><b>Transparencia:</b> los planes Pro e Institucional son propuestas de desarrollo. Pulso no procesa pagos ni activa funciones de suscripción en este momento. La evolución de los planes dependerá de pruebas con estudiantes y docentes.</div>
+    <section class="sponsor-panel">
+      <div>
+        <p class="eyebrow">Alianzas y difusión</p>
+        <h2>Tu proyecto también puede llegar a quienes aprenden medicina.</h2>
+        <p class="mute">Pulso ofrece espacios de colaboración y publicidad patrocinada para editoriales académicas, plataformas educativas, centros de simulación, congresos, cursos, tecnología médica y organizaciones afines a la formación en salud.</p>
+        <a class="pill" href="https://github.com/ErnetoChale/Pulso" target="_blank" rel="noopener">Proponer una colaboración</a>
+      </div>
+      <div>
+        <h3>Opciones de presencia</h3>
+        <ul class="sponsor-list"><li>Espacio patrocinado en la página de inicio</li><li>Difusión de cursos, congresos y recursos académicos</li><li>Patrocinio de colecciones o actividades educativas</li><li>Colaboraciones institucionales y campañas por periodo</li></ul>
+        <p class="small mute" style="margin:14px 0 0">Los espacios, formatos, disponibilidad y tarifas se acuerdan mediante cotización.</p>
+      </div>
+    </section>
+    <h2>Un compromiso con la independencia académica</h2>
+    <div class="roadmap">
+      <article><h3>Publicidad identificada</h3><p>Todo contenido patrocinado se marcará claramente como publicidad o colaboración.</p></article>
+      <article><h3>Sin interferencia clínica</h3><p>No habrá anuncios dentro del monitor, las decisiones terapéuticas, los resultados ni la retroalimentación de los casos.</p></article>
+      <article><h3>Sin influencia editorial</h3><p>Un patrocinio no garantiza recomendaciones clínicas, inclusión en casos ni trato preferente en contenidos científicos.</p></article>
+      <article><h3>Privacidad primero</h3><p>No se venderán datos personales ni notas del cuaderno. La publicidad no utilizará información clínica ni el desempeño individual para segmentar usuarios.</p></article>
+    </div>
+    <p class="eyebrow">Hoja de ruta</p>
+    <div class="roadmap">
+      <article><h3>Biblioteca de calidad</h3><p>Ampliar progresivamente a 20–30 casos revisados, con referencias y objetivos de aprendizaje claros.</p></article>
+      <article><h3>Cuentas sincronizadas</h3><p>Diseñar autenticación y respaldo seguros para continuar el aprendizaje entre dispositivos.</p></article>
+      <article><h3>Analítica de aprendizaje</h3><p>Incorporar métricas por tema, especialidad y competencias, con controles de privacidad.</p></article>
+      <article><h3>Experiencia institucional</h3><p>Desarrollar administración de casos, cohortes, panel docente y reportes agregados.</p></article>
+      <article><h3>Experiencia móvil</h3><p>Perfeccionar navegación, rendimiento y uso de Pulso en teléfonos y tabletas.</p></article>
+      <article><h3>Gestión editorial</h3><p>Establecer procesos de revisión, actualización y mantenimiento de los casos clínicos.</p></article>
+    </div>
+    <div class="row"><button class="pri" id="plans-cases-bottom">Volver a la biblioteca</button><span class="small mute">Pulso · Simulación clínica para aprender a decidir.</span></div>
+  </section>`;
+  const back=()=>lib();
+  const a=document.getElementById('plans-cases'),b=document.getElementById('plans-cases-bottom');
+  if(a)a.onclick=back;if(b)b.onclick=back;
+}
+
+$('#nav-lib').onclick=lib;$('#nav-notes').onclick=notebook;$('#nav-add').onclick=add;$('#nav-plans').onclick=plans;const fp=$('#footer-plans');if(fp)fp.onclick=e=>{e.preventDefault();plans()};$('#nav-me').onclick=()=>me()?profile():auth('in');
 /* Estadísticas anónimas con GoatCounter: solo en el sitio publicado (GitHub Pages). Sin cookies ni datos personales. */
 /* App instalable (PWA): solo en el sitio publicado */
 let installEvt=null;
