@@ -13,6 +13,7 @@ Es un solo archivo (`index.html`), sin servidor ni base de datos.
 - **Monitor vivo con sonido:** ECG, pletismografía, alarmas y pitido por latido.
 - **Retroalimentación:** puntaje, acciones críticas con el minuto en que se hicieron, errores con riesgo, gráfica de signos vitales, línea de tiempo, puntos clave y referencias.
 - **Biblioteca:** búsqueda y filtros por especialidad y dificultad.
+- **Cuaderno de razonamiento:** plantilla de cinco pasos para formular el problema, priorizar diferenciales, elegir estudios y planear la reevaluación; guarda y exporta ejercicios localmente.
 - **Cuentas locales:** historial, desempeño por especialidad, casos propios públicos o privados.
 - **Casos incluidos:** cetoacidosis diabética (ADA 2024), IAMCEST (ESC 2023), choque séptico por neumonía (SSC 2021) y crisis asmática grave pediátrica (GINA 2024).
 
@@ -32,6 +33,10 @@ Cada persona crea una cuenta con su nombre, su correo (opcional) y una contrase�
 **Recuperar la contraseña.** Al crear la cuenta, la app muestra un **código de recuperación** (formato `XXXX-XXXX-XXXX`) que hay que guardar fuera de la app. Con «¿Olvidaste tu contraseña?» se escribe el nombre o correo y ese código, y se elige una contraseña nueva; en ese momento se genera un código nuevo y el anterior deja de servir. Desde «Mi perfil» → «Cuenta y seguridad» se puede cambiar el correo y la contraseña, o generar un código nuevo (pide la contraseña actual).
 
 Las cuentas son **locales**: viven en el navegador y el dispositivo donde se crearon, sin servidor. Por eso la app no envía correos; el correo sirve para identificar la cuenta al recuperarla. La contraseña y el código se guardan como hash SHA-256, pero no es una medida de seguridad fuerte: no guardes datos de pacientes reales. Para pasar una cuenta a otro dispositivo, usa «Respaldar mi cuenta» y «Restaurar respaldo». Las cuentas creadas con PIN siguen funcionando; su PIN es su contraseña.
+
+## Cuaderno de razonamiento
+
+La sección «Cuaderno» ofrece una plantilla estructurada para practicar el razonamiento clínico en cinco pasos: representación del problema, problemas y datos clave, diagnóstico diferencial, estudios que cambian decisiones, y plan con reevaluación. Los ejercicios se guardan únicamente en el almacenamiento local del navegador (localStorage) y pueden exportarse como archivos de texto. No se sincronizan ni se envían a ningún servidor. No debe utilizarse para registrar información identificable de pacientes reales.
 
 ### Casos públicos
 
