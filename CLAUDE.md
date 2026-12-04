@@ -10,6 +10,7 @@ Pulso es un simulador de casos clínicos de código abierto para estudiantes de 
 - `.github/workflows/casos.yml` + `.github/scripts/caso.mjs`: reciben casos enviados como issues `[Caso] …`, los validan y los publican al poner la etiqueta `aprobado`.
 - `.github/workflows/claude.yml`: responde a `@claude` en issues y PR (solo dueño o colaboradores).
 - `manifest.webmanifest`, `sw.js`, `icons/`: app instalable. **Si cambias `index.html` o `assets/`, sube la versión de `CACHE` en `sw.js`** (`pulso-v1` → `pulso-v2`…).
+- «Cuaderno» en `index.html`: plantilla local de razonamiento clínico; guarda en `localStorage` bajo `pulso.reasoning-notes.v1`, permite exportar `.txt` y no transmite notas. No añadir sincronización ni enviar contenido a servicios externos sin decisión explícita del propietario.
 - Se publica con GitHub Pages desde `main`, carpeta raíz: https://ernetochale.github.io/Pulso/
 - Estadísticas anónimas con GoatCounter (`ernestochale.goatcounter.com`); nunca envíes datos personales.
 
@@ -25,6 +26,7 @@ Los resultados de laboratorio con formato `Analito valor unidad · …` se muest
 - Verifica dosis por kg y máximos, sobre todo en pediatría. Si dudas de un dato, no lo pongas.
 - Cada caso debe tener: estados que empeoren con el tiempo, al menos un error con `harm` que enseñe algo, acciones críticas con tiempos, diagnóstico con distractores plausibles, destino y 3 preguntas tipo ENARM.
 - Nada de datos reales de pacientes. Imágenes solo propias, generadas o con licencia libre.
+- El Cuaderno es una herramienta educativa local. Mantén el aviso de privacidad y evita almacenar identificadores o datos clínicos reales; no conectes sus notas con GoatCounter ni con el estudio de aprendizaje.
 
 ## Cómo trabajar
 
