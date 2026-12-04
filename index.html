@@ -39,6 +39,9 @@ body{
 }
 body::before{display:none!important}
 button,input,textarea,select{font:inherit;color:inherit}
+.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.lg2{display:inline}.sh2{display:none}
 button{cursor:pointer;min-height:42px;padding:9px 15px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);font-weight:600;transition:background-color .15s,border-color .15s,color .15s}
 button:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
 button:disabled{opacity:.48;cursor:not-allowed}
@@ -293,6 +296,7 @@ footer.foot a{color:var(--accent)}
   .bento .card.big{grid-column:span 12}
 }
 @media(max-width:640px){
+  .lg2{display:none}.sh2{display:inline}
   html{scroll-padding-top:62px}
   header.top{min-height:58px;gap:8px;padding:8px 12px}
   header.top b{font-size:20px}
