@@ -502,7 +502,7 @@ footer.foot a:hover{color:#43d6bd}
     for (const record of records) {
       for (const node of record.addedNodes) labelCells(node);
     }
-  }).observe(document.body, {childList:true, subtree:true});
+  }).observe(document.documentElement, {childList:true, subtree:true});
 })();
 </script>
 </head>
