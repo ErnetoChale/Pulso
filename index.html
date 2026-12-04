@@ -522,6 +522,25 @@ footer.foot a{color:var(--accent)}
  footer.foot{padding:28px 16px}
 }
 
+
+/* Cuaderno de razonamiento: trabajo local del estudiante */
+.rn-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,.8fr);gap:22px;align-items:start;margin-top:24px}
+.rn-panel{padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.rn-panel h2{margin:0 0 8px}
+.rn-field{display:grid;gap:7px;margin:15px 0}
+.rn-field label{font-size:13px;font-weight:700}
+.rn-field small{color:var(--muted);font-size:12px;font-weight:400}
+.rn-field textarea{min-height:104px;resize:vertical;font:14px/1.55 var(--sans)}
+.rn-entry{padding:14px 0;border-bottom:1px solid var(--line)}
+.rn-entry:first-child{padding-top:0}
+.rn-entry:last-child{border-bottom:0}
+.rn-entry h3{margin:0 0 4px;font-size:15px}
+.rn-entry p{margin:0 0 10px;color:var(--muted);font-size:12px;line-height:1.5}
+.rn-actions{display:flex;gap:7px;flex-wrap:wrap}
+.rn-actions button{min-height:34px;padding:5px 10px;font-size:12px}
+.rn-notice{padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-2);color:var(--muted);font-size:12px;line-height:1.55}
+@media(max-width:800px){.rn-grid{grid-template-columns:1fr}.rn-panel{padding:16px}}
+
 </style>
 <script>
 (()=> {
@@ -551,6 +570,7 @@ footer.foot a{color:var(--accent)}
   <b>Pulso</b><span class="mute small">simulador de casos clínicos</span>
   <span class="sp"></span>
   <button class="ghost" id="nav-lib" aria-label="Biblioteca"><span class="lg2">Biblioteca</span><span class="sh2">Casos</span></button>
+  <button class="ghost" id="nav-notes" aria-label="Cuaderno de razonamiento"><span class="lg2">Cuaderno</span><span class="sh2">Notas</span></button>
   <button class="ghost" id="nav-add" aria-label="Agregar caso"><span class="lg2">Agregar caso</span><span class="sh2">Agregar</span></button>
   <button class="ghost" id="nav-inst" hidden>Instalar app</button>
   <button class="ghost" id="nav-me">Entrar</button>
@@ -3761,7 +3781,95 @@ function add(){
   $('#cpr').onclick=e=>cp(PROMPT,e.target);$('#ctp').onclick=e=>cp(tpl,e.target);
 }
 
-$('#nav-lib').onclick=lib;$('#nav-add').onclick=add;$('#nav-me').onclick=()=>me()?profile():auth('in');
+function notebook(){
+  const STORE='pulso.reasoning-notes.v1';
+  stopMon();stopRT();S=null;app.dataset.view='notebook';scrollTo(0,0);
+  let notes=ls.get(STORE,[]);if(!Array.isArray(notes))notes=[];
+  let editing=null;
+  const get=id=>document.getElementById(id);
+  const read=id=>(get(id)?.value||'').trim();
+  const date=s=>{try{return new Date(s).toLocaleString('es-MX',{dateStyle:'medium',timeStyle:'short'})}catch(e){return s||''}};
+  const download=n=>{
+    const sections=[
+      'PULSO · CUADERNO DE RAZONAMIENTO',
+      n.title,
+      'Actualizado: '+date(n.updated),
+      '',
+      'REPRESENTACIÓN DEL PROBLEMA',
+      n.representation||'—',
+      '',
+      'PROBLEMAS Y DATOS CLAVE',
+      n.problems||'—',
+      '',
+      'DIAGNÓSTICOS DIFERENCIALES',
+      n.differential||'—',
+      '',
+      'ESTUDIOS Y DECISIONES',
+      n.tests||'—',
+      '',
+      'PLAN Y REEVALUACIÓN',
+      n.plan||'—',
+      '',
+      'Ejercicio educativo. No contiene ni debe contener datos identificables de pacientes.'
+    ];
+    const blob=new Blob([sections.join('\n')],{type:'text/plain;charset=utf-8'});
+    const url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='pulso-razonamiento-'+(n.title||'nota').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48)+'.txt';
+    document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
+  };
+  const render=()=>{
+    const current=notes.find(n=>n.id===editing)||{};
+    const field=(id,label,hint,placeholder,value)=>'<div class="rn-field"><label for="'+id+'">'+label+' <small>'+hint+'</small></label><textarea id="'+id+'" placeholder="'+placeholder+'">'+esc(value||'')+'</textarea></div>';
+    const entries=notes.slice().sort((a,b)=>String(b.updated).localeCompare(String(a.updated))).map(n=>{
+      const preview=(n.representation||n.differential||n.plan||'Sin contenido todavía').replace(/\s+/g,' ').slice(0,118);
+      return '<article class="rn-entry"><h3>'+esc(n.title||'Ejercicio sin título')+'</h3><p>'+esc(date(n.updated))+' · '+esc(preview)+(preview.length>=118?'…':'')+'</p><div class="rn-actions"><button class="ghost" data-rn-open="'+esc(n.id)+'">Abrir</button><button class="ghost" data-rn-export="'+esc(n.id)+'">Exportar</button><button class="ghost" data-rn-delete="'+esc(n.id)+'">Eliminar</button></div></article>';
+    }).join('');
+    app.innerHTML=
+      '<section class="band rn">'+
+        '<p class="eyebrow">CUADERNO DE RAZONAMIENTO</p>'+
+        '<h1>Haz visible tu razonamiento.</h1>'+
+        '<p class="lede">Un espacio para ordenar hipótesis, justificar estudios y dejar claro qué dato cambiaría tu conducta. No se trata de escribir más, sino de pensar con método.</p>'+
+        '<div class="rn-notice"><b>Privacidad:</b> tus notas se guardan únicamente en este navegador y dispositivo. No se sincronizan ni se envían a Pulso. No escribas nombres, fechas de nacimiento, números de expediente ni otros datos identificables de pacientes reales.</div>'+
+        '<div class="rn-grid">'+
+          '<section class="rn-panel">'+
+            '<div class="row" style="justify-content:space-between;align-items:center"><div><p class="eyebrow" style="margin:0 0 5px">'+(editing?'EDITANDO EJERCICIO':'NUEVO EJERCICIO')+'</p><h2>Construye tu razonamiento</h2></div><span class="pchip">01—05</span></div>'+
+            '<div class="fld"><label for="rn-title">Título del ejercicio</label><input id="rn-title" maxlength="90" placeholder="Ej. Disnea aguda · caso 01" value="'+esc(current.title||'')+'"></div>'+
+            field('rn-representation','01 · Representación del problema','Resume el caso en 1–2 frases.','Edad y contexto, tiempo de evolución, síndrome, gravedad y datos discriminantes.',current.representation)+
+            field('rn-problems','02 · Problemas y datos clave','Separa hallazgos positivos, negativos y problemas activos.','¿Qué datos explican el cuadro? ¿Qué hallazgos no encajan? ¿Qué amenaza la vida?',current.problems)+
+            field('rn-differential','03 · Diagnóstico diferencial','Prioriza al menos tres hipótesis y justifica cada una.','Más probable · más peligroso · alternativa tratable. ¿Qué apoya y qué contradice cada opción?',current.differential)+
+            field('rn-tests','04 · Estudios que cambian decisiones','Pide estudios con una pregunta clínica concreta.','¿Qué resultado esperas? ¿Cómo modificaría la probabilidad diagnóstica o tu conducta?',current.tests)+
+            field('rn-plan','05 · Plan y reevaluación','Define objetivos, tiempos y criterios de escalamiento.','¿Qué harás primero? ¿Qué respuesta esperas, en cuánto tiempo y qué harás si no ocurre?',current.plan)+
+            '<div class="row" style="margin-top:16px"><button class="pri" id="rn-save">Guardar ejercicio</button><button class="ghost" id="rn-new">Nuevo</button><span id="rn-status" class="small mute" role="status"></span></div>'+
+          '</section>'+
+          '<aside class="rn-panel"><p class="eyebrow" style="margin:0 0 5px">TU ARCHIVO LOCAL</p><h2>Ejercicios guardados</h2><p class="small mute" style="margin-top:0">'+notes.length+' ejercicio(s) en este dispositivo.</p>'+
+            (entries||'<p class="mute small">Todavía no guardas ejercicios. Completa la plantilla y pulsa «Guardar ejercicio».</p>')+
+          '</aside>'+
+        '</div>'+
+        '<div class="row" style="margin-top:20px"><button class="ghost" id="rn-library">Volver a la biblioteca de casos</button></div>'+
+      '</section>';
+    get('rn-save').onclick=()=>{
+      const title=read('rn-title')||'Ejercicio sin título';
+      const data={id:editing||('rn-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7)),title,created:current.created||new Date().toISOString(),updated:new Date().toISOString(),
+        representation:read('rn-representation'),problems:read('rn-problems'),differential:read('rn-differential'),tests:read('rn-tests'),plan:read('rn-plan')};
+      if(![data.representation,data.problems,data.differential,data.tests,data.plan].some(Boolean)){get('rn-status').textContent='Escribe al menos una parte del ejercicio.';return}
+      const next=editing?notes.map(n=>n.id===editing?data:n):[data,...notes];
+      if(!ls.set(STORE,next)){get('rn-status').textContent='No se pudo guardar. Revisa el espacio disponible del navegador.';return}
+      notes=next;editing=data.id;render();get('rn-status').textContent='Guardado en este dispositivo.';
+    };
+    get('rn-new').onclick=()=>{editing=null;render()};
+    get('rn-library').onclick=lib;
+    app.querySelectorAll('[data-rn-open]').forEach(b=>b.onclick=()=>{editing=b.dataset.rnOpen;render()});
+    app.querySelectorAll('[data-rn-delete]').forEach(b=>b.onclick=()=>{
+      const n=notes.find(x=>x.id===b.dataset.rnDelete);if(!n||!confirm('¿Eliminar este ejercicio?'))return;
+      const next=notes.filter(x=>x.id!==n.id);if(!ls.set(STORE,next)){alert('No se pudo actualizar el cuaderno.');return}
+      notes=next;if(editing===n.id)editing=null;render();
+    });
+    app.querySelectorAll('[data-rn-export]').forEach(b=>b.onclick=()=>{const n=notes.find(x=>x.id===b.dataset.rnExport);if(n)download(n)});
+  };
+  render();
+}
+
+$('#nav-lib').onclick=lib;$('#nav-notes').onclick=notebook;$('#nav-add').onclick=add;$('#nav-me').onclick=()=>me()?profile():auth('in');
 /* Estadísticas anónimas con GoatCounter: solo en el sitio publicado (GitHub Pages). Sin cookies ni datos personales. */
 /* App instalable (PWA): solo en el sitio publicado */
 let installEvt=null;
