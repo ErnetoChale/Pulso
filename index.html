@@ -332,6 +332,157 @@ img,svg,canvas,video{max-width:100%}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes blink{50%{opacity:.35}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.strip path{stroke-dashoffset:0}}
+
+/* Pulso UI refresh · sistema visual clínico */
+:root{
+  --bg:light-dark(#f4f7f8,#07131a);
+  --g1:light-dark(#e7eef0,#10232c);
+  --g2:light-dark(#d4e1e4,#183540);
+  --panel:light-dark(#ffffff,#0d1d26);
+  --line:light-dark(#d8e3e6,#24404b);
+  --ink:light-dark(#172d38,#e5f0f2);
+  --mute:light-dark(#607783,#91aab2);
+  --acc:light-dark(#087f78,#43d6bd);
+  --acc-ink:light-dark(#ffffff,#06221f);
+  --acc2:light-dark(#e5f3f1,#12332f);
+  --red:light-dark(#c43d4e,#ff6878);
+  --ok:light-dark(#147a57,#51d6a3);
+  --wall:light-dark(#e8eff0,#152a32);
+  --floor:light-dark(#d6e0e2,#10222a);
+}
+body{
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(to right, color-mix(in srgb,var(--red) 5%,transparent) 1px,transparent 1px),
+    linear-gradient(to bottom,color-mix(in srgb,var(--red) 5%,transparent) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+body::before{display:none}
+header.top{
+  position:relative;
+  background:#102630;
+  color:#f3f8f8;
+  border-bottom:3px solid #43d6bd;
+  padding-block:13px;
+  box-shadow:0 5px 20px #10263018;
+}
+header.top b{font-size:30px;letter-spacing:-.035em}
+header.top .mute{color:#a9c0c5}
+header.top button{
+  min-height:40px;
+  border-color:#35525b;
+  border-radius:999px;
+  padding-inline:16px;
+  letter-spacing:.08em;
+}
+header.top button:hover{background:#43d6bd;color:#08221f;border-color:#43d6bd}
+.logo{filter:drop-shadow(0 3px 8px #0003)}
+h1{letter-spacing:-.045em;line-height:.98}
+h1 em{color:var(--acc)}
+h2{letter-spacing:-.035em}
+.hero{padding-top:clamp(48px,7vw,100px);padding-bottom:clamp(42px,6vw,76px)}
+.hero .lede{color:var(--mute);max-width:52ch}
+.eyebrow{letter-spacing:.16em;color:var(--acc)}
+.eyebrow::before{height:2px}
+.bignum{-webkit-text-stroke-color:var(--acc);opacity:.28}
+.strip path{stroke:var(--acc)}
+.divider path{fill:var(--panel)}
+.libsec{
+  background:var(--panel);
+  border-top:1px solid var(--line);
+  padding-top:clamp(32px,5vw,64px);
+}
+.libhead{gap:30px}
+.libhead h2{font-size:clamp(32px,4vw,48px)}
+.bento{gap:16px;margin-top:30px}
+.bento .card,.bento .card.big,.bento .card.wide{
+  border:1px solid var(--line);
+  border-top:3px solid var(--tri,var(--acc));
+  border-radius:10px;
+  background:var(--bg);
+  box-shadow:0 8px 24px #10263008;
+  padding:clamp(20px,2.5vw,30px);
+}
+.bento .card.big{padding:clamp(22px,3vw,36px)}
+.bento .card:hover{
+  transform:translateY(-3px);
+  border-color:var(--acc);
+  box-shadow:0 14px 30px #10263012;
+}
+.card h3{letter-spacing:-.025em}
+.card .num,.empty .num{color:var(--acc)}
+.card .meta{letter-spacing:.12em}
+.tag{border-radius:999px;background:var(--acc2);color:var(--acc)}
+.tri{letter-spacing:.07em}
+.legend{gap:10px 16px}
+button,.pill,.pillbtn{
+  transition:transform .16s ease,border-color .16s ease,background-color .16s ease,color .16s ease,box-shadow .16s ease;
+}
+button:hover:not(:disabled),.pill:hover,.pillbtn:hover{transform:translateY(-1px)}
+.pri{box-shadow:0 5px 14px color-mix(in srgb,var(--acc) 20%,transparent)}
+.pri:hover:not(:disabled){background:var(--acc);border-color:var(--acc);color:var(--acc-ink);box-shadow:0 7px 18px color-mix(in srgb,var(--acc) 28%,transparent)}
+.ghost{border-color:var(--line)}
+.panel,.state,.trendbox,.quiz,.review,.sec,.stat,.band-pt,.deckbox{
+  border-radius:10px;
+}
+.panel{padding:10px 18px 18px}
+.state{border-color:var(--line);background:var(--panel);box-shadow:0 4px 16px #10263008}
+.tabs{gap:6px;border-bottom-color:var(--line)}
+.tabs button{border-radius:8px 8px 0 0;padding:10px 14px}
+.tabs button[aria-selected=true]{color:var(--acc);border-color:var(--acc);background:var(--acc2)}
+.acts button,.qo,.opt,.ord li,.route li{
+  border-radius:8px;
+  border-color:var(--line);
+  transition:border-color .15s ease,background-color .15s ease,transform .15s ease;
+}
+.acts button:hover:not(:disabled),.qo:hover:not(:disabled){border-color:var(--acc);background:var(--acc2)}
+.acts button.done{border-color:var(--acc);background:var(--acc2)}
+.opt:has(input:checked){border-color:var(--acc);background:var(--acc2)}
+input:not([type=checkbox]):not([type=radio]),select,textarea,.fld input,.cap{
+  border-radius:8px;
+  border-color:var(--line);
+}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{
+  outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);
+  outline-offset:2px;
+}
+.search,.osearch{border-color:var(--line);background:var(--panel)}
+.search:focus-within,.osearch:focus-within{outline-color:var(--acc)}
+.chip{border-radius:999px}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.chip[aria-pressed=true] small{background:#fff;color:#087f78}
+.seg{border-color:var(--line);border-radius:999px}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-radius:999px}
+.mon{
+  border:5px solid #18343a;
+  border-radius:16px;
+  box-shadow:0 14px 32px #07131a25,inset 0 0 0 1px #31534c;
+}
+.wave{border-radius:8px}
+.scene{border-radius:12px;box-shadow:0 8px 24px #1026300c}
+.vtog{backdrop-filter:blur(10px)}
+.modal{border-radius:14px;border-top-width:4px;box-shadow:0 24px 70px #0005}
+.overlay{backdrop-filter:blur(5px)}
+table,.lab{border-radius:8px;overflow:hidden}
+th{background:var(--g1)}
+.thumb{border-radius:8px}
+.band-pt{border-left-color:var(--acc);background:var(--panel)}
+.avatar{background:var(--acc);color:var(--acc-ink)}
+.trendbox,.quiz,.review{box-shadow:0 8px 24px #10263008}
+footer.foot{background:#102630;color:#a9c0c5;border-top:3px solid #43d6bd}
+footer.foot b,footer.foot a{color:#f3f8f8}
+footer.foot a:hover{color:#43d6bd}
+.card,.stat,.chk li,.panel .feed .ent:first-child{animation:none}
+@media(max-width:640px){
+  header.top{background:#102630}
+  .hero{padding-top:30px}
+  .mon{top:58px}
+  .bento .card,.bento .card.big,.bento .card.wide{border-radius:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  button,.pill,.pillbtn,.bento .card,.acts button,.qo{transition:none!important}
+}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
