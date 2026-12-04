@@ -2767,9 +2767,30 @@ async function shareLink(c){const x=structuredClone(c);eachImg(x,s=>/^data:/.tes
 async function openShared(){const h=location.hash;if(!h.startsWith('#caso-'))return false;
   try{const c=normalize(await unpack(h.slice(6)));c._shared=true;c._by=c.author||'';shared=[c];history.replaceState(null,'',location.pathname+location.search);play(c.id);return true}catch(e){return false}}
 /* Casos del repositorio: cases/index.json lista los archivos. Solo funciona alojado (GitHub Pages); aquí falla en silencio. */
-async function loadRepo(){try{const r=await fetch('cases/index.json',{cache:'no-store'});if(!r.ok)return;const files=await r.json();
-  const got=await Promise.all(files.map(f=>fetch('cases/'+encodeURIComponent(f),{cache:'no-store'}).then(x=>x.ok?x.json():null).catch(()=>null)));
-  repo=got.filter(Boolean).flatMap(d=>Array.isArray(d)?d:[d]).filter(c=>{try{normalize(c);return true}catch(e){return false}});if(!S&&app.dataset.view==='lib')lib()}catch(e){}}
+async function loadRepo(){
+  try{
+    const r=await fetch('cases/index.json',{cache:'no-cache'});
+    if(!r.ok)return;
+    const files=await r.json();
+    if(!Array.isArray(files))return;
+    // Limita concurrencia: evita abrir una petición por cada caso al mismo tiempo.
+    const queue=files.filter(f=>typeof f==='string'&&/^[a-z0-9_-]+\.json$/i.test(f)).slice(0,200);
+    const got=new Array(queue.length);
+    let next=0;
+    const worker=async()=>{
+      while(next<queue.length){
+        const i=next++;
+        try{
+          const response=await fetch('cases/'+encodeURIComponent(queue[i]),{cache:'no-cache'});
+          if(response.ok){const data=await response.json();got[i]=Array.isArray(data)?data:[data]}
+        }catch(e){}
+      }
+    };
+    await Promise.all(Array.from({length:Math.min(4,queue.length)},worker));
+    repo=got.flat().filter(Boolean).filter(c=>{try{normalize(c);return true}catch(e){return false}});
+    if(!S&&app.dataset.view==='lib')lib();
+  }catch(e){}
+}
 /* Guardar en GitHub con la API de contenidos y un token personal guardado solo en este navegador */
 const GHK='guardia.gh.v1';let gh={};try{gh=JSON.parse(localStorage.getItem(GHK)||'{}')}catch(e){}
 const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s)));
@@ -2962,7 +2983,7 @@ function actx(){if(!snd.ctx){try{snd.ctx=new(window.AudioContext||window.webkitA
 function unlockAudio(){if(!snd.on)return;try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
   const c=actx();if(!c)return;try{const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}}
 for(const ev of ['pointerdown','touchend','keydown'])document.addEventListener(ev,unlockAudio,{capture:true,passive:true});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&snd.ctx&&snd.ctx.state!=='running')snd.ctx.resume().catch(()=>{})});
+
 function tone(f,d,type,vol,when){if(!snd.on)return;const c=actx();if(!c)return;const t=c.currentTime+(when||0),o=c.createOscillator(),g=c.createGain();
   o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||.08,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.03)}
 const sfx={
@@ -3259,14 +3280,23 @@ function renderSim(){
 }
 
 /* ---------- Monitor ---------- */
-let jit={hr:0,sp:0},lastJ=0,cvs=null,ctx=null,x=0,tt=0,lastTs=0,prevY=[null,null];
+let jit={hr:0,sp:0},lastJ=0,lastDraw=0,cvs=null,ctx=null,x=0,tt=0,lastTs=0,prevY=[null,null],observedWave=null;
 function vitals(){
   const v=cur().v,el=$('#vit');if(!el)return;
   const hr=v.hr?v.hr+jit.hr:0,sp=v.spo2?Math.min(100,v.spo2+jit.sp):0;
   const cell=(cls,lab,val,alarm)=>`<div class="v ${cls}${alarm?' alarm':''}"><small>${lab}</small><span>${val}</span></div>`;
   el.innerHTML=cell('hr','FC lpm',hr||'---',hr<50||hr>130)+cell('bp','PA mmHg',v.sbp?`${v.sbp}/${v.dbp}`:'---',v.sbp<90)+cell('sp','SpO₂ %',sp||'---',sp<90)+cell('rr','FR rpm',v.rr||'---',v.rr<8||v.rr>28)+cell('tp','Temp °C',(v.t??'').toString());
 }
-function bindCanvas(){cvs=$('#cv');if(!cvs)return;ctx=cvs.getContext('2d');const r=cvs.getBoundingClientRect(),d=devicePixelRatio||1;cvs.width=r.width*d;cvs.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);x=0;prevY=[null,null];ctx.fillStyle='#05080a';ctx.fillRect(0,0,r.width,r.height)}
+function bindCanvas(){
+  cvs=$('#cv');if(!cvs)return;
+  const wave=cvs.parentElement;
+  if(observedWave!==wave){if(observedWave)ro.unobserve(observedWave);observedWave=wave;ro.observe(wave)}
+  ctx=cvs.getContext('2d');
+  const r=cvs.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+  cvs.width=Math.round(r.width*d);cvs.height=Math.round(r.height*d);
+  ctx.setTransform(d,0,0,d,0,0);x=0;prevY=[null,null];
+  ctx.fillStyle='#05080a';ctx.fillRect(0,0,r.width,r.height);
+}
 const g=(p,m,w)=>Math.exp(-((p-m)**2)/(2*w*w));
 function ecg(time){
   const s=cur(),rh=s.rhythm||'sinus',hr=s.v.hr||0;
@@ -3279,8 +3309,10 @@ function ecg(time){
 }
 function pleth(time){const s=cur(),hr=s.v.hr||0;if(!hr||!s.v.spo2)return 0;const ph=((time-0.18)%(60/hr))/(60/hr);return g(ph,.35,.09)+0.35*g(ph,.62,.07)}
 function frame(ts){
-  raf=requestAnimationFrame(frame);if(!ctx||!cvs.isConnected)return;
-  const dt=Math.min(.05,(ts-(lastTs||ts))/1000);lastTs=ts;
+  raf=requestAnimationFrame(frame);if(!ctx||!cvs?.isConnected)return;
+  // El monitor necesita 30 fps; evita trabajo de dibujo redundante a 60/120 Hz.
+  if(ts-lastDraw<33)return;
+  const dt=Math.min(.05,(ts-(lastTs||ts))/1000);lastTs=ts;lastDraw=ts;
   if(ts-lastJ>2000){lastJ=ts;jit={hr:Math.round(Math.random()*2-1),sp:Math.round(Math.random()*1-0.5)};vitals()}
   const W=cvs.clientWidth,H=cvs.clientHeight,sp=110;let n=Math.max(1,Math.round(dt*sp));
   for(let i=0;i<n;i++){tt+=1/sp;x+=1;if(x>W){x=0;prevY=[null,null]}
@@ -3290,9 +3322,21 @@ function frame(ts){
 }
 function staticDraw(){if(!ctx)return;const W=cvs.clientWidth,H=cvs.clientHeight;ctx.fillStyle='#05080a';ctx.fillRect(0,0,W,H);[[t=>H*.36-ecg(t)*H*.26,'#3ef07a'],[t=>H*.9-pleth(t)*H*.2,'#38d6f5']].forEach(([f,c])=>{ctx.strokeStyle=c;ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<W;i++){const y=f(i/110);i?ctx.lineTo(i,y):ctx.moveTo(i,y)}ctx.stroke()})}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-function startMon(){stopMon();startSound();if(reduce.matches){staticDraw();raf=-1}else raf=requestAnimationFrame(frame)}
+function startMon(){
+  stopMon();startSound();lastTs=0;lastDraw=0;
+  if(reduce.matches){staticDraw();raf=-1}else raf=requestAnimationFrame(frame);
+}
 function stopMon(){if(raf>0)cancelAnimationFrame(raf);raf=0;stopSound();stopRT()}
-const ro=new ResizeObserver(()=>{if(S&&$('#cv')){bindCanvas();if(reduce.matches)staticDraw()}});ro.observe(document.body);
+const ro=new ResizeObserver(()=>{if(S&&$('#cv')){bindCanvas();if(reduce.matches)staticDraw()}});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){stopSound();if(raf>0)cancelAnimationFrame(raf);raf=0;return}
+  if(snd.ctx&&snd.ctx.state!=='running')snd.ctx.resume().catch(()=>{});
+  if(S&&app.dataset.view==='sim'){
+    if(snd.on)startSound();
+    if(reduce.matches){bindCanvas();staticDraw()}
+    else if(!raf){lastTs=0;lastDraw=0;raf=requestAnimationFrame(frame)}
+  }
+});
 
 /* ---------- Tarjetas para Anki (mazo Pulso::Especialidad::Caso) ---------- */
 const deckOf=c=>['Pulso',String(c.specialty||'General').split(/\s*[·\/,]\s*/)[0]||'General',c.title].map(s=>String(s).replace(/::/g,':').trim()).join('::');
