@@ -164,6 +164,39 @@ En el sitio publicado aparece «Instalar app» (Android y computadora); en iPhon
 
 Al cerrar un caso hay preguntas de opción múltiple sobre el paciente (`quiz`). Las acciones críticas que faltaron, los errores y las preguntas falladas se convierten en tarjetas que se guardan en el perfil y se descargan como `.txt` para Anki (Archivo → Importar), en mazos `Pulso::Especialidad::Caso`.
 
+
+## Modelo de sostenibilidad y colaboraciones
+
+Pulso contempla un modelo freemium, sujeto a validación con estudiantes, docentes e instituciones:
+
+- **Pulso Gratis:** acceso a la simulación esencial, biblioteca inicial y herramientas básicas de aprendizaje.
+- **Pulso Pro:** propuesta de precio piloto de referencia de **$69 MXN al mes**, todavía no habilitada. La propuesta contempla una biblioteca ampliada, rutas por especialidad, analítica de desempeño, herramientas avanzadas del cuaderno y práctica orientada a ENARM.
+- **Pulso Institucional:** licencias por grupo, semestre o institución, con desarrollo futuro de panel docente, seguimiento de cohortes, reportes agregados y casos personalizados. Se cotizará de acuerdo con el alcance.
+
+La página «Planes» de la aplicación presenta estas propuestas. No existe actualmente procesamiento de pagos ni una suscripción activa. La cifra de Pulso Pro es orientativa y deberá validarse antes de ofrecerse comercialmente.
+
+### Publicidad y patrocinio
+
+Pulso puede recibir propuestas de publicidad o colaboración de editoriales académicas, plataformas educativas, centros de simulación, congresos, cursos, tecnología médica y organizaciones afines a la formación en salud. Los formatos potenciales incluyen espacios patrocinados en la página de inicio, difusión de actividades académicas, patrocinio de colecciones educativas y campañas por periodo. Las tarifas y disponibilidad se acuerdan mediante cotización.
+
+Criterios editoriales y de privacidad:
+
+- Todo contenido pagado debe identificarse claramente como publicidad o colaboración.
+- No se insertarán anuncios en el monitor, las decisiones terapéuticas, los resultados ni la retroalimentación de los casos.
+- El patrocinio no condiciona recomendaciones clínicas, inclusión en casos ni conclusiones científicas.
+- No se venderán datos personales ni notas del cuaderno, ni se segmentará publicidad con información clínica o desempeño individual.
+
+### Hoja de ruta hacia Pulso 1.0
+
+1. Ampliar la biblioteca a 20–30 casos clínicos revisados, con referencias y objetivos de aprendizaje.
+2. Diseñar cuentas sincronizadas con autenticación y respaldo seguros.
+3. Incorporar analítica de aprendizaje por tema, especialidad y competencia, con controles de privacidad.
+4. Desarrollar herramientas institucionales: administración de casos, cohortes, panel docente y reportes agregados.
+5. Perfeccionar la experiencia móvil.
+6. Establecer un proceso editorial de revisión, actualización y mantenimiento de casos.
+
+Estas funciones son objetivos de desarrollo y no deben anunciarse como disponibles hasta que estén implementadas y verificadas.
+
 ## Licencia
 
 MIT
