@@ -160,7 +160,25 @@ h3{font-size:20px;line-height:1.25;letter-spacing:-.025em;font-weight:680;margin
 .facts dt{font-size:10px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .facts dd{margin:2px 0 0;font-size:14px}
 .facts dd.warn{color:var(--danger);font-weight:700}
-.sim{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:start}
+.sim{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);gap:18px;align-items:start}
+.sim-page{padding-top:24px}
+.sim > .panel{position:sticky;top:84px;max-height:calc(100vh - 104px);overflow:auto;overscroll-behavior:contain}
+.sim > div:first-child{min-width:0}
+.sim .band-pt{margin-bottom:14px;padding:16px}
+.sim .scene{margin-bottom:14px;overflow:hidden;border-radius:14px}
+.sim .mon{margin-bottom:14px}
+.sim .state{margin-top:0}
+.sim .acts{max-height:min(34vh,360px)}
+.sim-enter > .sim > div:first-child{animation:sim-enter-left .48s cubic-bezier(.2,.7,.2,1) both}
+.sim-enter > .sim > .panel{animation:sim-enter-right .52s cubic-bezier(.2,.7,.2,1) .08s both}
+.sim-enter .band-pt{animation:sim-fade-up .42s ease-out .08s both}
+.sim-enter .scene{animation:sim-fade-up .5s ease-out .16s both}
+.sim-enter .mon{animation:sim-fade-up .5s ease-out .23s both}
+@keyframes sim-enter-left{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sim-enter-right{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
+@keyframes sim-fade-up{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.sim-enter>* ,.sim-enter .band-pt,.sim-enter .scene,.sim-enter .mon{animation:none!important}}
+
 .pt{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .pt h2{margin:0;font-size:28px}
 .mon{position:relative;padding:14px;border:1px solid #314a49;border-radius:14px;background:#102326;color:#e6f0ee;box-shadow:0 10px 26px #1023261c}
@@ -3058,7 +3076,7 @@ function estFoot(){const b=document.getElementById('estlink');if(!b)return;const
   b.onclick=()=>{const x=est();if(x?.ok){setEst({...x,ok:false});estFoot()}else estudioModal()}}
 function play(id){
   const c=all().find(x=>x.id===id);if(!c)return lib();
-  stopRT();app.dataset.view='sim';S={c,st:c.start,t:0,tin:0,done:[],log:[],visited:new Set([c.start]),harms:[],tab:'h',over:null,dx:null,pending:[],trend:[],rt:ls.get(RTK,false)};
+  stopRT();app.dataset.view='sim';S={c,st:c.start,t:0,tin:0,done:[],log:[],visited:new Set([c.start]),harms:[],tab:'h',over:null,dx:null,pending:[],trend:[],rt:ls.get(RTK,false),entering:true};
   track('caso/'+c.id+'/inicio',c.title);
   addLog('s',`${c.setting||''}. ${c.intro||''}`,'Llegada',undefined,imgOf(c.patient),c.patient.cap);snap();
   renderSim();startMon();if(S.rt)startRT();scrollTo(0,0);
@@ -3330,7 +3348,8 @@ function renderSim(){
   const _lists={h:c.history.map(x=>[x.id,x.q,x.min??2]),e:c.exam.map(x=>[x.id,x.n,x.min??3,x.img]),t:c.tests.map(x=>[x.id,x.n,x.min??5,x.img]),r:c.treatments.map(x=>[x.id,x.n,x.min??5])};
   const tabs=[['h','Interrogatorio'],['e','Exploración'],['t','Estudios'],['r','Tratamiento']];
   const banner=S.over==='muerte'?`<div class="banner bad">El paciente falleció a los ${S.t} min. Revisa la retroalimentación.</div>`:s.goal?`<div class="banner good">Objetivo terapéutico alcanzado. Puedes cerrar el caso con tu diagnóstico.</div>`:'';
-  app.innerHTML=`<section class="band"><div class="sim">
+  const entering=!!S.entering;S.entering=false;
+  app.innerHTML=`<section class="band sim-page ${entering?'sim-enter':''}"><div class="sim">
   <div>
     ${bandHTML()}
     <div class="scene" id="scene">${sceneHTML()}</div>
