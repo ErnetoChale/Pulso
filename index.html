@@ -643,17 +643,39 @@ footer.foot b,
 .sim-patient-profile{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 .sim-patient-profile h3{margin:0;font-size:18px}.sim-patient-profile p{margin:3px 0 0}
 .sim-pending{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+/* Ventana del juego ordenada: escena y monitor a la izquierda, acciones a la derecha */
+.sim-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);grid-template-areas:"scene side" "monitor side" "state side";gap:14px;align-items:start}
+.sim-layout>.sim-scene-wrap{grid-area:scene}.sim-layout>.sim-monitor-wrap{grid-area:monitor;margin-top:0}.sim-layout>.sim-current-state{grid-area:state;margin-top:0}
+.sim-side{grid-area:side;position:sticky;top:86px;display:grid;gap:12px}
+.sim-room-page .photo,.sim-room-page .scene>svg{max-height:min(46vh,480px)}
+.sim-room-ident{border:0;background:none;padding:0;text-align:left;cursor:pointer;min-height:44px}.sim-room-ident:hover{transform:none}.sim-room-ident:hover strong{text-decoration:underline}
+.sim-box{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.sim-box-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sim-box-title{margin:0 0 10px;font-size:15px}.sim-box-head .sim-box-title{margin:0}
+.sim-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sim-tool{position:relative;display:flex;align-items:center;gap:10px;min-height:62px;padding:10px 12px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.sim-tool:hover,.sim-tool.active{border-color:var(--accent);background:var(--accent-soft);transform:none}
+.sim-tool .sim-tool-icon{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--surface);color:var(--accent);font-size:17px}
+.sim-tool-txt{display:grid;min-width:0}.sim-tool-txt b{font-size:14px}.sim-tool-txt small{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sim-tool-txt small.sim-badge{justify-self:start;margin-top:2px;padding:1px 8px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;font-size:10.5px}
+.sim-tool.hot{border-color:var(--accent)}
+.sim-room-ident .avatar{display:grid;place-items:center;padding:0;line-height:1}
+.sim-tools .sim-tool:last-child:nth-child(odd){grid-column:1/-1}
+.sim-recent{max-height:280px;overflow:auto;margin-top:10px}
+.sim-last{margin-bottom:12px;padding:10px 12px;border:1px solid var(--accent);border-radius:10px;background:var(--accent-soft)}
+.sim-last .ent{margin:6px 0 0;border:0;padding:0;background:none}
+.sim-room-page .mon .scr{grid-template-columns:minmax(0,1fr)}
+.sim-room-page .wave{height:80px}.sim-room-page .vit{grid-template-columns:repeat(5,minmax(0,1fr))}
+.sim-time-actions{align-items:center}
+.sim-footer-actions{margin-top:0;padding:0}
+@media(max-width:1020px){.sim-layout{grid-template-columns:1fr;grid-template-areas:"scene" "monitor" "state" "side"}.sim-side{position:static}}
+@media(max-width:760px){.sim-room-page .photo,.sim-room-page .scene>svg{max-height:34vh}.sim-room-page .vit{grid-template-columns:repeat(3,minmax(0,1fr))}.sim-tool{min-height:56px;padding:8px 10px}.sim-tool .sim-tool-icon{width:28px;height:28px}.sim-recent{max-height:220px}}
 @keyframes drawer-in{from{opacity:.5;transform:translateX(35px)}to{opacity:1;transform:translateX(0)}}
 @keyframes drawer-fade{from{opacity:0}to{opacity:1}}
 @media(max-width:760px){
  .sim-room-page{width:calc(100% - 20px);padding-top:10px}.sim-room-head{gap:8px;padding:9px}
  .sim-room-ident .avatar{width:36px;height:36px}.sim-room-ident span{max-width:45vw;font-size:10px}
  .sim-clock{padding:0 8px}.sim-clock .meta{font-size:9px}.sim-clock b{font-size:14px}
- .sim-stage{grid-template-columns:1fr;gap:10px}.sim-tool-rail{position:static;display:flex;overflow-x:auto;gap:5px;padding:5px;order:2}
- .sim-tool-rail button{flex:1 0 66px;min-height:58px;font-size:9px}.sim-center{order:1}
- .sim-room-page .photo,.sim-room-page .scene>svg{max-height:42vh}
- .sim-room-page .mon .scr{grid-template-columns:minmax(0,1fr) 86px;gap:7px}.sim-room-page .wave{height:72px}
- .sim-room-page .vit{grid-template-columns:repeat(2,minmax(0,1fr))}
  .sim-current-state{align-items:flex-start;flex-direction:column}.sim-time-actions{justify-content:flex-start}
  .sim-footer-actions{flex-wrap:wrap}.sim-footer-actions .pri{margin-left:auto}.sim-drawer{width:100%;inset:0}
 }
@@ -3421,11 +3443,11 @@ function chartHTML(){const c=S.c,tab=S.ctab||'exp';
 function simDrawerHTML(){
   const c=S.c,p=c.patient||{};
   if(!S.window)return '';
-  const labels={patient:'Paciente',h:'Interrogatorio',e:'Exploración',t:'Estudios',r:'Tratamiento',record:'Expediente'};
+  const labels={patient:'Paciente',h:'Interrogatorio',e:'Exploración',t:'Estudios',r:'Tratamiento',record:'Expediente',res:'Resultados',not:'Notas'};
   const title=labels[S.window]||'Herramientas clínicas';
   let body='';
   if(S.window==='patient'){
-    const initials=String(p.name||'P').split(/\\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    const initials=String(p.name||'P').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
     body=`<div class="sim-patient-profile"><div class="avatar">${esc(initials)}</div><div><h3>${esc(p.name||'Paciente')}</h3><p class="mute small">${esc(p.age??'')} años · ${esc(p.sex==='F'?'Femenino':p.sex==='M'?'Masculino':p.sex||'')}</p></div></div>
       <p><b>Motivo de atención</b><br>${esc(p.cc||'No especificado')}</p><p><b>Contexto de llegada</b><br>${esc(c.intro||c.setting||'Sin información adicional.')}</p>
       <p class="small mute">Selecciona una pregunta para iniciar el interrogatorio. Las respuestas se incorporarán al expediente y consumirán el tiempo simulado correspondiente.</p>
@@ -3434,7 +3456,10 @@ function simDrawerHTML(){
     const tabs=[['h','Interrogar'],['e','Explorar'],['t','Estudios'],['r','Tratamiento']];
     body=`<label class="osearch"><span aria-hidden="true">⌕</span><input id="oq" type="search" placeholder="Buscar una acción clínica…" value="${esc(S.q||'')}" aria-label="Buscar acción clínica" ${S.over?'disabled':''}></label>
       <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${!S.q&&S.tab===k}" data-tab="${k}">${l}</button>`).join('')}</div>
+      ${S.log[0]&&S.log[0].k!=='s'?`<div class="sim-last"><span class="meta">Respuesta más reciente</span>${entHTML(S.log[0],0)}</div>`:''}
       <div class="acts" id="acts">${actsHTML()}</div><div class="sim-pending"><span class="meta">Órdenes pendientes</span><div id="pend" class="row" style="gap:6px;margin-top:6px">${pendHTML()}</div></div>`;
+  }else if(S.window==='res'){S.ctab='res';body=`<div id="chart">${chartHTML()}</div>`;
+  }else if(S.window==='not'){S.ctab='not';body=`<div id="chart">${chartHTML()}</div>`;
   }else if(S.window==='record'){
     const tabs=[['exp','Evolución'],['res','Resultados'],['sig','Signos vitales'],['ord','Órdenes'],['not','Notas']];
     body=`<div class="tabs" role="tablist" aria-label="Expediente">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${(S.ctab||'exp')===k}" data-ct="${k}">${l}</button>`).join('')}</div><div id="chart">${chartHTML()}</div>`;
@@ -3447,22 +3472,36 @@ function renderSim(){
   const c=S.c,p=c.patient,s=cur();
   const entering=!!S.entering;S.entering=false;
   const banner=S.over==='muerte'?'<div class="banner bad">El paciente falleció. Revisa la retroalimentación.</div>':s.goal?'<div class="banner good">Objetivo terapéutico alcanzado.</div>':'';
-  const initials=String(p.name||'P').split(/\\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
-  const tools=[['patient','Paciente','♙'],['h','Interrogar','?'],['e','Exploración','✚'],['t','Estudios','⌕'],['r','Tratamiento','＋'],['record','Expediente','▤']];
+  const initials=String(p.name||'P').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  const cnt=k=>{const pool={h:c.history,e:c.exam,t:c.tests,r:c.treatments}[k]||[];return `${pool.filter(x=>S.done.some(d=>d.id===x.id)).length}/${pool.length}`};
+  S.seen=S.seen||{record:0,res:0};const nRes=S.log.filter(e=>e.k==='t'&&!/· orden$/.test(e.title||'')).length;
+  const newRec=Math.max(0,S.log.length-S.seen.record),newRes=Math.max(0,nRes-S.seen.res);
+  const nv=n=>n?n+(n>1?' nuevos':' nuevo'):'';
+  const tools=[['h','Interrogar','?','Preguntas · '+cnt('h'),''],['e','Explorar','✚','Exploración · '+cnt('e'),''],['t','Estudios','⌕','Laboratorio e imagen · '+cnt('t'),S.pending.length?S.pending.length+' pendiente'+(S.pending.length>1?'s':''):''],['r','Tratamiento','＋','Indicaciones · '+cnt('r'),''],
+    ['record','Expediente','▤','Evolución y órdenes',nv(newRec)],['res','Resultados','≋','Laboratorio recibido',nv(newRes)],['not','Notas','✎',S.notes?'Tienes notas':'Tu razonamiento','']];
+  const last=S.log.slice(0,3);
   app.innerHTML=`<section class="band sim-page sim-room-page ${entering?'sim-enter':''}">
-    <header class="sim-room-head"><div class="sim-room-ident"><span class="avatar">${esc(initials)}</span><div><strong>${esc(p.name||'Paciente')}</strong><span>${esc(p.age??'')} años · ${esc(p.sex==='F'?'Femenino':p.sex==='M'?'Masculino':p.sex||'')} · ${esc(p.cc||'Atención en curso')}</span></div></div>
+    <header class="sim-room-head"><button class="sim-room-ident" data-window="patient" title="Ver datos del paciente"><span class="avatar">${esc(initials)}</span><div><strong>${esc(p.name||'Paciente')}</strong><span>${esc(p.age??'')} años · ${esc(p.sex==='F'?'Femenino':p.sex==='M'?'Masculino':p.sex||'')} · ${esc(p.cc||'Atención en curso')}</span></div></button>
       <div class="sim-clock"><span class="meta">Tiempo simulado</span><b id="clk">${hhmm(S.t)}</b></div><button class="sndbtn" id="snd" aria-pressed="${snd.on}" title="${snd.on?'Silenciar':'Activar sonido'}">${snd.on?'◖)) Sonido':'◖ Silencio'}</button>
     </header>
-    <div class="sim-stage"><nav class="sim-tool-rail" aria-label="Herramientas clínicas">${tools.map(([k,l,ic])=>`<button data-window="${k}" class="${S.window===k?'active':''}" ${S.over&&k!=='record'?'disabled':''}><span class="sim-tool-icon">${ic}</span><span>${l}</span></button>`).join('')}</nav>
-      <main class="sim-center">
-        <div class="sim-scene-wrap"><div class="sim-scene-label"><span class="tag">Sala de atención</span><span class="small mute">Selecciona la escena para interactuar con el paciente</span></div><div class="scene" id="scene">${sceneHTML()}</div></div>
-        <div class="sim-monitor-wrap"><div class="sim-monitor-title"><span class="meta">Monitor del paciente</span><span class="small mute">${esc(s.label||S.st)}</span></div>
-          <div class="mon" role="group" aria-label="Monitor de signos vitales"><div class="scr"><div class="wave"><canvas id="cv"></canvas></div><div class="vit" id="vit"></div></div></div></div>
-        <div class="sim-current-state"><div><span class="meta">Situación actual</span><p>${esc(s.d||'Sin cambios clínicos descritos.')}</p>${banner}</div>
-          <div class="sim-time-actions">${[5,15,30].map(m=>`<button data-wait="${m}" ${S.over?'disabled':''}>+${m} min</button>`).join('')}${S.pending.length&&!S.over?`<button data-wait="${Math.max(1,Math.min(...S.pending.map(x=>x.due))-S.t)}">Siguiente resultado</button>`:''}</div></div>
-        <div class="sim-footer-actions"><label class="row small"><input type="checkbox" id="rt" ${S.rt?'checked':''} ${S.over?'disabled':''}>Reloj en tiempo real</label><span class="small mute">${S.done.length} acciones realizadas · ${S.pending.length} órdenes pendientes</span><button class="pri" id="fin">${S.over?'Ver retroalimentación':'Terminar caso'}</button></div>
-      </main></div>${simDrawerHTML()}</section>`;
-  app.querySelectorAll('[data-window]').forEach(b=>b.onclick=()=>{S.window=b.dataset.window;if(['h','e','t','r'].includes(S.window)){S.tab=S.window;S.q=''}renderSim()});
+    <div class="sim-layout">
+      <div class="sim-scene-wrap"><div class="scene" id="scene">${sceneHTML()}</div></div>
+      <div class="sim-monitor-wrap"><div class="sim-monitor-title"><span class="meta">Monitor</span><span class="small mute">${esc(s.label||S.st)}</span></div>
+        <div class="mon" role="group" aria-label="Monitor de signos vitales"><div class="scr"><div class="wave"><canvas id="cv"></canvas></div><div class="vit" id="vit"></div></div></div></div>
+      <div class="sim-current-state"><div><span class="meta">Situación actual</span><p>${esc(s.d||'Sin cambios clínicos descritos.')}</p>${banner}</div>
+        <div class="sim-time-actions"><span class="small mute">Reevaluar:</span>${[5,15,30].map(m=>`<button data-wait="${m}" ${S.over?'disabled':''}>+${m} min</button>`).join('')}${S.pending.length&&!S.over?`<button data-wait="${Math.max(1,Math.min(...S.pending.map(x=>x.due))-S.t)}">Siguiente resultado</button>`:''}</div></div>
+      <aside class="sim-side">
+        <div class="sim-box"><h2 class="sim-box-title">¿Qué quieres hacer?</h2>
+          <div class="sim-tools">${tools.map(([k,l,ic,sub,badge])=>`<button data-window="${k}" class="sim-tool${S.window===k?' active':''}${badge?' hot':''}" ${S.over&&['h','e','t','r'].includes(k)?'disabled':''}><span class="sim-tool-icon" aria-hidden="true">${ic}</span><span class="sim-tool-txt"><b>${l}</b>${badge?`<small class="sim-badge">${badge}</small>`:`<small>${sub}</small>`}</span></button>`).join('')}</div></div>
+        <div class="sim-box"><div class="sim-box-head"><h2 class="sim-box-title">Lo último</h2>${S.log.length>3?`<button class="linkbtn" data-window="record">Ver todo</button>`:''}</div>
+          ${last.length?`<div class="feed sim-recent">${last.map((e,i)=>entHTML(e,i)).join('')}</div>`:'<p class="small mute">Aquí verás las respuestas, hallazgos y resultados conforme atiendes al paciente.</p>'}
+          <div class="sim-pending"><span class="meta">Órdenes pendientes</span><div id="pend" class="row" style="gap:6px;margin-top:6px">${pendHTML()}</div></div></div>
+        <div class="sim-footer-actions"><label class="row small"><input type="checkbox" id="rt" ${S.rt?'checked':''} ${S.over?'disabled':''}>Reloj en tiempo real</label><button class="pri" id="fin">${S.over?'Ver retroalimentación':'Terminar caso'}</button></div>
+      </aside>
+    </div>${simDrawerHTML()}</section>`;
+  if(S.window==='record')S.seen.record=S.log.length;if(S.window==='res'||(S.window==='record'&&S.ctab==='res'))S.seen.res=nRes;
+  bindThumbs(app);
+  app.querySelectorAll('[data-window]').forEach(b=>b.onclick=()=>{S.window=b.dataset.window;if(S.window==='record')S.ctab='exp';if(['h','e','t','r'].includes(S.window)){S.tab=S.window;S.q=''}renderSim()});
   const close=()=>{S.window=null;S.q='';renderSim()};
   const closeBtn=$('#sim-close');if(closeBtn)closeBtn.onclick=close;
   const backdrop=app.querySelector('[data-close-drawer]');if(backdrop)backdrop.onclick=close;
