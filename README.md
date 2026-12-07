@@ -61,10 +61,14 @@ El token se guarda solo en el navegador donde lo escribes. No lo pongas en ning�
 
 ## Sala del paciente
 
-Arriba del monitor está la sala del paciente: una ilustración sencilla con el paciente en la cama, el monitor, el suero y la toma de oxígeno. No usa fotos.
+La pantalla del caso es una sala a pantalla completa:
 
-- **Cambia con el caso:** el paciente respira al ritmo de su FR, cierra los ojos si está somnoliento o en paro, y se ve pálido, cianótico, febril o con dificultad respiratoria según su estado. El suero se llena cuando indicas líquidos.
-- **Se puede tocar:** el paciente, el monitor, el acceso IV y el oxígeno abren su ventana. Debajo están los mismos botones (Paciente, Monitor, Acceso IV, Oxígeno, Enfermería) para usarlos con teclado o en el celular.
+- **Barra superior:** número y título del caso, paciente, reloj del caso y menú (reloj en tiempo real, sonido, salir a la biblioteca).
+- **Al centro:** la sala ilustrada con el paciente en la cama, el monitor, el suero y la toma de oxígeno. El paciente respira al ritmo de su FR, cierra los ojos si está somnoliento o en paro, y se ve pálido, cianótico, febril o con dificultad respiratoria según su estado. El suero se llena cuando indicas líquidos. Tocar al paciente, el monitor, el acceso IV o el oxígeno abre su ventana.
+- **Pestañas a la izquierda:** Paciente (interrogatorio), Exploración, Estabilizar (tratamiento) y Diferencial (razonamiento). Abren su ventana desde la izquierda.
+- **Pestañas a la derecha:** Estudios, Resultados, Enfermería, Expediente y Entrega (diagnóstico y destino). Muestran avisos de pendientes y nuevos.
+- **Encima de la escena:** el monitor con signos y alarmas, el médico adscrito (abre el expediente) y enfermería, el cuadro «Ahora» con el estado actual y el último evento, y abajo una barra con el expediente y los botones para reevaluar (+5, +15, +30 min, siguiente resultado).
+- **En el celular** todo se apila: monitor, tiempo, sala, estado y las pestañas en dos columnas.
 
 ## Imágenes
 
