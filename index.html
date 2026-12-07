@@ -3059,6 +3059,7 @@ const entHTML=(e,i)=>`<div class="ent k-${e.k}"><div class="t">${hhmm(e.t)} · $
 const bindThumbs=root=>root.querySelectorAll('[data-li]').forEach(b=>b.onclick=()=>{const e=S.log[+b.dataset.li];if(e)lightbox(e.img,e.cap||e.title)});
 const app=$('#app');
 let S=null,raf=0;
+const EXAM_REGIONS=[{id:'all',label:'Todos los hallazgos',hint:'Exploración completa',re:null},{id:'general',label:'General y conciencia',hint:'Estado general y Glasgow',re:/aspecto|conciencia|glasgow|estado general|alerta/},{id:'head',label:'Cabeza y neurología',hint:'Pupilas y estado neurológico',re:/neurol|pupila|cabeza|pares craneales|focaliz/},{id:'resp',label:'Tórax y respiratorio',hint:'Inspección y auscultación',re:/respir|pulmon|torax|tórax|ventil/},{id:'cardio',label:'Cardiovascular',hint:'Pulsos y perfusión',re:/cardio|corazon|corazón|pulso|perfus|llenado capilar|vascular/},{id:'abd',label:'Abdomen y renal',hint:'Abdomen y puño-percusión',re:/abdomen|digest|puño|percusion|renal|urin|hepat/},{id:'skin',label:'Piel e hidratación',hint:'Mucosas, turgencia y piel',re:/piel|hidrat|mucosa|turgencia|tegument/},{id:'limbs',label:'Extremidades',hint:'Fuerza, edema y movilidad',re:/extrem|fuerza|edema|movilidad|sensibilidad/}];
 
 function normalize(c){
   if(!c||typeof c!=='object')throw new Error('No es un objeto JSON.');
@@ -3182,7 +3183,7 @@ function estFoot(){const b=document.getElementById('estlink');if(!b)return;const
   b.onclick=()=>{const x=est();if(x?.ok){setEst({...x,ok:false});estFoot()}else estudioModal()}}
 function play(id){
   const c=all().find(x=>x.id===id);if(!c)return lib();
-  stopRT();app.dataset.view='sim';S={c,st:c.start,t:0,tin:0,done:[],log:[],visited:new Set([c.start]),harms:[],tab:'h',over:null,dx:null,pending:[],trend:[],rt:ls.get(RTK,false),entering:true};
+  stopRT();app.dataset.view='sim';S={c,st:c.start,t:0,tin:0,done:[],log:[],visited:new Set([c.start]),harms:[],tab:'h',over:null,dx:null,pending:[],trend:[],rt:ls.get(RTK,false),entering:true,window:null,region:'all',equipment:'iv',nurseTopic:'status',reasoning:{representation:'',differential:'',justification:'',plan:''},rechecks:[]};
   track('caso/'+c.id+'/inicio',c.title);
   addLog('s',`${c.setting||''}. ${c.intro||''}`,'Llegada',undefined,imgOf(c.patient),c.patient.cap);snap();
   renderSim();startMon();if(S.rt)startRT();scrollTo(0,0);
@@ -3431,6 +3432,7 @@ function sceneSVG(){
        <g class="room-hotspot" data-object="patient" role="button" tabindex="0" aria-label="Acercarse al paciente"><rect x="330" y="104" width="285" height="105" rx="18"/><text x="472" y="116" text-anchor="middle">PACIENTE · INTERROGAR</text></g>
        <g class="room-hotspot" data-object="monitor" role="button" tabindex="0" aria-label="Consultar monitor y signos vitales"><rect x="596" y="7" width="188" height="94" rx="9"/><text x="690" y="109" text-anchor="middle">MONITOR · SIGNOS VITALES</text></g>
        <g class="room-hotspot" data-object="iv" role="button" tabindex="0" aria-label="Revisar acceso venoso y tratamiento"><rect x="615" y="104" width="65" height="145" rx="9"/><text x="650" y="260" text-anchor="middle">VÍA IV</text></g>
+       <g class="room-hotspot" data-object="oxygen" role="button" tabindex="0" aria-label="Revisar equipo de oxígeno"><rect x="452" y="58" width="96" height="48" rx="8"/><text x="500" y="112" text-anchor="middle">OXÍGENO</text></g>
      </g>
      <rect class="flash" width="800" height="300" fill="#fff"/></svg>`}
 
