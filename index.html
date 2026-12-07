@@ -681,6 +681,15 @@ footer.foot b,
 }
 @media(prefers-reduced-motion:reduce){.sim-drawer,.sim-drawer-backdrop{animation:none!important}}
 
+
+/* Zonas de interacción directa dentro de la sala */
+.room-hotspots{pointer-events:none}.room-hotspot{pointer-events:all;cursor:pointer;outline:none}
+.room-hotspot rect{fill:#6ea8ff;fill-opacity:0;stroke:#8fb5f2;stroke-opacity:0;stroke-width:2;stroke-dasharray:5 4;transition:fill-opacity .18s,stroke-opacity .18s}
+.room-hotspot text{font:700 8px Arial,sans-serif;letter-spacing:.7px;fill:#fff;opacity:0;paint-order:stroke;stroke:#17365f;stroke-width:3px;stroke-linejoin:round;transition:opacity .18s}
+.room-hotspot:hover rect,.room-hotspot:focus rect{fill-opacity:.13;stroke-opacity:.95}
+.room-hotspot:hover text,.room-hotspot:focus text{opacity:1}.room-hotspot:focus rect{stroke:#fff;stroke-width:3}
+@media(prefers-reduced-motion:reduce){.room-hotspot rect,.room-hotspot text{transition:none}}
+
 </style>
 <script>
 (()=> {
@@ -3417,7 +3426,13 @@ function sceneSVG(){
     ${patient}
     <rect x="178" y="198" width="448" height="12" rx="4" fill="#9aa5ab"/><path d="M200 210 V246 M604 210 V246" stroke="#7d878c" stroke-width="5"/><circle cx="200" cy="252" r="7" fill="#333"/><circle cx="604" cy="252" r="7" fill="#333"/>
     <path d="M${child?310:220} 176 h${child?150:200}" stroke="#9aa5ab" stroke-width="4" stroke-linecap="round" opacity=".9"/>
-    ${foleyBag}${nurse}<rect class="flash" width="800" height="300" fill="#fff"/></svg>`}
+    ${foleyBag}${nurse}
+     <g class="room-hotspots" aria-label="Objetos interactivos de la sala">
+       <g class="room-hotspot" data-object="patient" role="button" tabindex="0" aria-label="Acercarse al paciente"><rect x="330" y="104" width="285" height="105" rx="18"/><text x="472" y="116" text-anchor="middle">PACIENTE · INTERROGAR</text></g>
+       <g class="room-hotspot" data-object="monitor" role="button" tabindex="0" aria-label="Consultar monitor y signos vitales"><rect x="596" y="7" width="188" height="94" rx="9"/><text x="690" y="109" text-anchor="middle">MONITOR · SIGNOS VITALES</text></g>
+       <g class="room-hotspot" data-object="iv" role="button" tabindex="0" aria-label="Revisar acceso venoso y tratamiento"><rect x="615" y="104" width="65" height="145" rx="9"/><text x="650" y="260" text-anchor="middle">VÍA IV</text></g>
+     </g>
+     <rect class="flash" width="800" height="300" fill="#fff"/></svg>`}
 
 function bandHTML(){const c=S.c,p=c.patient,ini=String(p.name||'P').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
   const ah=c.history.find(x=>/alerg/i.test(x.q)),asked=ah&&S.done.some(d=>d.id===ah.id);
@@ -3451,7 +3466,7 @@ function simDrawerHTML(){
     body=`<div class="sim-patient-profile"><div class="avatar">${esc(initials)}</div><div><h3>${esc(p.name||'Paciente')}</h3><p class="mute small">${esc(p.age??'')} años · ${esc(p.sex==='F'?'Femenino':p.sex==='M'?'Masculino':p.sex||'')}</p></div></div>
       <p><b>Motivo de atención</b><br>${esc(p.cc||'No especificado')}</p><p><b>Contexto de llegada</b><br>${esc(c.intro||c.setting||'Sin información adicional.')}</p>
       <p class="small mute">Selecciona una pregunta para iniciar el interrogatorio. Las respuestas se incorporarán al expediente y consumirán el tiempo simulado correspondiente.</p>
-      <div class="acts" id="acts">${S.tab='h',actsHTML()}</div>`;
+      <div class="acts" id="acts">${actsHTML()}</div>`;
   }else if(['h','e','t','r'].includes(S.window)){
     const tabs=[['h','Interrogar'],['e','Explorar'],['t','Estudios'],['r','Tratamiento']];
     body=`<label class="osearch"><span aria-hidden="true">⌕</span><input id="oq" type="search" placeholder="Buscar una acción clínica…" value="${esc(S.q||'')}" aria-label="Buscar acción clínica" ${S.over?'disabled':''}></label>
@@ -3515,7 +3530,9 @@ function renderSim(){
   $('#fin').onclick=()=>S.over?debrief():finishModal();
   $('#rt').onchange=e=>{S.rt=e.target.checked;ls.set(RTK,S.rt);S.rt?startRT():stopRT()};
   $('#snd').onclick=()=>{snd.on=!snd.on;ls.set(SK,snd.on);if(snd.on){actx();sfx.tick()}renderSim()};
-  const scene=$('#scene');if(scene)scene.addEventListener('click',e=>{if(e.target.closest('[data-view]'))return;S.window='patient';S.tab='h';S.q='';renderSim()});
+  const openObject=key=>{if(key==='monitor'){S.window='record';S.ctab='sig'}else if(key==='iv'){S.window='r';S.tab='r';S.q=''}else{S.window='patient';S.tab='h';S.q=''}renderSim()};
+   const scene=$('#scene');if(scene){scene.addEventListener('click',e=>{if(e.target.closest('[data-view]'))return;const hit=e.target.closest('[data-object]');if(hit){e.stopPropagation();openObject(hit.dataset.object);return}S.window='patient';S.tab='h';S.q='';renderSim()});
+     scene.querySelectorAll('[data-object]').forEach(hit=>hit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();openObject(hit.dataset.object)}}))}
   vitals();bindCanvas();
   app.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{S.view=b.dataset.view;renderSim()});
   if(S.anim){const sc=$('#scene'),k=S.anim;S.anim=null;requestAnimationFrame(()=>requestAnimationFrame(()=>{sc.classList.add('a-'+k);setTimeout(()=>sc.classList.remove('a-'+k),1500)}))}
