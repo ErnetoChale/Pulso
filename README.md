@@ -197,6 +197,19 @@ Criterios editoriales y de privacidad:
 
 Estas funciones son objetivos de desarrollo y no deben anunciarse como disponibles hasta que estén implementadas y verificadas.
 
+## Interacción clínica inmersiva
+
+La vista de simulación incorpora herramientas contextuales para practicar la atención:
+
+- **Diálogo con el paciente:** las preguntas se construyen a partir de `history`; las respuestas son las escritas en el caso, consumen el tiempo configurado y se agregan al expediente.
+- **Comunicación con enfermería:** permite consultar situación, signos vitales, estudios pendientes e intervenciones ya registradas. Los reportes se derivan del estado del simulador y no agregan hallazgos clínicos nuevos.
+- **Exploración por regiones:** un mapa anatómico permite filtrar los elementos existentes en `exam`. La selección de un hallazgo utiliza el flujo habitual de exploración y su tiempo simulado.
+- **Equipo de la habitación:** los puntos interactivos de paciente, monitor, acceso intravenoso y oxígeno abren el módulo correspondiente. Las acciones disponibles proceden de `treatments`; si el caso no contiene una indicación relacionada, no se inventa una.
+- **Razonamiento clínico:** durante el caso se pueden documentar representación del problema, diagnóstico diferencial, justificación de decisiones y plan de reevaluación. Estas notas permanecen en memoria de la sesión y se muestran en la revisión final; no se envían a servicios externos.
+- **Evaluación del desempeño:** el cierre desglosa priorización, seguridad, diagnóstico, destino, desenlace y reevaluaciones. El puntaje continúa dependiendo de `scoring`, los errores registrados y las respuestas de diagnóstico/destino del caso. El texto libre de razonamiento no recibe una calificación automática.
+
+Las interacciones se adaptan a los datos disponibles en cada caso. La representación anatómica es un recurso de navegación educativa y no sustituye una exploración física real ni una valoración supervisada.
+
 ## Licencia
 
 MIT
