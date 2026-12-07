@@ -1,0 +1,563 @@
+{
+  "id": "aspergiloma-hemoptisis-01",
+  "v": 1,
+  "title": "Hombre que tuvo tuberculosis y hoy tose sangre a bocanadas",
+  "specialty": "Neumología · Infecciones pulmonares",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Seo C, Dumoulin E, Thornton CS. Spore Wars: a comprehensive review of pulmonary aspergilloma and its clinical management. CHEST 2026",
+  "setting": "Urgencias de hospital general, 07:10 h",
+  "patient": {
+    "name": "Joaquín R.",
+    "age": 56,
+    "sex": "M",
+    "weight": 58,
+    "cc": "Tos con sangre roja desde la madrugada; llenó media taza"
+  },
+  "intro": "Entra sentado en silla de ruedas, pálido, con una toalla manchada de sangre roja y espumosa. Tose cada pocos minutos y escupe sangre fresca.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Hemoptisis activa",
+      "v": {
+        "hr": 104,
+        "sbp": 128,
+        "dbp": 78,
+        "rr": 22,
+        "spo2": 93,
+        "t": 36.9
+      },
+      "d": "Expectora sangre roja en cantidad moderada cada pocos minutos. Habla en frases completas, ansioso.",
+      "worse": {
+        "after": 40,
+        "to": "masiva"
+      }
+    },
+    "masiva": {
+      "label": "Hemoptisis masiva",
+      "rhythm": "st",
+      "v": {
+        "hr": 128,
+        "sbp": 96,
+        "dbp": 58,
+        "rr": 30,
+        "spo2": 84,
+        "t": 36.8
+      },
+      "d": "Sangre a bocanadas, se ahoga y tiene estertores gruesos en ambos campos. Riesgo inmediato de asfixia.",
+      "worse": {
+        "after": 20,
+        "to": "muerte"
+      }
+    },
+    "via_aerea": {
+      "label": "Vía aérea asegurada, sigue sangrando",
+      "rhythm": "st",
+      "v": {
+        "hr": 118,
+        "sbp": 102,
+        "dbp": 62,
+        "rr": 18,
+        "spo2": 90,
+        "t": 36.8
+      },
+      "d": "Intubado con tubo grueso avanzado al bronquio principal izquierdo; el pulmón sano ventila. Sigue saliendo sangre del lado derecho: necesita hemostasia definitiva.",
+      "worse": {
+        "after": 60,
+        "to": "muerte"
+      }
+    },
+    "estabilizado": {
+      "label": "Sangrado contenido de forma temporal",
+      "v": {
+        "hr": 96,
+        "sbp": 126,
+        "dbp": 76,
+        "rr": 20,
+        "spo2": 95,
+        "t": 36.9
+      },
+      "d": "Acostado sobre el lado derecho, tose con estrías de sangre. Puede volver a sangrar en cualquier momento si no se trata la arteria que sangra.",
+      "worse": {
+        "after": 90,
+        "to": "masiva"
+      }
+    },
+    "embolizado": {
+      "label": "Hemorragia controlada",
+      "goal": true,
+      "v": {
+        "hr": 88,
+        "sbp": 124,
+        "dbp": 74,
+        "rr": 18,
+        "spo2": 96,
+        "t": 36.8
+      },
+      "d": "Se embolizó la arteria bronquial derecha hipertrófica. No hay sangrado nuevo. Falta decidir el tratamiento definitivo de la cavidad."
+    },
+    "muerte": {
+      "label": "Asfixia por hemoptisis",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 36.5
+      },
+      "d": "La sangre inunda la vía aérea; hipoxemia extrema y paro cardiaco que no responde a la reanimación."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Cuánta sangre ha tosido y desde cuándo?",
+      "a": "Desde las 4 de la mañana, unas 4 o 5 veces. Calcula media taza en total. Es sangre roja con espuma, no vomitada."
+    },
+    {
+      "id": "h2",
+      "q": "¿Ha tenido tuberculosis u otra enfermedad del pulmón?",
+      "a": "Tuvo tuberculosis pulmonar hace 9 años; terminó los 6 meses de tratamiento y le dijeron que estaba curado. Le quedó «una cicatriz» arriba en el pulmón derecho."
+    },
+    {
+      "id": "h3",
+      "q": "¿Había tosido sangre antes?",
+      "a": "En los últimos 4 meses, 3 veces flemas con hilos de sangre. No consultó."
+    },
+    {
+      "id": "h4",
+      "q": "¿Ha tenido fiebre, sudoración nocturna o bajado de peso?",
+      "a": "Sin fiebre ni sudoración nocturna. Peso estable. Tos crónica con flema blanca desde hace años."
+    },
+    {
+      "id": "h5",
+      "q": "¿De qué lado siente el gorgoteo o la molestia?",
+      "a": "Siente «como que hierve» en la parte de arriba del pecho derecho cuando le viene la sangre."
+    },
+    {
+      "id": "h6",
+      "q": "¿Toma anticoagulantes, aspirina u otros medicamentos?",
+      "a": "Ninguno. No usa esteroides ni inmunosupresores."
+    },
+    {
+      "id": "h7",
+      "q": "¿Tiene VIH, diabetes u otra causa de defensas bajas?",
+      "a": "Prueba de VIH negativa el año pasado. Sin diabetes."
+    },
+    {
+      "id": "h8",
+      "q": "¿Fuma? ¿Contacto reciente con alguien con tuberculosis?",
+      "a": "Fumó 15 años, lo dejó al diagnóstico de TB. Nadie en casa tiene tos crónica."
+    },
+    {
+      "id": "h9",
+      "q": "¿Le sangra la nariz o las encías? ¿Vomitó sangre?",
+      "a": "No. La sangre sale con la tos."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto y vía aérea",
+      "f": "Alerta, ansioso, pálido. Habla en frases completas. Sangre roja espumosa en la boca al toser."
+    },
+    {
+      "id": "e2",
+      "n": "Auscultación pulmonar",
+      "f": "Estertores gruesos y gorgoteo en el ápice derecho. Hemitórax izquierdo con buena entrada de aire."
+    },
+    {
+      "id": "e3",
+      "n": "Nariz y orofaringe",
+      "f": "Sin sangrado nasal ni lesiones en orofaringe: el origen es pulmonar."
+    },
+    {
+      "id": "e4",
+      "n": "Cardiovascular",
+      "f": "Taquicardia rítmica, pulsos presentes, llenado capilar de 2 s."
+    },
+    {
+      "id": "e5",
+      "n": "Piel y extremidades",
+      "f": "Palidez de tegumentos. Sin hipocratismo digital ni petequias."
+    },
+    {
+      "id": "e6",
+      "n": "Estado nutricional",
+      "f": "Delgado, IMC 20. Sin adenopatías."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_rx",
+      "n": "Radiografía de tórax portátil",
+      "min": 10,
+      "r": {
+        "masiva": "Cavidad apical derecha con masa redonda en su interior y opacidades alveolares nuevas en ambos campos por sangre aspirada.",
+        "via_aerea": "Tubo endotraqueal en el bronquio principal izquierdo. Cavidad apical derecha con masa intracavitaria y ocupación alveolar derecha.",
+        "*": "Cavidad de paredes delgadas en el lóbulo superior derecho con una masa redonda en su interior separada de la pared por una media luna de aire. Fibrosis apical residual."
+      }
+    },
+    {
+      "id": "t_angio",
+      "n": "Angiotomografía de tórax",
+      "min": 30,
+      "r": "Cavidad de 4 cm en el lóbulo superior derecho con bola de 3 cm que se desplaza a la parte declive al cambiar de posición (signo de Monod) y signo de la media luna de aire. Arteria bronquial derecha hipertrófica que irriga la cavidad. Sin destrucción progresiva del parénquima alrededor."
+    },
+    {
+      "id": "t_lab",
+      "n": "Biometría hemática y tiempos de coagulación",
+      "min": 20,
+      "r": {
+        "masiva": "Hb 9.8 g/dL · Leucocitos 9 800/µL · Plaquetas 260 000/µL · INR 1.0 · TTPa 29 s",
+        "via_aerea": "Hb 9.4 g/dL · Leucocitos 10 200/µL · Plaquetas 248 000/µL · INR 1.1 · TTPa 30 s",
+        "*": "Hb 11.9 g/dL · Leucocitos 8 600/µL · Plaquetas 270 000/µL · INR 1.0 · TTPa 28 s"
+      }
+    },
+    {
+      "id": "t_gaso",
+      "n": "Gasometría arterial",
+      "min": 10,
+      "r": {
+        "masiva": "pH 7.31 · pCO₂ 48 mmHg · pO₂ 52 mmHg · Lactato 3.1 mmol/L",
+        "via_aerea": "pH 7.34 · pCO₂ 44 mmHg · pO₂ 64 mmHg · Lactato 2.4 mmol/L",
+        "*": "pH 7.45 · pCO₂ 33 mmHg · pO₂ 68 mmHg · Lactato 1.3 mmol/L"
+      }
+    },
+    {
+      "id": "t_baar",
+      "n": "Baciloscopias de expectoración y prueba molecular para M. tuberculosis",
+      "min": 120,
+      "r": "Baciloscopia negativa en 3 muestras. Prueba molecular negativa para M. tuberculosis."
+    },
+    {
+      "id": "t_cult",
+      "n": "Cultivo de expectoración para hongos",
+      "min": 240,
+      "r": "Crecimiento de Aspergillus fumigatus. Apoya, pero no confirma por sí solo: la colonización es común en pulmones con secuelas y el cultivo es positivo solo en la mitad de los aspergilomas."
+    },
+    {
+      "id": "t_igg",
+      "n": "IgG específica contra Aspergillus",
+      "min": 240,
+      "r": "Positiva. Una serología negativa no habría descartado el aspergiloma."
+    },
+    {
+      "id": "t_gm",
+      "n": "Galactomanano sérico",
+      "min": 240,
+      "r": "Índice 0.4 (negativo). Su utilidad en el aspergiloma es variable: un resultado negativo no lo descarta."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_pos",
+      "n": "Decúbito lateral derecho (lado que sangra abajo), oxígeno, 2 accesos venosos gruesos, tipar y cruzar",
+      "min": 3,
+      "delay": 10,
+      "note": "Se acuesta sobre el lado derecho para que la sangre no pase al pulmón sano. La SpO₂ sube un poco."
+    },
+    {
+      "id": "r_txa",
+      "n": "Ácido tranexámico (IV o nebulizado)",
+      "min": 5,
+      "delay": 10,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "ifDone": [
+            "r_pos"
+          ],
+          "goto": "estabilizado",
+          "note": "Disminuye el sangrado. Es una medida para ganar tiempo, no el tratamiento definitivo."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "note": "Disminuye un poco el sangrado, pero la sangre sigue pasando al pulmón izquierdo: falta la posición."
+        },
+        {
+          "when": [
+            "masiva",
+            "via_aerea"
+          ],
+          "note": "Ayuda poco con este volumen de sangrado; se necesita embolizar."
+        }
+      ],
+      "note": "Se administra."
+    },
+    {
+      "id": "r_intub",
+      "n": "Intubación con tubo grueso (≥ 8.0) avanzado al bronquio principal izquierdo (pulmón sano)",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "masiva"
+          ],
+          "goto": "via_aerea",
+          "note": "Se aísla el pulmón sangrante y se ventila el sano."
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "estabilizado",
+          "embolizado"
+        ],
+        "msg": "Habla en frases y oxigena: intubar ahora no tiene indicación y retrasa la embolización."
+      },
+      "note": "Se intuba al paciente."
+    },
+    {
+      "id": "r_bae",
+      "n": "Arteriografía bronquial con embolización",
+      "min": 40,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "estabilizado",
+            "via_aerea"
+          ],
+          "goto": "embolizado",
+          "note": "Se emboliza la arteria bronquial derecha hipertrófica y cede el sangrado."
+        },
+        {
+          "when": [
+            "masiva"
+          ],
+          "note": "Radiología intervencionista no puede trasladarlo: primero asegurar la vía aérea y aislar el pulmón sano."
+        }
+      ],
+      "note": "Radiología intervencionista realiza el procedimiento."
+    },
+    {
+      "id": "r_cx",
+      "n": "Interconsulta a cirugía de tórax para valorar resección definitiva (lobectomía) programada",
+      "min": 5,
+      "note": "Cirugía de tórax pide pruebas de función pulmonar. Con hemoptisis recurrente y buena reserva, la resección es el tratamiento definitivo; la embolización es un puente."
+    },
+    {
+      "id": "r_itra",
+      "n": "Itraconazol oral con monitoreo de niveles séricos",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "masiva",
+            "via_aerea",
+            "estabilizado"
+          ],
+          "note": "Se indica, pero el antifúngico no detiene una hemoptisis activa."
+        }
+      ],
+      "note": "Se considera si no es candidato a cirugía o si hay riesgo de derrame de la bola durante la cirugía."
+    },
+    {
+      "id": "r_anfo",
+      "n": "Anfotericina B desoxicolato IV",
+      "min": 10,
+      "harm": {
+        "msg": "Los antifúngicos IV casi no se usan en el aspergiloma simple: son tóxicos, no penetran a la bola fúngica y no detienen el sangrado. Si se requiere antifúngico, el estándar son los triazoles orales."
+      },
+      "note": "Se inicia la infusión."
+    },
+    {
+      "id": "r_antitb",
+      "n": "Reiniciar tratamiento antituberculoso (HRZE) de forma empírica",
+      "min": 3,
+      "harm": {
+        "msg": "La hemoptisis en una cavidad postuberculosa con bola intracavitaria sugiere aspergiloma. Sin confirmación microbiológica de TB activa, el retratamiento expone a toxicidad y retrasa la hemostasia."
+      },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_bronco",
+      "n": "Broncoscopia para extraer la bola fúngica hoy",
+      "min": 30,
+      "harm": {
+        "msg": "El desbridamiento broncoscópico es una opción electiva para pacientes no operables, tras 3 meses de antifúngico y con anatomía favorable. Durante una hemoptisis activa puede precipitar un sangrado masivo."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "estabilizado"
+          ],
+          "goto": "masiva",
+          "note": "Al manipular la cavidad aumenta el sangrado."
+        }
+      ],
+      "note": "Se realiza la broncoscopia."
+    },
+    {
+      "id": "r_alta",
+      "n": "Alta con observación y tomografía de control en 12 meses",
+      "min": 5,
+      "harm": {
+        "when": [
+          "inicial",
+          "masiva",
+          "via_aerea",
+          "estabilizado"
+        ],
+        "msg": "La observación sola es para el aspergiloma asintomático y estable. Con hemoptisis activa necesita hemostasia y un plan definitivo."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "estabilizado"
+          ],
+          "goto": "masiva",
+          "note": "En la sala de espera tiene otra hemoptisis abundante."
+        }
+      ],
+      "note": "Se prepara el alta."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Reactivación de tuberculosis pulmonar",
+      "Adenocarcinoma pulmonar cavitado",
+      "Absceso pulmonar",
+      "Aspergilosis pulmonar invasiva",
+      "Aspergiloma pulmonar con hemoptisis",
+      "Quiste hidatídico complicado"
+    ],
+    "correct": 4
+  },
+  "disposition": {
+    "options": [
+      "Alta con cita a neumología en 1 mes",
+      "Hospitalización en neumología con valoración multidisciplinaria (cirugía de tórax, radiología intervencionista, infectología)",
+      "Terapia intensiva",
+      "Envío a clínica de tuberculosis para retratamiento",
+      "Observación 6 h en urgencias"
+    ],
+    "correct": [
+      1,
+      2
+    ],
+    "why": "Después de embolizar, la recurrencia es común: debe quedarse hospitalizado y definir con el equipo multidisciplinario la resección u otro tratamiento definitivo. Si requirió intubación, va a terapia intensiva."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Ubicar el lado que sangra (interrogatorio o auscultación)",
+        "a": [
+          "e2",
+          "h5"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Decúbito sobre el lado que sangra, oxígeno y accesos en los primeros 10 min",
+        "a": [
+          "r_pos"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Ácido tranexámico como medida de estabilización",
+        "a": [
+          "r_txa"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Angiotomografía para localizar la arteria responsable",
+        "a": [
+          "t_angio"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Embolización de la arteria bronquial",
+        "a": [
+          "r_bae"
+        ],
+        "by": 120
+      },
+      {
+        "label": "Descartar tuberculosis activa con baciloscopias y prueba molecular",
+        "a": [
+          "t_baar"
+        ]
+      },
+      {
+        "label": "Plan definitivo con cirugía de tórax",
+        "a": [
+          "r_cx"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "masiva",
+        "label": "Evitó la hemoptisis masiva"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Diagnóstico: Aspergiloma pulmonar simple en cavidad postuberculosa complicado con hemoptisis. Aspergiloma simple (bola fúngica en una cavidad postuberculosa) que erosionó una arteria bronquial hipertrófica. La prioridad es proteger el pulmón sano y detener el sangrado: posición, ácido tranexámico y embolización. Después, cirugía de tórax si es candidato.",
+    "points": [
+      "El aspergiloma es una bola de hifas, fibrina y detritos dentro de una cavidad previa; la causa más común de la cavidad es la tuberculosis, y A. fumigatus causa casi todos los casos.",
+      "La hemoptisis es su manifestación más frecuente y puede ser masiva por erosión de arterias bronquiales hipertróficas.",
+      "En imagen: masa intracavitaria en lóbulos superiores con signo de la media luna de aire y signo de Monod (la bola se mueve con la posición). La angiotomografía muestra las arterias bronquiales hipertróficas.",
+      "El cultivo es positivo en ~50 %; la IgG anti-Aspergillus y el galactomanano apoyan, pero un resultado negativo no descarta. Considera los diagnósticos diferenciales: TB, cáncer, absceso, hidatidosis y granulomatosis con poliangeítis.",
+      "Ante hemoptisis masiva: estabilizar con ácido tranexámico, embolización de la arteria bronquial y cirugía cuando se pueda. La embolización controla rápido, pero la recurrencia es común: es un puente.",
+      "La resección (lobectomía) es el tratamiento definitivo en pacientes sintomáticos con buena reserva pulmonar.",
+      "El aspergiloma asintomático y estable se vigila con imagen, sin antifúngicos. Los triazoles orales (itraconazol de primera línea) se usan si hay síntomas y no se puede operar, en progresión o alrededor de procedimientos.",
+      "El desbridamiento broncoscópico es una opción electiva y en casos seleccionados para pacientes no operables, con antifúngico antes y después."
+    ],
+    "refs": [
+      "Seo C, Dumoulin E, Thornton CS. Spore Wars: a comprehensive review of pulmonary aspergilloma and its clinical management. CHEST. 2026. https://doi.org/10.1016/j.chest.2026.02.021",
+      "Patterson TF, Thompson GR, Denning DW, et al. Practice guidelines for the diagnosis and management of aspergillosis: 2016 update by the Infectious Diseases Society of America. Clin Infect Dis. 2016;63(4):e1-e60.",
+      "Denning DW, Cadranel J, Beigelman-Aubry C, et al. Chronic pulmonary aspergillosis: rationale and clinical guidelines for diagnosis and management. Eur Respir J. 2016;47(1):45-68.",
+      "Brown JS, Armstrong-James D, Ayling-Smith J, et al. British Thoracic Society clinical statement on aspergillus-related chronic lung disease. Thorax. 2025;80(Suppl 1):3-21."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Mujer de 50 años con secuelas de tuberculosis. La TAC muestra una masa redonda dentro de una cavidad apical que cambia de lugar al ponerla en decúbito prono. ¿Cómo se llama este signo?",
+      "options": [
+        "Signo del halo",
+        "Signo de Monod",
+        "Signo de Hampton",
+        "Signo de Westermark"
+      ],
+      "correct": 1,
+      "why": "En el signo de Monod la bola fúngica se desplaza con la posición. Junto con la media luna de aire sugiere aspergiloma, aunque no es exclusivo de él."
+    },
+    {
+      "q": "Hombre de 60 años con aspergiloma simple hallado por casualidad, sin síntomas y sin crecimiento de la cavidad en 2 años. ¿Cuál es el manejo recomendado?",
+      "options": [
+        "Itraconazol oral por 12 meses",
+        "Lobectomía programada",
+        "Vigilancia clínica y con imagen",
+        "Embolización preventiva de la arteria bronquial"
+      ],
+      "correct": 2,
+      "why": "Las guías recomiendan no tratar el aspergiloma asintomático y estable: los antifúngicos penetran poco a la bola avascular. Se vigila con imagen y valoración clínica al menos durante 12 meses."
+    },
+    {
+      "q": "Paciente con aspergiloma y hemoptisis recurrente, buena función pulmonar, que ya tuvo una embolización bronquial. ¿Cuál es el tratamiento definitivo?",
+      "options": [
+        "Repetir la embolización cada vez que sangre",
+        "Resección quirúrgica de la cavidad (lobectomía)",
+        "Anfotericina B IV por 6 semanas",
+        "Retratamiento antituberculoso"
+      ],
+      "correct": 1,
+      "why": "La embolización controla el sangrado agudo pero recurre con frecuencia; la resección quirúrgica es el tratamiento definitivo en pacientes sintomáticos con reserva pulmonar adecuada."
+    }
+  ]
+}

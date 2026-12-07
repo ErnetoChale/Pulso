@@ -1,0 +1,635 @@
+{
+  "id": "egpa-miocarditis-01",
+  "v": 1,
+  "title": "Hombre asmático con pie caído, fiebre y palpitaciones",
+  "specialty": "Reumatología · Medicina interna",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Cottu A, et al. Advances in the treatment of eosinophilic granulomatosis with polyangiitis. Nat Rev Rheumatol, 2026",
+  "setting": "Urgencias de adultos, hospital de tercer nivel, 11:40 h",
+  "patient": {
+    "name": "Arturo V.",
+    "age": 47,
+    "sex": "M",
+    "weight": 74,
+    "cc": "Fiebre, pérdida de peso y debilidad del pie derecho desde hace 3 semanas; palpitaciones desde ayer"
+  },
+  "intro": "Llega caminando con el pie derecho «colgado», levantando mucho la rodilla. Está sudoroso y dice que desde ayer siente el corazón acelerado y se ahoga al subir un piso. Trae en la mano su inhalador.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Vasculitis activa con afección cardiaca",
+      "v": {
+        "hr": 112,
+        "sbp": 108,
+        "dbp": 68,
+        "rr": 24,
+        "spo2": 93,
+        "t": 37.9
+      },
+      "rhythm": "sinus",
+      "d": "Taquicardia, sibilancias y estertores finos basales, púrpura palpable en piernas y pie caído derecho.",
+      "worse": {
+        "after": 75,
+        "to": "grave"
+      }
+    },
+    "grave": {
+      "label": "Miocarditis con insuficiencia cardiaca",
+      "v": {
+        "hr": 128,
+        "sbp": 92,
+        "dbp": 58,
+        "rr": 30,
+        "spo2": 89,
+        "t": 38.0
+      },
+      "rhythm": "ectopia",
+      "d": "Ortopnea, estertores hasta campos medios y extrasístoles ventriculares frecuentes en el monitor.",
+      "worse": {
+        "after": 45,
+        "to": "choque"
+      }
+    },
+    "choque": {
+      "label": "Choque cardiogénico",
+      "v": {
+        "hr": 138,
+        "sbp": 74,
+        "dbp": 46,
+        "rr": 34,
+        "spo2": 84,
+        "t": 37.8
+      },
+      "rhythm": "ectopia",
+      "d": "Frío, marmóreo y confuso. Rachas de taquicardia ventricular no sostenida.",
+      "worse": {
+        "after": 30,
+        "to": "muerte"
+      }
+    },
+    "uci": {
+      "label": "Soporte inotrópico en UCI",
+      "v": {
+        "hr": 118,
+        "sbp": 94,
+        "dbp": 58,
+        "rr": 24,
+        "spo2": 92,
+        "t": 37.6
+      },
+      "rhythm": "ectopia",
+      "d": "Con dobutamina y monitorización invasiva. Mejora la perfusión, pero la miocarditis sigue activa: falta la inducción inmunosupresora.",
+      "worse": {
+        "after": 60,
+        "to": "choque"
+      }
+    },
+    "esteroide": {
+      "label": "Respuesta inicial a los pulsos",
+      "v": {
+        "hr": 98,
+        "sbp": 112,
+        "dbp": 70,
+        "rr": 20,
+        "spo2": 95,
+        "t": 37.2
+      },
+      "rhythm": "sinus",
+      "d": "Menos ectopia y menos disnea; los eosinófilos empiezan a bajar. Por la afección cardiaca (enfermedad grave) falta agregar un inmunosupresor de inducción.",
+      "worse": {
+        "after": 120,
+        "to": "grave"
+      }
+    },
+    "remision": {
+      "label": "Inducción de remisión en curso",
+      "goal": true,
+      "v": {
+        "hr": 86,
+        "sbp": 118,
+        "dbp": 72,
+        "rr": 18,
+        "spo2": 96,
+        "t": 36.8
+      },
+      "rhythm": "sinus",
+      "d": "Pulsos de metilprednisolona seguidos de prednisona 1 mg/kg/día y primer ciclo de inmunosupresor. Eosinófilos normales, troponina en descenso, sin arritmias."
+    },
+    "muerte": {
+      "label": "Muerte por arritmia ventricular",
+      "end": "muerte",
+      "rhythm": "fv",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 37.0
+      },
+      "d": "Fibrilación ventricular refractaria por miocarditis eosinofílica fulminante."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Desde cuándo tiene asma y cómo ha estado?",
+      "a": "Empezó a los 41 años. Cada vez más difícil de controlar: tres ciclos de prednisona en el último año."
+    },
+    {
+      "id": "h2",
+      "q": "¿Problemas de nariz o senos paranasales?",
+      "a": "Nariz tapada desde hace años y perdió el olfato. Le operaron pólipos nasales hace 2 años y volvieron."
+    },
+    {
+      "id": "h3",
+      "q": "¿Cómo empezaron los síntomas actuales?",
+      "a": "Hace 3 semanas fiebre, sudoración nocturna y bajó 6 kg. Hace 5 días amaneció sin poder levantar la punta del pie derecho y con hormigueo en el meñique izquierdo."
+    },
+    {
+      "id": "h4",
+      "q": "¿Qué siente en el pecho?",
+      "a": "Desde ayer palpitaciones, se ahoga al subir un piso y no tolera acostarse plano. No tiene dolor opresivo."
+    },
+    {
+      "id": "h5",
+      "q": "¿Qué medicamentos toma? ¿Alguno nuevo?",
+      "a": "Budesonida/formoterol y montelukast. Le retiraron la prednisona hace 4 meses. Ningún medicamento nuevo en los últimos meses."
+    },
+    {
+      "id": "h6",
+      "q": "¿Dónde ha vivido? ¿Camina descalzo o trabaja en el campo?",
+      "a": "Creció en un rancho en Veracruz y sigue yendo cada mes; ahí camina descalzo en la tierra."
+    },
+    {
+      "id": "h7",
+      "q": "¿Ha notado sangre o espuma en la orina, dolor abdominal o diarrea?",
+      "a": "No, nada de eso."
+    },
+    {
+      "id": "h8",
+      "q": "¿Fuma? ¿A qué se dedica?",
+      "a": "No fuma. Trabaja en una bodega de granos."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto general",
+      "f": "Diaforético, taquicárdico, habla en frases completas. Adelgazado."
+    },
+    {
+      "id": "e2",
+      "n": "Cardiovascular",
+      "f": "Taquicardia con ritmo de galope (S3), ingurgitación yugular leve, pulsos simétricos."
+    },
+    {
+      "id": "e3",
+      "n": "Pulmones",
+      "f": "Sibilancias espiratorias difusas y estertores finos en ambas bases."
+    },
+    {
+      "id": "e4",
+      "n": "Neurológico periférico",
+      "f": "Pie caído derecho por lesión del peroneo común e hipoestesia en territorio cubital izquierdo: mononeuritis múltiple."
+    },
+    {
+      "id": "e5",
+      "n": "Piel",
+      "f": "Púrpura palpable en ambas piernas y nódulos subcutáneos dolorosos en los codos."
+    },
+    {
+      "id": "e6",
+      "n": "Nariz y senos paranasales",
+      "f": "Pólipos nasales bilaterales. Sin costras, sin perforación septal ni nariz en silla de montar."
+    },
+    {
+      "id": "e7",
+      "n": "Abdomen",
+      "f": "Blando, sin dolor, sin visceromegalias."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_bh",
+      "n": "Biometría hemática con diferencial",
+      "min": 15,
+      "r": {
+        "esteroide": "Leucocitos 13 900 /µL · Eosinófilos 640 /µL · Hemoglobina 12.8 g/dL · Plaquetas 362 000 /µL",
+        "remision": "Leucocitos 11 200 /µL · Eosinófilos 80 /µL · Hemoglobina 12.9 g/dL · Plaquetas 310 000 /µL",
+        "*": "Leucocitos 14 600 /µL · Eosinófilos 5 400 /µL · Hemoglobina 12.9 g/dL · Plaquetas 388 000 /µL. Eosinofilia de 37 %."
+      }
+    },
+    {
+      "id": "t_trop",
+      "n": "Biomarcadores cardiacos (hs-cTnI y NT-proBNP)",
+      "min": 20,
+      "r": {
+        "grave": "Troponina 940 ng/L · NT-proBNP 9 600 pg/mL",
+        "choque": "Troponina 2 300 ng/L · NT-proBNP 18 400 pg/mL",
+        "uci": "Troponina 1 900 ng/L · NT-proBNP 15 200 pg/mL",
+        "remision": "Troponina 64 ng/L · NT-proBNP 1 100 pg/mL",
+        "*": "Troponina 186 ng/L · NT-proBNP 2 850 pg/mL"
+      }
+    },
+    {
+      "id": "t_ecg",
+      "n": "Electrocardiograma de 12 derivaciones",
+      "min": 3,
+      "r": {
+        "grave": "Taquicardia sinusal con extrasístoles ventriculares frecuentes y bajo voltaje.",
+        "choque": "Rachas de taquicardia ventricular no sostenida.",
+        "uci": "Taquicardia sinusal con extrasístoles ventriculares aisladas.",
+        "remision": "Ritmo sinusal 86 lpm; ondas T aplanadas en cara lateral.",
+        "*": "Taquicardia sinusal 112 lpm, inversión difusa de la onda T, sin elevación del ST."
+      }
+    },
+    {
+      "id": "t_eco",
+      "n": "Ecocardiograma transtorácico a pie de cama",
+      "min": 15,
+      "r": {
+        "grave": "FEVI 28 % con hipocinesia global y derrame pericárdico leve.",
+        "choque": "FEVI 20 %, hipocinesia global grave, gasto bajo.",
+        "uci": "FEVI 24 %, hipocinesia global.",
+        "remision": "FEVI 46 %, mejoría de la contractilidad.",
+        "*": "FEVI 42 % con hipocinesia global, derrame pericárdico leve, sin trombos intracavitarios."
+      }
+    },
+    {
+      "id": "t_anca",
+      "n": "ANCA (inmunofluorescencia, anti-MPO y anti-PR3)",
+      "min": 90,
+      "r": "Negativos. Un ANCA negativo no descarta la enfermedad: menos de la mitad de los casos son positivos."
+    },
+    {
+      "id": "t_ren",
+      "n": "Química sanguínea y examen general de orina",
+      "min": 20,
+      "r": "Creatinina 1.0 mg/dL · BUN 16 mg/dL · Sodio 137 mEq/L · Potasio 4.2 mEq/L. Examen de orina sin hematuria ni proteinuria."
+    },
+    {
+      "id": "t_strong",
+      "n": "Serología de Strongyloides y coproparasitoscópico seriado",
+      "min": 120,
+      "r": "Serología negativa. Coproparasitoscópico sin larvas ni huevos."
+    },
+    {
+      "id": "t_tc",
+      "n": "TC de tórax y senos paranasales",
+      "min": 40,
+      "r": "Opacidades en vidrio despulido periféricas y bilaterales, sin cavitaciones ni nódulos. Pansinusitis con pólipos, sin destrucción ósea."
+    },
+    {
+      "id": "t_bx",
+      "n": "Biopsia de piel (lesión purpúrica)",
+      "min": 180,
+      "r": "Vasculitis necrosante de pequeño vaso con abundantes eosinófilos y granulomas extravasculares."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_mp",
+      "n": "Metilprednisolona IV 750 mg/día (≈ 10 mg/kg) por 3 días, luego prednisona 1 mg/kg/día",
+      "min": 20,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "esteroide"
+        },
+        {
+          "when": [
+            "grave",
+            "uci"
+          ],
+          "goto": "esteroide",
+          "note": "La perfusión mejora, pero la FEVI sigue baja: requiere monitorización continua."
+        },
+        {
+          "when": [
+            "choque"
+          ],
+          "note": "Sin soporte hemodinámico el choque no cede con el esteroide solo."
+        }
+      ],
+      "delay": 15,
+      "note": "Pulso IV en infusión."
+    },
+    {
+      "id": "r_cyc",
+      "n": "Ciclofosfamida IV 0.6 g/m² cada 2 semanas el primer mes y luego cada 4 semanas",
+      "min": 60,
+      "effects": [
+        {
+          "when": [
+            "esteroide"
+          ],
+          "goto": "remision"
+        },
+        {
+          "when": [
+            "inicial",
+            "grave",
+            "uci"
+          ],
+          "note": "Sin glucocorticoides en dosis altas el control inicial es lento: inicia los pulsos."
+        }
+      ],
+      "delay": 15,
+      "note": "Se administra con hidratación y mesna según protocolo del servicio."
+    },
+    {
+      "id": "r_rtx",
+      "n": "Rituximab IV 1 g los días 0 y 14",
+      "min": 60,
+      "effects": [
+        {
+          "when": [
+            "esteroide"
+          ],
+          "goto": "remision",
+          "note": "Alternativa válida; en afección cardiaca que amenaza la vida muchos prefieren ciclofosfamida."
+        },
+        {
+          "when": [
+            "inicial",
+            "grave",
+            "uci"
+          ],
+          "note": "Sin glucocorticoides en dosis altas el control inicial es lento: inicia los pulsos."
+        }
+      ],
+      "delay": 10,
+      "note": "Se programa la infusión."
+    },
+    {
+      "id": "r_pred_vo",
+      "n": "Prednisona VO 1 mg/kg/día sin pulsos IV",
+      "min": 3,
+      "delay": 15,
+      "note": "Ayuda, pero en afección cardiaca grave se recomiendan pulsos IV antes de la dosis oral."
+    },
+    {
+      "id": "r_furo",
+      "n": "Furosemida IV para la congestión pulmonar",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "grave"
+          ],
+          "note": "Menos estertores y ortopnea."
+        }
+      ],
+      "delay": 15,
+      "note": "Se administra."
+    },
+    {
+      "id": "r_ino",
+      "n": "Dobutamina, monitorización invasiva y traslado a UCI",
+      "min": 15,
+      "effects": [
+        {
+          "when": [
+            "choque"
+          ],
+          "goto": "uci"
+        },
+        {
+          "when": [
+            "grave"
+          ],
+          "note": "Se solicita cama en UCI; por ahora sin choque."
+        }
+      ],
+      "note": "Se inicia."
+    },
+    {
+      "id": "r_tmp",
+      "n": "Profilaxis contra Pneumocystis con trimetoprim/sulfametoxazol",
+      "min": 2,
+      "note": "Indicada durante la inducción con ciclofosfamida o rituximab."
+    },
+    {
+      "id": "r_mepo",
+      "n": "Mepolizumab 300 mg SC cada 4 semanas",
+      "min": 5,
+      "harm": {
+        "when": [
+          "inicial",
+          "grave",
+          "choque",
+          "uci",
+          "esteroide"
+        ],
+        "msg": "Como única terapia de inducción en EGPA grave con afección cardiaca su eficacia no está establecida. Se usa en enfermedad recurrente, refractaria o dependiente de esteroide, y para mantener la remisión."
+      },
+      "effects": [
+        {
+          "when": [
+            "remision"
+          ],
+          "note": "Opción razonable para mantenimiento y ahorro de esteroide (dosis de EGPA, no la de asma)."
+        }
+      ],
+      "note": "Se aplica."
+    },
+    {
+      "id": "r_dupi",
+      "n": "Dupilumab para el asma y los pólipos nasales",
+      "min": 5,
+      "harm": {
+        "msg": "Dupilumab eleva los eosinófilos y se ha asociado con inicio y brotes de EGPA; no se recomienda como monoterapia."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "esteroide"
+          ],
+          "goto": "grave"
+        }
+      ],
+      "note": "Se aplica."
+    },
+    {
+      "id": "r_aza",
+      "n": "Azatioprina 2 mg/kg/día como inducción",
+      "min": 3,
+      "harm": {
+        "when": [
+          "inicial",
+          "grave",
+          "choque",
+          "uci",
+          "esteroide"
+        ],
+        "msg": "Azatioprina no sirve para inducir remisión (no superó al esteroide solo); se reserva para mantenimiento."
+      },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_pex",
+      "n": "Recambio plasmático",
+      "min": 30,
+      "harm": {
+        "msg": "No mejora los desenlaces en EGPA grave y no se usa de rutina; solo caso por caso (hemorragia alveolar o falla renal)."
+      },
+      "note": "Se coloca catéter y se inicia la sesión."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Granulomatosis eosinofílica con poliangitis (EGPA)",
+      "Granulomatosis con poliangitis (GPA)",
+      "Síndrome hipereosinofílico idiopático",
+      "Aspergilosis broncopulmonar alérgica",
+      "Hiperinfección por Strongyloides stercoralis",
+      "Poliarteritis nodosa"
+    ],
+    "correct": 0
+  },
+  "disposition": {
+    "options": [
+      "Alta con prednisona oral y cita a reumatología en 1 mes",
+      "Piso de medicina interna sin monitorización cardiaca",
+      "Unidad coronaria o de cuidados intermedios con monitorización continua y manejo con reumatología",
+      "Terapia intensiva",
+      "Consulta externa de neumología para ajustar inhaladores"
+    ],
+    "correct": [
+      2,
+      3
+    ],
+    "why": "La afección cardiaca es una manifestación que amenaza la vida: requiere monitorización continua (UCI si hay choque o arritmias) y manejo en un centro con experiencia en vasculitis."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Preguntar por asma y rinosinusitis con pólipos",
+        "a": [
+          "h1",
+          "h2"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Biometría con diferencial (eosinofilia)",
+        "a": [
+          "t_bh"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Buscar afección cardiaca con ECG o troponina",
+        "a": [
+          "t_ecg",
+          "t_trop"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Ecocardiograma",
+        "a": [
+          "t_eco"
+        ],
+        "by": 45
+      },
+      {
+        "label": "Descartar estrongiloidiasis antes de inmunosuprimir",
+        "a": [
+          "t_strong"
+        ],
+        "before": "r_mp"
+      },
+      {
+        "label": "Pulsos de metilprednisolona",
+        "a": [
+          "r_mp"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Inmunosupresor de inducción (ciclofosfamida o rituximab)",
+        "a": [
+          "r_cyc",
+          "r_rtx"
+        ],
+        "by": 150
+      },
+      {
+        "label": "Profilaxis contra Pneumocystis",
+        "a": [
+          "r_tmp"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "grave",
+        "label": "Evitó la insuficiencia cardiaca"
+      },
+      {
+        "state": "choque",
+        "label": "Evitó el choque cardiogénico"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Diagnóstico: Granulomatosis eosinofílica con poliangitis (EGPA) grave con miocarditis y mononeuritis múltiple. Asma de inicio tardío y difícil control, rinosinusitis con pólipos, eosinofilia de 5 400/µL, mononeuritis múltiple, púrpura y miocarditis: EGPA grave (ANCA negativa). La afección cardiaca amenaza la vida y se asocia a mortalidad, por lo que la inducción es con pulsos de metilprednisolona y ciclofosfamida (rituximab como alternativa), tras descartar otras causas de eosinofilia como Strongyloides.",
+    "points": [
+      "La EGPA es una vasculitis de pequeño vaso con asma (casi siempre grave, años antes), eosinofilia y rinosinusitis con o sin pólipos (50–80 %), que a diferencia de la GPA no forma costras ni destruye.",
+      "Menos de la mitad es ANCA positiva (sobre todo MPO). ANCA+ predomina en glomerulonefritis, mononeuritis y púrpura; ANCA− en miocardiopatía y afección digestiva. Un ANCA negativo no la descarta.",
+      "Antes de inmunosuprimir, descarta otras causas de eosinofilia: fármacos, linfoma e infecciones, incluida Strongyloides en pacientes de riesgo.",
+      "Son graves la afección cardiaca, la glomerulonefritis, la isquemia mesentérica, la mononeuritis múltiple y la vasculitis del SNC. La afección cardiaca se asocia de forma independiente con mortalidad.",
+      "Grave: pulsos de metilprednisolona 7.5–15 mg/kg por 1–3 días y luego prednisona 1 mg/kg/día (0.5 mg/kg si no es grave), con meta de 15–20 mg a los 3 meses y 5 mg a los 6 meses.",
+      "Agregar ciclofosfamida IV 0.6 g/m² cada 2 semanas el primer mes y después cada 4 semanas (no más de 6 meses), o rituximab 1 g días 0 y 14. En enfermedad que amenaza la vida, la ciclofosfamida sigue siendo de elección.",
+      "Con ciclofosfamida o rituximab: profilaxis contra Pneumocystis, vacunas (de preferencia antes) y prevención de osteoporosis.",
+      "Anti-IL-5 (mepolizumab 300 mg o benralizumab 30 mg SC cada 4 semanas, dosis de EGPA) para enfermedad recurrente, refractaria o dependiente de esteroide; benralizumab logró retirar el esteroide más a menudo (41 % vs 26 %).",
+      "Evita dupilumab en monoterapia (eleva eosinófilos y desencadena brotes), omalizumab, azatioprina como inducción y el recambio plasmático de rutina."
+    ],
+    "refs": [
+      "Cottu A, Roufosse F, Egan A, Emmi G, Groh M, Nanzer AM, Specks U, Wechsler ME, Vaglio A, Terrier B. Advances in the treatment of eosinophilic granulomatosis with polyangiitis. Nature Reviews Rheumatology. 2026. https://doi.org/10.1038/s41584-026-01406-1",
+      "Emmi, G. et al. Evidence-based guideline for the diagnosis and management of eosinophilic granulomatosis with polyangiitis. Nat. Rev. Rheumatol. 19, 378–393 (2023).",
+      "Wechsler, M. E. et al. Mepolizumab or placebo for eosinophilic granulomatosis with polyangiitis. N. Engl. J. Med. 376, 1921–1932 (2017).",
+      "Wechsler, M. E. et al. Benralizumab versus mepolizumab for eosinophilic granulomatosis with polyangiitis. N. Engl. J. Med. 390, 911–921 (2024)."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "En un paciente con EGPA y asma con pólipos nasales, ¿qué biológico se asocia con aumento de eosinófilos y brotes de la vasculitis, por lo que no se recomienda en monoterapia?",
+      "options": [
+        "Mepolizumab",
+        "Benralizumab",
+        "Dupilumab",
+        "Rituximab"
+      ],
+      "correct": 2,
+      "why": "Dupilumab (anti-IL-4Rα) eleva con frecuencia los eosinófilos; en EGPA en monoterapia hubo brotes en un tercio de los pacientes, casi siempre precedidos de eosinofilia."
+    },
+    {
+      "q": "¿Cuál es la dosis de mepolizumab aprobada para EGPA?",
+      "options": [
+        "100 mg SC cada 4 semanas",
+        "300 mg SC cada 4 semanas",
+        "30 mg SC cada 8 semanas",
+        "750 mg IV cada 2 semanas"
+      ],
+      "correct": 1,
+      "why": "En EGPA se usa 300 mg cada 4 semanas (ensayo MIRRA) por la mayor carga eosinofílica; 100 mg es la dosis de asma. Antes de declarar falla, se debe usar la dosis de EGPA."
+    },
+    {
+      "q": "Inducción de remisión en EGPA con miocarditis:",
+      "options": [
+        "Glucocorticoide en dosis altas (con pulsos IV) más ciclofosfamida, o rituximab como alternativa",
+        "Prednisona 0.5 mg/kg más azatioprina",
+        "Mepolizumab en monoterapia",
+        "Recambio plasmático más prednisona"
+      ],
+      "correct": 0,
+      "why": "En enfermedad grave (cardiaca, renal, mesentérica, neurológica) la base sigue siendo glucocorticoide en dosis altas más ciclofosfamida; rituximab es alternativa y la ciclofosfamida se prefiere cuando hay riesgo vital."
+    }
+  ]
+}

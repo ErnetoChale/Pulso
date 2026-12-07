@@ -1,0 +1,546 @@
+{
+  "id": "infarto-secundario-01",
+  "v": 1,
+  "title": "Mujer de 74 años con opresión en el pecho y falta de aire desde ayer",
+  "specialty": "Cardiología · Urgencias",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Mills NL, Newby LK, Zaman S, et al. Fifth Universal Definition of Myocardial Infarction (2026). Eur Heart J 2026",
+  "setting": "Urgencias de hospital general con endoscopia y hemodinamia, 07:20 h",
+  "patient": {
+    "name": "Rosalía V.",
+    "age": 74,
+    "sex": "F",
+    "weight": 60,
+    "cc": "Opresión en el pecho y falta de aire al caminar desde ayer"
+  },
+  "intro": "Llega en silla de ruedas, muy pálida. Dice que siente el pecho «apretado» y que se cansa con solo ir al baño.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Ingreso",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 118,
+        "sbp": 94,
+        "dbp": 56,
+        "rr": 22,
+        "spo2": 95,
+        "t": 36.4
+      },
+      "d": "Pálida, con diaforesis leve. Opresión retroesternal 5/10 que no cede. Taquicárdica.",
+      "worse": {
+        "after": 35,
+        "to": "choque"
+      }
+    },
+    "choque": {
+      "label": "Choque hemorrágico",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 138,
+        "sbp": 74,
+        "dbp": 42,
+        "rr": 28,
+        "spo2": 93,
+        "t": 36.1
+      },
+      "d": "Evacúa otra vez melena abundante. Fría, somnolienta, la opresión aumenta a 8/10.",
+      "worse": {
+        "after": 20,
+        "to": "paro"
+      }
+    },
+    "respuesta": {
+      "label": "Respuesta a la reanimación",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 100,
+        "sbp": 108,
+        "dbp": 62,
+        "rr": 18,
+        "spo2": 97,
+        "t": 36.5
+      },
+      "d": "Mejor coloración. La opresión bajó a 1/10. Sigue con riesgo de resangrado mientras no se trate la lesión.",
+      "worse": {
+        "after": 90,
+        "to": "inicial"
+      }
+    },
+    "estable": {
+      "label": "Sangrado controlado",
+      "goal": true,
+      "rhythm": "sinus",
+      "v": {
+        "hr": 86,
+        "sbp": 116,
+        "dbp": 68,
+        "rr": 16,
+        "spo2": 97,
+        "t": 36.6
+      },
+      "d": "Úlcera duodenal tratada por endoscopia. Sin dolor torácico; el ECG casi se normalizó."
+    },
+    "paro": {
+      "label": "Paro cardiaco",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 36.0
+      },
+      "d": "Paro por choque hemorrágico que no responde a la reanimación."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Cómo empezó la molestia del pecho?",
+      "a": "Ayer, al caminar al mercado, sentí el pecho apretado y me faltó el aire. Hoy me pasa hasta al ir al baño. No se me quita del todo."
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué enfermedades tiene? ¿Alguna vez la han tratado del corazón?",
+      "a": "Presión alta. Hace 6 años me pusieron un stent porque me dolía el pecho al caminar. Desde entonces estaba bien."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué medicamentos toma?",
+      "a": "Aspirina 100 mg, atorvastatina y losartán. Hace 3 semanas empecé naproxeno dos veces al día por la rodilla."
+    },
+    {
+      "id": "h4",
+      "q": "¿Cómo han sido sus evacuaciones?",
+      "a": "Desde antier son negras, pegajosas y huelen muy feo. Van como cuatro."
+    },
+    {
+      "id": "h5",
+      "q": "¿Ha vomitado sangre o algo como café molido?",
+      "a": "No, solo un poco de náusea."
+    },
+    {
+      "id": "h6",
+      "q": "¿Se ha mareado o desmayado?",
+      "a": "Me mareo al pararme. Ayer casi me caigo en la cocina."
+    },
+    {
+      "id": "h7",
+      "q": "¿Toma anticoagulantes o clopidogrel?",
+      "a": "No, solo la aspirina."
+    },
+    {
+      "id": "h8",
+      "q": "¿Alergias?",
+      "a": "Ninguna."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto y estado de alerta",
+      "f": "Alerta y orientada, ansiosa. Palidez de piel y conjuntivas, diaforesis leve."
+    },
+    {
+      "id": "e2",
+      "n": "Cardiovascular",
+      "f": "Taquicardia rítmica, soplo sistólico suave en foco aórtico sin irradiación. Pulsos débiles, llenado capilar de 3 s, extremidades frías."
+    },
+    {
+      "id": "e3",
+      "n": "Tórax y respiratorio",
+      "f": "Taquipnea leve. Murmullo vesicular normal, sin estertores."
+    },
+    {
+      "id": "e4",
+      "n": "Abdomen",
+      "f": "Blando, dolor leve en epigastrio, sin rebote. Peristalsis aumentada."
+    },
+    {
+      "id": "e5",
+      "n": "Tacto rectal",
+      "f": "Melena en el guante. Sin masas."
+    },
+    {
+      "id": "e6",
+      "n": "Extremidades",
+      "f": "Sin edema ni datos de trombosis venosa."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_ecg",
+      "n": "Electrocardiograma de 12 derivaciones",
+      "min": 3,
+      "r": {
+        "inicial": "Taquicardia sinusal 118 lpm. Infradesnivel horizontal del ST de 1 mm en V4–V6, DI y aVL. Sin elevación del ST ni ondas Q nuevas.",
+        "choque": "Taquicardia sinusal 138 lpm. Infradesnivel del ST de 2 mm, más extenso que al ingreso. Sin elevación del ST.",
+        "respuesta": "Sinusal 100 lpm. Infradesnivel del ST de 0.5 mm en V5–V6; mejoró al corregir la anemia.",
+        "estable": "Sinusal 86 lpm. ST casi isoeléctrico.",
+        "*": "Taquicardia sinusal con infradesnivel del ST lateral. Sin elevación del ST."
+      }
+    },
+    {
+      "id": "t_bh",
+      "n": "Biometría hemática",
+      "min": 15,
+      "r": {
+        "respuesta": "Hemoglobina 8.1 g/dL · Leucocitos 9800 /µL · Plaquetas 231000 /µL. Control después de la transfusión.",
+        "estable": "Hemoglobina 8.4 g/dL · Leucocitos 9200 /µL · Plaquetas 228000 /µL",
+        "*": "Hemoglobina 6.8 g/dL · Leucocitos 9800 /µL · Plaquetas 245000 /µL. Hace 4 meses tenía hemoglobina de 12.6 g/dL."
+      }
+    },
+    {
+      "id": "t_quim",
+      "n": "Química sanguínea y electrolitos",
+      "min": 15,
+      "r": "Glucosa 128 mg/dL · BUN 54 mg/dL · Creatinina 1.0 mg/dL · Sodio 138 mEq/L · Potasio 4.3 mEq/L. La relación BUN/creatinina alta apoya sangrado de tubo digestivo alto."
+    },
+    {
+      "id": "t_coag",
+      "n": "Tiempos de coagulación",
+      "min": 15,
+      "r": "TP 12.4 s · INR 1.0 · TTPa 29 s"
+    },
+    {
+      "id": "t_trop0",
+      "n": "Troponina I de alta sensibilidad (basal)",
+      "min": 15,
+      "r": "Troponina I us 48 ng/L. Percentil 99 de este ensayo: 16 ng/L en mujeres y 34 ng/L en hombres. Con el umbral para mujeres hay lesión miocárdica; hace falta una segunda muestra para ver si sube o baja."
+    },
+    {
+      "id": "t_trop1",
+      "n": "Troponina I de alta sensibilidad (segunda muestra)",
+      "min": 60,
+      "r": "Troponina I us 131 ng/L · Cambio absoluto 83 ng/L. Ascenso significativo: lesión miocárdica aguda, no crónica."
+    },
+    {
+      "id": "t_eco",
+      "n": "Ecocardiograma transtorácico en cama",
+      "min": 10,
+      "r": "FEVI 50 %. Hipocinesia nueva de la pared inferolateral; el ecocardiograma de hace un año no la tenía. Sin balonamiento apical, sin derrame pericárdico, ventrículo derecho normal, sin valvulopatía significativa."
+    },
+    {
+      "id": "t_rx",
+      "n": "Radiografía de tórax",
+      "min": 20,
+      "r": "Silueta cardiaca normal. Sin congestión, sin derrame, sin neumotórax. Mediastino no ensanchado."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_accesos",
+      "n": "Dos accesos venosos gruesos, monitor continuo y muestras para tipo y pruebas cruzadas",
+      "min": 3,
+      "delay": 5,
+      "note": "Dos catéteres 18 G. Banco de sangre prepara concentrados eritrocitarios."
+    },
+    {
+      "id": "r_cristal",
+      "n": "Solución salina 0.9 % 500 mL IV en bolo y reevaluar",
+      "min": 5,
+      "delay": 10,
+      "effects": [
+        {
+          "when": [
+            "choque"
+          ],
+          "note": "La PA sube unos minutos, pero no corrige la falta de hemoglobina."
+        }
+      ],
+      "note": "La PA mejora poco; la taquicardia persiste."
+    },
+    {
+      "id": "r_transf",
+      "n": "Transfusión de concentrado eritrocitario y reevaluar después de cada unidad",
+      "min": 15,
+      "needs": [
+        "r_accesos"
+      ],
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "respuesta"
+        },
+        {
+          "when": [
+            "choque"
+          ],
+          "goto": "inicial",
+          "note": "Mejora parcial: sigue sangrando y necesita más sangre y control endoscópico."
+        },
+        {
+          "when": [
+            "respuesta",
+            "estable"
+          ],
+          "note": "Se transfunde otra unidad; se mantiene estable."
+        }
+      ],
+      "note": "Se transfunde sin reacciones."
+    },
+    {
+      "id": "r_ibp",
+      "n": "Omeprazol 80 mg IV en bolo",
+      "min": 3,
+      "delay": 5,
+      "note": "Se administra antes de la endoscopia."
+    },
+    {
+      "id": "r_susp",
+      "n": "Suspender naproxeno y losartán",
+      "min": 2,
+      "note": "Se suspenden: el AINE favoreció el sangrado y el antihipertensivo empeora la hipotensión."
+    },
+    {
+      "id": "r_endo",
+      "n": "Endoscopia alta urgente con tratamiento endoscópico",
+      "min": 30,
+      "effects": [
+        {
+          "when": [
+            "respuesta"
+          ],
+          "goto": "estable",
+          "note": "Úlcera duodenal con vaso visible; se trata con terapia endoscópica combinada."
+        },
+        {
+          "when": [
+            "inicial",
+            "choque"
+          ],
+          "note": "Gastroenterología pide reanimar y transfundir antes del procedimiento; se difiere."
+        }
+      ],
+      "note": "Se realiza."
+    },
+    {
+      "id": "r_enox",
+      "n": "Enoxaparina 1 mg/kg SC por «infarto sin elevación del ST»",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "respuesta"
+          ],
+          "goto": "choque"
+        }
+      ],
+      "harm": {
+        "msg": "La troponina alta no basta para tratar como infarto primario: aquí la isquemia es secundaria a anemia por sangrado. Anticoagular aumenta la hemorragia; el tratamiento es corregir la causa."
+      },
+      "note": "Se aplica. Al poco rato presenta otra evacuación con melena abundante."
+    },
+    {
+      "id": "r_ticag",
+      "n": "Dosis de carga de ticagrelor 180 mg VO",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "respuesta"
+          ],
+          "goto": "choque"
+        }
+      ],
+      "harm": {
+        "msg": "Antiagregación doble en una paciente con sangrado digestivo activo y sin datos de un evento coronario primario: aumenta el sangrado sin beneficio."
+      },
+      "note": "Se administra."
+    },
+    {
+      "id": "r_cate",
+      "n": "Coronariografía urgente",
+      "min": 30,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "respuesta"
+          ],
+          "goto": "choque"
+        }
+      ],
+      "harm": {
+        "msg": "Sin elevación del ST ni isquemia que persista después de corregir la anemia, la coronariografía urgente no está indicada: el traslado y los antitrombóticos del procedimiento ponen en riesgo a una paciente que sangra. La imagen coronaria se difiere hasta estabilizarla."
+      },
+      "note": "Hemodinamia pide la anticoagulación del procedimiento. En la sala vuelve a evacuar melena."
+    },
+    {
+      "id": "r_nitro",
+      "n": "Nitroglicerina 0.4 mg sublingual para la opresión",
+      "min": 2,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "respuesta"
+          ],
+          "goto": "choque"
+        }
+      ],
+      "harm": {
+        "msg": "Con PAS menor de 90–100 mmHg y pérdida de volumen, el nitrato causa hipotensión grave. La opresión mejora corrigiendo la anemia."
+      },
+      "note": "Se administra; la PA cae."
+    },
+    {
+      "id": "r_meto",
+      "n": "Metoprolol 5 mg IV para bajar la frecuencia cardiaca",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "respuesta"
+          ],
+          "goto": "choque"
+        }
+      ],
+      "harm": {
+        "msg": "La taquicardia es compensatoria a la hemorragia. Frenarla con betabloqueador provoca choque."
+      },
+      "note": "Se administra."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Infarto primario sin elevación del ST por aterotrombosis",
+      "Lesión miocárdica crónica por enfermedad renal y edad",
+      "Lesión miocárdica aguda no isquémica por miocarditis",
+      "Síndrome de Takotsubo",
+      "Infarto secundario (tipo 2) por anemia aguda",
+      "Angina inestable"
+    ],
+    "correct": 4
+  },
+  "disposition": {
+    "options": [
+      "Alta con hierro oral y cita a cardiología",
+      "Sala de hemodinamia para angioplastia urgente",
+      "Hospitalización en unidad de cuidados intermedios o coronarios con vigilancia de hemoglobina y troponina, y estudio coronario diferido al estabilizarse",
+      "Piso de cirugía general para gastrectomía",
+      "Observación en urgencias 6 h y alta si no hay dolor"
+    ],
+    "correct": 2,
+    "why": "Tiene infarto secundario y sangrado de alto riesgo recién tratado: necesita vigilancia hospitalaria. La imagen coronaria (angiotomografía o coronariografía) se difiere hasta resolver la enfermedad aguda, salvo que la isquemia persista."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "ECG de 12 derivaciones en los primeros 10 min",
+        "a": [
+          "t_ecg"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Buscar la causa del desequilibrio: melena por interrogatorio o tacto rectal",
+        "a": [
+          "h4",
+          "e5"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Pedir hemoglobina en los primeros 20 min",
+        "a": [
+          "t_bh"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Transfundir antes de que caiga en choque",
+        "a": [
+          "r_transf"
+        ],
+        "by": 40
+      },
+      {
+        "label": "Troponina seriada para distinguir lesión aguda de crónica",
+        "a": [
+          "t_trop1"
+        ]
+      },
+      {
+        "label": "Imagen cardiaca para confirmar el infarto secundario",
+        "a": [
+          "t_eco"
+        ]
+      },
+      {
+        "label": "Endoscopia después de reanimar",
+        "a": [
+          "r_endo"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "choque",
+        "label": "Evitó el choque hemorrágico"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Diagnóstico: Infarto secundario por desequilibrio oferta-demanda de oxígeno debido a anemia aguda por sangrado digestivo alto. Mujer con enfermedad coronaria conocida y sangrado de tubo digestivo alto por AINE con aspirina. La anemia (Hb 6.8) y la hipotensión bajaron el aporte de oxígeno al miocardio. Hubo síntomas isquémicos, infradesnivel del ST, troponina en ascenso por arriba del percentil 99 para mujeres y una alteración segmentaria nueva: infarto secundario según la Quinta Definición Universal. El tratamiento es corregir la causa, no anticoagular.",
+    "points": [
+      "La Quinta Definición Universal (2026) cambia los tipos numerados por tres escenarios: infarto primario (patología coronaria aguda), secundario (desequilibrio oferta-demanda por otra enfermedad aguda) y relacionado con un procedimiento.",
+      "Lesión miocárdica aguda es un ascenso o descenso de troponina con al menos un valor por arriba del percentil 99 específico por sexo. Por sí sola no es infarto.",
+      "El percentil 99 es más bajo en mujeres: usar un umbral único subdiagnostica la lesión y el infarto en mujeres.",
+      "Infarto secundario: se considera con lesión aguda más síntomas o cambios isquémicos en el ECG durante otra enfermedad aguda. Es probable si hay cardiopatía coronaria conocida y se confirma con estenosis obstructiva sin patología coronaria aguda o con alteración segmentaria nueva o pérdida de miocardio viable.",
+      "El desequilibrio puede deberse a más demanda (taquicardia, hipertensión grave) o a menos aporte (hipotensión, hipoxemia, anemia). La causa más frecuente es la taquiarritmia.",
+      "Cuando no hay isquemia persistente, la imagen coronaria se difiere hasta tratar la enfermedad aguda (por ejemplo, angiotomografía coronaria).",
+      "El sangrado o la sepsis también pueden desencadenar aterotrombosis: el infarto primario sigue en el diferencial si la isquemia no cede al corregir la causa.",
+      "Errores que enseña el caso: anticoagular, dar antiagregación doble, nitratos o betabloqueador, o llevar a hemodinamia urgente a una paciente con sangrado activo e hipotensión.",
+      "Lesión crónica: troponina elevada y estable (cambio menor de 20 % entre mediciones) en un contexto clínico estable."
+    ],
+    "refs": [
+      "Mills NL, Newby LK, Zaman S, Almahmeed WA, Bucciarelli-Ducci C, Colvin MM, et al.; ESC/ACC/AHA/WHF Task Force for the Universal Definition of Myocardial Infarction. Fifth Universal Definition of Myocardial Infarction (2026). Eur Heart J 2026;00:1–48. https://doi.org/10.1093/eurheartj/ehag101",
+      "Byrne RA, Rossello X, Coughlan JJ, Barbato E, Berry C, Chieffo A, et al. 2023 ESC Guidelines for the management of acute coronary syndromes. Eur Heart J 2023;44:3720–826. https://doi.org/10.1093/eurheartj/ehad191",
+      "Carson JL, Brooks MM, Hebert PC, Goodman SG, Bertolet M, Glynn SA, et al. Restrictive or liberal transfusion strategy in myocardial infarction and anemia. N Engl J Med 2023;389:2446–56. https://doi.org/10.1056/NEJMoa2307983"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Según la Quinta Definición Universal del Infarto (2026), ¿cómo se llama ahora el infarto por desequilibrio entre aporte y demanda de oxígeno debido a otra enfermedad aguda?",
+      "options": [
+        "Infarto tipo 2",
+        "Infarto secundario",
+        "Lesión miocárdica no isquémica",
+        "Infarto relacionado con un procedimiento"
+      ],
+      "correct": 1,
+      "why": "La numeración (tipos 1 a 5) se sustituye por infarto primario, secundario y relacionado con un procedimiento."
+    },
+    {
+      "q": "En una paciente con anemia aguda, troponina en ascenso y cambios isquémicos en el ECG, ¿qué hallazgo confirma el infarto secundario?",
+      "options": [
+        "Troponina mayor de 5 veces el percentil 99",
+        "Dolor torácico opresivo de más de 20 minutos",
+        "Alteración nueva de la movilidad segmentaria en el ecocardiograma",
+        "Elevación del BUN"
+      ],
+      "correct": 2,
+      "why": "Se confirma con estenosis coronaria obstructiva (≥70 %) sin patología coronaria aguda, o con una alteración segmentaria nueva o pérdida de miocardio viable de patrón isquémico. No hay un umbral de troponina que lo confirme."
+    },
+    {
+      "q": "¿Por qué se recomienda usar el percentil 99 de troponina específico por sexo para definir la lesión miocárdica?",
+      "options": [
+        "Porque en mujeres el percentil 99 es más alto",
+        "Porque en mujeres el percentil 99 es más bajo y un umbral único subdiagnostica la lesión y el infarto",
+        "Porque así se evita repetir la troponina",
+        "Porque solo aplica a la troponina T"
+      ],
+      "correct": 1,
+      "why": "El percentil 99 de las troponinas de alta sensibilidad es menor en mujeres. Usar un umbral único genera un sesgo sistemático que subdiagnostica el infarto en mujeres."
+    }
+  ]
+}

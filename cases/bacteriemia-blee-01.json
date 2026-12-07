@@ -1,0 +1,542 @@
+{
+  "id": "bacteriemia-blee-01",
+  "v": 1,
+  "title": "Mujer diabética con fiebre, escalofríos y dolor en el flanco izquierdo",
+  "specialty": "Infectología · Medicina interna",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Tamma PD. Gram-Negative Bacterial Resistance. N Engl J Med 2026",
+  "setting": "Urgencias de hospital general, 07:30 h",
+  "patient": {
+    "name": "Guadalupe R.",
+    "age": 64,
+    "sex": "F",
+    "weight": 72,
+    "cc": "Fiebre con escalofríos y dolor en el flanco izquierdo desde hace 2 días"
+  },
+  "intro": "Llega en silla de ruedas, temblando, con la piel caliente. Se sostiene el costado izquierdo. Su hija trae una bolsa con las cajas de los antibióticos que ha tomado este año.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Sepsis de origen urinario",
+      "v": {
+        "hr": 118,
+        "sbp": 92,
+        "dbp": 54,
+        "rr": 24,
+        "spo2": 94,
+        "t": 39.2
+      },
+      "rhythm": "st",
+      "d": "Febril, con escalofríos y somnolencia leve. Puño percusión izquierda muy dolorosa.",
+      "worse": {
+        "after": 40,
+        "to": "choque"
+      }
+    },
+    "choque": {
+      "label": "Choque séptico",
+      "v": {
+        "hr": 132,
+        "sbp": 74,
+        "dbp": 40,
+        "rr": 30,
+        "spo2": 91,
+        "t": 39.6
+      },
+      "rhythm": "st",
+      "d": "Confusa, piel marmórea, llenado capilar de 4 s. Oliguria.",
+      "worse": {
+        "after": 30,
+        "to": "muerte"
+      }
+    },
+    "soporte": {
+      "label": "Choque con vasopresor",
+      "v": {
+        "hr": 112,
+        "sbp": 98,
+        "dbp": 56,
+        "rr": 24,
+        "spo2": 94,
+        "t": 39.3
+      },
+      "rhythm": "st",
+      "d": "Con norepinefrina, la PAM se mantiene en 65–70 mmHg. Sigue febril: falta un antibiótico activo y drenar el foco.",
+      "worse": {
+        "after": 45,
+        "to": "choque"
+      }
+    },
+    "respuesta": {
+      "label": "Antibiótico activo, foco sin drenar",
+      "v": {
+        "hr": 104,
+        "sbp": 102,
+        "dbp": 60,
+        "rr": 22,
+        "spo2": 95,
+        "t": 38.6
+      },
+      "rhythm": "st",
+      "d": "Mejoran un poco la presión y el estado de alerta, pero sigue febril y con dolor en el flanco: el riñón obstruido no drena.",
+      "worse": {
+        "after": 60,
+        "to": "choque"
+      }
+    },
+    "controlada": {
+      "label": "Sepsis controlada",
+      "goal": true,
+      "v": {
+        "hr": 92,
+        "sbp": 114,
+        "dbp": 66,
+        "rr": 18,
+        "spo2": 96,
+        "t": 37.8
+      },
+      "rhythm": "sinus",
+      "d": "Con carbapenémico y el riñón derivado, la fiebre cede y orina bien. Lactato en descenso."
+    },
+    "muerte": {
+      "label": "Choque refractario",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 38.8
+      },
+      "d": "Choque séptico refractario con falla orgánica múltiple y paro cardiaco."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Cómo empezó?",
+      "a": "Hace 3 días con ardor al orinar. Hace 2 días le dio fiebre con escalofríos y dolor fuerte en el lado izquierdo de la espalda que baja hacia la ingle. Hoy vomitó."
+    },
+    {
+      "id": "h2",
+      "q": "¿Ha tenido infecciones urinarias antes?",
+      "a": "Tres este año. La última, hace 5 semanas."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué antibióticos ha tomado en los últimos meses?",
+      "a": "Ciprofloxacino hace 5 semanas y antes cefalexina y una inyección de ceftriaxona en una farmacia con consultorio. Ninguno le quitó del todo las molestias."
+    },
+    {
+      "id": "h4",
+      "q": "¿Ha estado hospitalizada, con sonda o ha viajado?",
+      "a": "Estuvo internada hace 4 meses por una caída; le pusieron sonda vesical unos días. No ha viajado."
+    },
+    {
+      "id": "h5",
+      "q": "¿Qué enfermedades tiene?",
+      "a": "Diabetes tipo 2 desde hace 12 años con metformina e insulina nocturna; hipertensión con losartán. Le han dicho que tiene «piedras en el riñón»."
+    },
+    {
+      "id": "h6",
+      "q": "¿Es alérgica a algún antibiótico?",
+      "a": "No."
+    },
+    {
+      "id": "h7",
+      "q": "¿Ha orinado menos hoy?",
+      "a": "Sí, muy poco desde la noche."
+    },
+    {
+      "id": "h8",
+      "q": "¿Ha tenido tos, diarrea o algún dolor más?",
+      "a": "No."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Estado general y perfusión",
+      "f": "Somnolienta pero orientada. Mucosas secas, llenado capilar de 3 s, extremidades tibias."
+    },
+    {
+      "id": "e2",
+      "n": "Abdomen y fosas renales",
+      "f": "Puño percusión izquierda muy dolorosa. Dolor a la palpación en flanco izquierdo, sin irritación peritoneal."
+    },
+    {
+      "id": "e3",
+      "n": "Tórax",
+      "f": "Taquipnea sin estertores. Ruidos cardiacos rítmicos, taquicárdicos, sin soplos."
+    },
+    {
+      "id": "e4",
+      "n": "Piel y accesos",
+      "f": "Sin catéteres ni úlceras por presión. Sin lesiones cutáneas."
+    },
+    {
+      "id": "e5",
+      "n": "Neurológico",
+      "f": "Glasgow 14 por desorientación leve. Sin rigidez de nuca ni focalización."
+    },
+    {
+      "id": "e6",
+      "n": "Genitourinario",
+      "f": "Sin sonda vesical. Globo vesical ausente. Sin flujo vaginal."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_bh",
+      "n": "Biometría hemática",
+      "min": 20,
+      "r": "Hemoglobina 11.9 g/dL · Leucocitos 21 400/µL · Bandas 14 % · Plaquetas 118 000/µL"
+    },
+    {
+      "id": "t_qs",
+      "n": "Química sanguínea, lactato y procalcitonina",
+      "min": 20,
+      "r": {
+        "choque": "Glucosa 312 mg/dL · Creatinina 2.6 mg/dL · Sodio 134 mEq/L · Potasio 5.1 mEq/L · Lactato 5.4 mmol/L · Procalcitonina 28 ng/mL",
+        "controlada": "Glucosa 188 mg/dL · Creatinina 1.4 mg/dL · Lactato 1.6 mmol/L · Procalcitonina 19 ng/mL",
+        "*": "Glucosa 286 mg/dL · Creatinina 1.9 mg/dL · Sodio 135 mEq/L · Potasio 4.8 mEq/L · Lactato 3.4 mmol/L · Procalcitonina 22 ng/mL"
+      }
+    },
+    {
+      "id": "t_ego",
+      "n": "Examen general de orina",
+      "min": 15,
+      "r": "Leucocituria abundante, nitritos positivos, bacterias abundantes, eritrocitos 20–30 por campo. Glucosuria."
+    },
+    {
+      "id": "t_usg",
+      "n": "Ultrasonido renal y de vías urinarias",
+      "min": 15,
+      "r": "Hidronefrosis izquierda moderada con lito de 9 mm en el uréter proximal. Riñón derecho normal. Sin absceso perirrenal."
+    },
+    {
+      "id": "t_hemo",
+      "n": "Hemocultivos (2 sets) con panel molecular rápido",
+      "min": 90,
+      "r": "Bacilos gramnegativos en 2 de 2 frascos. Panel molecular: Escherichia coli; gen CTX-M detectado; genes de carbapenemasa (KPC, NDM, VIM, IMP, OXA-48) no detectados."
+    },
+    {
+      "id": "t_anti",
+      "n": "Antibiograma del hemocultivo",
+      "min": 180,
+      "r": "E. coli resistente a ampicilina, cefazolina, ceftriaxona, ceftazidima y ciprofloxacino. Sensible a meropenem, ertapenem, amikacina y trimetoprim-sulfametoxazol. Piperacilina-tazobactam informada como sensible."
+    },
+    {
+      "id": "t_uro",
+      "n": "Urocultivo",
+      "min": 240,
+      "r": "Más de 100 000 UFC/mL de E. coli con el mismo perfil de resistencia que el hemocultivo."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_liq",
+      "n": "Cristaloides IV en bolos con revaloración",
+      "min": 10,
+      "delay": 15,
+      "effects": [
+        {
+          "when": [
+            "choque"
+          ],
+          "note": "La presión sube poco y vuelve a caer: necesita vasopresor."
+        }
+      ],
+      "note": "Mejora el llenado capilar y la presión."
+    },
+    {
+      "id": "r_nore",
+      "n": "Norepinefrina en infusión para PAM ≥ 65 mmHg",
+      "min": 5,
+      "needs": [
+        "r_liq"
+      ],
+      "effects": [
+        {
+          "when": [
+            "choque"
+          ],
+          "goto": "soporte"
+        }
+      ],
+      "note": "No hay hipotensión que lo requiera por ahora."
+    },
+    {
+      "id": "r_mero",
+      "n": "Meropenem 1 g IV cada 8 h (tras tomar hemocultivos)",
+      "min": 5,
+      "delay": 10,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "soporte"
+          ],
+          "ifDone": [
+            "r_dren"
+          ],
+          "goto": "controlada",
+          "note": "Con el foco drenado, el antibiótico activo controla la sepsis."
+        },
+        {
+          "when": [
+            "inicial",
+            "soporte"
+          ],
+          "goto": "respuesta",
+          "note": "Antibiótico activo contra la BLEE; falta drenar el riñón obstruido."
+        },
+        {
+          "when": [
+            "choque"
+          ],
+          "note": "El antibiótico es activo, pero la hipotensión necesita vasopresor."
+        }
+      ],
+      "note": "Se mantiene."
+    },
+    {
+      "id": "r_cro",
+      "n": "Ceftriaxona 1 g IV cada 24 h",
+      "min": 5,
+      "harm": {
+        "msg": "Con sepsis grave y alto riesgo de BLEE (antibióticos y hospitalización recientes, infecciones recurrentes, 58 % de E. coli con BLEE en México), la ceftriaxona probablemente es inactiva: las BLEE hidrolizan las cefalosporinas de tercera generación."
+      },
+      "note": "La fiebre no cede."
+    },
+    {
+      "id": "r_pip",
+      "n": "Piperacilina-tazobactam 4.5 g IV cada 6 h",
+      "min": 5,
+      "harm": {
+        "msg": "En la bacteriemia por Enterobacterales productoras de BLEE, el ensayo MERINO se detuvo por mayor mortalidad con piperacilina-tazobactam que con meropenem, aunque el antibiograma la informe como sensible. El carbapenémico es el tratamiento inicial preferido."
+      },
+      "note": "Se administra; la respuesta es lenta."
+    },
+    {
+      "id": "r_nitro",
+      "n": "Nitrofurantoína 100 mg VO cada 12 h",
+      "min": 3,
+      "harm": {
+        "msg": "La nitrofurantoína sirve para la cistitis no complicada por BLEE, pero no alcanza concentraciones útiles en sangre ni en el riñón: no trata una pielonefritis con bacteriemia."
+      },
+      "delay": -10,
+      "note": "Vomita la tableta."
+    },
+    {
+      "id": "r_cza",
+      "n": "Ceftazidima-avibactam IV",
+      "min": 5,
+      "harm": {
+        "msg": "Es activa, pero se reserva para Enterobacterales productoras de carbapenemasa (KPC, OXA-48). Usarla en una BLEE sin carbapenemasa cuando hay carbapenémico disponible desperdicia un antibiótico de reserva y favorece la resistencia."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "soporte"
+          ],
+          "ifDone": [
+            "r_dren"
+          ],
+          "goto": "controlada"
+        },
+        {
+          "when": [
+            "inicial",
+            "soporte"
+          ],
+          "goto": "respuesta"
+        }
+      ],
+      "note": "Se administra."
+    },
+    {
+      "id": "r_dren",
+      "n": "Derivación urinaria urgente (nefrostomía o catéter ureteral) por urología",
+      "min": 20,
+      "needs": [
+        "t_usg"
+      ],
+      "effects": [
+        {
+          "when": [
+            "respuesta"
+          ],
+          "goto": "controlada",
+          "note": "Sale orina turbia a presión; con el antibiótico activo la paciente mejora."
+        },
+        {
+          "when": [
+            "inicial",
+            "soporte"
+          ],
+          "note": "Se drena el riñón, pero sin antibiótico activo la bacteriemia continúa."
+        }
+      ],
+      "note": "Se drena el riñón izquierdo."
+    },
+    {
+      "id": "r_plan7",
+      "n": "Plan: 7 días de antibiótico activo; pasar a TMP-SMX VO al estar estable si es sensible",
+      "min": 3,
+      "needs": [
+        "t_anti"
+      ],
+      "note": "La duración es la misma que para una bacteria sensible; la resistencia por sí sola no justifica alargarla."
+    },
+    {
+      "id": "r_plan21",
+      "n": "Plan: 21 días de meropenem IV por tratarse de una bacteria resistente",
+      "min": 3,
+      "harm": {
+        "msg": "La resistencia no justifica alargar el tratamiento: la duración de la terapia activa es la misma que con una bacteria sensible. Prolongarla aumenta la presión de selección y los efectos adversos."
+      },
+      "note": "Se registra el plan."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Bacteriemia por E. coli productora de BLEE: piperacilina-tazobactam porque el antibiograma la informa sensible",
+      "E. coli productora de BLEE: meropenem y drenaje",
+      "Enterobacteria productora de carbapenemasa KPC: ceftazidima-avibactam",
+      "Enterobacteria productora de metalo-β-lactamasa NDM: aztreonam-avibactam",
+      "Pseudomonas aeruginosa con resistencia difícil de tratar: ceftolozano-tazobactam",
+      "Pielonefritis por E. coli sensible: continuar ceftriaxona"
+    ],
+    "correct": 1
+  },
+  "disposition": {
+    "options": [
+      "Unidad de cuidados intensivos",
+      "Hospitalización en medicina interna con vigilancia estrecha",
+      "Observación en urgencias 12 h y alta con antibiótico oral",
+      "Alta con nitrofurantoína y cita en 1 semana",
+      "Hospitalización en urología sin monitoreo"
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "why": "Si requirió vasopresor, va a terapia intensiva. Si respondió a líquidos, con el foco drenado y estable, puede seguir en piso con vigilancia estrecha. Nunca alta con bacteriemia y obstrucción."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Preguntar por antibióticos y hospitalizaciones recientes (riesgo de BLEE)",
+        "a": [
+          "h3",
+          "h4"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Hemocultivos antes del antibiótico",
+        "a": [
+          "t_hemo"
+        ],
+        "before": "r_mero"
+      },
+      {
+        "label": "Cristaloides en los primeros 20 min",
+        "a": [
+          "r_liq"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Carbapenémico en la primera hora",
+        "a": [
+          "r_mero"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Ultrasonido para buscar obstrucción",
+        "a": [
+          "t_usg"
+        ],
+        "by": 45
+      },
+      {
+        "label": "Control del foco: derivación urinaria",
+        "a": [
+          "r_dren"
+        ],
+        "by": 120
+      },
+      {
+        "label": "Duración de 7 días y paso a vía oral",
+        "a": [
+          "r_plan7"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "choque",
+        "label": "Evitó el choque séptico"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Pielonefritis obstructiva izquierda con bacteriemia por E. coli productora de BLEE tipo CTX-M (sin carbapenemasa) en una mujer diabética con infecciones urinarias recurrentes, antibióticos y hospitalización recientes. Lo que salva a la paciente es un carbapenémico desde el inicio y drenar el riñón obstruido; el panel molecular confirma el mecanismo en cuanto crece el hemocultivo.",
+    "points": [
+      "Las BLEE (sobre todo CTX-M, más del 95 %) hidrolizan casi todos los β-lactámicos, excepto los carbapenémicos, y suelen viajar en plásmidos con resistencia a quinolonas, TMP-SMX, tetraciclinas y aminoglucósidos.",
+      "En México se reporta producción de BLEE en 58 % de los aislamientos de E. coli. Antibióticos recientes, hospitalización y uso de sonda aumentan el riesgo.",
+      "Para la infección invasiva por BLEE (bacteriemia, pielonefritis con sepsis) el carbapenémico es el tratamiento inicial preferido: meropenem 1 g IV cada 8 h, imipenem o ertapenem.",
+      "El ensayo MERINO (piperacilina-tazobactam vs meropenem en bacteriemia por E. coli o K. pneumoniae resistente a ceftriaxona) se detuvo por mayor mortalidad con piperacilina-tazobactam.",
+      "Nitrofurantoína y TMP-SMX son de elección en la cistitis no complicada por BLEE, no en la infección invasiva.",
+      "Los paneles moleculares en hemocultivo detectan CTX-M y carbapenemasas (KPC, NDM, VIM, IMP, OXA-48) en cerca de 1 h tras el crecimiento. El tratamiento depende de la enzima.",
+      "Ceftazidima-avibactam, meropenem-vaborbactam, cefiderocol y otros fármacos nuevos se reservan para carbapenemasas o resistencia difícil de tratar.",
+      "Controla el foco (drenaje, retiro de dispositivos). La duración es la misma que con bacterias sensibles; al estar estable se puede pasar a quinolona o TMP-SMX según la sensibilidad."
+    ],
+    "refs": [
+      "Tamma PD. Gram-Negative Bacterial Resistance. N Engl J Med 2026;395:1728-43. DOI: 10.1056/NEJMra2506114",
+      "Tamma PD, Heil EL, Justo JA, Mathers AJ, Satlin MJ, Bonomo RA. Infectious Diseases Society of America 2026 guidance on the treatment of antimicrobial-resistant Gram-negative infections. Clin Infect Dis 2026 August 8 (Epub ahead of print).",
+      "Harris PNA, Tambyah PA, Lye DC, et al. Effect of piperacillin-tazobactam vs meropenem on 30-day mortality for patients with E coli or Klebsiella pneumoniae bloodstream infection and ceftriaxone resistance: a randomized clinical trial. JAMA 2018;320:984-94."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Hombre de 70 años con bacteriemia por Klebsiella pneumoniae resistente a ceftriaxona; el panel molecular detecta CTX-M y no detecta carbapenemasas. ¿Cuál es el tratamiento inicial preferido?",
+      "options": [
+        "Piperacilina-tazobactam",
+        "Meropenem",
+        "Ceftazidima-avibactam",
+        "Colistina"
+      ],
+      "correct": 1,
+      "why": "En la infección invasiva por Enterobacterales productoras de BLEE el carbapenémico es el preferido; piperacilina-tazobactam tuvo mayor mortalidad en el ensayo MERINO. Los fármacos nuevos se reservan para carbapenemasas."
+    },
+    {
+      "q": "Mujer de 28 años con cistitis no complicada (disuria, sin fiebre) por E. coli productora de BLEE sensible a nitrofurantoína. ¿Qué tratamiento es de elección?",
+      "options": [
+        "Meropenem IV",
+        "Nitrofurantoína VO",
+        "Ceftriaxona IM",
+        "Ertapenem IV"
+      ],
+      "correct": 1,
+      "why": "En la cistitis no complicada por BLEE, nitrofurantoína o TMP-SMX son los agentes preferidos. El carbapenémico se reserva para la infección invasiva."
+    },
+    {
+      "q": "¿Qué mecanismo explica que una E. coli con BLEE sea resistente a ceftriaxona pero sensible a meropenem?",
+      "options": [
+        "Pérdida de porinas que impide la entrada de todos los β-lactámicos",
+        "Una enzima que hidroliza penicilinas y cefalosporinas, pero no carbapenémicos",
+        "Una bomba de eflujo exclusiva para ceftriaxona",
+        "Mutación en la ADN girasa"
+      ],
+      "correct": 1,
+      "why": "Las BLEE (p. ej. CTX-M) hidrolizan la mayoría de los β-lactámicos excepto los carbapenémicos. Las carbapenemasas (KPC, NDM, OXA-48) sí inactivan los carbapenémicos."
+    }
+  ]
+}
