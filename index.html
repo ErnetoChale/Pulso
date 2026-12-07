@@ -732,6 +732,23 @@ footer.foot b,
  .fc-sim .sim-drawer.from-left{left:48px}
  .fc-sim .sim-drawer:not(.from-left){right:48px}
 }
+
+/* Interrogatorio como conversación: transcripción y siguiente pregunta sugerida */
+.chat-log{display:grid;gap:8px;margin:8px 0 14px}
+.chat-msg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.45}
+.chat-msg p{margin:0}.chat-msg small{display:block;margin-top:3px;font-size:10.5px;opacity:.75}
+.chat-msg.dr{justify-self:end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
+.chat-msg.pt{justify-self:start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
+.chat-msg.chat-last{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.chat-msg.new{animation:chat-in .35s ease-out both}
+@keyframes chat-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.chat-next{display:grid;gap:6px;padding:12px;border:1px dashed var(--accent);border-radius:12px;background:var(--accent-soft)}
+.chat-ask{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;min-height:48px}
+.chat-ask small{opacity:.8;white-space:nowrap}
+.chat-more{margin:14px 0 6px}
+.chat-done{margin:6px 0 10px;font-weight:600}
+.chat-ctx{margin:0 0 10px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.chat-ctx summary{cursor:pointer;font-weight:650;min-height:32px;display:flex;align-items:center}
+@media(prefers-reduced-motion:reduce){.chat-msg.new{animation:none}}
 @keyframes drawer-in{from{opacity:.5;transform:translateX(35px)}to{opacity:1;transform:translateX(0)}}
 @keyframes drawer-fade{from{opacity:0}to{opacity:1}}
 @media(max-width:760px){
@@ -3311,7 +3328,7 @@ function act(kind,it){
     addLog('t',`Solicitado. Resultado en ~${min} min.`,it.n+' · orden');sfx.tick();return renderSim()}
   advance(min);if(S.over)return renderSim();
   S.done.push({id:it.id,t:S.t});
-  if(kind==='h')addLog('h',it.a,it.q);
+  if(kind==='h'){addLog('h',it.a,it.q);S._chatNew=true}
   else if(kind==='e')addLog('e',it.f,it.n,undefined,imgOf(it),it.cap);
   else if(kind==='t'){addLog('t',resolve(it.r),it.n,undefined,imgOf(it),it.cap);sfx.tick()}
   else{
@@ -3557,13 +3574,22 @@ function nurseReport(topic){
   return 'Situación actual: '+(s.label||S.st)+'. '+(s.d||'No hay una descripción adicional en este estado.')+' Signos vitales: '+vitals+'.';
 }
 function patientDialogueHTML(){
-  const answer=S.log.find(x=>x.k==='h');
-  let out='<section class="patient-dialogue"><p class="eyebrow">Conversación clínica</p><div class="speech-bubble">';
-  out+=answer?'<span class="meta">Paciente · respuesta más reciente</span><p>'+esc(answer.txt)+'</p><small>'+esc(answer.title||'Interrogatorio')+' · '+hhmm(answer.t)+'</small>':'<p>El paciente está disponible para responder. Inicia con una pregunta abierta y profundiza según los datos que obtengas.</p>';
-  out+='</div><p class="small mute">Cada respuesta procede del guion del caso y se registra en el expediente.</p><div class="dialogue-choices">';
-  out+=(S.c.history||[]).map(x=>'<button data-act="'+esc(x.id)+'" data-k="h" class="'+(S.done.some(d=>d.id===x.id)?'done':'')+'" '+(S.over?'disabled':'')+'><span>'+esc(x.q)+'</span><small>'+(S.done.some(d=>d.id===x.id)?'Respuesta registrada':(x.min??2)+' min')+'</small></button>').join('');
-  out+=S.c.history.length?'':'<p class="mute">Este caso no incluye preguntas de interrogatorio.</p>';
-  return out+'</div></section>';
+  const H=S.c.history||[],asked=S.done.filter(d=>H.some(h=>h.id===d.id)).sort((x,y)=>x.t-y.t);
+  const ans=id=>S.log.find(x=>x.k==='h'&&x.title===(H.find(h=>h.id===id)||{}).q);
+  const left=H.filter(h=>!S.done.some(d=>d.id===h.id)),next=left[0];
+  let out='<section class="patient-dialogue chat"><p class="eyebrow">Conversación clínica</p><div class="chat-log" aria-live="polite">';
+  if(!asked.length)out+='<div class="chat-msg pt"><p>El paciente está listo para responder. Empieza por la pregunta sugerida o elige otra.</p></div>';
+  asked.forEach((d,i)=>{const h=H.find(x=>x.id===d.id),r=ans(d.id),isLast=i===asked.length-1;
+    out+='<div class="chat-msg dr"><p>'+esc(h.q)+'</p><small>'+hhmm(d.t)+'</small></div>'+
+      '<div class="chat-msg pt'+(isLast?' chat-last'+(S._chatNew?' new':''):'')+'"><p>'+esc(r?r.txt:h.a)+'</p></div>'});
+  out+='</div>';
+  if(S.over)return out+'</section>';
+  if(next){
+    out+='<div class="chat-next"><span class="meta">'+(asked.length?'Siguiente pregunta sugerida':'Pregunta sugerida')+'</span>'+
+      '<button class="pri chat-ask" data-act="'+esc(next.id)+'" data-k="h"><span>'+esc(next.q)+'</span><small>'+(next.min??2)+' min</small></button></div>';
+    if(left.length>1)out+='<p class="meta chat-more">Otras preguntas ('+(left.length-1)+')</p><div class="dialogue-choices">'+left.slice(1).map(x=>'<button data-act="'+esc(x.id)+'" data-k="h"><span>'+esc(x.q)+'</span><small>'+(x.min??2)+' min</small></button>').join('')+'</div>';
+  }else out+=H.length?'<p class="chat-done">Ya hiciste todas las preguntas. Sigue con la exploración o el tratamiento.</p><div class="row"><button data-window="e">Ir a Exploración</button><button data-window="r">Ir a Estabilizar</button></div>':'<p class="mute">Este caso no incluye preguntas de interrogatorio.</p>';
+  return out+'</section>';
 }
 
 function simDrawerHTML(){
@@ -3575,7 +3601,7 @@ function simDrawerHTML(){
   if(S.window==='patient'){
     const initials=String(p.name||'P').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
     body='<div class="sim-patient-profile"><div class="avatar">'+esc(initials)+'</div><div><h3>'+esc(p.name||'Paciente')+'</h3><p class="mute small">'+esc(p.age??'')+' años · '+esc(p.sex==='F'?'Femenino':p.sex==='M'?'Masculino':p.sex||'')+'</p></div></div>'+
-      '<p><b>Motivo de atención</b><br>'+esc(p.cc||'No especificado')+'</p><p><b>Contexto de llegada</b><br>'+esc(c.intro||c.setting||'Sin información adicional.')+'</p>'+patientDialogueHTML();
+      (S.done.some(d=>(c.history||[]).some(h=>h.id===d.id))?'<details class="chat-ctx"><summary>Motivo y contexto de llegada</summary><p><b>Motivo:</b> '+esc(p.cc||'No especificado')+'</p><p>'+esc(c.intro||c.setting||'')+'</p></details>':'<p><b>Motivo de atención</b><br>'+esc(p.cc||'No especificado')+'</p><p><b>Contexto de llegada</b><br>'+esc(c.intro||c.setting||'Sin información adicional.')+'</p>')+patientDialogueHTML();
   }else if(S.window==='e'){
     const items=examItemsForRegion(S.region);
     body='<p class="small mute">Selecciona una región anatómica para revisar los hallazgos disponibles en este caso. La exploración se registra al solicitarla.</p>'+examMapHTML()+
@@ -3660,6 +3686,7 @@ function renderSim(){
   if(S.window){const dr=app.querySelector('.sim-drawer'),bd=app.querySelector('.sim-drawer-backdrop');if(sameWin){dr&&dr.classList.add('still');bd&&bd.classList.add('still')}const nb=app.querySelector('.sim-drawer-body');if(nb&&keepTop)nb.scrollTop=keepTop;if(!sameWin&&dr){const f=dr.querySelector('.sim-close');f&&f.focus({preventScroll:true})}}
   if(Math.abs(scrollY-keepY)>2)scrollTo(0,keepY);
   if(S._lastWin&&!S.window){const t=app.querySelector(`.sim-tool[data-window="${S._lastWin}"]`);t&&t.focus({preventScroll:true})}
+  if(S.window==='patient'){const n=S.done.filter(d=>(c.history||[]).some(h=>h.id===d.id)).length;if(n!==S._chatN){const body=app.querySelector('.sim-drawer-body'),tgt=app.querySelector('.chat-last')||app.querySelector('.chat-next');if(body&&tgt&&n)requestAnimationFrame(()=>{const r=tgt.getBoundingClientRect(),br=body.getBoundingClientRect();body.scrollTo({top:body.scrollTop+r.top-br.top-90,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});const nx=app.querySelector('.chat-ask');if(nx&&n)nx.focus({preventScroll:true})}S._chatN=n;S._chatNew=false}
   S._lastWin=S.window;
   if(S.window==='record')S.seen.record=S.log.length;if(S.window==='res'||(S.window==='record'&&S.ctab==='res'))S.seen.res=nRes;
   bindThumbs(app);

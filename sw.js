@@ -1,6 +1,6 @@
 // Pulso: funciona sin internet con lo ya visitado.
 // App: primero caché. Casos del repositorio: primero red (para ver los nuevos) y caché de respaldo.
-const CACHE = 'pulso-v16';
+const CACHE = 'pulso-v17';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
