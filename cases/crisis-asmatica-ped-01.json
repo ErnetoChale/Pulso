@@ -478,17 +478,6 @@
     ],
     "why": "Observar 1–3 h tras la última dosis; con crisis grave y hospitalización previa, hospitalizar es razonable."
   },
-  "room": {
-    "img": "assets/sala-asma-pediatrica.jpg",
-    "cap": "Box de urgencias pediátricas: niño con nebulización y su mamá",
-    "ratio": "2720/1536",
-    "screen": {
-      "l": 61.65,
-      "t": 4.0,
-      "w": 11.95,
-      "h": 14.8
-    }
-  },
   "quiz": [
     {
       "q": "En una crisis asmática en un niño, ¿cuál es la meta de SpO₂ con oxígeno?",

@@ -61,10 +61,10 @@ El token se guarda solo en el navegador donde lo escribes. No lo pongas en ning�
 
 ## Sala del paciente
 
-Arriba del monitor está la sala del paciente, en dos vistas:
+Arriba del monitor está la sala del paciente: una ilustración sencilla con el paciente en la cama, el monitor, el suero y la toma de oxígeno. No usa fotos.
 
-- **Ilustración animada (siempre disponible):** el paciente semisentado respira al ritmo de su FR, parpadea y cambia según su estado (palidez, cianosis, fiebre, diaforesis, ojos cerrados si está somnoliento o en paro). El médico se acerca cuando exploras, la enfermera va hacia el paciente con tratamientos y estudios, y aparece un familiar si el caso lo menciona. El equipo aparece según lo indicado: puntas nasales o mascarilla, suero con goteo, bomba de infusión, tubo endotraqueal, parches de desfibrilación (con destello al descargar) y sonda Foley.
-- **Foto realista:** los pacientes adultos usan por defecto una foto de sala de simulación en la que la pantalla de la pared se reemplaza por el monitor en vivo del caso (ondas, cifras y alarmas). Los cuatro casos incluidos traen su propia foto. Si el caso tiene su propia `room.img`, la sala muestra esa foto con monitor en vivo, «respiración» de la imagen, tono pálido o cianótico, borde de alarma y etiquetas de hallazgos y equipo. Se sube en «Mi perfil» → «Imágenes» → «Foto de la sala (realista)».
+- **Cambia con el caso:** el paciente respira al ritmo de su FR, cierra los ojos si está somnoliento o en paro, y se ve pálido, cianótico, febril o con dificultad respiratoria según su estado. El suero se llena cuando indicas líquidos.
+- **Se puede tocar:** el paciente, el monitor, el acceso IV y el oxígeno abren su ventana. Debajo están los mismos botones (Paciente, Monitor, Acceso IV, Oxígeno, Enfermería) para usarlos con teclado o en el celular.
 
 ## Imágenes
 
@@ -142,7 +142,6 @@ Mándale el material a Claude con esta instrucción:
 | `diagnosis` | `{options: [...], correct: índice}` |
 | `scoring.critical` | `{label, a: [ids], by: minutos, before: id, w: peso}` |
 | `scoring.avoid` | `{state, label}`: estados que el estudiante debe evitar |
-| `room` | Opcional: `{img, cap, ratio, screen}`. `ratio` es la proporción de la foto (p. ej. `"16/9"`) y `screen` `{l, t, w, h}` en % marca dónde está la pantalla de la pared para dibujar ahí el monitor en vivo |
 | `img`, `cap` | En `patient`, `exam[]` y `tests[]`: imagen (texto o una por estado) y su pie |
 | `debrief` | `{summary, points: [...], refs: [...]}` |
 

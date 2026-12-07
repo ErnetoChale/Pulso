@@ -568,17 +568,6 @@
     ],
     "why": "Requiere infusión de insulina con glucemia horaria y electrolitos cada 2–4 h."
   },
-  "room": {
-    "img": "assets/sala-cad.jpg",
-    "cap": "Box de urgencias: mujer joven con puntas nasales y soluciones",
-    "ratio": "2720/1536",
-    "screen": {
-      "l": 44.37,
-      "t": 6.3,
-      "w": 12.0,
-      "h": 14.2
-    }
-  },
   "quiz": [
     {
       "q": "A las 2 h de tratamiento la glucosa es de 230 mg/dL y el K⁺ de 3.2 mEq/L. ¿Cuál es el siguiente paso?",

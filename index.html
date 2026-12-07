@@ -288,13 +288,6 @@ footer.foot a{color:var(--accent)}
 .vtog{position:absolute;top:10px;left:10px;z-index:3;display:flex;gap:2px;padding:3px;border:1px solid #ffffff2a;border-radius:8px;background:#17282bdd}
 .vtog button{min-height:30px;padding:4px 11px;border:0;border-radius:6px;background:transparent;color:#fff;font-size:10px;font-weight:700;text-transform:uppercase}
 .vtog button[aria-pressed=true]{background:#fff;color:#17282b}
-.photo{position:relative;overflow:hidden;aspect-ratio:16/9;background:#142326}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:none!important;animation:none!important}
-.photo .tint{position:absolute;inset:0;pointer-events:none}
-.photo.is-alarm{box-shadow:inset 0 0 0 3px var(--danger)}
-.photo.is-alarm .tint{box-shadow:inset 0 0 38px color-mix(in srgb,var(--danger) 30%,transparent);animation:none}
-.wallmon{position:absolute;z-index:1;overflow:hidden;border-radius:4px;box-shadow:0 2px 8px #0005}
-.wallmon svg{display:block;width:100%;height:100%}
 .pchips{position:absolute;left:10px;bottom:10px;z-index:2;display:flex;flex-wrap:wrap-reverse;gap:6px;max-width:65%}
 .pchips span{padding:4px 8px;border-radius:5px;background:#142326e8;color:#fff;font-size:11px;font-weight:700}.pchips .sg{background:#a43e45}
 .hud{position:absolute;right:10px;bottom:10px;display:grid;grid-template-columns:auto auto;gap:2px 10px;align-items:baseline;padding:8px 10px;border:1px solid #52706a;border-radius:7px;background:#102326ed;color:#fff;font:700 12px var(--mono)}
@@ -622,7 +615,7 @@ footer.foot b,
 .sim-scene-label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}
 .sim-scene-label .tag{font-size:10px}.sim-scene-label .small{font-size:11px}
 .sim-room-page .scene{margin:0;border-radius:0;cursor:pointer;overflow:hidden}
-.sim-room-page .photo,.sim-room-page .scene>svg{display:block;width:100%;max-height:min(58vh,620px);object-fit:contain;background:#e8edf3}
+.sim-room-page .scene>svg{display:block;width:100%;max-height:min(58vh,620px);object-fit:contain;background:#e8edf3}
 .sim-monitor-wrap{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .sim-monitor-title{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}
 .sim-room-page .mon{padding:9px 10px;border-radius:8px;box-shadow:none}
@@ -647,7 +640,7 @@ footer.foot b,
 .sim-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);grid-template-areas:"scene side" "monitor side" "state side";gap:14px;align-items:start}
 .sim-layout>.sim-scene-wrap{grid-area:scene}.sim-layout>.sim-monitor-wrap{grid-area:monitor;margin-top:0}.sim-layout>.sim-current-state{grid-area:state;margin-top:0}
 .sim-side{grid-area:side;position:sticky;top:86px;display:grid;gap:12px}
-.sim-room-page .photo,.sim-room-page .scene>svg{max-height:min(46vh,480px)}
+.sim-room-page .scene>svg{max-height:min(46vh,480px)}
 .sim-room-ident{border:0;background:none;padding:0;text-align:left;cursor:pointer;min-height:44px}.sim-room-ident:hover{transform:none}.sim-room-ident:hover strong{text-decoration:underline}
 .sim-box{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .sim-box-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -669,7 +662,7 @@ footer.foot b,
 .sim-time-actions{align-items:center}
 .sim-footer-actions{margin-top:0;padding:0}
 @media(max-width:1020px){.sim-layout{grid-template-columns:1fr;grid-template-areas:"scene" "monitor" "state" "side"}.sim-side{position:static}}
-@media(max-width:760px){.sim-room-page .photo,.sim-room-page .scene>svg{max-height:34vh}.sim-room-page .vit{grid-template-columns:repeat(3,minmax(0,1fr))}.sim-tool{min-height:56px;padding:8px 10px}.sim-tool .sim-tool-icon{width:28px;height:28px}.sim-recent{max-height:220px}}
+@media(max-width:760px){.sim-room-page .scene>svg{max-height:34vh}.sim-room-page .vit{grid-template-columns:repeat(3,minmax(0,1fr))}.sim-tool{min-height:56px;padding:8px 10px}.sim-tool .sim-tool-icon{width:28px;height:28px}.sim-recent{max-height:220px}}
 @keyframes drawer-in{from{opacity:.5;transform:translateX(35px)}to{opacity:1;transform:translateX(0)}}
 @keyframes drawer-fade{from{opacity:0}to{opacity:1}}
 @media(max-width:760px){
@@ -1337,17 +1330,6 @@ footer.foot b,
 ],
 "why": "Requiere infusión de insulina con glucemia horaria y electrolitos cada 2–4 h."
 },
-"room": {
-"img": "assets/sala-cad.jpg",
-"cap": "Box de urgencias: mujer joven con puntas nasales y soluciones",
-"ratio": "2720/1536",
-"screen": {
-"l": 44.37,
-"t": 6.3,
-"w": 12.0,
-"h": 14.2
-}
-},
 "quiz": [
 {
 "q": "A las 2 h de tratamiento la glucosa es de 230 mg/dL y el K⁺ de 3.2 mEq/L. ¿Cuál es el siguiente paso?",
@@ -1863,17 +1845,6 @@ footer.foot b,
 5
 ],
 "why": "ICP primaria y después unidad coronaria."
-},
-"room": {
-"img": "assets/sala-iamcest.jpg",
-"cap": "Box de urgencias: hombre diaforético con dolor torácico",
-"ratio": "2720/1536",
-"screen": {
-"l": 52.8,
-"t": 11.8,
-"w": 14.6,
-"h": 18.0
-}
 },
 "quiz": [
 {
@@ -2396,17 +2367,6 @@ footer.foot b,
 ],
 "why": "Choque séptico con vasopresor: necesita monitoreo invasivo y titulación continua."
 },
-"room": {
-"img": "assets/sala-choque-septico.jpg",
-"cap": "Box de urgencias: mujer mayor somnolienta con puntas nasales y soluciones",
-"ratio": "2720/1536",
-"screen": {
-"l": 38.4,
-"t": 3.1,
-"w": 15.75,
-"h": 18.2
-}
-},
 "quiz": [
 {
 "q": "Tras 30 mL/kg de cristaloides la PAM es de 62 mmHg. ¿Cuál es el siguiente paso?",
@@ -2923,17 +2883,6 @@ footer.foot b,
 ],
 "why": "Observar 1–3 h tras la última dosis; con crisis grave y hospitalización previa, hospitalizar es razonable."
 },
-"room": {
-"img": "assets/sala-asma-pediatrica.jpg",
-"cap": "Box de urgencias pediátricas: niño con nebulización y su mamá",
-"ratio": "2720/1536",
-"screen": {
-"l": 61.65,
-"t": 4.0,
-"w": 11.95,
-"h": 14.8
-}
-},
 "quiz": [
 {
 "q": "En una crisis asmática en un niño, ¿cuál es la meta de SpO₂ con oxígeno?",
@@ -3059,7 +3008,7 @@ async function ghSave(cases){
 /* ---------- Imágenes ---------- */
 const okImg=s=>typeof s==='string'&&(/^data:image\/(png|jpe?g|gif|webp|svg\+xml)[;,]/i.test(s)||/^https:\/\//i.test(s)||/^(cases\/img|assets)\/[\w.-]+$/.test(s));
 function cleanImg(v){if(typeof v==='string')return okImg(v)?v:undefined;if(v&&typeof v==='object'){const o={};for(const[k,x]of Object.entries(v))if(okImg(x))o[k]=x;return Object.keys(o).length?o:undefined}}
-function imgSlots(c){c.room=c.room||{};return[['Foto de la sala (realista)',c.room,'room'],['Presentación del paciente',c.patient,'p'],...c.exam.map(x=>[x.n,x,'e:'+x.id]),...c.tests.map(x=>[x.n,x,'t:'+x.id])]}
+function imgSlots(c){return[['Presentación del paciente',c.patient,'p'],...c.exam.map(x=>[x.n,x,'e:'+x.id]),...c.tests.map(x=>[x.n,x,'t:'+x.id])]}
 function eachImg(c,fn){for(const[,o]of imgSlots(c)){if(typeof o.img==='string')o.img=fn(o.img);else if(o.img&&typeof o.img==='object')for(const k of Object.keys(o.img))o.img[k]=fn(o.img[k])}}
 const hasData=c=>{let n=0;eachImg(structuredClone(c),s=>{if(/^data:/.test(s))n++;return s});return n};
 async function compressImg(file){const url=URL.createObjectURL(file);try{const im=new Image();im.src=url;await im.decode();
@@ -3104,8 +3053,8 @@ function normalize(c){
   for(const k of['history','exam','tests','treatments'])c[k]=Array.isArray(c[k])?c[k]:[];
   c.patient=c.patient||{};c.scoring=c.scoring||{};c.scoring.critical=c.scoring.critical||[];c.scoring.avoid=c.scoring.avoid||[];
   c.debrief=c.debrief||{};c.diagnosis=c.diagnosis||{options:[],correct:0};
-  c.room=c.room&&typeof c.room==='object'?c.room:{};
-  for(const o of [c.room,c.patient,...c.exam,...c.tests]){if(o.img!==undefined){const v=cleanImg(o.img);if(v===undefined)delete o.img;else o.img=v}}
+  delete c.room;
+  for(const o of [c.patient,...c.exam,...c.tests]){if(o.img!==undefined){const v=cleanImg(o.img);if(v===undefined)delete o.img;else o.img=v}}
   for(const [id,s] of Object.entries(c.states)){s.v=s.v||{};if(s.worse&&!c.states[s.worse.to])throw new Error('El estado "'+id+'" empeora hacia "'+s.worse.to+'", que no existe.')}
   return c;
 }
@@ -3311,32 +3260,6 @@ function name(id){const c=S.c;const x=[...c.history.map(h=>({id:h.id,n:h.q})),..
 const hhmm=m=>`T+${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
 
 /* ---------- Sala: escena ilustrada que reacciona al caso ---------- */
-/* Foto de sala por defecto para adultos: la pantalla de la pared se reemplaza por el monitor en vivo */
-const ROOM_DEFAULT={src:'assets/sala-adulto.jpg',ratio:'2720/1536',screen:{l:30.5,t:2.4,w:19.7,h:23},cap:'Sala de simulación de urgencias'};
-function roomImg(){const r=S.c.room;
-  if(r&&r.img){const src=typeof r.img==='string'?r.img:(r.img[S.st]??r.img['*']??null);if(src)return{src,screen:r.screen||null,ratio:r.ratio||'16/9',cap:r.cap}}
-  return (+S.c.patient?.age||40)>=16?ROOM_DEFAULT:null}
-function wallMonitor(v,dead,alarm){const s=cur(),wave=(y,a,beat,len)=>{let d=`M4 ${y}`;for(let x=4;x<184;x+=len)d+=' '+beat(a);return d};
-  const ecg=dead?'M4 45 H184':wave(45,0,()=>'l6 0 l2 -4 l2 4 l4 0 l2 5 l3 -22 l3 26 l2 -9 l7 0 q4 -6 8 0 l8 0',47);
-  const ple=dead?'M4 100 H184':wave(104,0,()=>'q8 -26 16 -18 q4 4 7 -2 q6 8 14 20',37);
-  const res=dead?'M4 150 H184':wave(152,0,()=>'q14 -22 28 0 q10 10 20 0',48);
-  const msg=dead?'PARO · SIN PULSO':v.spo2&&v.spo2<90?'ALARMA · SpO₂ BAJA':v.sbp&&v.sbp<90?'ALARMA · HIPOTENSIÓN':v.hr>130?'ALARMA · TAQUICARDIA':v.rr>28?'ALARMA · TAQUIPNEA':(s.label||'').toUpperCase();
-  const per=v.hr?(60/v.hr*3.8).toFixed(2):3;
-  return `<svg viewBox="0 0 300 198" preserveAspectRatio="none" aria-hidden="true">
-    <rect width="300" height="198" fill="#04080f"/><rect width="300" height="13" fill="#0b1626"/>
-    <text x="5" y="9.5" font-family="Arial" font-size="7.5" fill="#8fb3d9">PULSO · BOX 3 · ${esc(S.c.patient?.name||'')}</text><text x="295" y="9.5" text-anchor="end" font-family="Arial" font-size="7.5" fill="#8fb3d9">${hhmm(S.t)}</text>
-    <text x="5" y="24" font-family="Arial" font-size="6.5" fill="#3ef07a">II</text><text x="5" y="76" font-family="Arial" font-size="6.5" fill="#38d6f5">Pleth</text><text x="5" y="128" font-family="Arial" font-size="6.5" fill="#ffd23f">Resp</text>
-    <g fill="none" stroke-width="1.6" stroke-linejoin="round">
-      <path class="sweep" pathLength="100" d="${ecg}" stroke="#3ef07a" style="--d:${per}s"/>
-      <path class="sweep" pathLength="100" d="${ple}" stroke="#38d6f5" style="--d:${per}s"/>
-      <path class="sweep" pathLength="100" d="${res}" stroke="#ffd23f" style="--d:${v.rr?(60/v.rr*3.7).toFixed(2):4}s"/></g>
-    <path d="M190 16 V172" stroke="#1d2c40"/>
-    <text x="196" y="26" font-family="Arial" font-size="8" fill="#3ef07a">FC</text><text x="294" y="52" text-anchor="end" font-family="Arial" font-weight="700" font-size="30" fill="#3ef07a" class="${alarm&&(dead||v.hr>130||v.hr<50)?'alm':''}">${v.hr||'---'}</text>
-    <text x="196" y="66" font-family="Arial" font-size="8" fill="#ff8a8c">PA</text><text x="294" y="88" text-anchor="end" font-family="Arial" font-weight="700" font-size="20" fill="#ff8a8c" class="${v.sbp&&v.sbp<90?'alm':''}">${v.sbp?v.sbp+'/'+v.dbp:'--/--'}</text>
-    <text x="196" y="104" font-family="Arial" font-size="8" fill="#38d6f5">SpO₂</text><text x="294" y="128" text-anchor="end" font-family="Arial" font-weight="700" font-size="24" fill="#38d6f5" class="${v.spo2&&v.spo2<90?'alm':''}">${v.spo2||'--'}</text>
-    <text x="196" y="144" font-family="Arial" font-size="8" fill="#ffd23f">FR</text><text x="244" y="164" text-anchor="end" font-family="Arial" font-weight="700" font-size="18" fill="#ffd23f">${v.rr||'--'}</text>
-    <text x="250" y="144" font-family="Arial" font-size="8" fill="#e8f0ee">T °C</text><text x="294" y="164" text-anchor="end" font-family="Arial" font-weight="700" font-size="14" fill="#e8f0ee">${v.t??'--'}</text>
-    <rect y="176" width="300" height="22" fill="${alarm?'#5a0d16':'#0b1626'}"/><text x="6" y="191" font-family="Arial" font-weight="700" font-size="9.5" fill="${alarm?'#ffb3ba':'#cfe3ff'}" class="${alarm?'alm':''}">${esc(msg)}</text></svg>`}
 function cleanSceneSVG(){
   const c=S.c,p=c.patient||{},s=cur(),v=s.v||{},d=((s.d||'')+' '+(s.label||'')).toLowerCase();
   const done=S.done.map(x=>c.treatments.find(t=>t.id===x.id)?.n||'').join(' | ').toLowerCase();
@@ -3403,21 +3326,6 @@ function cleanSceneSVG(){
 }
 function sceneHTML(){return cleanSceneSVG()}
 
-function photoHTML(R){const src=R.src,c=S.c,s=cur(),v=s.v||{},d=((s.d||'')+' '+(s.label||'')).toLowerCase();
-  const done=S.done.map(x=>c.treatments.find(t=>t.id===x.id)?.n||'').join(' | ').toLowerCase(),has=re=>re.test(done);
-  const dead=S.over==='muerte'||!v.hr,pale=!dead&&((v.sbp&&v.sbp<90)||/p[aá]lid|fr[ií]a|moteada/.test(d)),cyan=!dead&&((v.spo2&&v.spo2<88)||/cian/.test(d));
-  const alarm=dead||v.hr>130||v.hr<50||(v.sbp&&v.sbp<90)||(v.spo2&&v.spo2<90);
-  const signs=[[dead,'Sin pulso'],[pale,'Palidez'],[cyan,'Cianosis'],[!dead&&/diafor|sudor/.test(d),'Diaforesis'],[!dead&&(v.rr>28||/tiraje|accesori/.test(d)),'Dificultad respiratoria'],[!dead&&/somnolien|estupor|confus|desorient/.test(d),'Alteración del estado de alerta'],[!dead&&v.t>=38,'Fiebre']].filter(x=>x[0]).map(x=>x[1]);
-  const gear=[[has(/intubaci/),'Intubado'],[has(/mascarilla|nebuliz|salbutamol/),'Mascarilla'],[has(/ox[ií]geno|puntas/),'O₂'],[has(/soluci[oó]n|hartmann|salina|cristaloide|bolo/),'Soluciones IV'],[has(/infusi[oó]n|norepinefrina|insulina|dopamina/),'Bomba de infusión'],[has(/desfibril/),'Parches de desfibrilación'],[has(/sonda|foley/),'Sonda Foley']].filter(x=>x[0]).map(x=>x[1]);
-  const rr=Math.min(6,Math.max(.7,60/(v.rr||16)));
-  return `<div class="photo ${pale?'is-pale':''} ${cyan?'is-cyan':''} ${alarm?'is-alarm':''} ${dead?'is-dead':''}" style="aspect-ratio:${esc(R.ratio||'16/9')}">
-    <img src="${esc(src)}" alt="${esc(R.cap||'Sala del paciente')}" style="--rr:${rr}s">
-    ${R.screen?`<div class="wallmon" style="left:${R.screen.l}%;top:${R.screen.t}%;width:${R.screen.w}%;height:${R.screen.h}%">${wallMonitor(v,dead,alarm)}</div>`:''}
-    <div class="tint"></div>
-    <div class="pchips">${signs.map(x=>`<span class="sg">${esc(x)}</span>`).join('')}${gear.map(x=>`<span class="eq">${esc(x)}</span>`).join('')}</div>
-    <div class="hud" ${R.screen?'hidden':''}><svg viewBox="0 0 120 30" aria-hidden="true"><path class="ecg2" d="M0 18 ${dead?'l120 0':'l8 0 l3 -5 l3 5 l6 0 l3 6 l4 -16 l4 20 l3 -10 l10 0 q6 -6 12 0 l14 0 l8 0 l3 -5 l3 5 l6 0 l3 6 l4 -16 l4 20 l3 -10 l10 0'}" fill="none" stroke="#3ef07a" stroke-width="1.4" style="--d:${v.hr?(120/v.hr).toFixed(2):2}s"/></svg>
-      <b class="${alarm?'alm':''}" style="color:#3ef07a">${v.hr||'---'}</b><span style="color:#38d6f5">SpO₂ ${v.spo2||'--'}</span><span style="color:#ff6b6e">${v.sbp?v.sbp+'/'+v.dbp:'--/--'}</span><span style="color:#ffd23f">FR ${v.rr||'--'}</span></div>
-    <div class="flash"></div></div>`}
 function sceneSVG(){
   const c=S.c,p=c.patient||{},s=cur(),v=s.v||{},d=((s.d||'')+' '+(s.label||'')).toLowerCase();
   const done=S.done.map(x=>c.treatments.find(t=>t.id===x.id)?.n||'').join(' | ').toLowerCase();
@@ -3690,7 +3598,6 @@ function renderSim(){
    const scene=$('#scene');if(scene){scene.addEventListener('click',e=>{if(e.target.closest('[data-view]'))return;const hit=e.target.closest('[data-object]');if(hit){e.stopPropagation();openObject(hit.dataset.object);return}S.window='patient';S.tab='h';S.q='';renderSim()});
      scene.querySelectorAll('[data-object]').forEach(hit=>hit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();openObject(hit.dataset.object)}}))}
   vitals();bindCanvas();
-  app.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{S.view=b.dataset.view;renderSim()});
   if(S.anim){const sc=$('#scene'),k=S.anim;S.anim=null;requestAnimationFrame(()=>requestAnimationFrame(()=>{sc.classList.add('a-'+k);setTimeout(()=>sc.classList.remove('a-'+k),1500)}))}
 }
 
