@@ -749,6 +749,42 @@ footer.foot b,
 .chat-done{margin:6px 0 10px;font-weight:600}
 .chat-ctx{margin:0 0 10px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.chat-ctx summary{cursor:pointer;font-weight:650;min-height:32px;display:flex;align-items:center}
 @media(prefers-reduced-motion:reduce){.chat-msg.new{animation:none}}
+
+/* Espacios de la sala: cada elemento en su zona, sin encimarse */
+.fc-stage .scene-caption,.fc-stage .clean-monitor{display:none}
+@media(min-width:901px){
+ .fc-stage{--rail:56px;--bottom:112px}
+ .fc-stage .scene{inset:96px var(--rail) var(--bottom) var(--rail)}
+ .sim-room-page .fc-stage .scene>svg.clean-scene{width:100%;height:100%;max-height:100%;object-fit:contain}
+ .fc-rail{top:12px;bottom:12px;transform:none;display:flex;flex-direction:column;justify-content:center;gap:10px}
+ .fc-tab{flex:0 1 128px;min-height:84px;max-height:136px}
+ .fc-attending{left:calc(var(--rail) + 18px);top:16px}.fc-nurse{right:calc(var(--rail) + 18px);top:16px}
+ .fc-person svg{width:56px;height:56px}
+ .fc-monitor{top:14px;width:min(520px,calc(100% - 2*var(--rail) - 300px))}
+ .fc-now{left:calc(var(--rail) + 18px);right:auto;bottom:18px;width:min(460px,calc(100% - 2*var(--rail) - 400px));max-width:none;padding:10px 14px}
+ .fc-now p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .fc-last{margin-top:6px;padding:6px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .fc-last b{display:inline;margin-right:6px}
+ .fc-pill{left:auto;right:calc(var(--rail) + 18px);bottom:24px;translate:none}
+}
+@media(max-width:900px){
+ .fc-stage{gap:10px;padding:12px max(12px,env(safe-area-inset-left,0px))}
+ .fc-pill{padding:8px;gap:6px;background:#3e4a5ab3}
+ .fc-rail{gap:8px}
+ .fc-now{padding:12px 14px}
+}
+
+@media(min-width:901px){
+ .fc-tab{overflow:visible}
+ .fc-tab .fc-badge{position:absolute;margin:0;padding:2px 7px;writing-mode:horizontal-tb;line-height:1.2;box-shadow:0 0 0 2px #fff}
+ .fc-right .fc-tab .fc-badge{top:-7px;left:-9px}
+ .fc-left .fc-tab .fc-badge{bottom:-7px;left:-9px;transform:rotate(180deg)}
+}
+@media(min-width:901px) and (max-height:820px){
+ .fc-tab{font-size:13.5px;padding:10px 9px;min-height:72px}
+ .fc-rail{gap:8px}
+ .fc-stage{--bottom:100px}
+}
 @keyframes drawer-in{from{opacity:.5;transform:translateX(35px)}to{opacity:1;transform:translateX(0)}}
 @keyframes drawer-fade{from{opacity:0}to{opacity:1}}
 @media(max-width:760px){
@@ -3408,7 +3444,7 @@ function cleanSceneSVG(){
       <g class="room-hotspot" data-object="iv" role="button" tabindex="0" aria-label="Revisar acceso intravenoso"><rect x="653" y="78" width="73" height="220" rx="12"/><text x="689" y="314" text-anchor="middle">ACCESO IV</text></g>
       <g class="room-hotspot" data-object="oxygen" role="button" tabindex="0" aria-label="Revisar oxígeno"><rect x="622" y="51" width="60" height="43" rx="8"/><text x="652" y="106" text-anchor="middle">OXÍGENO</text></g>
     </g>
-    <text x="28" y="320" font-family="Arial" font-size="10" fill="#9aa9b8" letter-spacing="1.2">SALA DE SIMULACIÓN · ${esc(S.c.setting||'URGENCIAS')}</text>
+    <text class="scene-caption" x="28" y="320" font-family="Arial" font-size="10" fill="#9aa9b8" letter-spacing="1.2">SALA DE SIMULACIÓN · ${esc(S.c.setting||'URGENCIAS')}</text>
   </svg>`;
 }
 function sceneHTML(){return cleanSceneSVG()}
