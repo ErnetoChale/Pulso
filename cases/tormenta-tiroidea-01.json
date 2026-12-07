@@ -1,0 +1,557 @@
+{
+  "id": "tormenta-tiroidea-01",
+  "v": 1,
+  "title": "Mujer de 34 años con fiebre, palpitaciones y confusión",
+  "specialty": "Medicina interna · Endocrinología",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Kopp PA et al. Approach to the patient with thyroid storm. J Clin Endocrinol Metab 2026",
+  "setting": "Urgencias de hospital general, 22:40 h",
+  "patient": {
+    "name": "Rocío M.",
+    "age": 34,
+    "sex": "F",
+    "weight": 58,
+    "cc": "Fiebre, palpitaciones y desorientación desde hoy en la tarde"
+  },
+  "intro": "La trae su esposo porque desde la tarde «no dice cosas coherentes». Está sudorosa, inquieta, se quita la sábana una y otra vez y respira rápido. En el monitor, la frecuencia cardiaca es irregular y muy alta.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Ingreso",
+      "v": {
+        "hr": 148,
+        "sbp": 104,
+        "dbp": 58,
+        "rr": 26,
+        "spo2": 93,
+        "t": 39.4
+      },
+      "rhythm": "ectopia",
+      "d": "Agitada y desorientada, piel caliente y húmeda, temblor fino. Fibrilación auricular con respuesta ventricular rápida.",
+      "worse": {
+        "after": 25,
+        "to": "choque"
+      }
+    },
+    "choque": {
+      "label": "Insuficiencia cardiaca e hipotensión",
+      "v": {
+        "hr": 172,
+        "sbp": 82,
+        "dbp": 46,
+        "rr": 32,
+        "spo2": 87,
+        "t": 40.1
+      },
+      "rhythm": "ectopia",
+      "d": "Estertores en ambas bases, ingurgitación yugular, extremidades frías. Somnolienta, responde solo al llamado fuerte.",
+      "worse": {
+        "after": 20,
+        "to": "muerte"
+      }
+    },
+    "betabloq": {
+      "label": "Frecuencia controlada",
+      "v": {
+        "hr": 112,
+        "sbp": 108,
+        "dbp": 62,
+        "rr": 22,
+        "spo2": 95,
+        "t": 39.0
+      },
+      "rhythm": "ectopia",
+      "d": "Menos agitada, la respuesta ventricular bajó. Sigue febril y diaforética: el betabloqueador controla los síntomas, pero no frena la producción ni la conversión de hormona.",
+      "worse": {
+        "after": 45,
+        "to": "inicial"
+      }
+    },
+    "controlada": {
+      "label": "Tormenta en control",
+      "goal": true,
+      "v": {
+        "hr": 96,
+        "sbp": 112,
+        "dbp": 66,
+        "rr": 20,
+        "spo2": 96,
+        "t": 37.9
+      },
+      "rhythm": "ectopia",
+      "d": "Orientada y tranquila. Fibrilación auricular con respuesta controlada, temperatura en descenso. Lista para seguir el tratamiento en terapia intensiva."
+    },
+    "muerte": {
+      "label": "Paro cardiaco",
+      "end": "muerte",
+      "rhythm": "fv",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 40.3
+      },
+      "d": "Colapso cardiovascular con fibrilación ventricular que no responde a la reanimación."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le ha pasado en los últimos días?",
+      "a": "Desde hace 4 días tiene tos con flemas amarillas y fiebre. Hoy amaneció con diarrea, vómito dos veces y en la tarde empezó a decir cosas sin sentido."
+    },
+    {
+      "id": "h2",
+      "q": "¿Tiene alguna enfermedad de la tiroides?",
+      "a": "Hace dos años le dijeron que tenía enfermedad de Graves. Le recetaron tiamazol (metimazol)."
+    },
+    {
+      "id": "h3",
+      "q": "¿Sigue tomando el tiamazol?",
+      "a": "Lo dejó hace unos 4 meses porque se sentía bien y ya no fue a sus consultas."
+    },
+    {
+      "id": "h4",
+      "q": "¿Ha bajado de peso o ha tenido palpitaciones antes?",
+      "a": "Ha bajado como 6 kg en dos meses, le tiemblan las manos y se acalora mucho."
+    },
+    {
+      "id": "h5",
+      "q": "¿Le hicieron algún estudio con medio de contraste, cirugía o tomó algo con yodo?",
+      "a": "No."
+    },
+    {
+      "id": "h6",
+      "q": "¿Consume drogas, alcohol o algún medicamento nuevo?",
+      "a": "No consume drogas. Solo ha tomado paracetamol para la fiebre. No toma antipsicóticos."
+    },
+    {
+      "id": "h7",
+      "q": "¿Alergias, embarazo o asma?",
+      "a": "Sin alergias. Prueba de embarazo negativa hace un mes; usa DIU. No tiene asma."
+    },
+    {
+      "id": "h8",
+      "q": "¿Ha estado expuesta a mucho calor o haciendo ejercicio intenso?",
+      "a": "No, ha estado en cama por la tos."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Estado neurológico",
+      "f": "Agitada, desorientada en tiempo y lugar, Glasgow 14. Sin rigidez de nuca ni signos de focalización. Sin rigidez muscular."
+    },
+    {
+      "id": "e2",
+      "n": "Cuello",
+      "f": "Bocio difuso, blando, con soplo tiroideo. Sin nódulos palpables."
+    },
+    {
+      "id": "e3",
+      "n": "Ojos",
+      "f": "Retracción palpebral y proptosis bilateral leve."
+    },
+    {
+      "id": "e4",
+      "n": "Cardiovascular",
+      "f": "Ritmo irregular, taquicardia desproporcionada a la fiebre. Sin soplos. Ingurgitación yugular ausente al ingreso."
+    },
+    {
+      "id": "e5",
+      "n": "Tórax",
+      "f": "Estertores crepitantes y soplo tubárico en la base derecha. Base izquierda limpia."
+    },
+    {
+      "id": "e6",
+      "n": "Piel y extremidades",
+      "f": "Piel caliente, húmeda y sudorosa. Temblor fino distal. Sin edema."
+    },
+    {
+      "id": "e7",
+      "n": "Abdomen",
+      "f": "Peristalsis aumentada, sin dolor ni datos de irritación peritoneal. Sin ictericia."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_tir",
+      "n": "Perfil tiroideo (TSH, T4 libre, T3 libre)",
+      "min": 60,
+      "r": "TSH <0.005 mUI/L (0.4–4) · Tiroxina libre 78 pmol/L (12–22) · Triyodotironina libre 16 pmol/L (3.5–6.5). Las cifras no distinguen tormenta de tirotoxicosis no complicada: el diagnóstico es clínico."
+    },
+    {
+      "id": "t_ecg",
+      "n": "Electrocardiograma",
+      "min": 3,
+      "r": {
+        "betabloq": "Fibrilación auricular con respuesta ventricular de 110 lpm. Sin cambios del ST.",
+        "controlada": "Fibrilación auricular con respuesta ventricular de 95 lpm. Sin cambios del ST.",
+        "*": "Fibrilación auricular con respuesta ventricular rápida (150–170 lpm). Sin elevación del ST."
+      }
+    },
+    {
+      "id": "t_bh",
+      "n": "Biometría hemática",
+      "min": 20,
+      "r": "Hemoglobina 12.8 g/dL · Leucocitos 15 600/µL · Bandas 6 % · Plaquetas 238 000/µL"
+    },
+    {
+      "id": "t_qs",
+      "n": "Química sanguínea y electrolitos",
+      "min": 20,
+      "r": "Glucosa 168 mg/dL · Creatinina 1.1 mg/dL · Sodio 133 mEq/L · Potasio 3.3 mEq/L · Bilirrubina total 1.4 mg/dL. Calcio 10.8 mg/dL; AST 96 U/L y ALT 84 U/L (menos de 3 veces el límite superior)."
+    },
+    {
+      "id": "t_gaso",
+      "n": "Gasometría venosa con lactato",
+      "min": 10,
+      "r": {
+        "choque": "pH 7.24 · pCO₂ 30 mmHg · HCO₃⁻ 13 mEq/L · Lactato 6.1 mmol/L",
+        "controlada": "pH 7.40 · pCO₂ 35 mmHg · HCO₃⁻ 21 mEq/L · Lactato 1.8 mmol/L",
+        "*": "pH 7.38 · pCO₂ 30 mmHg · HCO₃⁻ 18 mEq/L · Lactato 3.2 mmol/L"
+      }
+    },
+    {
+      "id": "t_rx",
+      "n": "Radiografía de tórax",
+      "min": 20,
+      "r": {
+        "choque": "Consolidación en lóbulo inferior derecho y congestión pulmonar bilateral con cardiomegalia leve.",
+        "*": "Consolidación en lóbulo inferior derecho con broncograma aéreo. Silueta cardiaca normal."
+      }
+    },
+    {
+      "id": "t_eco",
+      "n": "Ecocardiograma a pie de cama",
+      "min": 15,
+      "r": {
+        "choque": "Ventrículo izquierdo dilatado e hipocinético, FEVI 30 %. Vena cava dilatada.",
+        "*": "Ventrículo izquierdo hiperdinámico, FEVI 65 %. Sin derrame pericárdico."
+      }
+    },
+    {
+      "id": "t_cult",
+      "n": "Hemocultivos y cultivo de expectoración",
+      "min": 240,
+      "r": "Hemocultivos sin desarrollo a las 48 h. Expectoración: Streptococcus pneumoniae."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_o2",
+      "n": "Oxígeno por puntas nasales y monitoreo continuo",
+      "min": 2,
+      "note": "La SpO₂ sube unos puntos."
+    },
+    {
+      "id": "r_esmolol",
+      "n": "Esmolol IV: bolo de 500 µg/kg en 1 min y luego infusión de 50–100 µg/kg/min",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "ifDone": [
+            "r_ptu",
+            "r_hc"
+          ],
+          "goto": "controlada",
+          "note": "Con el antitiroideo y el esteroide ya puestos, el betabloqueo completa el control."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "betabloq",
+          "note": "Baja la respuesta ventricular; persisten la fiebre y la diaforesis."
+        },
+        {
+          "when": [
+            "choque"
+          ],
+          "goto": "inicial",
+          "note": "Con dosis bajas y vigilancia estrecha, la vida media corta (unos 9 min) permite titular: baja la frecuencia y mejora el llenado, pero el cuadro sigue grave."
+        }
+      ],
+      "note": "Infusión titulada."
+    },
+    {
+      "id": "r_propra",
+      "n": "Propranolol 60–80 mg VO (por sonda) cada 4 h",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "ifDone": [
+            "r_ptu",
+            "r_hc"
+          ],
+          "goto": "controlada",
+          "note": "Con el antitiroideo y el esteroide ya puestos, el betabloqueo completa el control."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "betabloq",
+          "note": "Baja la frecuencia en la siguiente hora; persisten la fiebre y la diaforesis."
+        }
+      ],
+      "harm": {
+        "when": [
+          "choque"
+        ],
+        "msg": "Con insuficiencia cardiaca e hipotensión, un betabloqueador de acción larga a dosis plena puede provocar colapso cardiovascular. Si hay que betabloquear, se prefiere esmolol a dosis bajas, titulado y con monitoreo invasivo."
+      },
+      "note": "Se administra por sonda."
+    },
+    {
+      "id": "r_ptu",
+      "n": "Propiltiouracilo: carga de 500–1000 mg VO o por sonda, luego 250 mg cada 4 h",
+      "min": 3,
+      "delay": 15,
+      "effects": [
+        {
+          "when": [
+            "betabloq"
+          ],
+          "ifDone": [
+            "r_hc"
+          ],
+          "goto": "controlada",
+          "note": "Se bloquea la síntesis y, junto con el esteroide, la conversión de T4 a T3."
+        }
+      ],
+      "note": "Bloquea la síntesis de hormona y la conversión periférica de T4 a T3. Si las transaminasas o la bilirrubina superan 3 veces el límite, se prefiere tiamazol 60–80 mg/día."
+    },
+    {
+      "id": "r_hc",
+      "n": "Hidrocortisona IV: carga de 300 mg y luego 100 mg cada 8 h",
+      "min": 3,
+      "delay": 10,
+      "effects": [
+        {
+          "when": [
+            "betabloq"
+          ],
+          "ifDone": [
+            "r_ptu"
+          ],
+          "goto": "controlada",
+          "note": "Reduce la conversión periférica de T4 a T3 y cubre una insuficiencia suprarrenal relativa."
+        }
+      ],
+      "note": "Reduce la conversión periférica de T4 a T3 y cubre una posible insuficiencia suprarrenal relativa."
+    },
+    {
+      "id": "r_lugol",
+      "n": "Solución de Lugol 8 gotas cada 6 h, diluida, al menos 1 h después del antitiroideo",
+      "min": 3,
+      "needs": [
+        "r_ptu"
+      ],
+      "delay": 10,
+      "note": "Con la síntesis ya bloqueada, el yodo frena la liberación de hormona (efecto Plummer y Wolff-Chaikoff)."
+    },
+    {
+      "id": "r_frio",
+      "n": "Paracetamol IV y medidas físicas de enfriamiento",
+      "min": 3,
+      "delay": 10,
+      "note": "La temperatura baja medio grado."
+    },
+    {
+      "id": "r_abx",
+      "n": "Antibiótico IV para neumonía adquirida en la comunidad, tras tomar cultivos",
+      "min": 5,
+      "delay": 5,
+      "note": "Se trata el factor desencadenante."
+    },
+    {
+      "id": "r_colest",
+      "n": "Colestiramina 4 g cada 8 h por sonda",
+      "min": 3,
+      "note": "Coadyuvante: interrumpe la circulación enterohepática de las hormonas tiroideas."
+    },
+    {
+      "id": "r_asa",
+      "n": "Ácido acetilsalicílico para la fiebre",
+      "min": 3,
+      "harm": {
+        "msg": "El ácido acetilsalicílico está contraindicado: desplaza a la hormona tiroidea de sus proteínas transportadoras, aumenta la fracción libre y empeora la tirotoxicosis. Usa paracetamol y enfriamiento."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "betabloq"
+          ],
+          "note": "La fiebre no cede y la taquicardia aumenta."
+        }
+      ],
+      "delay": -10,
+      "note": "Se administra."
+    },
+    {
+      "id": "r_yodo1",
+      "n": "Solución de Lugol de inmediato, antes del antitiroideo",
+      "min": 3,
+      "harm": {
+        "msg": "El yodo antes de bloquear la síntesis con tionamida aporta sustrato para fabricar más hormona y puede empeorar la tirotoxicosis. Debe darse al menos 1 h después del antitiroideo."
+      },
+      "delay": -10,
+      "note": "Se administra."
+    },
+    {
+      "id": "r_angiotac",
+      "n": "Angiotomografía de tórax con contraste yodado para descartar tromboembolia",
+      "min": 20,
+      "harm": {
+        "msg": "El contraste yodado está contraindicado en una tormenta tiroidea no tratada: es una carga de yodo que puede agravar la crisis. Además, la clínica ya explica la hipoxemia (neumonía)."
+      },
+      "delay": -10,
+      "note": "Sin tromboembolia. Consolidación basal derecha."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Sepsis por neumonía adquirida en la comunidad sin otra causa",
+      "Tirotoxicosis no complicada por enfermedad de Graves",
+      "Intoxicación por simpaticomiméticos (cocaína o anfetaminas)",
+      "Síndrome neuroléptico maligno",
+      "Tormenta tiroidea por enfermedad de Graves",
+      "Golpe de calor"
+    ],
+    "correct": 4
+  },
+  "disposition": {
+    "options": [
+      "Unidad de cuidados intensivos",
+      "Hospitalización en medicina interna",
+      "Observación en urgencias 6 h y alta",
+      "Alta con tiamazol y cita a endocrinología",
+      "Quirófano para tiroidectomía urgente"
+    ],
+    "correct": 0,
+    "why": "La tormenta tiroidea requiere monitoreo continuo y tratamiento en terapia intensiva. La tiroidectomía no se recomienda antes de controlar la tirotoxicosis con tratamiento médico."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Preguntar por la suspensión del antitiroideo",
+        "a": [
+          "h3"
+        ]
+      },
+      {
+        "label": "Betabloqueador en los primeros 20 min",
+        "a": [
+          "r_esmolol",
+          "r_propra"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Antitiroideo (tionamida) en los primeros 45 min",
+        "a": [
+          "r_ptu"
+        ],
+        "by": 45
+      },
+      {
+        "label": "Hidrocortisona en los primeros 45 min",
+        "a": [
+          "r_hc"
+        ],
+        "by": 45
+      },
+      {
+        "label": "Paracetamol y enfriamiento en los primeros 30 min",
+        "a": [
+          "r_frio"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Tratar el desencadenante (neumonía)",
+        "a": [
+          "r_abx"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Yodo después del antitiroideo",
+        "a": [
+          "r_lugol"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "choque",
+        "label": "Evitó la insuficiencia cardiaca con hipotensión"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Diagnóstico: Tormenta tiroidea por enfermedad de Graves descompensada (suspensión del tiamazol y neumonía). Tormenta tiroidea en una mujer con enfermedad de Graves que suspendió el tiamazol, desencadenada por neumonía: fiebre de 39.4 °C, fibrilación auricular rápida, delirio y diarrea (Burch-Wartofsky ≥45). El diagnóstico es clínico y el tratamiento debe empezar sin esperar el perfil tiroideo: betabloqueador, tionamida, esteroide, yodo después de la tionamida, enfriamiento y tratamiento del desencadenante, en terapia intensiva.",
+    "points": [
+      "El diagnóstico es clínico y se apoya en la escala de Burch-Wartofsky (<25 improbable, 25–44 inminente, ≥45 muy sugestivo) o en los criterios japoneses JTA/JES. Las cifras de T4 y T3 no distinguen tormenta de tirotoxicosis no complicada.",
+      "Desencadenantes típicos: infección, cirugía, trauma, suspensión del antitiroideo, estrés intenso y exposición a yodo (incluido el contraste).",
+      "Betabloqueo: propranolol 60–80 mg cada 4 h; si hay inestabilidad o insuficiencia cardiaca, esmolol IV (bolo 500 µg/kg, infusión 50–100 µg/kg/min) por su vida media corta. Si hay contraindicación, diltiazem.",
+      "Tionamida: propiltiouracilo (carga 500–1000 mg, luego 250 mg cada 4 h) o tiamazol 60–80 mg/día. Si las enzimas hepáticas o la bilirrubina superan 3 veces el límite, prefiere tiamazol.",
+      "El yodo (Lugol 8 gotas cada 6 h, SSKI o yoduro de potasio) va al menos 1 h después de la tionamida; antes, puede empeorar la tirotoxicosis.",
+      "Hidrocortisona 300 mg de carga y 100 mg cada 8 h: reduce la conversión de T4 a T3 y cubre la insuficiencia suprarrenal relativa.",
+      "Fiebre: paracetamol y enfriamiento. El ácido acetilsalicílico está contraindicado porque aumenta la hormona libre.",
+      "Busca y trata el desencadenante, corrige electrolitos y glucosa, y anticoagula la fibrilación auricular persistente según el riesgo (CHADS₂).",
+      "Una vez estable: antitiroideo de mantenimiento y tratamiento definitivo (yodo radiactivo o tiroidectomía) para evitar recurrencias."
+    ],
+    "refs": [
+      "Kopp PA, Giordani I, Feldt-Rasmussen U, Forget-Renaud A. Approach to the patient with thyroid storm. J Clin Endocrinol Metab. 2026;111(5):1484–1494. doi:10.1210/clinem/dgag054",
+      "Satoh T, Isozaki O, Suzuki A, et al. 2016 guidelines for the management of thyroid storm from The Japan Thyroid Association and Japan Endocrine Society (first edition). Endocr J. 2016;63(12):1025-1064.",
+      "Ross DS, Burch HB, Cooper DS, et al. 2016 American Thyroid Association guidelines for diagnosis and management of hyperthyroidism and other causes of thyrotoxicosis. Thyroid. 2016;26(10):1343-1421.",
+      "Burch HB, Wartofsky L. Life-threatening thyrotoxicosis. Thyroid storm. Endocrinol Metab Clin North Am. 1993;22(2):263-277."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Mujer con enfermedad de Graves, fiebre de 39.5 °C, FC 150 en fibrilación auricular, agitación y diarrea. Además del betabloqueador y del propiltiouracilo, ¿cuándo debe administrarse la solución de Lugol?",
+      "options": [
+        "Antes del propiltiouracilo, para frenar la liberación de hormona lo antes posible",
+        "Al menos 1 hora después del antitiroideo",
+        "Solo si el perfil tiroideo confirma T4 libre mayor de 100 pmol/L",
+        "Nunca; el yodo está contraindicado en la tormenta tiroidea"
+      ],
+      "correct": 1,
+      "why": "El yodo frena la síntesis y la liberación de hormona, pero si se da antes de bloquear la síntesis con tionamida aporta sustrato y puede empeorar la tirotoxicosis, sobre todo con nódulos autónomos."
+    },
+    {
+      "q": "¿Qué antipirético está contraindicado en la tormenta tiroidea?",
+      "options": [
+        "Paracetamol",
+        "Metamizol con medios físicos",
+        "Ácido acetilsalicílico",
+        "Enfriamiento externo"
+      ],
+      "correct": 2,
+      "why": "El ácido acetilsalicílico desplaza a la hormona tiroidea de sus proteínas transportadoras y aumenta la fracción libre. Se recomiendan paracetamol y medidas de enfriamiento."
+    },
+    {
+      "q": "En la escala de Burch-Wartofsky, ¿qué puntaje es muy sugestivo de tormenta tiroidea?",
+      "options": [
+        "Menos de 25",
+        "25 a 44",
+        "45 o más",
+        "Cualquier puntaje con TSH suprimida"
+      ],
+      "correct": 2,
+      "why": "Menos de 25 hace improbable la tormenta, 25 a 44 sugiere una crisis inminente y 45 o más es muy sugestivo. La escala apoya, pero no sustituye, el juicio clínico."
+    }
+  ]
+}

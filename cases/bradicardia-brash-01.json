@@ -1,0 +1,559 @@
+{
+  "id": "bradicardia-brash-01",
+  "v": 1,
+  "title": "Mujer de 71 años con debilidad y pulso muy lento después de tres días con diarrea",
+  "specialty": "Urgencias · Cardiología",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Menon R. The Heartbeat that Hesitates: Quick H.I.T.s for Emergency Bradycardia. Emerg Med Clin N Am 2026;44:289–307",
+  "setting": "Sala de choque de urgencias, 22:40 h",
+  "patient": {
+    "name": "Esperanza R.",
+    "age": 71,
+    "sex": "F",
+    "weight": 64,
+    "cc": "Debilidad, mareo y casi se desmaya en el baño"
+  },
+  "intro": "La trae su hijo. Está pálida, contesta despacio y la enfermera reporta en el monitor una frecuencia de 34 por minuto.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Bradicardia con hipoperfusión",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 34,
+        "sbp": 78,
+        "dbp": 42,
+        "rr": 18,
+        "spo2": 96,
+        "t": 36.3
+      },
+      "d": "Somnolienta pero responde. Piel fría y marmórea. Ritmo lento y regular en el monitor.",
+      "worse": {
+        "after": 30,
+        "to": "prearresto"
+      }
+    },
+    "prearresto": {
+      "label": "QRS ancho, ritmo preparo",
+      "rhythm": "ectopia",
+      "v": {
+        "hr": 26,
+        "sbp": 58,
+        "dbp": 30,
+        "rr": 10,
+        "spo2": 90,
+        "t": 36.2
+      },
+      "d": "Apenas responde al dolor. El QRS se ensancha y adopta un aspecto casi sinusoidal.",
+      "worse": {
+        "after": 10,
+        "to": "paro"
+      }
+    },
+    "estabilizada": {
+      "label": "Membrana estabilizada",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 46,
+        "sbp": 88,
+        "dbp": 50,
+        "rr": 16,
+        "spo2": 97,
+        "t": 36.3
+      },
+      "d": "Más despierta. El QRS se angostó, pero el potasio sigue alto y el efecto del calcio es transitorio.",
+      "worse": {
+        "after": 30,
+        "to": "inicial"
+      }
+    },
+    "respuesta": {
+      "label": "Potasio en descenso",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 56,
+        "sbp": 94,
+        "dbp": 54,
+        "rr": 16,
+        "spo2": 97,
+        "t": 36.4
+      },
+      "d": "Conversa. Aparecen ondas P. Sigue deshidratada y con PA baja.",
+      "worse": {
+        "after": 60,
+        "to": "estabilizada"
+      }
+    },
+    "estable": {
+      "label": "Hemodinámicamente estable",
+      "goal": true,
+      "rhythm": "sinus",
+      "v": {
+        "hr": 68,
+        "sbp": 112,
+        "dbp": 64,
+        "rr": 16,
+        "spo2": 97,
+        "t": 36.5
+      },
+      "d": "Ritmo sinusal, bien perfundida, orina por la sonda. Nefrología la valora para diálisis."
+    },
+    "paro": {
+      "label": "Paro cardiaco",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 36.1
+      },
+      "d": "Asistolia. No recupera circulación pese a la reanimación."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasó? ¿Desde cuándo?",
+      "a": "Hace tres días empezó con diarrea, unas seis veces al día. Casi no ha comido ni tomado agua. Hoy en la noche se sintió muy débil y casi se cae en el baño. (Responde el hijo.)"
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué medicamentos toma?",
+      "a": "Metoprolol 100 mg cada 12 h, losartán 100 mg y espironolactona 25 mg para el corazón y la presión, metformina y atorvastatina. Siguió tomándolos aunque tenía diarrea."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué enfermedades tiene? ¿Le han dicho algo de los riñones?",
+      "a": "Diabetes, presión alta e insuficiencia cardiaca. El nefrólogo le dijo que los riñones le funcionan a la mitad."
+    },
+    {
+      "id": "h4",
+      "q": "¿Ha tenido dolor en el pecho o falta de aire?",
+      "a": "No le ha dolido el pecho. Solo dice que se siente sin fuerzas."
+    },
+    {
+      "id": "h5",
+      "q": "¿Toma digoxina? ¿Pudo tomar pastillas de más por error?",
+      "a": "No toma digoxina. El hijo le arma el pastillero cada semana y está completo para hoy."
+    },
+    {
+      "id": "h6",
+      "q": "¿Se golpeó la cabeza o ha tenido dolor de cabeza o vómito?",
+      "a": "No se ha golpeado. Sin dolor de cabeza. Vomitó una vez el primer día."
+    },
+    {
+      "id": "h7",
+      "q": "¿Tiene problemas de tiroides o ha sentido mucho frío?",
+      "a": "Nunca le han dicho nada de la tiroides."
+    },
+    {
+      "id": "h8",
+      "q": "¿Cuánto ha orinado hoy?",
+      "a": "Casi nada desde la mañana."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto, conciencia y Glasgow",
+      "f": "Glasgow 14 (O3 V5 M6). Pálida, mucosas secas."
+    },
+    {
+      "id": "e2",
+      "n": "Cardiovascular y perfusión",
+      "f": "Pulso radial lento y débil, regular. Llenado capilar de 4 s, extremidades frías. Yugulares planas."
+    },
+    {
+      "id": "e3",
+      "n": "Tórax y respiratorio",
+      "f": "Respiración sin esfuerzo. Pulmones sin estertores."
+    },
+    {
+      "id": "e4",
+      "n": "Neurológico y pupilas",
+      "f": "Pupilas de 3 mm, isocóricas y reactivas. Sin focalización. Sin huellas de traumatismo."
+    },
+    {
+      "id": "e5",
+      "n": "Cuello y tiroides",
+      "f": "Tiroides no palpable. Sin edema periorbitario ni piel infiltrada."
+    },
+    {
+      "id": "e6",
+      "n": "Piel e hidratación",
+      "f": "Turgencia disminuida, lengua seca. Temperatura central 36.3 °C."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_ecg",
+      "n": "Electrocardiograma de 12 derivaciones",
+      "min": 3,
+      "r": {
+        "inicial": "Ritmo de la unión a 34 lpm, sin ondas P visibles. Ondas T altas y picudas en V2–V4. QRS de 122 ms. Sin elevación del ST.",
+        "prearresto": "QRS de 190 ms que se funde con la onda T, patrón casi sinusoidal a 26 lpm.",
+        "estabilizada": "Ritmo de la unión a 46 lpm, QRS de 104 ms. Persisten T picudas.",
+        "respuesta": "Ritmo sinusal 56 lpm con PR de 220 ms. T menos picudas.",
+        "estable": "Ritmo sinusal 68 lpm, QRS angosto, T casi normales.",
+        "*": "Ritmo lento con T picudas."
+      }
+    },
+    {
+      "id": "t_gaso",
+      "n": "Gasometría venosa con electrolitos en el punto de atención",
+      "min": 5,
+      "r": {
+        "inicial": "pH 7.26 · pCO2 34 mmHg · HCO3 15 mEq/L · Potasio 7.6 mEq/L · Sodio 133 mEq/L · Lactato 3.4 mmol/L · Glucosa 142 mg/dL",
+        "prearresto": "pH 7.21 · HCO3 13 mEq/L · Potasio 7.9 mEq/L · Lactato 4.8 mmol/L",
+        "estabilizada": "pH 7.27 · HCO3 15 mEq/L · Potasio 7.5 mEq/L. El calcio no baja el potasio: solo protege el corazón.",
+        "respuesta": "pH 7.30 · HCO3 17 mEq/L · Potasio 6.2 mEq/L · Glucosa 168 mg/dL",
+        "estable": "pH 7.33 · HCO3 18 mEq/L · Potasio 5.6 mEq/L · Lactato 1.6 mmol/L",
+        "*": "Potasio 7.6 mEq/L · pH 7.26"
+      }
+    },
+    {
+      "id": "t_quim",
+      "n": "Química sanguínea",
+      "min": 30,
+      "r": "Creatinina 3.6 mg/dL · BUN 74 mg/dL · Sodio 133 mEq/L · Cloro 104 mEq/L. Creatinina basal hace 2 meses: 1.5 mg/dL."
+    },
+    {
+      "id": "t_trop",
+      "n": "Troponina I de alta sensibilidad",
+      "min": 30,
+      "r": "Troponina I us 21 ng/L. Sin ascenso significativo en la muestra de control."
+    },
+    {
+      "id": "t_tsh",
+      "n": "Perfil tiroideo",
+      "min": 60,
+      "r": "TSH 2.1 mUI/L, T4 libre normal."
+    },
+    {
+      "id": "t_dig",
+      "n": "Nivel sérico de digoxina",
+      "min": 60,
+      "r": "No detectable."
+    },
+    {
+      "id": "t_glu",
+      "n": "Glucemia capilar",
+      "min": 1,
+      "r": "142 mg/dL"
+    },
+    {
+      "id": "t_tac",
+      "n": "TC de cráneo simple",
+      "min": 30,
+      "r": "Sin hemorragia, sin efecto de masa ni edema."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_calcio",
+      "n": "Gluconato de calcio al 10 %, 30 mL (3 g) IV en 5–10 min; repetir si el ECG no mejora",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "estabilizada"
+        },
+        {
+          "when": [
+            "prearresto"
+          ],
+          "goto": "inicial",
+          "note": "El QRS se angosta parcialmente. Hace falta otra dosis."
+        },
+        {
+          "when": [
+            "estabilizada",
+            "respuesta"
+          ],
+          "note": "Se repite la dosis; mantiene el QRS angosto."
+        }
+      ],
+      "note": "Se administra por vía periférica gruesa con monitoreo."
+    },
+    {
+      "id": "r_insulina",
+      "n": "Insulina regular 10 U IV con 50 mL de glucosa al 50 % (25 g)",
+      "min": 5,
+      "delay": 10,
+      "effects": [
+        {
+          "when": [
+            "estabilizada"
+          ],
+          "ifDone": [
+            "r_liquidos"
+          ],
+          "goto": "estable"
+        },
+        {
+          "when": [
+            "estabilizada"
+          ],
+          "goto": "respuesta"
+        },
+        {
+          "when": [
+            "inicial",
+            "prearresto"
+          ],
+          "note": "El potasio empezará a bajar en 15–30 min, pero sin calcio el corazón sigue en riesgo."
+        }
+      ],
+      "note": "Se indica glucemia capilar cada hora por riesgo de hipoglucemia."
+    },
+    {
+      "id": "r_liquidos",
+      "n": "Cristaloide isotónico 500 mL IV en bolo y reevaluar",
+      "min": 5,
+      "delay": 10,
+      "effects": [
+        {
+          "when": [
+            "respuesta"
+          ],
+          "goto": "estable"
+        },
+        {
+          "when": [
+            "inicial",
+            "estabilizada"
+          ],
+          "note": "La PA sube unos puntos; mejora la perfusión renal."
+        }
+      ],
+      "note": "Se administra."
+    },
+    {
+      "id": "r_susp",
+      "n": "Suspender metoprolol, losartán, espironolactona y metformina",
+      "min": 2,
+      "note": "Se suspenden: bloquean el nodo AV, retienen potasio o se acumulan en la falla renal."
+    },
+    {
+      "id": "r_bicarb",
+      "n": "Bicarbonato de sodio IV por acidemia metabólica",
+      "min": 5,
+      "delay": 5,
+      "note": "Se administra; ayuda a desplazar potasio en presencia de acidemia."
+    },
+    {
+      "id": "r_nefro",
+      "n": "Interconsulta urgente a nefrología para hemodiálisis",
+      "min": 5,
+      "note": "Nefrología acepta: preparará hemodiálisis si el potasio no baja o si la función renal no mejora."
+    },
+    {
+      "id": "r_atropina",
+      "n": "Atropina 1 mg IV",
+      "min": 3,
+      "note": "Sin cambio en la frecuencia. En la bradicardia por hiperpotasemia la atropina casi nunca funciona."
+    },
+    {
+      "id": "r_epi",
+      "n": "Infusión de epinefrina titulada a frecuencia y presión",
+      "min": 5,
+      "delay": 10,
+      "effects": [
+        {
+          "when": [
+            "prearresto"
+          ],
+          "goto": "inicial",
+          "note": "Sube algo la frecuencia y la presión: es un puente mientras se corrige el potasio."
+        }
+      ],
+      "note": "FC 42 y PA 86/48 por ahora. Es un puente; no corrige la causa."
+    },
+    {
+      "id": "r_mcp",
+      "n": "Marcapaso transcutáneo",
+      "min": 8,
+      "delay": 5,
+      "note": "Captura eléctrica intermitente aun a 120 mA: la hiperpotasemia dificulta la captura. Corrige primero el potasio."
+    },
+    {
+      "id": "r_glucagon",
+      "n": "Glucagón 5 mg IV por sospecha de intoxicación por betabloqueador",
+      "min": 5,
+      "note": "Vomita; la frecuencia no cambia. Toma su dosis habitual sin ingestión excesiva: el problema principal es el potasio."
+    },
+    {
+      "id": "r_furo",
+      "n": "Furosemida 80 mg IV para eliminar potasio",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "estabilizada",
+            "respuesta"
+          ],
+          "goto": "prearresto"
+        }
+      ],
+      "harm": {
+        "msg": "Está deshidratada y en choque. El diurético agrava la hipovolemia y la caída del filtrado, que son el disparador del síndrome BRASH. Además, actúa lento: primero calcio, insulina con glucosa y volumen."
+      },
+      "note": "Se administra; la PA cae."
+    },
+    {
+      "id": "r_insulina_sola",
+      "n": "Insulina regular 10 U IV sin glucosa porque la glucemia es de 142 mg/dL",
+      "min": 3,
+      "delay": 10,
+      "harm": {
+        "msg": "En insuficiencia renal la insulina se acumula: sin glucosa produce hipoglucemia grave. Siempre dar glucosa con la insulina y vigilar la glucemia cada hora."
+      },
+      "note": "Una hora después la glucemia capilar es de 41 mg/dL; requiere glucosa al 50 %."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Intoxicación grave por betabloqueador",
+      "Infarto inferior con bradicardia",
+      "Coma mixedematoso",
+      "Síndrome BRASH",
+      "Intoxicación digitálica",
+      "Enfermedad del nodo sinusal"
+    ],
+    "correct": 3
+  },
+  "disposition": {
+    "options": [
+      "Alta con ajuste de medicamentos",
+      "Piso de medicina interna sin monitor",
+      "Unidad de cuidados intensivos o coronarios con monitoreo continuo, nefrología y posible hemodiálisis",
+      "Sala de hemodinamia para coronariografía urgente",
+      "Observación en urgencias 6 h"
+    ],
+    "correct": 2,
+    "why": "Fue sintomática e inestable, recibió soporte y puede necesitar vasoactivos, marcapaso o diálisis: requiere terapia intensiva."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "ECG de 12 derivaciones en los primeros 10 min",
+        "a": [
+          "t_ecg"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Medir potasio en los primeros 15 min",
+        "a": [
+          "t_gaso"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Calcio IV en los primeros 20 min",
+        "a": [
+          "r_calcio"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Insulina con glucosa en los primeros 30 min",
+        "a": [
+          "r_insulina"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Revisar los medicamentos (causa tóxica)",
+        "a": [
+          "h2"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Suspender los bloqueadores AV y los fármacos que retienen potasio",
+        "a": [
+          "r_susp"
+        ]
+      },
+      {
+        "label": "Reponer volumen",
+        "a": [
+          "r_liquidos"
+        ]
+      },
+      {
+        "label": "Avisar a nefrología",
+        "a": [
+          "r_nefro"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "prearresto",
+        "label": "Evitó el ritmo preparo"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Bradicardia sintomática con hipoperfusión en una paciente con metoprolol, losartán y espironolactona que se deshidrató por diarrea. La hipovolemia causó lesión renal aguda e hiperpotasemia, y el betabloqueador se sumó: síndrome BRASH. La mnemotecnia H.I.T.H.I.T. lleva a medir el potasio de inmediato. El tratamiento es el de la hiperpotasemia (calcio, insulina con glucosa, volumen) junto con el soporte de la bradicardia.",
+    "points": [
+      "H.I.T.H.I.T.: hiperpotasemia, isquemia, tóxicos, hipoxia, hipertensión intracraneal y tiroides. Son las causas de bradicardia que no se deben pasar por alto.",
+      "A todo paciente con bradicardia hay que medirle el potasio. La hiperpotasemia da ritmos de la unión y pausas, T picudas, PR y QRS largos y, al final, un patrón sinusoidal.",
+      "En la bradicardia por hiperpotasemia la atropina y el marcapaso suelen fallar. Primero calcio IV, insulina con glucosa, líquidos, bicarbonato si hay acidemia y diálisis si hace falta.",
+      "BRASH: bradicardia, falla renal, bloqueo AV nodal, choque e hiperpotasemia. Suele desencadenarlo la hipovolemia en pacientes con bloqueadores AV y fármacos que retienen potasio.",
+      "En el BRASH los cronotrópicos (epinefrina, isoproterenol, dobutamina, dopamina) sirven de puente; el marcapaso transvenoso es de rescate y puede no capturar.",
+      "Isquemia: la bradicardia sinusal puede indicar oclusión de la coronaria derecha en el infarto inferior; la bradicardia con síndrome coronario agudo requiere coronariografía urgente.",
+      "Hipoxia: la atropina puede acelerar el paro; corrige primero la oxigenación.",
+      "Atropina 1 mg IV cada 3–5 min funciona sobre todo en bradicardia vagal; no en bloqueo AV de alto grado ni en causas metabólicas.",
+      "Si la bradicardia es sintomática o inestable o hay bloqueo AV de alto grado, el paciente se hospitaliza; si requiere vasoactivos o marcapaso temporal, va a terapia intensiva."
+    ],
+    "refs": [
+      "Menon R. The Heartbeat that Hesitates: Quick H.I.T.s for Emergency Bradycardia. Emerg Med Clin N Am 2026;44:289–307. https://doi.org/10.1016/j.emc.2025.12.001",
+      "Farkas JD, Long B, Koyfman A, et al. BRASH syndrome: bradycardia, renal failure, AV blockade, shock, and hyperkalemia. J Emerg Med 2020;59(2):216–23.",
+      "Kusumoto FM, Schoenfeld MH, Barrett C, et al. 2018 ACC/AHA/HRS guideline on the evaluation and management of patients with bradycardia and cardiac conduction delay: a report of the American College of Cardiology/American Heart Association Task Force on Clinical Practice Guidelines and the Heart Rhythm Society. Circulation 2019;140(8):e382–482."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Mujer de 70 años con bradicardia de 36 lpm, ritmo de la unión, T picudas y PA 80/45. Toma metoprolol y espironolactona. ¿Cuál es el primer medicamento a administrar?",
+      "options": [
+        "Atropina 1 mg IV",
+        "Gluconato de calcio IV",
+        "Glucagón IV",
+        "Furosemida IV"
+      ],
+      "correct": 1,
+      "why": "Ante hiperpotasemia con cambios en el ECG, el calcio estabiliza la membrana del miocardio en minutos. La atropina casi nunca funciona en la bradicardia por hiperpotasemia."
+    },
+    {
+      "q": "En la mnemotecnia H.I.T.H.I.T. para bradicardia grave, ¿qué representa la segunda «H»?",
+      "options": [
+        "Hipotermia",
+        "Hipoglucemia",
+        "Hipoxia",
+        "Hipocalcemia"
+      ],
+      "correct": 2,
+      "why": "H.I.T.H.I.T.: hiperpotasemia, isquemia, tóxicos, hipoxia, hipertensión intracraneal y tiroides."
+    },
+    {
+      "q": "¿Cuál es el desencadenante más común del síndrome BRASH?",
+      "options": [
+        "Sobredosis intencional de betabloqueador",
+        "Hipovolemia en un paciente con bloqueadores AV y fármacos que retienen potasio",
+        "Infarto inferior",
+        "Hipotiroidismo"
+      ],
+      "correct": 1,
+      "why": "La hipovolemia reduce el filtrado, sube el potasio y potencia el efecto de los bloqueadores AV; cada factor empeora a los demás."
+    }
+  ]
+}

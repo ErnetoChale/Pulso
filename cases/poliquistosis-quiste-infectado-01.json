@@ -1,0 +1,563 @@
+{
+  "id": "poliquistosis-quiste-infectado-01",
+  "v": 1,
+  "title": "Mujer de 34 años con fiebre y dolor intenso en el flanco derecho",
+  "specialty": "Nefrología · Urgencias",
+  "level": "Intermedio",
+  "source": "Caso modelo basado en: Ong ACM, et al. Autosomal dominant polycystic kidney disease. Lancet, 2026",
+  "setting": "Urgencias de adultos, hospital general, 22:10 h",
+  "patient": {
+    "name": "Daniela R.",
+    "age": 34,
+    "sex": "F",
+    "weight": 63,
+    "cc": "Fiebre y dolor en el flanco derecho desde hace 3 días"
+  },
+  "intro": "Llega encorvada, sujetándose el costado derecho, con escalofríos. Comenta que desde la adolescencia «a veces orina con sangre» y que en su familia «los riñones salen malos».",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Fiebre y dolor en flanco",
+      "v": {
+        "hr": 112,
+        "sbp": 132,
+        "dbp": 84,
+        "rr": 22,
+        "spo2": 97,
+        "t": 38.9
+      },
+      "rhythm": "sinus",
+      "d": "Febril, con escalofríos y dolor intenso en flanco derecho. Bien perfundida.",
+      "worse": {
+        "after": 60,
+        "to": "sepsis"
+      }
+    },
+    "sepsis": {
+      "label": "Sepsis con hipoperfusión",
+      "v": {
+        "hr": 128,
+        "sbp": 88,
+        "dbp": 50,
+        "rr": 28,
+        "spo2": 95,
+        "t": 39.4
+      },
+      "rhythm": "sinus",
+      "d": "Hipotensa, piel marmórea en rodillas, llenado capilar de 4 s, orina escasa.",
+      "worse": {
+        "after": 45,
+        "to": "choque"
+      }
+    },
+    "choque": {
+      "label": "Choque séptico",
+      "v": {
+        "hr": 142,
+        "sbp": 72,
+        "dbp": 40,
+        "rr": 32,
+        "spo2": 92,
+        "t": 39.6
+      },
+      "rhythm": "sinus",
+      "d": "Somnolienta, extremidades frías, presión media menor de 65 mmHg pese a líquidos.",
+      "worse": {
+        "after": 30,
+        "to": "muerte"
+      }
+    },
+    "estable": {
+      "label": "Respuesta al antibiótico liposoluble",
+      "goal": true,
+      "v": {
+        "hr": 92,
+        "sbp": 124,
+        "dbp": 78,
+        "rr": 18,
+        "spo2": 98,
+        "t": 37.6
+      },
+      "rhythm": "sinus",
+      "d": "En las siguientes 48 h cede la fiebre y disminuye el dolor. Continuará antibiótico liposoluble para completar 4 a 6 semanas."
+    },
+    "muerte": {
+      "label": "Muerte por choque séptico",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 38.0
+      },
+      "d": "Falla orgánica múltiple por choque séptico de origen urinario."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Cómo es el dolor y desde cuándo tiene fiebre?",
+      "a": "Empezó hace 3 días en el costado derecho, constante, 8/10, no se corre a la ingle. Ayer inició fiebre de 39 °C con escalofríos."
+    },
+    {
+      "id": "h2",
+      "q": "¿Molestias al orinar o sangre en la orina?",
+      "a": "Le arde un poco al orinar desde hace una semana. Ahora la orina no se ve roja."
+    },
+    {
+      "id": "h3",
+      "q": "¿Alguien en su familia tiene enfermedad de los riñones?",
+      "a": "Su papá empezó hemodiálisis a los 52 años por «riñones llenos de quistes». Un hermano de 30 años ya tiene la presión alta."
+    },
+    {
+      "id": "h4",
+      "q": "¿Alguien en la familia tuvo un aneurisma, hemorragia cerebral o muerte súbita?",
+      "a": "Una tía paterna murió de repente a los 45 años; dijeron que fue «un derrame en el cerebro»."
+    },
+    {
+      "id": "h5",
+      "q": "¿Qué enfermedades ha tenido?",
+      "a": "Presión alta desde los 28 años sin tratamiento constante. Orina con sangre varias veces desde la adolescencia y un cálculo renal a los 30."
+    },
+    {
+      "id": "h6",
+      "q": "¿Qué medicamentos toma?",
+      "a": "Naproxeno cuando le duele el costado. Quiere empezar «la pastilla» anticonceptiva porque no desea embarazarse por ahora."
+    },
+    {
+      "id": "h7",
+      "q": "¿Ha tenido dolor de cabeza súbito, el peor de su vida?",
+      "a": "No, nunca."
+    },
+    {
+      "id": "h8",
+      "q": "¿Fecha de última menstruación? ¿Método anticonceptivo?",
+      "a": "Hace 2 semanas. Usa preservativo."
+    },
+    {
+      "id": "h9",
+      "q": "¿Alergias a medicamentos?",
+      "a": "Ninguna conocida."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto general",
+      "f": "Ansiosa, diaforética, con escalofríos. Orientada."
+    },
+    {
+      "id": "e2",
+      "n": "Abdomen",
+      "f": "Masas irregulares palpables en ambos flancos. Dolor intenso a la palpación del flanco derecho, sin rebote. Borde hepático a 3 cm del reborde costal, no doloroso."
+    },
+    {
+      "id": "e3",
+      "n": "Puño percusión",
+      "f": "Positiva en el lado derecho."
+    },
+    {
+      "id": "e4",
+      "n": "Perfusión",
+      "f": "Llenado capilar de 2 s, extremidades tibias, mucosas algo secas."
+    },
+    {
+      "id": "e5",
+      "n": "Neurológico",
+      "f": "Sin rigidez de nuca ni datos de focalización."
+    },
+    {
+      "id": "e6",
+      "n": "Cardiopulmonar",
+      "f": "Taquicardia rítmica, sin soplos. Pulmones limpios."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_bh",
+      "n": "Biometría hemática",
+      "min": 20,
+      "r": {
+        "sepsis": "Leucocitos 21 300 /µL · Bandas 14 % · Hemoglobina 11.5 g/dL · Plaquetas 168 000 /µL",
+        "choque": "Leucocitos 23 900 /µL · Bandas 18 % · Hemoglobina 11.1 g/dL · Plaquetas 98 000 /µL",
+        "estable": "Leucocitos 11 400 /µL · Bandas 3 % · Hemoglobina 11.6 g/dL · Plaquetas 230 000 /µL",
+        "*": "Leucocitos 18 400 /µL · Bandas 9 % · Hemoglobina 11.8 g/dL · Plaquetas 245 000 /µL"
+      }
+    },
+    {
+      "id": "t_qs",
+      "n": "Química sanguínea y electrolitos",
+      "min": 20,
+      "r": {
+        "sepsis": "Creatinina 1.6 mg/dL · BUN 28 mg/dL · Sodio 136 mEq/L · Potasio 4.6 mEq/L · Glucosa 128 mg/dL",
+        "choque": "Creatinina 2.3 mg/dL · BUN 38 mg/dL · Sodio 135 mEq/L · Potasio 5.2 mEq/L · Glucosa 142 mg/dL",
+        "*": "Creatinina 1.0 mg/dL · BUN 18 mg/dL · Sodio 137 mEq/L · Potasio 4.1 mEq/L · Glucosa 104 mg/dL. TFGe aproximada de 74 mL/min/1.73 m²."
+      }
+    },
+    {
+      "id": "t_pcr",
+      "n": "PCR, procalcitonina y lactato",
+      "min": 15,
+      "r": {
+        "sepsis": "Lactato 3.4 mmol/L · PCR 24 mg/dL · Procalcitonina 6.1 ng/mL",
+        "choque": "Lactato 5.8 mmol/L · PCR 27 mg/dL · Procalcitonina 11.4 ng/mL",
+        "estable": "Lactato 1.1 mmol/L · PCR 9 mg/dL · Procalcitonina 1.2 ng/mL",
+        "*": "Lactato 1.6 mmol/L · PCR 21 mg/dL · Procalcitonina 3.8 ng/mL"
+      }
+    },
+    {
+      "id": "t_ego",
+      "n": "Examen general de orina",
+      "min": 10,
+      "r": "Leucocituria moderada (6 a 8 por campo), eritrocitos 10 a 15 por campo, nitritos negativos. En la infección de quiste el sedimento puede ser casi normal porque el quiste no siempre comunica con la vía urinaria."
+    },
+    {
+      "id": "t_cult",
+      "n": "Hemocultivos (2) y urocultivo",
+      "min": 240,
+      "r": "Hemocultivos: Escherichia coli en 2 de 2 frascos. Urocultivo: E. coli > 100 000 UFC/mL. Sensible a ciprofloxacino y trimetoprim/sulfametoxazol."
+    },
+    {
+      "id": "t_us",
+      "n": "Ultrasonido renal y hepático",
+      "min": 20,
+      "r": "Riñones aumentados de tamaño con innumerables quistes bilaterales y simétricos: derecho 18.2 cm, izquierdo 17.4 cm. En el polo superior derecho, quiste de 6 cm con pared engrosada y detritus. Varios quistes hepáticos de hasta 3 cm. Sin hidronefrosis ni litos obstructivos."
+    },
+    {
+      "id": "t_hcg",
+      "n": "Prueba de embarazo en sangre",
+      "min": 15,
+      "r": "Negativa."
+    },
+    {
+      "id": "t_pet",
+      "n": "PET-CT con FDG",
+      "min": 480,
+      "r": "Captación intensa en la pared del quiste del polo superior derecho. Se reserva para casos difíciles en los que no se localiza la infección."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_cipro",
+      "n": "Ciprofloxacino 400 mg IV cada 12 h; completar 4–6 semanas (pasar a VO al mejorar)",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "estable"
+        },
+        {
+          "when": [
+            "sepsis"
+          ],
+          "ifDone": [
+            "r_liq"
+          ],
+          "goto": "estable",
+          "note": "Con reanimación y antibiótico liposoluble la perfusión mejora."
+        },
+        {
+          "when": [
+            "sepsis"
+          ],
+          "note": "El antibiótico es correcto, pero falta reanimar con líquidos."
+        },
+        {
+          "when": [
+            "choque"
+          ],
+          "note": "Necesita además reanimación y vasopresor."
+        }
+      ],
+      "delay": 15,
+      "note": "Se administra."
+    },
+    {
+      "id": "r_liq",
+      "n": "Cristaloide 30 mL/kg (≈ 1.9 L) en las primeras 3 h",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "sepsis"
+          ],
+          "note": "Mejora el llenado capilar."
+        },
+        {
+          "when": [
+            "choque"
+          ],
+          "note": "Persiste hipotensa: requiere vasopresor."
+        }
+      ],
+      "delay": 20,
+      "note": "Se pasa en cargas con revaloración."
+    },
+    {
+      "id": "r_nore",
+      "n": "Norepinefrina para PAM ≥ 65 mmHg e ingreso a UCI",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "choque"
+          ],
+          "ifDone": [
+            "r_liq"
+          ],
+          "goto": "sepsis",
+          "note": "La PAM sube a 68 mmHg."
+        },
+        {
+          "when": [
+            "choque"
+          ],
+          "note": "Sin volumen previo responde poco."
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "estable"
+        ],
+        "msg": "Sin hipotensión no hay indicación de vasopresor."
+      },
+      "note": "Se inicia."
+    },
+    {
+      "id": "r_para",
+      "n": "Paracetamol 1 g IV para fiebre y dolor",
+      "min": 2,
+      "note": "Analgesia sin AINE."
+    },
+    {
+      "id": "r_ketor",
+      "n": "Ketorolaco 30 mg IV para el dolor",
+      "min": 2,
+      "harm": {
+        "msg": "Los AINE son nefrotóxicos: en poliquistosis se evitan, y más con fiebre e hipovolemia."
+      },
+      "note": "Se administra."
+    },
+    {
+      "id": "r_nitro",
+      "n": "Nitrofurantoína VO por 7 días y alta",
+      "min": 3,
+      "harm": {
+        "msg": "No alcanza concentraciones útiles en tejido renal ni dentro de los quistes. La infección de quiste requiere un antibiótico liposoluble (fluoroquinolona o TMP/SMX) por 4–6 semanas."
+      },
+      "note": "Se suspende el egreso por indicación del adscrito."
+    },
+    {
+      "id": "r_drena",
+      "n": "Drenaje percutáneo inmediato del quiste",
+      "min": 30,
+      "harm": {
+        "when": [
+          "inicial",
+          "estable"
+        ],
+        "msg": "El drenaje se reserva para quistes infectados mayores de 5 cm que no responden al antibiótico; primero se da tratamiento antibiótico adecuado."
+      },
+      "note": "Radiología intervencionista programa el procedimiento."
+    },
+    {
+      "id": "r_tolv",
+      "n": "Iniciar tolvaptán hoy",
+      "min": 3,
+      "harm": {
+        "msg": "No se inicia durante una enfermedad aguda con fiebre y riesgo de deshidratación (incluso se suspende en esos casos). La indicación se decide después, con estratificación de riesgo y decisión compartida."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "sepsis",
+          "note": "La poliuria acuarética agrava la hipovolemia."
+        }
+      ],
+      "note": "Se administra la primera dosis."
+    },
+    {
+      "id": "r_aco",
+      "n": "Al egreso: anticonceptivo oral combinado con etinilestradiol",
+      "min": 2,
+      "harm": {
+        "msg": "Tiene quistes hepáticos: la exposición a estrógenos se asocia a crecimiento de los quistes. Prefiere métodos sin estrógenos o con dosis baja."
+      },
+      "note": "Se receta."
+    },
+    {
+      "id": "r_ieca",
+      "n": "Al egreso: IECA (o ARA II) con meta ≤ 110/75 mmHg, sal < 5 g/día y agua 2–3 L/día",
+      "min": 3,
+      "note": "Menor de 50 años con TFGe > 60: meta intensiva con monitoreo en casa. No combinar IECA con ARA II."
+    },
+    {
+      "id": "r_ref",
+      "n": "Referir a nefrología: RM con volumen renal total (Clasificación de Mayo) para valorar tolvaptán",
+      "min": 3,
+      "note": "Riñones > 16.5 cm antes de los 45 años, hipertensión temprana y eventos urológicos antes de los 35 sugieren alto riesgo de progresión."
+    },
+    {
+      "id": "r_angio",
+      "n": "Planear tamizaje de aneurismas intracraneales con angio-RM (TOF) y educar sobre cefalea en trueno",
+      "min": 3,
+      "note": "Indicado por antecedente familiar de hemorragia cerebral o muerte súbita."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Poliquistosis renal con quiste infectado",
+      "Pielonefritis aguda en riñones sanos",
+      "Hemorragia intraquística sin infección",
+      "Litiasis ureteral obstructiva con urosepsis",
+      "Absceso perirrenal",
+      "Esclerosis tuberosa con angiomiolipomas"
+    ],
+    "correct": 0
+  },
+  "disposition": {
+    "options": [
+      "Alta con antibiótico oral por 7 días",
+      "Hospitalización en medicina interna o nefrología con antibiótico liposoluble IV y vigilancia",
+      "Terapia intensiva",
+      "Cirugía urgente para nefrectomía",
+      "Observación 6 h en urgencias y alta"
+    ],
+    "correct": [
+      1,
+      2
+    ],
+    "why": "Infección de quiste con bacteriemia: hospitalizar con antibiótico liposoluble y repetir imagen si la fiebre dura más de 48–72 h. Si hubo choque, terapia intensiva."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Interrogar antecedentes familiares de enfermedad renal y hemorragia cerebral",
+        "a": [
+          "h3",
+          "h4"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Lactato para buscar hipoperfusión",
+        "a": [
+          "t_pcr"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Cultivos antes del antibiótico",
+        "a": [
+          "t_cult"
+        ],
+        "before": "r_cipro"
+      },
+      {
+        "label": "Ultrasonido renal",
+        "a": [
+          "t_us"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Antibiótico liposoluble (fluoroquinolona o TMP/SMX)",
+        "a": [
+          "r_cipro"
+        ],
+        "by": 45
+      },
+      {
+        "label": "Analgesia sin AINE",
+        "a": [
+          "r_para"
+        ]
+      },
+      {
+        "label": "Referir para estratificar riesgo y valorar tolvaptán",
+        "a": [
+          "r_ref"
+        ]
+      },
+      {
+        "label": "Planear tamizaje de aneurismas intracraneales",
+        "a": [
+          "r_angio"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "sepsis",
+        "label": "Evitó la sepsis con hipoperfusión"
+      },
+      {
+        "state": "choque",
+        "label": "Evitó el choque séptico"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Mujer de 34 años con padre en hemodiálisis por quistes, hipertensión desde los 28 años, hematuria y litiasis previas, riñones de 17–18 cm con innumerables quistes bilaterales y quistes hepáticos: poliquistosis renal autosómica dominante (PQRAD), ahora con infección de un quiste renal y bacteriemia. Se trata con un antibiótico liposoluble por 4–6 semanas y, ya estable, se planea la atención crónica: control intensivo de presión, estratificación de riesgo para tolvaptán y tamizaje de aneurismas por su historia familiar.",
+    "points": [
+      "La PQRAD es la causa monogénica más común de enfermedad renal crónica (PKD1 ~75 %, PKD2 ~15 %); cerca de la mitad llega a etapa 5 hacia los 60 años. Hasta 15 % no tiene antecedente familiar.",
+      "Con antecedente familiar, el ultrasonido es el estudio inicial y se usan criterios por edad según el número de quistes; sin antecedente familiar esos criterios no aplican y puede requerirse RM o estudio genético.",
+      "Infección de quiste: antibiótico liposoluble (fluoroquinolona o TMP/SMX) por 4–6 semanas. Si la fiebre dura más de 48–72 h, repetir imagen; drenar quistes > 5 cm que no responden. Sin fiebre, leucocitosis ni PCR alta, piensa en hemorragia intraquística y no des antibiótico empírico.",
+      "Riesgo de progresión: Clasificación de Mayo por RM (1C–1E = progresión rápida), longitud renal > 16.5 cm en ≤ 45 años, PROPKD > 6, o caída de TFGe > 3 mL/min/1.73 m² por año en ≤ 55 años.",
+      "Tolvaptán en alto riesgo: 45 mg al despertar y 15 mg 8 h después, titulando hasta 90/30 mg. Vigilar pruebas hepáticas cada mes por 18 meses y luego cada 3 meses; suspender en enfermedad aguda con pérdida de líquidos.",
+      "Presión: IECA o ARA II de primera línea; meta ≤ 110/75 mmHg entre 18 y 49 años con TFGe > 60; sistólica < 120 mmHg si ≥ 50 años o TFGe < 60. No combinar IECA con ARA II.",
+      "Para todos: agua 2–3 L/día si TFGe ≥ 30, sal ≤ 5 g/día, peso saludable, no fumar y evitar nefrotóxicos como los AINE.",
+      "Tamizar aneurismas intracraneales con angio-RM si hay antecedente personal o familiar de aneurisma, hemorragia subaracnoidea o muerte súbita inexplicada; enseñar a reconocer la cefalea en trueno.",
+      "Hígado poliquístico: los estrógenos favorecen el crecimiento de los quistes; preferir anticoncepción sin estrógenos o con dosis baja."
+    ],
+    "refs": [
+      "Ong ACM, Carriazo S, Ma BM, Torra R, Pei Y. Autosomal dominant polycystic kidney disease. Lancet 2026; 407: 1289–302. https://doi.org/10.1016/S0140-6736(26)00046-2",
+      "Torres VE, Ahn C, Barten TRM, et al. KDIGO 2025 clinical practice guideline for the evaluation, management, and treatment of autosomal dominant polycystic kidney disease (ADPKD): executive summary. Kidney Int 2025; 107: 234–54.",
+      "Torres VE, Chapman AB, Devuyst O, et al, and the TEMPO 3:4 Trial Investigators. Tolvaptan in patients with autosomal dominant polycystic kidney disease. N Engl J Med 2012; 367: 2407–18.",
+      "Schrier RW, Abebe KZ, Perrone RD, et al, and the HALT-PKD Trial Investigators. Blood pressure in early autosomal dominant polycystic kidney disease. N Engl J Med 2014; 371: 2255–66."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Paciente con poliquistosis renal autosómica dominante, fiebre, dolor en flanco y un quiste de pared engrosada. ¿Cuál es el tratamiento antibiótico adecuado?",
+      "options": [
+        "Nitrofurantoína por 5 días",
+        "Fluoroquinolona o trimetoprim/sulfametoxazol por 4–6 semanas",
+        "Amoxicilina por 7 días",
+        "Ceftriaxona en dosis única"
+      ],
+      "correct": 1,
+      "why": "Los antibióticos liposolubles penetran mejor en los quistes; se dan por 4–6 semanas para asegurar la curación."
+    },
+    {
+      "q": "¿Cuál es la meta de presión arterial para un adulto de 34 años con PQRAD y TFGe mayor de 60 mL/min?",
+      "options": [
+        "< 140/90 mmHg con cualquier antihipertensivo",
+        "≤ 110/75 mmHg con IECA o ARA II",
+        "< 130/80 mmHg con IECA más ARA II",
+        "No requiere tratamiento antes de los 50 años"
+      ],
+      "correct": 1,
+      "why": "KDIGO recomienda ≤ 110/75 mmHg con bloqueo del sistema renina-angiotensina en menores de 50 años con TFGe > 60 (HALT-PKD). El bloqueo dual no da beneficio y aumenta efectos adversos."
+    },
+    {
+      "q": "¿A qué paciente con PQRAD se le debe ofrecer tamizaje de aneurismas intracraneales con angio-RM?",
+      "options": [
+        "A todos al momento del diagnóstico con angiografía convencional",
+        "Solo a quienes ya tienen cefalea crónica",
+        "A quien tiene antecedente personal o familiar de aneurisma, hemorragia subaracnoidea o muerte súbita inexplicada",
+        "A ninguno: el riesgo es igual al de la población general"
+      ],
+      "correct": 2,
+      "why": "El tamizaje se recomienda en personas de alto riesgo por historia personal o familiar, que sean candidatas a tratamiento; se repite cada 5–10 años de forma individualizada."
+    }
+  ]
+}

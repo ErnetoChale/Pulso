@@ -1,0 +1,586 @@
+{
+  "id": "tep-riesgo-intermedio-alto-01",
+  "v": 1,
+  "title": "Mujer de 63 años que se desmayó en el súper y sigue con falta de aire",
+  "specialty": "Urgencias · Cardiología",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Quintana MA, et al. Consenso de embolia pulmonar. Arch Cardiol Mex. 2026;96(Supl 3):1-54",
+  "setting": "Urgencias de hospital general, 16:20 h",
+  "patient": {
+    "name": "Leticia R.",
+    "age": 63,
+    "sex": "F",
+    "weight": 82,
+    "cc": "Falta de aire desde hace 5 días y desmayo hoy"
+  },
+  "intro": "La trae la ambulancia desde un supermercado, donde se desmayó en la fila de la caja. Ya despertó, pero respira rápido, está ansiosa y dice que desde hace días se cansa al caminar media cuadra.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Ingreso",
+      "rhythm": "st",
+      "v": {
+        "hr": 106,
+        "sbp": 112,
+        "dbp": 72,
+        "rr": 24,
+        "spo2": 93,
+        "t": 37.0
+      },
+      "d": "Alerta, ansiosa, taquipneica. Habla en frases completas. Pierna izquierda más gruesa que la derecha.",
+      "worse": {
+        "after": 35,
+        "to": "descompensacion"
+      }
+    },
+    "anticoagulada": {
+      "label": "Anticoagulada en vigilancia",
+      "rhythm": "st",
+      "v": {
+        "hr": 102,
+        "sbp": 110,
+        "dbp": 70,
+        "rr": 22,
+        "spo2": 94,
+        "t": 37.0
+      },
+      "d": "Normotensa por ahora, con taquicardia y taquipnea. Es de riesgo intermedio-alto: necesita monitorización continua y reevaluación seriada.",
+      "worse": {
+        "after": 25,
+        "to": "descompensacion"
+      }
+    },
+    "descompensacion": {
+      "label": "Descompensación hemodinámica",
+      "rhythm": "st",
+      "v": {
+        "hr": 128,
+        "sbp": 84,
+        "dbp": 52,
+        "rr": 32,
+        "spo2": 86,
+        "t": 37.0
+      },
+      "d": "Se pone pálida y sudorosa, con frialdad distal y confusión leve. Yugulares ingurgitadas. La PA cae por debajo de 90.",
+      "worse": {
+        "after": 20,
+        "to": "choque"
+      }
+    },
+    "choque": {
+      "label": "Choque obstructivo",
+      "rhythm": "st",
+      "v": {
+        "hr": 138,
+        "sbp": 68,
+        "dbp": 40,
+        "rr": 36,
+        "spo2": 80,
+        "t": 36.8
+      },
+      "d": "Somnolienta, cianosis peribucal, pulsos débiles. Oliguria.",
+      "worse": {
+        "after": 12,
+        "to": "paro"
+      }
+    },
+    "reperfundida": {
+      "label": "Reperfusión con mejoría",
+      "goal": true,
+      "rhythm": "sinus",
+      "v": {
+        "hr": 94,
+        "sbp": 118,
+        "dbp": 72,
+        "rr": 20,
+        "spo2": 95,
+        "t": 37.0
+      },
+      "d": "Tras la trombólisis sube la PA, mejora la perfusión y se retira la norepinefrina. Sin datos de sangrado."
+    },
+    "paro": {
+      "label": "Paro cardiaco",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 36.6
+      },
+      "d": "Paro cardiaco por choque obstructivo que no responde a la reanimación."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Cómo empezó la falta de aire?",
+      "a": "Hace cinco días, de pronto, al subir las escaleras. Desde entonces se cansa cada vez con menos esfuerzo. Hoy, parada en la fila, se le nubló la vista y se desmayó."
+    },
+    {
+      "id": "h2",
+      "q": "¿Tiene alguna enfermedad importante?",
+      "a": "Cáncer de mama: la operaron hace siete meses y desde entonces toma tamoxifeno. También tiene obesidad."
+    },
+    {
+      "id": "h3",
+      "q": "¿Le duele o se le ha hinchado alguna pierna?",
+      "a": "Sí, desde hace una semana le duele la pantorrilla izquierda y se le hincha al final del día."
+    },
+    {
+      "id": "h4",
+      "q": "¿Tiene dolor en el pecho? ¿Cómo es?",
+      "a": "Un dolor del lado derecho que aumenta al respirar hondo."
+    },
+    {
+      "id": "h5",
+      "q": "¿Ha tosido sangre?",
+      "a": "No."
+    },
+    {
+      "id": "h_contra",
+      "q": "Para descartar contraindicaciones a la trombólisis: ¿ha tenido derrame cerebral, sangrado, cirugía o golpes recientes?",
+      "a": "Nunca ha tenido derrame cerebral ni sangrados. La última cirugía fue la de mama hace siete meses. No se golpeó la cabeza al desmayarse: la detuvo su hija. No toma anticoagulantes ni antiagregantes."
+    },
+    {
+      "id": "h7",
+      "q": "¿Ha tenido trombosis o embolia antes?",
+      "a": "No."
+    },
+    {
+      "id": "h8",
+      "q": "¿Qué medicamentos toma? ¿Alergias?",
+      "a": "Tamoxifeno y metformina. Sin alergias conocidas. Función renal normal en su último control."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Estado hemodinámico y perfusión",
+      "f": "PA 112/72, FC 106, llenado capilar de 2 s, extremidades tibias. Normotensa por ahora."
+    },
+    {
+      "id": "e2",
+      "n": "Cardiovascular",
+      "f": "Ingurgitación yugular a 45°. Segundo ruido pulmonar reforzado. Taquicardia rítmica, sin frote."
+    },
+    {
+      "id": "e3",
+      "n": "Pulmonar",
+      "f": "Taquipnea, sin tiraje. Murmullo vesicular presente en ambos campos, sin estertores ni sibilancias."
+    },
+    {
+      "id": "e4",
+      "n": "Extremidades inferiores",
+      "f": "Pantorrilla izquierda 3 cm más gruesa que la derecha, dolorosa a la palpación, con edema con fóvea."
+    },
+    {
+      "id": "e5",
+      "n": "Neurológico",
+      "f": "Alerta y orientada, sin déficit focal."
+    },
+    {
+      "id": "e6",
+      "n": "Piel y mucosas",
+      "f": "Sin cianosis central. Sin petequias ni sangrado activo."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_ecg",
+      "n": "Electrocardiograma",
+      "min": 3,
+      "r": {
+        "reperfundida": "Ritmo sinusal a 94 lpm. Persisten T negativas en V1–V3, menos profundas.",
+        "*": "Taquicardia sinusal. Bloqueo incompleto de rama derecha nuevo y T negativas simétricas en V1–V4 (patrón «pseudo-Wellens» por sobrecarga del VD). Sin elevación del ST."
+      }
+    },
+    {
+      "id": "t_eco",
+      "n": "Ecocardiograma en el punto de atención (POCUS)",
+      "min": 5,
+      "r": {
+        "descompensacion": "VD muy dilatado (VD/VI 1.4) e hipocinético, tabique en D, TAPSE 11 mm, VCI dilatada sin colapso. Sin derrame pericárdico.",
+        "choque": "VD muy dilatado con VI pequeño e hiperdinámico. TAPSE 9 mm. Sin derrame pericárdico.",
+        "reperfundida": "VD menos dilatado (VD/VI 1.0), TAPSE 15 mm.",
+        "*": "VD dilatado (VD/VI 1.2) con hipocinesia de la pared libre y ápex conservado (signo de McConnell). TAPSE 13 mm. VCI dilatada. Sin derrame pericárdico. VI con buena función."
+      }
+    },
+    {
+      "id": "t_angiotc",
+      "n": "Angiotomografía pulmonar",
+      "min": 25,
+      "r": "Defectos de llenado en ambas arterias pulmonares principales que se extienden a las lobares. Relación VD/VI de 1.3 con reflujo de contraste a la vena cava inferior. Sin consolidaciones ni neumotórax."
+    },
+    {
+      "id": "t_bio",
+      "n": "Troponina I de alta sensibilidad y NT-proBNP",
+      "min": 20,
+      "r": "Troponina I 186 ng/L (p99 < 16) · NT-proBNP 2840 pg/mL"
+    },
+    {
+      "id": "t_gaso",
+      "n": "Gasometría arterial con lactato",
+      "min": 5,
+      "r": {
+        "descompensacion": "pH 7.32 · pCO₂ 34 mmHg · pO₂ 54 mmHg · HCO₃⁻ 17 mmol/L · Lactato 4.2 mmol/L",
+        "choque": "pH 7.21 · pCO₂ 38 mmHg · pO₂ 46 mmHg · HCO₃⁻ 15 mmol/L · Lactato 6.8 mmol/L",
+        "reperfundida": "pH 7.42 · pCO₂ 33 mmHg · pO₂ 78 mmHg · HCO₃⁻ 21 mmol/L · Lactato 1.6 mmol/L",
+        "*": "pH 7.47 · pCO₂ 30 mmHg · pO₂ 64 mmHg · HCO₃⁻ 22 mmol/L · Lactato 1.6 mmol/L"
+      }
+    },
+    {
+      "id": "t_doppler",
+      "n": "Ultrasonido Doppler venoso de miembros inferiores",
+      "min": 10,
+      "r": "Vena femoral común y poplítea izquierdas no compresibles con material ecogénico: trombosis venosa profunda proximal."
+    },
+    {
+      "id": "t_lab",
+      "n": "Biometría hemática, química y coagulación",
+      "min": 20,
+      "r": "Hb 12.8 g/dL · Leucocitos 11.2 ×10³/µL · Plaquetas 236 ×10³/µL · Creatinina 0.9 mg/dL · Glucosa 142 mg/dL · INR 1.0 · TTPa 30 s"
+    },
+    {
+      "id": "t_dd",
+      "n": "Dímero D",
+      "min": 20,
+      "r": "4900 ng/mL. Con probabilidad clínica alta no se recomienda pedirlo: un valor normal no descartaría la embolia y no cambia la conducta."
+    },
+    {
+      "id": "t_rx",
+      "n": "Radiografía de tórax",
+      "min": 15,
+      "r": "Sin consolidaciones ni derrame. Arteria pulmonar derecha prominente. Una radiografía casi normal con hipoxemia apoya el diagnóstico."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_hnf",
+      "n": "Heparina no fraccionada IV: bolo de 80 UI/kg (6500 UI) e infusión de 18 UI/kg/h (1500 UI/h), ajustada por TTPa",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "anticoagulada",
+          "note": "Se inicia la anticoagulación; meta de TTPa 1.5 a 2 veces el basal. Se prefiere la HNF porque hay riesgo de descompensación y posible reperfusión."
+        },
+        {
+          "when": [
+            "descompensacion",
+            "choque"
+          ],
+          "note": "Se inicia la heparina, pero con choque la anticoagulación sola no basta: necesita reperfusión."
+        }
+      ]
+    },
+    {
+      "id": "r_enox",
+      "n": "Enoxaparina 1 mg/kg SC cada 12 h (80 mg)",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "anticoagulada",
+          "note": "Queda anticoagulada. La HBPM es de elección en la mayoría, pero en riesgo de descompensación o posible reperfusión se prefiere la HNF por su vida media corta."
+        }
+      ]
+    },
+    {
+      "id": "r_o2",
+      "n": "Oxígeno suplementario con puntas nasales o mascarilla simple",
+      "min": 2,
+      "note": "Se titula para mantener SpO₂ ≥ 90 %. Está indicado sobre todo si la saturación baja de 90 %."
+    },
+    {
+      "id": "r_pert",
+      "n": "Activar al equipo de respuesta a embolia pulmonar (PERT) e ingresar a UCI o unidad intermedia con monitorización continua",
+      "min": 5,
+      "note": "Cardiología, terapia intensiva y hemodinamia revisan el caso: riesgo intermedio-alto. Plan: anticoagulación, monitorización y reperfusión si se descompensa."
+    },
+    {
+      "id": "r_alte",
+      "n": "Trombólisis sistémica: alteplasa 100 mg IV en 2 h",
+      "min": 15,
+      "effects": [
+        {
+          "when": [
+            "descompensacion",
+            "choque"
+          ],
+          "goto": "reperfundida",
+          "note": "Se administra la alteplasa. En la primera hora sube la PA y mejora la perfusión."
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "anticoagulada"
+        ],
+        "msg": "Trombólisis sistémica de rutina en EP normotensa de riesgo intermedio-alto: en PEITHO evitó descompensaciones, pero aumentó el sangrado mayor y la hemorragia intracraneal. Se reserva para quien se descompensa."
+      },
+      "note": "Durante la infusión presenta hematuria y sangrado en los sitios de punción."
+    },
+    {
+      "id": "r_nore",
+      "n": "Norepinefrina en infusión, titulada para PAM ≥ 65 mmHg",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "choque"
+          ],
+          "goto": "descompensacion",
+          "note": "Sube la PA y mejora la perfusión coronaria del VD. Es un puente: aún necesita reperfusión."
+        },
+        {
+          "when": [
+            "descompensacion"
+          ],
+          "note": "La PA sube a 94/58. Gana tiempo, pero no resuelve la obstrucción."
+        }
+      ],
+      "delay": 10,
+      "harm": {
+        "when": [
+          "inicial",
+          "anticoagulada",
+          "reperfundida"
+        ],
+        "msg": "Sin hipotensión no hay indicación de vasopresor."
+      }
+    },
+    {
+      "id": "r_liq",
+      "n": "Carga rápida de 2 L de cristaloides",
+      "min": 10,
+      "harm": {
+        "msg": "La sobrecarga de volumen dilata aún más el VD, empuja el tabique hacia el VI y reduce el gasto. Los líquidos se dan con mucha cautela."
+      },
+      "effects": [
+        {
+          "when": [
+            "descompensacion"
+          ],
+          "goto": "choque",
+          "note": "La PA cae más y aumenta la ingurgitación yugular."
+        }
+      ],
+      "note": "Aumenta la ingurgitación yugular sin mejorar la PA."
+    },
+    {
+      "id": "r_ntg",
+      "n": "Nitroglicerina IV para el dolor torácico",
+      "min": 5,
+      "harm": {
+        "msg": "Los vasodilatadores sistémicos empeoran la hipotensión y pueden precipitar el colapso en la falla del VD."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "anticoagulada"
+          ],
+          "goto": "descompensacion",
+          "note": "La PA cae a 82/50 y la paciente se marea."
+        },
+        {
+          "when": [
+            "descompensacion"
+          ],
+          "goto": "choque",
+          "note": "Hipotensión profunda."
+        }
+      ]
+    },
+    {
+      "id": "r_iot",
+      "n": "Intubación orotraqueal y ventilación mecánica",
+      "min": 10,
+      "harm": {
+        "when": [
+          "inicial",
+          "anticoagulada",
+          "descompensacion"
+        ],
+        "msg": "La sedación y la presión positiva bajan el retorno venoso y aumentan la poscarga del VD: pueden precipitar el colapso. Se reserva para la insuficiencia respiratoria grave que no responde a medidas no invasivas."
+      },
+      "effects": [
+        {
+          "when": [
+            "descompensacion"
+          ],
+          "goto": "choque",
+          "note": "Tras la inducción la PA cae a 64/38."
+        }
+      ],
+      "note": "Se intuba con secuencia rápida."
+    },
+    {
+      "id": "r_filtro",
+      "n": "Colocar filtro de vena cava inferior",
+      "min": 10,
+      "harm": {
+        "msg": "El filtro de vena cava no se recomienda de rutina; solo cuando hay contraindicación absoluta para anticoagular."
+      },
+      "note": "Se solicita a radiología intervencionista; no cambia la evolución."
+    },
+    {
+      "id": "r_cat",
+      "n": "Solicitar trombólisis dirigida por catéter o trombectomía percutánea",
+      "min": 5,
+      "note": "El hospital no cuenta con este recurso; el traslado tardaría unas 3 horas. Es una opción si hay contraindicación o alto riesgo de sangrado con la trombólisis sistémica, que no es el caso."
+    },
+    {
+      "id": "r_cate",
+      "n": "Cateterismo coronario urgente por troponina elevada y T negativas en V1–V4",
+      "min": 10,
+      "harm": {
+        "msg": "El patrón «pseudo-Wellens» y la troponina elevada reflejan sobrecarga del VD por la embolia, no una oclusión coronaria. Retrasa el tratamiento correcto."
+      },
+      "note": "Hemodinamia sugiere revisar primero el ecocardiograma y la angiotomografía."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Síndrome coronario agudo sin elevación del ST (síndrome de Wellens)",
+      "Infarto del ventrículo derecho",
+      "Tromboembolia pulmonar de riesgo intermedio-alto",
+      "Taponamiento cardiaco por metástasis pericárdicas",
+      "Insuficiencia cardiaca aguda descompensada",
+      "Neumonía con sepsis"
+    ],
+    "correct": 2
+  },
+  "disposition": {
+    "options": [
+      "Alta con anticoagulante oral y cita en 72 h",
+      "Observación en urgencias",
+      "Hospitalización en piso de medicina interna",
+      "Unidad de cuidados intensivos o coronarios con monitorización invasiva",
+      "Traslado inmediato a otro hospital sin estabilizar"
+    ],
+    "correct": 3,
+    "why": "Tras una descompensación tratada con trombólisis necesita UCI: vigilar respuesta, sangrado y nueva descompensación, y decidir terapia de rescate si no mejora en 2–4 h."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Valorar la estabilidad hemodinámica al llegar",
+        "a": [
+          "e1"
+        ],
+        "by": 5
+      },
+      {
+        "label": "Anticoagulación parenteral en los primeros 20 min",
+        "a": [
+          "r_hnf",
+          "r_enox"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Evaluar el ventrículo derecho (ecocardiograma o angiotomografía) en los primeros 30 min",
+        "a": [
+          "t_eco",
+          "t_angiotc"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Troponina y NT-proBNP para estratificar el riesgo",
+        "a": [
+          "t_bio"
+        ],
+        "by": 40
+      },
+      {
+        "label": "Activar PERT e ingresar a unidad monitorizada",
+        "a": [
+          "r_pert"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Buscar contraindicaciones antes de la trombólisis",
+        "a": [
+          "h_contra"
+        ],
+        "before": "r_alte"
+      },
+      {
+        "label": "Trombólisis sistémica al descompensarse",
+        "a": [
+          "r_alte"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "choque",
+        "label": "Evitó el choque obstructivo establecido"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Diagnóstico: Embolia pulmonar aguda de riesgo intermedio-alto que evoluciona a alto riesgo (descompensación hemodinámica). Embolia pulmonar bilateral en una mujer con cáncer de mama en tratamiento con tamoxifeno y TVP proximal. Llegó normotensa, con dilatación del VD y troponina y NT-proBNP elevados (riesgo intermedio-alto). Se anticoaguló con HNF y se vigiló; al descompensarse (PAS < 90) pasó a alto riesgo y requirió trombólisis sistémica.",
+    "points": [
+      "Con probabilidad clínica alta (Wells, Ginebra) no pidas dímero D: confirma con angiotomografía. Una TVP proximal en el Doppler con sospecha de EP permite iniciar el tratamiento.",
+      "Inicia la anticoagulación desde la sospecha con probabilidad intermedia o alta. La HBPM es de elección en general; la HNF (80 UI/kg en bolo + 18 UI/kg/h, TTPa 1.5–2 veces el basal) se prefiere si hay riesgo de descompensación o posible reperfusión.",
+      "Estratifica siempre: hemodinamia, sPESI/PESI, VD (VD/VI ≥ 1.0 en angiotomografía, McConnell, TAPSE bajo) y biomarcadores. VD dilatado + troponina elevada en una paciente normotensa = riesgo intermedio-alto (SIAC 2).",
+      "En riesgo intermedio-alto no se da trombólisis sistémica de rutina: PEITHO mostró más sangrado mayor y hemorragia intracraneal. Se monitoriza en UCI o unidad intermedia, con reevaluación seriada.",
+      "La descompensación bajo anticoagulación (PAS < 90 mmHg o caída ≥ 40 mmHg, choque, necesidad de vasopresor) es falla del tratamiento inicial: activa el PERT y reperfunde.",
+      "En EP de alto riesgo, la trombólisis sistémica es la reperfusión recomendada si no hay contraindicaciones. Con contraindicación o falta de respuesta, valora la terapia por catéter.",
+      "Soporte del VD: norepinefrina como vasopresor de primera línea; líquidos con mucha cautela; evita vasodilatadores sistémicos; la intubación puede precipitar el colapso.",
+      "El patrón «pseudo-Wellens» y la troponina elevada pueden imitar un síndrome coronario: el ecocardiograma ayuda a distinguirlos.",
+      "No coloques filtro de vena cava salvo contraindicación absoluta para anticoagular."
+    ],
+    "refs": [
+      "Quintana MA, Perea J, López-Ruiz A, Soto M, Castro M, Silva-Cortés R, et al. Consenso de embolia pulmonar. Arch Cardiol Mex. 2026;96(Supl 3):1-54. DOI: 10.24875/ACM.M26000101.",
+      "Konstantinides SV, Meyer G, Becattini C, Bueno H, Geersing GJ, Harjola VP, et al. 2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism developed in collaboration with the European Respiratory Society (ERS). Eur Heart J. 2020;41:543-603.",
+      "Meyer G, Vicaut E, Danays T, Agnelli G, Becattini C, Beyer-Westendorf J, et al. Fibrinolysis for patients with intermediate-risk pulmonary embolism. N Engl J Med. 2014;370:1402-11."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Paciente con embolia pulmonar confirmada, PA 114/70, VD/VI de 1.3 en la angiotomografía y troponina elevada. ¿Cuál es el manejo inicial recomendado?",
+      "options": [
+        "Trombólisis sistémica inmediata",
+        "Anticoagulación parenteral con monitorización en UCI o unidad intermedia y reperfusión si se descompensa",
+        "Alta con rivaroxabán y control en 72 h",
+        "Filtro de vena cava inferior"
+      ],
+      "correct": 1,
+      "why": "Es riesgo intermedio-alto: la base es la anticoagulación parenteral con vigilancia estrecha. La trombólisis sistémica de rutina aumenta el sangrado mayor y la hemorragia intracraneal; se reserva para quien se descompensa."
+    },
+    {
+      "q": "En la embolia pulmonar de alto riesgo con hipotensión persistente, ¿cuál es el vasopresor de primera línea?",
+      "options": [
+        "Dopamina",
+        "Norepinefrina",
+        "Nitroprusiato",
+        "Vasopresina como único fármaco"
+      ],
+      "correct": 1,
+      "why": "La norepinefrina mantiene la perfusión sistémica y coronaria del VD. La dobutamina puede añadirse si persiste el bajo gasto con PA adecuada; los vasodilatadores sistémicos están contraindicados."
+    },
+    {
+      "q": "Paciente con escala de Wells de 8.5 (probabilidad alta) para embolia pulmonar, hemodinámicamente estable. ¿Cuál es el siguiente paso diagnóstico?",
+      "options": [
+        "Dímero D y, si es negativo, descartar la embolia",
+        "Aplicar los criterios PERC",
+        "Angiotomografía pulmonar",
+        "Gammagrafía solo si la radiografía es anormal"
+      ],
+      "correct": 2,
+      "why": "Con probabilidad clínica alta no se recomienda el dímero D (clase III) ni los PERC, que solo sirven con probabilidad baja: se pasa directo a la angiotomografía pulmonar."
+    }
+  ]
+}

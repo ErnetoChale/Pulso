@@ -11,5 +11,20 @@
   "tep-joven-001.json",
   "urg-sepsis-01.json",
   "cardio-tsvp-medrano-01.json",
-  "cardio-tsvp-medrano-02.json"
+  "cardio-tsvp-medrano-02.json",
+  "artritis-reumatoide-temprana-01.json",
+  "aspergiloma-hemoptisis-01.json",
+  "bacteriemia-blee-01.json",
+  "bradicardia-brash-01.json",
+  "egpa-miocarditis-01.json",
+  "hda-ulcera-aine-01.json",
+  "ic-edema-agudo-pulmon-01.json",
+  "infarto-secundario-01.json",
+  "intestino-irritable-diarrea-01.json",
+  "pie-diabetico-infectado-01.json",
+  "poliquistosis-quiste-infectado-01.json",
+  "sincope-adulto-mayor-01.json",
+  "tep-riesgo-intermedio-alto-01.json",
+  "tormenta-tiroidea-01.json",
+  "toxindrome-colinergico-01.json"
 ]

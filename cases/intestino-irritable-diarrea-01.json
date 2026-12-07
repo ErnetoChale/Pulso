@@ -1,0 +1,589 @@
+{
+  "id": "intestino-irritable-diarrea-01",
+  "v": 1,
+  "title": "Mujer joven con cólicos y evacuaciones sueltas desde hace 9 meses",
+  "specialty": "Medicina familiar · Gastroenterología",
+  "level": "Básico",
+  "source": "Caso modelo basado en: Chang L et al. Irritable bowel syndrome. Nat Rev Dis Primers 2026",
+  "setting": "Consulta externa de medicina familiar, 10:00 h",
+  "patient": {
+    "name": "Daniela T.",
+    "age": 29,
+    "sex": "F",
+    "weight": 58,
+    "cc": "Dolor abdominal tipo cólico con diarrea intermitente desde hace 9 meses"
+  },
+  "intro": "Llega con una carpeta de estudios de laboratorio privados y una lista de alimentos que ya dejó de comer. «Ya fui con tres doctores y nadie me dice qué tengo. Quiero que me hagan una colonoscopia».",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Síntomas activos sin diagnóstico",
+      "v": {
+        "hr": 84,
+        "sbp": 112,
+        "dbp": 70,
+        "rr": 16,
+        "spo2": 98,
+        "t": 36.6
+      },
+      "d": "Preocupada y cansada de no tener respuesta. Necesita una evaluación dirigida y una explicación clara.",
+      "worse": {
+        "after": 40,
+        "to": "frustracion"
+      }
+    },
+    "frustracion": {
+      "label": "Desconfianza y búsqueda de más estudios",
+      "v": {
+        "hr": 96,
+        "sbp": 118,
+        "dbp": 74,
+        "rr": 18,
+        "spo2": 98,
+        "t": 36.6
+      },
+      "d": "Llora y dice que «seguro es algo grave que no le encuentran». Pide más estudios y anuncia que buscará otro médico. El miedo aumenta el dolor y la urgencia.",
+      "worse": {
+        "after": 40,
+        "to": "cronico"
+      }
+    },
+    "cronico": {
+      "label": "Síntomas incapacitantes y peregrinaje médico",
+      "v": {
+        "hr": 100,
+        "sbp": 118,
+        "dbp": 74,
+        "rr": 18,
+        "spo2": 98,
+        "t": 36.6
+      },
+      "d": "Seis meses después: faltó 12 días al trabajo, fue 4 veces a urgencias, sigue una dieta muy restrictiva, bajó de peso por no comer y tiene ansiedad marcada. Sin diagnóstico ni plan."
+    },
+    "explicado": {
+      "label": "Diagnóstico positivo explicado",
+      "v": {
+        "hr": 78,
+        "sbp": 110,
+        "dbp": 70,
+        "rr": 16,
+        "spo2": 98,
+        "t": 36.6
+      },
+      "d": "Entiende que tiene un trastorno de la interacción intestino-cerebro, real y frecuente, sin daño estructural. Pregunta qué puede hacer para sentirse mejor.",
+      "worse": {
+        "after": 60,
+        "to": "frustracion"
+      }
+    },
+    "plan": {
+      "label": "Plan individualizado en marcha",
+      "goal": true,
+      "v": {
+        "hr": 74,
+        "sbp": 108,
+        "dbp": 68,
+        "rr": 14,
+        "spo2": 99,
+        "t": 36.6
+      },
+      "d": "Sale con un plan escrito, por pasos y acordado con ella, y una cita de seguimiento. En la revisión refiere menos urgencia, menos dolor y que volvió a comer fuera de casa."
+    },
+    "colitis_isq": {
+      "label": "Colitis isquémica por medicamento",
+      "v": {
+        "hr": 108,
+        "sbp": 104,
+        "dbp": 64,
+        "rr": 18,
+        "spo2": 98,
+        "t": 37.6
+      },
+      "d": "A los pocos días acude a urgencias con dolor abdominal intenso y sangre roja por el recto. La colonoscopia muestra colitis isquémica segmentaria. Hay que suspender el fármaco y hospitalizarla."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Cómo es el dolor y qué relación tiene con las evacuaciones?",
+      "a": "Cólico en la parte baja del abdomen unas 2 veces por semana, a veces más. No es continuo. Mejora en cuanto evacúa y empeora después de comer."
+    },
+    {
+      "id": "h2",
+      "q": "¿Cómo son sus evacuaciones y cuántas al día?",
+      "a": "En los días malos 3 o 4 evacuaciones sueltas o aguadas (Bristol 6–7) con urgencia; rara vez duras. Algunos días son normales. Mucha distensión y gases."
+    },
+    {
+      "id": "h3",
+      "q": "¿Ha tenido sangre en las heces, baja de peso sin querer, diarrea que la despierte de noche o incontinencia?",
+      "a": "No. Nunca ha visto sangre, su peso es el mismo y nunca se despierta para ir al baño."
+    },
+    {
+      "id": "h4",
+      "q": "¿Alguien en su familia tiene cáncer de colon, colitis ulcerosa, enfermedad de Crohn o celiaquía?",
+      "a": "No que ella sepa. Su abuela murió de un infarto."
+    },
+    {
+      "id": "h5",
+      "q": "¿Cómo empezó? ¿Hubo algún desencadenante?",
+      "a": "Empezó después de una gastroenteritis fuerte en un viaje a la costa hace 9 meses, con fiebre y diarrea por 5 días. Se le quitó la fiebre, pero desde entonces «el estómago no ha vuelto a ser el mismo»."
+    },
+    {
+      "id": "h6",
+      "q": "¿Qué medicamentos o suplementos toma?",
+      "a": "Solo anticonceptivos orales. No toma antiinflamatorios, omeprazol, antidepresivos ni laxantes. Tomó tres esquemas de antibiótico que le dieron en farmacias."
+    },
+    {
+      "id": "h7",
+      "q": "¿Cómo duerme? ¿Cómo está su ánimo y su estrés?",
+      "a": "Duerme mal, trabaja en un centro de atención telefónica con mucha presión. Vive pendiente de dónde hay un baño y ya no sale a comer con amigos. Tiene migraña."
+    },
+    {
+      "id": "h8",
+      "q": "¿Qué come y toma en un día habitual?",
+      "a": "Se salta el desayuno, toma 4 cafés al día, comida rápida en la tarde y refresco. Ya dejó la leche, el pan y la cebolla por su cuenta."
+    },
+    {
+      "id": "h9",
+      "q": "¿Los síntomas se presentan solo con la menstruación?",
+      "a": "No. Empeoran un poco antes de la regla, pero los tiene todo el mes."
+    },
+    {
+      "id": "h10",
+      "q": "¿Le han operado del abdomen (vesícula u otra)?",
+      "a": "No. Nunca la han operado."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto general y peso",
+      "f": "Buen estado general, ansiosa. IMC 22, peso igual que hace un año según su expediente."
+    },
+    {
+      "id": "e2",
+      "n": "Exploración abdominal",
+      "f": "Abdomen levemente distendido, timpánico. Dolor leve a la palpación profunda en el flanco izquierdo, sin rebote, sin masas ni visceromegalias. Ruidos normales."
+    },
+    {
+      "id": "e3",
+      "n": "Tacto rectal",
+      "f": "Tono del esfínter normal, sin masas, sin fisuras ni hemorroides. Guante con heces café sin sangre."
+    },
+    {
+      "id": "e4",
+      "n": "Conjuntivas, piel y mucosas",
+      "f": "Sin palidez, sin úlceras orales ni lesiones de dermatitis herpetiforme."
+    },
+    {
+      "id": "e5",
+      "n": "Tiroides y signos vitales",
+      "f": "Tiroides no palpable. Signos vitales normales."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_bh",
+      "n": "Biometría hemática",
+      "min": 20,
+      "r": "Hb 13.6 g/dL · Leucocitos 6 800/µL · Plaquetas 260 000/µL. Sin anemia."
+    },
+    {
+      "id": "t_pcr",
+      "n": "Proteína C reactiva",
+      "min": 20,
+      "r": "PCR 0.2 mg/dL. Con PCR < 0.5 mg/dL la probabilidad de enfermedad inflamatoria intestinal es < 1 %."
+    },
+    {
+      "id": "t_celiac",
+      "n": "Anticuerpos antitransglutaminasa tisular IgA e IgA total",
+      "min": 30,
+      "r": "Antitransglutaminasa IgA negativa · IgA total normal. Ojo: ya dejó el pan; la prueba es más confiable si come gluten."
+    },
+    {
+      "id": "t_calpro",
+      "n": "Calprotectina fecal",
+      "min": 30,
+      "r": "Calprotectina fecal 38 µg/g (normal < 100). Valor predictivo negativo alto para enfermedad inflamatoria intestinal."
+    },
+    {
+      "id": "t_copro",
+      "n": "Coproparasitoscópico y antígeno de Giardia en heces",
+      "min": 30,
+      "r": "Negativo para Giardia y otros parásitos. Indicado aquí por el antecedente de viaje y el inicio tras una gastroenteritis."
+    },
+    {
+      "id": "t_aliento",
+      "n": "Prueba de aliento para sobrecrecimiento bacteriano",
+      "min": 60,
+      "r": "Resultado «limítrofe» de interpretación incierta. No se recomienda de rutina en el intestino irritable: su especificidad es baja y suele generar más dudas y antibióticos innecesarios."
+    },
+    {
+      "id": "t_igg",
+      "n": "Panel comercial de IgG contra 100 alimentos",
+      "min": 60,
+      "r": "«Sensibilidad» a 23 alimentos. Estas pruebas no tienen validez diagnóstica establecida y favorecen restricciones innecesarias."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_educ",
+      "n": "Explicar el diagnóstico positivo: trastorno de la interacción intestino-cerebro, validar síntomas y acordar metas",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "frustracion"
+          ],
+          "goto": "explicado",
+          "note": "Se siente escuchada por primera vez. Acepta que no necesita más estudios por ahora."
+        },
+        {
+          "when": [
+            "cronico"
+          ],
+          "goto": "frustracion",
+          "note": "Escucha con escepticismo; tantos meses sin respuesta dañaron la confianza."
+        }
+      ],
+      "note": "Se explica con lenguaje claro."
+    },
+    {
+      "id": "r_dieta",
+      "n": "Dieta de primera línea: comidas regulares, menos café, alcohol, refresco y grasa; buena hidratación",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "explicado"
+          ],
+          "goto": "plan",
+          "note": "Acuerdan cambios concretos que puede cumplir."
+        },
+        {
+          "when": [
+            "inicial",
+            "frustracion"
+          ],
+          "note": "«¿Y eso para qué, si nadie sabe qué tengo?» Sin una explicación, no se compromete."
+        }
+      ],
+      "note": "Se entrega por escrito."
+    },
+    {
+      "id": "r_fodmap",
+      "n": "Dieta baja en FODMAP en 3 fases (restricción 4–6 semanas, reintroducción y personalización) con nutrióloga",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "explicado"
+          ],
+          "goto": "plan",
+          "note": "Se envía a nutrición. Se le explica que la restricción es temporal."
+        },
+        {
+          "when": [
+            "inicial",
+            "frustracion"
+          ],
+          "note": "Lo anota, pero sigue sin entender por qué le pasa esto."
+        }
+      ],
+      "note": "Se indica."
+    },
+    {
+      "id": "r_lop",
+      "n": "Loperamida a dosis baja, a demanda (por ejemplo, antes de salir), con ajuste gradual",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "explicado"
+          ],
+          "goto": "plan",
+          "note": "Le da control sobre la urgencia en los días malos."
+        },
+        {
+          "when": [
+            "inicial",
+            "frustracion"
+          ],
+          "note": "La toma, pero teme que «tape» algo grave."
+        }
+      ],
+      "note": "Mejora la consistencia y la urgencia; no siempre mejora el dolor."
+    },
+    {
+      "id": "r_amitri",
+      "n": "Amitriptilina a dosis baja por la noche (neuromodulador), con ajuste según respuesta",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "explicado"
+          ],
+          "goto": "plan",
+          "note": "Se le explica que se usa por su efecto en el eje intestino-cerebro, no como antidepresivo. Puede dar boca seca y somnolencia."
+        },
+        {
+          "when": [
+            "inicial",
+            "frustracion"
+          ],
+          "note": "«¿Un antidepresivo? ¿Cree que estoy loca?» Sin una explicación previa, no lo acepta."
+        }
+      ],
+      "note": "Útil para el dolor y los síntomas globales en todos los subtipos."
+    },
+    {
+      "id": "r_menta",
+      "n": "Aceite de menta (cápsulas) para los cólicos",
+      "min": 3,
+      "note": "Antiespasmódico con buena evidencia para dolor y síntomas globales; casi no modifica las evacuaciones."
+    },
+    {
+      "id": "r_tcc",
+      "n": "Referir a terapia cognitivo-conductual o hipnoterapia dirigida al intestino",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "explicado"
+          ],
+          "goto": "plan",
+          "note": "Acepta porque entiende que la ansiedad por los síntomas amplifica el dolor."
+        },
+        {
+          "when": [
+            "inicial",
+            "frustracion",
+            "cronico"
+          ],
+          "note": "«Me está diciendo que todo está en mi cabeza». Se ofende: falta explicar el eje intestino-cerebro."
+        }
+      ],
+      "note": "Mejora el dolor, los síntomas globales y la calidad de vida."
+    },
+    {
+      "id": "r_rifax",
+      "n": "Rifaximina 550 mg VO cada 8 h por 14 días",
+      "min": 3,
+      "note": "Opción de segunda línea en SII-D si no mejora con dieta y antidiarreicos; el beneficio es modesto (~9 % sobre placebo)."
+    },
+    {
+      "id": "r_colono",
+      "n": "Programar colonoscopia y tomografía de abdomen «para descartar todo»",
+      "min": 5,
+      "harm": {
+        "when": [
+          "inicial",
+          "frustracion",
+          "explicado",
+          "plan"
+        ],
+        "msg": "Sin datos de alarma, la colonoscopia cambia el diagnóstico en < 2 % de los casos y conlleva riesgos y costos. Los estudios normales no suelen tranquilizar a los pacientes jóvenes ni mejorar su calidad de vida."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "explicado"
+          ],
+          "goto": "frustracion",
+          "note": "Semanas después, todo sale normal. «Entonces, ¿qué tengo?» Pide una cápsula endoscópica."
+        }
+      ],
+      "note": "Se solicita."
+    },
+    {
+      "id": "r_alos",
+      "n": "Alosetrón como primer tratamiento",
+      "min": 3,
+      "harm": {
+        "msg": "El alosetrón está reservado para mujeres con SII-D grave que no respondieron al tratamiento estándar, por su riesgo de colitis isquémica (1 en 1 000) y de estreñimiento grave."
+      },
+      "effects": [
+        {
+          "goto": "colitis_isq"
+        }
+      ],
+      "note": "Se prescribe."
+    },
+    {
+      "id": "r_restric",
+      "n": "Dieta de eliminación estricta indefinida según el panel de IgG, sin nutrióloga",
+      "min": 3,
+      "harm": {
+        "msg": "La restricción prolongada sin reintroducción causa deficiencias de micronutrientes, deteriora la calidad de vida relacionada con la comida y aumenta la ansiedad. Los paneles de IgG no están validados."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "explicado",
+            "frustracion"
+          ],
+          "goto": "cronico",
+          "note": "Meses después come solo 10 alimentos, bajó 4 kg y sigue con síntomas."
+        }
+      ],
+      "note": "Se le entrega la lista de alimentos prohibidos."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Enfermedad celiaca",
+      "Intestino irritable con predominio de diarrea",
+      "Colitis microscópica",
+      "Enfermedad inflamatoria intestinal (colitis ulcerosa)",
+      "Diarrea por ácidos biliares",
+      "Giardiasis crónica"
+    ],
+    "correct": 1
+  },
+  "disposition": {
+    "options": [
+      "Seguimiento en medicina familiar en 4–6 semanas con plan escrito y envío a nutrición",
+      "Referencia urgente a gastroenterología para colonoscopia",
+      "Hospitalización para estudio de la diarrea",
+      "Alta sin seguimiento: «no tiene nada»",
+      "Referencia exclusiva a psiquiatría"
+    ],
+    "correct": 0,
+    "why": "Sin datos de alarma y con estudios básicos normales, el manejo es ambulatorio, por pasos y con seguimiento. Hay que reevaluar si cambian los síntomas o aparecen datos de alarma. Decirle que «no tiene nada» o enviarla solo a psiquiatría daña la relación y no trata el padecimiento."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Interrogar datos de alarma (sangrado, pérdida de peso, diarrea nocturna)",
+        "a": [
+          "h3"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Preguntar antecedentes familiares de cáncer de colon, EII o celiaquía",
+        "a": [
+          "h4"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Caracterizar el dolor y la forma de las heces (criterios de Roma V, escala de Bristol)",
+        "a": [
+          "h1",
+          "h2"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Exploración abdominal y tacto rectal",
+        "a": [
+          "e3"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Estudios básicos: biometría, PCR y serología para celiaquía",
+        "a": [
+          "t_celiac"
+        ],
+        "by": 40
+      },
+      {
+        "label": "Calprotectina fecal por diarrea",
+        "a": [
+          "t_calpro"
+        ],
+        "by": 40
+      },
+      {
+        "label": "Explicar el diagnóstico positivo antes de dar tratamiento",
+        "a": [
+          "r_educ"
+        ],
+        "by": 40
+      },
+      {
+        "label": "Plan por pasos según el síntoma predominante",
+        "a": [
+          "r_dieta",
+          "r_fodmap",
+          "r_lop",
+          "r_amitri",
+          "r_tcc"
+        ],
+        "by": 60
+      }
+    ],
+    "avoid": [
+      {
+        "state": "frustracion",
+        "label": "Evitó la pérdida de confianza"
+      },
+      {
+        "state": "cronico",
+        "label": "Evitó el peregrinaje médico"
+      },
+      {
+        "state": "colitis_isq",
+        "label": "Evitó la colitis isquémica por medicamento"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Síndrome de intestino irritable con predominio de diarrea, de inicio después de una gastroenteritis, en una mujer joven sin datos de alarma. El diagnóstico es positivo (Roma V más estudios limitados), no de exclusión. Lo que más ayuda es una buena relación médico-paciente, explicar el diagnóstico y un plan por pasos.",
+    "points": [
+      "Roma V: dolor o molestia abdominal recurrente, no continua, ≥ 3 días al mes en los últimos 3 meses, con ≥ 2 de: relación con la defecación, cambio en la frecuencia o cambio en la forma de las heces. Inicio ≥ 6 meses antes.",
+      "Datos de alarma: anemia, sangrado rectal, pérdida de peso involuntaria, diarrea nocturna, inicio después de los 50 años, incontinencia fecal y antecedente familiar de cáncer colorrectal, EII o celiaquía.",
+      "Sin datos de alarma, basta con biometría, PCR, antitransglutaminasa IgA con IgA total y, si hay diarrea, calprotectina fecal. El coproparasitoscópico y Giardia se piden si hay viaje o exposición.",
+      "La colonoscopia no está indicada de rutina sin datos de alarma; si se hace por SII-D, se toman biopsias para buscar colitis microscópica. No se recomiendan de rutina las pruebas de aliento ni los paneles de IgG.",
+      "Primero: educación, validación, sueño, ejercicio y dieta de primera línea. La dieta baja en FODMAP es temporal y en 3 fases, de preferencia con nutrióloga.",
+      "SII-D: loperamida y secuestradores de ácidos biliares de primera línea; rifaximina de segunda; eluxadolina está contraindicada sin vesícula, con pancreatitis previa o con consumo importante de alcohol; alosetrón solo para casos graves y refractarios por el riesgo de colitis isquémica.",
+      "Dolor: antiespasmódicos (aceite de menta) y neuromoduladores (antidepresivos tricíclicos a dosis baja). La terapia cognitivo-conductual y la hipnoterapia dirigida al intestino mejoran los síntomas y la calidad de vida; considéralas pronto.",
+      "Una proporción importante de los casos empieza tras una gastroenteritis (SII posinfeccioso). Los antibióticos repetidos también son un factor de riesgo."
+    ],
+    "refs": [
+      "Chang L, Corsetti M, Chey WD, Ford AC, Schmulson MJ, Shin A, Barbara G, Ballou S, Mayer EA, Siah KT, Simrén M, Staudacher H, Lembo AJ. Irritable bowel syndrome. Nature Reviews Disease Primers. 2026;12:64. https://doi.org/10.1038/s41572-026-00741-7",
+      "Lacy BE, et al. ACG clinical guideline: management of irritable bowel syndrome. Am J Gastroenterol. 2021;116:17–44.",
+      "Lembo A, et al. AGA clinical practice guideline on the pharmacological management of irritable bowel syndrome with diarrhea. Gastroenterology. 2022;163:137–151."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Según los criterios de Roma V, ¿con qué frecuencia mínima debe presentarse el dolor o la molestia abdominal para diagnosticar síndrome de intestino irritable?",
+      "options": [
+        "Diario, durante todo el día",
+        "Al menos 1 día por semana",
+        "Al menos 3 días al mes en los últimos 3 meses",
+        "Al menos 1 día al mes en los últimos 6 meses"
+      ],
+      "correct": 2,
+      "why": "Roma V bajó el umbral a ≥ 3 días al mes (Roma IV pedía 1 día por semana) y agregó la molestia abdominal. El dolor continuo todo el día sugiere un síndrome de dolor abdominal mediado centralmente."
+    },
+    {
+      "q": "Mujer de 31 años con criterios de SII-D, sin datos de alarma. ¿Qué estudio de heces está indicado para descartar enfermedad inflamatoria intestinal?",
+      "options": [
+        "Sangre oculta en heces",
+        "Calprotectina fecal",
+        "Elastasa fecal",
+        "Cultivo de heces de rutina"
+      ],
+      "correct": 1,
+      "why": "En SII-D o SII-M se mide calprotectina fecal; tiene un valor predictivo negativo de ~99.8 % para EII. La elastasa y el cultivo no son de rutina."
+    },
+    {
+      "q": "¿Cuál de estos datos obliga a ampliar el estudio (por ejemplo, con colonoscopia) en un paciente con síntomas de intestino irritable?",
+      "options": [
+        "Distensión abdominal después de comer",
+        "Dolor que mejora al evacuar",
+        "Diarrea que lo despierta por la noche",
+        "Síntomas que empeoran con el estrés"
+      ],
+      "correct": 2,
+      "why": "La diarrea nocturna es un dato de alarma, igual que el sangrado, la anemia, la pérdida de peso, el inicio después de los 50 años y los antecedentes familiares. Los demás son típicos del SII."
+    }
+  ]
+}

@@ -1,0 +1,641 @@
+{
+  "id": "artritis-reumatoide-temprana-01",
+  "v": 1,
+  "title": "Mujer de 56 años con las manos hinchadas y rígidas cada mañana",
+  "specialty": "Reumatología · Medicina interna",
+  "level": "Intermedio",
+  "source": "Caso modelo basado en: Smolen JS, et al. Rheumatoid Arthritis in Adults: A Review. JAMA, 2026",
+  "setting": "Consulta externa de medicina interna, hospital general, 09:30 h",
+  "patient": {
+    "name": "Rosa M.",
+    "age": 56,
+    "sex": "F",
+    "weight": 68,
+    "cc": "Dolor e hinchazón de ambas manos desde hace 10 semanas"
+  },
+  "intro": "Entra con las manos semiflexionadas y pide ayuda para quitarse el suéter. Su médico familiar le dio diclofenaco y prednisona «cuando se hinche». Nota: el reloj corre como en una consulta, pero algunas indicaciones (por ejemplo, «revalorar a los 3 meses») representan visitas de seguimiento.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Primera consulta: artritis activa",
+      "v": {
+        "hr": 82,
+        "sbp": 138,
+        "dbp": 84,
+        "rr": 16,
+        "spo2": 97,
+        "t": 36.9
+      },
+      "rhythm": "sinus",
+      "d": "Sinovitis blanda en carpos, metacarpofalángicas e interfalángicas proximales de ambas manos. Rigidez matutina prolongada. Actividad alta.",
+      "worse": {
+        "after": 90,
+        "to": "erosiva"
+      }
+    },
+    "erosiva": {
+      "label": "Seis meses después, sin FAME",
+      "v": {
+        "hr": 86,
+        "sbp": 140,
+        "dbp": 86,
+        "rr": 16,
+        "spo2": 97,
+        "t": 37.0
+      },
+      "rhythm": "sinus",
+      "d": "La consulta terminó sin un fármaco modificador. Regresa medio año después: más articulaciones inflamadas, desviación cubital incipiente y erosiones nuevas en la radiografía. Ese daño ya no se revierte."
+    },
+    "mtx": {
+      "label": "Metotrexato iniciado",
+      "v": {
+        "hr": 80,
+        "sbp": 134,
+        "dbp": 82,
+        "rr": 16,
+        "spo2": 97,
+        "t": 36.8
+      },
+      "rhythm": "sinus",
+      "d": "Inició metotrexato una vez por semana con plan de escalada. Hay que medir la actividad con un índice validado en 1 a 3 meses y ajustar si no llega a la meta."
+    },
+    "t3_insuf": {
+      "label": "Tres meses: respuesta insuficiente",
+      "v": {
+        "hr": 80,
+        "sbp": 132,
+        "dbp": 82,
+        "rr": 16,
+        "spo2": 97,
+        "t": 36.8
+      },
+      "rhythm": "sinus",
+      "d": "Con metotrexato 20 mg/semana y prednisona en reducción, el CDAI bajó de 34 a 22 (35 %). No alcanzó la meta de mejoría de al menos 50 % a los 3 meses.",
+      "worse": {
+        "after": 75,
+        "to": "brote"
+      }
+    },
+    "brote": {
+      "label": "Brote al suspender prednisona",
+      "v": {
+        "hr": 84,
+        "sbp": 136,
+        "dbp": 84,
+        "rr": 16,
+        "spo2": 97,
+        "t": 37.1
+      },
+      "rhythm": "sinus",
+      "d": "Al terminar la reducción de prednisona vuelve la sinovitis (CDAI 31). Sigue sin un segundo escalón de tratamiento."
+    },
+    "remision": {
+      "label": "Seis meses: baja actividad",
+      "goal": true,
+      "v": {
+        "hr": 76,
+        "sbp": 126,
+        "dbp": 78,
+        "rr": 15,
+        "spo2": 98,
+        "t": 36.7
+      },
+      "rhythm": "sinus",
+      "d": "Tres meses después de agregar el biológico al metotrexato: CDAI 6 (baja actividad, camino a remisión), sin prednisona y de nuevo puede trabajar."
+    },
+    "tb": {
+      "label": "Tuberculosis reactivada",
+      "v": {
+        "hr": 104,
+        "sbp": 118,
+        "dbp": 72,
+        "rr": 22,
+        "spo2": 93,
+        "t": 38.4
+      },
+      "rhythm": "sinus",
+      "d": "Seis semanas después de iniciar el biológico: fiebre, tos, sudoración nocturna y pérdida de peso; infiltrado apical en la radiografía. Se suspende el biológico y se inicia tratamiento antituberculoso."
+    },
+    "toxicidad": {
+      "label": "Toxicidad por metotrexato",
+      "v": {
+        "hr": 112,
+        "sbp": 104,
+        "dbp": 64,
+        "rr": 22,
+        "spo2": 96,
+        "t": 38.3
+      },
+      "rhythm": "sinus",
+      "d": "Tomó el metotrexato todos los días: úlceras orales extensas, pancitopenia y fiebre. Requiere hospitalización y rescate con ácido folínico."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué articulaciones le duelen y cómo empezó?",
+      "a": "Empezó hace 10 semanas en las dos muñecas y los nudillos; luego los dedos de ambas manos y la planta de los pies. Siempre de los dos lados."
+    },
+    {
+      "id": "h2",
+      "q": "¿Amanece rígida? ¿Cuánto le dura?",
+      "a": "Unas dos horas cada mañana; se le quita poco a poco al moverse."
+    },
+    {
+      "id": "h3",
+      "q": "¿Tiene psoriasis, diarrea, infecciones recientes o niños enfermos en casa?",
+      "a": "No tiene ronchas ni problemas en las uñas, no ha tenido diarrea ni infecciones. No convive con niños."
+    },
+    {
+      "id": "h4",
+      "q": "¿Fiebre, úlceras en la boca, manchas con el sol o dedos que se ponen blancos con el frío?",
+      "a": "No, nada de eso."
+    },
+    {
+      "id": "h5",
+      "q": "¿Fuma o toma alcohol?",
+      "a": "Fuma 10 cigarros al día desde hace 30 años. Alcohol solo en fiestas."
+    },
+    {
+      "id": "h6",
+      "q": "¿Otras enfermedades? ¿Antecedentes en su familia?",
+      "a": "Hipertensión desde hace 5 años, toma losartán. Menopausia a los 50. Su papá murió de un infarto a los 60."
+    },
+    {
+      "id": "h7",
+      "q": "¿Qué medicamentos le han dado para las manos?",
+      "a": "Diclofenaco 100 mg diario y prednisona 20 mg «cuando se hinchan». Mejora unos días y vuelve igual."
+    },
+    {
+      "id": "h8",
+      "q": "¿Alguien en casa ha tenido tuberculosis?",
+      "a": "Su esposo tuvo tuberculosis pulmonar hace 3 años y terminó su tratamiento. A ella nunca la estudiaron."
+    },
+    {
+      "id": "h9",
+      "q": "¿Cómo afecta su trabajo y su vida diaria?",
+      "a": "Es costurera. Ya no puede sostener las tijeras ni abrir frascos."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Manos y muñecas",
+      "f": "Aumento de volumen blando y fluctuante en ambos carpos, 2.ª a 4.ª metacarpofalángicas e interfalángicas proximales. Respeta las interfalángicas distales. Compresión metacarpofalángica dolorosa. Tenosinovitis del extensor cubital del carpo derecho."
+    },
+    {
+      "id": "e2",
+      "n": "Conteo de 28 articulaciones y CDAI",
+      "f": "10 articulaciones inflamadas y 12 dolorosas. Evaluación global de la paciente 7/10 y del médico 5/10. CDAI = 34: actividad alta (> 22)."
+    },
+    {
+      "id": "e3",
+      "n": "Pies",
+      "f": "Dolor a la compresión lateral de las metatarsofalángicas de ambos pies."
+    },
+    {
+      "id": "e4",
+      "n": "Piel, uñas y nódulos",
+      "f": "Sin placas de psoriasis ni piqueteado ungueal. Sin nódulos reumatoides, sin tofos, sin lesiones de vasculitis."
+    },
+    {
+      "id": "e5",
+      "n": "Cardiopulmonar",
+      "f": "Ruidos cardiacos rítmicos. Pulmones sin estertores ni crepitantes en velcro."
+    },
+    {
+      "id": "e6",
+      "n": "Rodillas, caderas y columna",
+      "f": "Rodillas sin derrame. Columna sin dolor inflamatorio. Caderas con movilidad completa."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_serol",
+      "n": "Factor reumatoide y anticuerpos anti-péptido citrulinado (anti-PCC)",
+      "min": 30,
+      "r": "Factor reumatoide 96 UI/mL · Anti-PCC 240 U/mL. Ambos en título alto (más de 3 veces el límite superior)."
+    },
+    {
+      "id": "t_rfa",
+      "n": "PCR y VSG",
+      "min": 20,
+      "r": {
+        "remision": "PCR 0.4 mg/dL · VSG 14 mm/h",
+        "*": "PCR 2.8 mg/dL · VSG 48 mm/h. Reactantes de fase aguda elevados."
+      }
+    },
+    {
+      "id": "t_bh",
+      "n": "Biometría hemática",
+      "min": 20,
+      "r": {
+        "toxicidad": "Hemoglobina 8.9 g/dL · Leucocitos 1 900 /µL · Plaquetas 62 000 /µL. Pancitopenia.",
+        "*": "Hemoglobina 11.4 g/dL · Leucocitos 7 900 /µL · Plaquetas 412 000 /µL. Anemia normocítica normocrómica de enfermedad crónica."
+      }
+    },
+    {
+      "id": "t_bq",
+      "n": "Pruebas de función hepática y creatinina",
+      "min": 20,
+      "r": {
+        "toxicidad": "Creatinina 1.0 mg/dL · ALT 184 U/L · AST 152 U/L",
+        "*": "Creatinina 0.8 mg/dL · ALT 22 U/L · AST 19 U/L · Albúmina 4.0 g/dL"
+      }
+    },
+    {
+      "id": "t_hep",
+      "n": "Serología de hepatitis B y C",
+      "min": 30,
+      "r": "HBsAg negativo, anti-HBc negativo, anti-VHC negativo. No está vacunada contra hepatitis B."
+    },
+    {
+      "id": "t_ana",
+      "n": "Anticuerpos antinucleares",
+      "min": 30,
+      "r": "Positivos 1:80, patrón moteado fino. Anti-DNA de doble cadena negativo. Título bajo e inespecífico."
+    },
+    {
+      "id": "t_rx",
+      "n": "Radiografías de manos y pies",
+      "min": 20,
+      "r": {
+        "erosiva": "Erosiones en 2.ª y 3.ª metacarpofalángicas y en la 5.ª metatarsofalángica; disminución del espacio articular en carpos.",
+        "*": "Aumento de partes blandas y osteopenia yuxtaarticular. Sin erosiones (esperable en enfermedad temprana)."
+      }
+    },
+    {
+      "id": "t_tb",
+      "n": "Tamizaje de tuberculosis latente (IGRA y radiografía de tórax)",
+      "min": 30,
+      "r": "IGRA positivo. Radiografía de tórax sin lesiones activas. Tuberculosis latente: tratarla antes de un biológico o inhibidor JAK."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_mtx",
+      "n": "Metotrexato VO 10 mg una vez por semana, escalar a 20–25 mg/semana en 4–8 semanas",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "mtx",
+          "note": "Se le explica por escrito: un solo día a la semana."
+        },
+        {
+          "when": [
+            "erosiva"
+          ],
+          "goto": "mtx",
+          "note": "Inicio tardío: el metotrexato frenará la inflamación, pero las erosiones ya hechas no se revierten."
+        }
+      ],
+      "note": "Indicado."
+    },
+    {
+      "id": "r_mtx_diario",
+      "n": "Metotrexato VO 10 mg diario",
+      "min": 5,
+      "harm": {
+        "msg": "El metotrexato para artritis reumatoide es SEMANAL. Tomarlo diario causa mucositis, pancitopenia y hepatotoxicidad que pueden ser mortales."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "erosiva",
+            "mtx",
+            "t3_insuf",
+            "brote"
+          ],
+          "goto": "toxicidad"
+        }
+      ],
+      "note": "Se indica."
+    },
+    {
+      "id": "r_fol",
+      "n": "Ácido fólico 1 mg diario mientras use metotrexato",
+      "min": 2,
+      "note": "Reduce náusea, estomatitis y elevación de transaminasas."
+    },
+    {
+      "id": "r_pred",
+      "n": "Puente de prednisona 5–7.5 mg/día con reducción y suspensión en 3 meses",
+      "min": 2,
+      "delay": 15,
+      "note": "Controla síntomas mientras actúa el metotrexato; se suspende antes de 3 meses."
+    },
+    {
+      "id": "r_aine",
+      "n": "Continuar diclofenaco y prednisona a demanda; revalorar en 6 meses",
+      "min": 3,
+      "harm": {
+        "when": [
+          "inicial",
+          "erosiva",
+          "t3_insuf",
+          "brote"
+        ],
+        "msg": "AINE y esteroide a demanda alivian el dolor pero no modifican la enfermedad. Retrasar el FAME deja avanzar erosiones irreversibles."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "erosiva"
+        }
+      ],
+      "note": "Se da cita en 6 meses."
+    },
+    {
+      "id": "r_triple",
+      "n": "Iniciar triple terapia: metotrexato + sulfasalazina + hidroxicloroquina",
+      "min": 5,
+      "harm": {
+        "when": [
+          "inicial",
+          "erosiva"
+        ],
+        "msg": "La combinación de FAME convencionales no se recomienda de primera línea: más anemia y hepatotoxicidad sin más eficacia que metotrexato solo."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "erosiva"
+          ],
+          "goto": "mtx"
+        }
+      ],
+      "note": "Se indica."
+    },
+    {
+      "id": "r_reval3",
+      "n": "Revalorar a los 3 meses con CDAI (tratar hacia la meta)",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "mtx"
+          ],
+          "goto": "t3_insuf"
+        },
+        {
+          "when": [
+            "inicial",
+            "erosiva"
+          ],
+          "note": "Primero inicia un FAME: no hay tratamiento que revalorar."
+        },
+        {
+          "when": [
+            "remision"
+          ],
+          "note": "Mantiene baja actividad; seguir cada 3 meses."
+        }
+      ],
+      "note": "Se programa la cita."
+    },
+    {
+      "id": "r_inh",
+      "n": "Isoniazida para tuberculosis latente antes del biológico",
+      "min": 3,
+      "note": "Se inicia y se programa el biológico después de iniciar la profilaxis."
+    },
+    {
+      "id": "r_antitnf",
+      "n": "Agregar adalimumab 40 mg SC cada 2 semanas al metotrexato",
+      "min": 5,
+      "harm": {
+        "when": [
+          "inicial",
+          "erosiva",
+          "mtx"
+        ],
+        "msg": "Sin falla documentada a metotrexato no es primera línea: el biológico se agrega si no hay mejoría ≥ 50 % a los 3 meses o remisión a los 6 meses."
+      },
+      "effects": [
+        {
+          "when": [
+            "t3_insuf",
+            "brote"
+          ],
+          "ifDone": [
+            "t_tb",
+            "r_inh"
+          ],
+          "goto": "remision"
+        },
+        {
+          "when": [
+            "t3_insuf",
+            "brote"
+          ],
+          "goto": "tb",
+          "note": "Se inició sin tamizaje ni tratamiento de tuberculosis latente."
+        }
+      ],
+      "note": "Se agrega al metotrexato (la combinación es más eficaz que el biológico solo)."
+    },
+    {
+      "id": "r_jak",
+      "n": "Agregar tofacitinib 5 mg cada 12 h al metotrexato",
+      "min": 5,
+      "harm": {
+        "msg": "Mujer de 56 años, fumadora, hipertensa y con infarto familiar: riesgo cardiovascular alto. Los inhibidores JAK se reservan para pacientes con bajo riesgo de eventos cardiovasculares, trombosis y cáncer."
+      },
+      "effects": [
+        {
+          "when": [
+            "t3_insuf",
+            "brote"
+          ],
+          "ifDone": [
+            "t_tb",
+            "r_inh"
+          ],
+          "goto": "remision"
+        },
+        {
+          "when": [
+            "t3_insuf",
+            "brote"
+          ],
+          "goto": "tb",
+          "note": "Se inició sin tamizaje ni tratamiento de tuberculosis latente."
+        }
+      ],
+      "note": "Se indica."
+    },
+    {
+      "id": "r_vac",
+      "n": "Actualizar vacunas: neumococo, herpes zóster recombinante, influenza, COVID-19 y hepatitis B",
+      "min": 3,
+      "note": "Idealmente antes de iniciar biológicos o inhibidores JAK."
+    },
+    {
+      "id": "r_tabaco",
+      "n": "Consejería y tratamiento para dejar de fumar",
+      "min": 3,
+      "note": "Fumar aumenta la actividad de la AR y el riesgo cardiovascular; dejarlo reduce la actividad."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Osteoartritis erosiva de manos",
+      "Artritis psoriásica poliarticular",
+      "Artritis reumatoide seropositiva temprana",
+      "Lupus eritematoso sistémico con artritis",
+      "Artritis viral por parvovirus B19",
+      "Gota poliarticular"
+    ],
+    "correct": 2
+  },
+  "disposition": {
+    "options": [
+      "Alta a primer nivel con AINE y prednisona a demanda",
+      "Seguimiento en reumatología cada 1–3 meses con meta de remisión (tratar hacia la meta)",
+      "Hospitalización para pulsos de metilprednisolona",
+      "Cita de control en 1 año con radiografías",
+      "Envío a ortopedia para sinovectomía"
+    ],
+    "correct": 1,
+    "why": "La AR activa se revalora con un índice (CDAI) cada 1 a 3 meses y se ajusta el tratamiento si no hay mejoría ≥ 50 % a los 3 meses o remisión/baja actividad a los 6 meses."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Caracterizar el patrón articular y la rigidez matutina",
+        "a": [
+          "h1",
+          "h2"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Contar articulaciones y calcular CDAI",
+        "a": [
+          "e2"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Solicitar factor reumatoide y anti-PCC",
+        "a": [
+          "t_serol"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Creatinina y pruebas hepáticas antes del metotrexato",
+        "a": [
+          "t_bq"
+        ],
+        "before": "r_mtx"
+      },
+      {
+        "label": "Iniciar metotrexato semanal en la primera consulta",
+        "a": [
+          "r_mtx"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Ácido fólico con el metotrexato",
+        "a": [
+          "r_fol"
+        ]
+      },
+      {
+        "label": "Revalorar a los 3 meses con un índice de actividad",
+        "a": [
+          "r_reval3"
+        ]
+      },
+      {
+        "label": "Tratar la tuberculosis latente antes del biológico",
+        "a": [
+          "r_inh"
+        ],
+        "before": "r_antitnf"
+      }
+    ],
+    "avoid": [
+      {
+        "state": "erosiva",
+        "label": "Evitó el daño articular por retrasar el FAME"
+      },
+      {
+        "state": "brote",
+        "label": "Escaló el tratamiento a tiempo"
+      },
+      {
+        "state": "tb",
+        "label": "Evitó la reactivación de tuberculosis"
+      },
+      {
+        "state": "toxicidad",
+        "label": "Evitó la toxicidad por metotrexato"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Poliartritis simétrica de carpos, MCF e IFP con rigidez matutina de 2 horas, FR y anti-PCC altos y PCR elevada: artritis reumatoide seropositiva temprana con actividad alta (CDAI 34). La ventana de oportunidad es corta: metotrexato semanal desde la primera consulta, puente breve de prednisona, medir la respuesta a los 3 meses y agregar un biológico si no se alcanza la meta, después de tratar la tuberculosis latente.",
+    "points": [
+      "No hay criterios diagnósticos formales: el diagnóstico es clínico (sinovitis en carpos, MCF o IFP que respeta IFD; rigidez matutina > 30 min en ~75 %) y se apoya en FR/anti-PCC y PCR/VSG. Los criterios ACR/EULAR 2010 (≥ 6 puntos) son de clasificación.",
+      "Al diagnóstico solo 40–60 % son seropositivos; la seropositividad predice más progresión radiográfica.",
+      "Iniciar FAME en cuanto se diagnostica (idealmente en las primeras 6 semanas). Primera línea: metotrexato 7.5–10 mg/semana, subir a 20–25 mg/semana (0.3 mg/kg) en 4–8 semanas, con ácido fólico.",
+      "Considerar prednisona 5–7.5 mg/día con suspensión en ≤ 3 meses (o una dosis de 80–160 mg de metilprednisolona IM). Los AINE y analgésicos son solo coadyuvantes: no frenan el daño.",
+      "Combinar FAME convencionales de inicio no mejora la eficacia y aumenta toxicidad. Si el metotrexato está contraindicado: sulfasalazina 2–4 g/día o leflunomida 20 mg/día.",
+      "Tratar hacia la meta: CDAI cada 1–3 meses; meta de mejoría ≥ 50 % a los 3 meses y remisión (CDAI ≤ 2.8) o baja actividad (≤ 10) a los 6 meses. Si no, agregar un biológico (anti-TNF, anti-IL-6R, abatacept o rituximab) al metotrexato.",
+      "Inhibidores JAK solo en pacientes sin riesgo alto cardiovascular, de trombosis o cáncer (edad, tabaquismo y factores de riesgo los desaconsejan).",
+      "Antes de biológicos o JAK: tamizaje de tuberculosis latente (y tratarla con isoniazida), hepatitis B y C, y vacunas (incluido herpes zóster).",
+      "La AR aumenta el riesgo cardiovascular: controlar presión y lípidos y ayudar a dejar de fumar."
+    ],
+    "refs": [
+      "Smolen JS, Kerschbaumer A, Aletaha D, Robinson WH. Rheumatoid Arthritis in Adults: A Review. JAMA. Published online September 10, 2026. doi:10.1001/jama.2026.15455",
+      "Smolen JS, Edwards CJ, Konzett V, et al. EULAR recommendations for the management of rheumatoid arthritis with synthetic and biologic disease-modifying antirheumatic drugs: 2025 update. Ann Rheum Dis. 2026;85(6):991-1009. doi:10.1016/j.ard.2026.01.023",
+      "Aletaha D, Neogi T, Silman AJ, et al. 2010 Rheumatoid arthritis classification criteria: an American College of Rheumatology/European League Against Rheumatism collaborative initiative. Ann Rheum Dis. 2010;69(9):1580-1588. doi:10.1136/ard.2010.138461",
+      "Grigor C, Capell H, Stirling A, et al. Effect of a treatment strategy of tight control for rheumatoid arthritis (the TICORA study): a single-blind randomised controlled trial. Lancet. 2004;364(9430):263-269. doi:10.1016/S0140-6736(04)16676-2"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Según EULAR, ¿cómo se inicia el metotrexato en una paciente con artritis reumatoide recién diagnosticada?",
+      "options": [
+        "10 mg VO diario por 3 meses",
+        "7.5–10 mg VO una vez por semana, subiendo a 20–25 mg/semana en 4–8 semanas, con ácido fólico",
+        "2.5 mg VO semanales sin escalar la dosis",
+        "Solo después de 6 meses de AINE sin respuesta"
+      ],
+      "correct": 1,
+      "why": "EULAR recomienda metotrexato semanal de 7.5–10 mg con escalada a 20–25 mg/semana (0.3 mg/kg) en 4–8 semanas, más ácido fólico para reducir efectos adversos."
+    },
+    {
+      "q": "Paciente con AR tratada 3 meses con metotrexato a dosis plena cuyo CDAI bajó de 34 a 22. ¿Cuál es la conducta?",
+      "options": [
+        "Mantener igual y revalorar en 12 meses",
+        "Suspender metotrexato y dejar solo AINE",
+        "Agregar un FAME biológico al metotrexato tras tamizar tuberculosis latente y hepatitis",
+        "Prednisona 20 mg/día por tiempo indefinido"
+      ],
+      "correct": 2,
+      "why": "La mejoría fue de 35 %: no alcanzó la meta de ≥ 50 % a los 3 meses. Se agrega un biológico (o un JAK si el riesgo es bajo) al metotrexato, que es más eficaz que cambiar a monoterapia."
+    },
+    {
+      "q": "¿Cuál es el estudio obligatorio antes de iniciar un inhibidor de TNF-α?",
+      "options": [
+        "Tamizaje de tuberculosis latente (IGRA o PPD y radiografía de tórax)",
+        "Resonancia magnética de manos",
+        "Anticuerpos antinucleares",
+        "Densitometría ósea"
+      ],
+      "correct": 0,
+      "why": "Los anti-TNF, y en menor grado otros biológicos y JAK, reactivan tuberculosis. Si el tamizaje es positivo, se trata la tuberculosis latente (isoniazida) antes de iniciar."
+    }
+  ]
+}

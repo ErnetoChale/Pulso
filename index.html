@@ -3034,7 +3034,7 @@ function labRows(txt,testName){
   for(const sg of segs){let m=sg.match(/^([A-Za-zÁÉÍÓÚáéíóúñÑ₀-₉⁺⁻%][^\d]*?)\s*[=:≈]?\s*([<>]?\s*\d[\d\s\u202f.,]*)\s*([^\d(]*?)\s*(\(.*\))?$/);
     if(!m&&segs.length===1){const s2=sg.match(/^([<>]?\s*\d[\d\s\u202f.,]*)\s*([^\d(]*?)\s*(\(.*\))?$/);if(s2)m=[0,testName,s2[1],s2[2],s2[3]]}
     if(!m)return null;
-    const label=m[1].trim(),v=num(m[2].replace(/[<>]/g,'')),k=keyOf(label),ref=REF.find(r=>r[0].test(k))||REF.find(r=>r[0].test(keyOf(testName)));
+    const label=m[1].trim(),v=num(m[2].replace(/[<>]/g,'')),k=keyOf(label),ref=REF.find(r=>r[0].test(k))||(segs.length===1?REF.find(r=>r[0].test(keyOf(testName))):null);
     if(isNaN(v))return null;
     rows.push({label,val:m[2].trim(),u:(m[3]||'').trim()||(ref?ref[3]:''),extra:m[4]||'',ref:ref?(ref[1]===0?'< '+ref[2]:ref[1].toLocaleString('es-MX')+'–'+ref[2].toLocaleString('es-MX')):'',flag:ref?(v>ref[2]?'H':v<ref[1]?'L':''):''})}
   if(!rows.length||(rows.length<2&&!rows[0].ref))return null;return{rows,note}}

@@ -1,0 +1,541 @@
+{
+  "id": "toxindrome-colinergico-01",
+  "v": 1,
+  "title": "Jornalero que llega babeando, sudoroso y con la respiración encharcada",
+  "specialty": "Urgencias · Toxicología",
+  "level": "Intermedio",
+  "source": "Caso modelo basado en: Roberts DM et al. Toxidromes. Nat Rev Dis Primers 2026",
+  "setting": "Urgencias de hospital general en una zona agrícola, 16:20 h",
+  "patient": {
+    "name": "Efraín T.",
+    "age": 38,
+    "sex": "M",
+    "weight": 70,
+    "cc": "Vómito, sudoración y dificultad para respirar desde hace 1 hora"
+  },
+  "intro": "Lo traen sus compañeros en la caja de una camioneta. Está empapado en sudor, babea, tiene la ropa manchada de vómito y se le oyen secreciones en el pecho. Hay un olor fuerte, como a solvente o ajo. Uno de ellos trae un frasco sin etiqueta.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Ingreso",
+      "v": {
+        "hr": 48,
+        "sbp": 86,
+        "dbp": 50,
+        "rr": 28,
+        "spo2": 86,
+        "t": 36.4
+      },
+      "rhythm": "sinus",
+      "d": "Somnoliento, pupilas puntiformes, sialorrea y broncorrea abundantes, sibilancias y estertores difusos. Fasciculaciones en hombros y muslos.",
+      "worse": {
+        "after": 20,
+        "to": "falla_resp"
+      }
+    },
+    "falla_resp": {
+      "label": "Falla respiratoria",
+      "v": {
+        "hr": 40,
+        "sbp": 70,
+        "dbp": 38,
+        "rr": 8,
+        "spo2": 74,
+        "t": 36.2
+      },
+      "rhythm": "sinus",
+      "d": "Responde solo al dolor. Respiraciones lentas y superficiales, debilidad generalizada, cianosis. Las secreciones inundan la vía aérea.",
+      "worse": {
+        "after": 15,
+        "to": "muerte"
+      }
+    },
+    "parcial": {
+      "label": "Atropinización incompleta",
+      "v": {
+        "hr": 68,
+        "sbp": 92,
+        "dbp": 54,
+        "rr": 24,
+        "spo2": 90,
+        "t": 36.5
+      },
+      "rhythm": "sinus",
+      "d": "Disminuyeron las secreciones, pero todavía hay estertores y sibilancias. Pupilas pequeñas, axilas húmedas. La primera dosis no fue suficiente.",
+      "worse": {
+        "after": 15,
+        "to": "inicial"
+      }
+    },
+    "atropinizado": {
+      "label": "Atropinización lograda",
+      "goal": true,
+      "v": {
+        "hr": 94,
+        "sbp": 108,
+        "dbp": 64,
+        "rr": 18,
+        "spo2": 95,
+        "t": 36.9
+      },
+      "rhythm": "sinus",
+      "d": "Tórax sin estertores, axilas secas, pupilas ya no puntiformes, FC > 80 y PAS > 80 mmHg. Persisten fasciculaciones leves. Requiere vigilancia estrecha."
+    },
+    "intubado": {
+      "label": "Intubado",
+      "v": {
+        "hr": 44,
+        "sbp": 78,
+        "dbp": 42,
+        "rr": 16,
+        "spo2": 86,
+        "t": 36.3
+      },
+      "rhythm": "sinus",
+      "d": "Intubado y ventilado, pero la broncorrea encharca el tubo y la bradicardia persiste: falta atropina.",
+      "worse": {
+        "after": 15,
+        "to": "muerte"
+      }
+    },
+    "uci": {
+      "label": "Intubado y atropinizado",
+      "v": {
+        "hr": 92,
+        "sbp": 104,
+        "dbp": 60,
+        "rr": 16,
+        "spo2": 94,
+        "t": 36.8
+      },
+      "rhythm": "sinus",
+      "d": "Tórax limpio, FC y presión en metas. Pasa a terapia intensiva con ventilación mecánica."
+    },
+    "muerte": {
+      "label": "Paro cardiorrespiratorio",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 36.0
+      },
+      "d": "Hipoxemia grave por broncorrea y parálisis respiratoria que termina en asistolia."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué pasó y cuándo empezó?",
+      "a": "Sus compañeros lo encontraron en la bodega del rancho hace una hora, vomitando y sudando. A los pocos minutos empezó a babear y a respirar «como con agua en el pecho»."
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué hay en el frasco que traen?",
+      "a": "Es un insecticida agrícola que usan para fumigar; lo pasan a frascos sin etiqueta. Huele igual que el paciente. El encargado dice que es «fosforado»."
+    },
+    {
+      "id": "h3",
+      "q": "¿Lo tomó, lo inhaló o le cayó en la piel?",
+      "a": "Tenía el frasco abierto a un lado y le falta como la mitad. La ropa está mojada del mismo líquido."
+    },
+    {
+      "id": "h4",
+      "q": "¿Había pasado algo antes? ¿Lo pudo haber hecho a propósito?",
+      "a": "Su hermano dice que ayer tuvo un pleito fuerte en casa y que lo notaban muy triste desde hace semanas."
+    },
+    {
+      "id": "h5",
+      "q": "¿Tomó también alcohol, pastillas u otra cosa?",
+      "a": "No saben. En la bodega solo estaba el frasco."
+    },
+    {
+      "id": "h6",
+      "q": "¿Tiene enfermedades o toma medicamentos (para el corazón o la presión)?",
+      "a": "Sano. No toma medicamentos; nadie en casa toma verapamilo, betabloqueadores, digoxina ni clonidina."
+    },
+    {
+      "id": "h7",
+      "q": "¿Ha tenido diarrea o se ha orinado?",
+      "a": "Sí, se orinó y tuvo evacuaciones líquidas en el camino."
+    },
+    {
+      "id": "h8",
+      "q": "¿Alergias?",
+      "a": "Ninguna conocida."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Pupilas",
+      "f": "Miosis puntiforme bilateral, poco reactiva."
+    },
+    {
+      "id": "e2",
+      "n": "Vía aérea y tórax",
+      "f": "Sialorrea y broncorrea abundantes. Sibilancias y estertores gruesos en ambos campos. Uso de músculos accesorios."
+    },
+    {
+      "id": "e3",
+      "n": "Neuromuscular",
+      "f": "Fasciculaciones en hombros, pantorrillas y párpados. Fuerza proximal 4/5. Reflejos presentes."
+    },
+    {
+      "id": "e4",
+      "n": "Piel",
+      "f": "Diaforesis profusa. Axilas húmedas. Olor a solvente y ajo en la piel y la ropa."
+    },
+    {
+      "id": "e5",
+      "n": "Cardiovascular",
+      "f": "Bradicardia regular, pulsos débiles, llenado capilar de 3 s."
+    },
+    {
+      "id": "e6",
+      "n": "Abdomen",
+      "f": "Peristalsis muy aumentada, dolor difuso tipo cólico, sin rigidez."
+    },
+    {
+      "id": "e7",
+      "n": "Estado neurológico",
+      "f": "Somnoliento, Glasgow 12 (O3 V4 M5). Sin crisis convulsivas."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_glu",
+      "n": "Glucemia capilar",
+      "min": 2,
+      "r": "Glucemia 142 mg/dL"
+    },
+    {
+      "id": "t_ecg",
+      "n": "Electrocardiograma",
+      "min": 3,
+      "r": {
+        "atropinizado": "Taquicardia sinusal de 96 lpm. Sin bloqueos.",
+        "uci": "Taquicardia sinusal de 92 lpm. Sin bloqueos.",
+        "parcial": "Ritmo sinusal de 68 lpm. Sin bloqueos.",
+        "*": "Bradicardia sinusal de 46 lpm, sin bloqueo AV. QTc 470 ms. Sin datos de digoxina (sin cubeta ni arritmias)."
+      }
+    },
+    {
+      "id": "t_gaso",
+      "n": "Gasometría arterial",
+      "min": 10,
+      "r": {
+        "falla_resp": "pH 7.16 · pCO₂ 68 mmHg · pO₂ 44 mmHg · HCO₃⁻ 23 mEq/L · Lactato 4.8 mmol/L",
+        "atropinizado": "pH 7.38 · pCO₂ 38 mmHg · pO₂ 82 mmHg · HCO₃⁻ 22 mEq/L · Lactato 1.6 mmol/L",
+        "*": "pH 7.33 · pCO₂ 44 mmHg · pO₂ 54 mmHg · HCO₃⁻ 22 mEq/L · Lactato 2.6 mmol/L"
+      }
+    },
+    {
+      "id": "t_che",
+      "n": "Actividad de colinesterasa eritrocitaria (acetilcolinesterasa)",
+      "min": 90,
+      "r": "Actividad 18 % de lo normal. Una actividad <30 % indica intoxicación sustancial por inhibidor de colinesterasa."
+    },
+    {
+      "id": "t_bche",
+      "n": "Colinesterasa plasmática (butirilcolinesterasa)",
+      "min": 60,
+      "r": "Actividad muy disminuida (<10 % de lo normal). Confirma exposición, pero se correlaciona menos con la gravedad que la eritrocitaria."
+    },
+    {
+      "id": "t_qs",
+      "n": "Química sanguínea y electrolitos",
+      "min": 20,
+      "r": "Sodio 139 mEq/L · Potasio 3.4 mEq/L · Creatinina 1.0 mg/dL · Glucosa 148 mg/dL"
+    },
+    {
+      "id": "t_parac",
+      "n": "Concentración sérica de paracetamol",
+      "min": 60,
+      "r": "No detectable. Se recomienda medirlo en toda ingesta intencional, aunque haya un toxíndrome evidente."
+    },
+    {
+      "id": "t_rx",
+      "n": "Radiografía de tórax portátil",
+      "min": 20,
+      "r": "Infiltrados alveolares parahiliares bilaterales por secreciones; silueta cardiaca normal."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_o2",
+      "n": "Oxígeno con mascarilla y monitoreo continuo",
+      "min": 2,
+      "note": "La SpO₂ sube un poco, pero las secreciones limitan la oxigenación."
+    },
+    {
+      "id": "r_asp",
+      "n": "Aspiración de secreciones y posición lateral de seguridad",
+      "min": 2,
+      "delay": 5,
+      "note": "Sale gran cantidad de secreción espumosa."
+    },
+    {
+      "id": "r_desc",
+      "n": "Descontaminación: retirar la ropa y lavar la piel con agua y jabón (personal con guantes y bata)",
+      "min": 5,
+      "delay": 5,
+      "note": "Se retira la fuente que sigue absorbiéndose por la piel y se protege al personal."
+    },
+    {
+      "id": "r_atro",
+      "n": "Atropina IV: bolo de 1–3 mg; si no hay respuesta en 5 min, duplicar la dosis hasta atropinizar",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "parcial",
+          "note": "Primer bolo: disminuyen las secreciones y sube la frecuencia, pero aún no hay metas."
+        },
+        {
+          "when": [
+            "parcial"
+          ],
+          "goto": "atropinizado",
+          "note": "Con la dosis duplicada se alcanzan las metas: tórax limpio, axilas secas, FC > 80, PAS > 80 mmHg y pupilas no puntiformes."
+        },
+        {
+          "when": [
+            "falla_resp"
+          ],
+          "note": "Disminuyen las secreciones, pero la debilidad respiratoria (efecto nicotínico) no responde a la atropina: necesita ventilación."
+        },
+        {
+          "when": [
+            "intubado"
+          ],
+          "goto": "uci",
+          "note": "Se seca la vía aérea y mejoran la frecuencia y la presión."
+        },
+        {
+          "when": [
+            "atropinizado",
+            "uci"
+          ],
+          "note": "Ya hay atropinización; más bolos solo provocarían toxicidad por atropina (delirio, hipertermia, íleo)."
+        }
+      ],
+      "note": "Se titula hasta las metas.",
+      "delay": 5
+    },
+    {
+      "id": "r_infu",
+      "n": "Infusión de atropina: 10–20 % de la dosis total de carga por hora, con revaloración frecuente",
+      "min": 3,
+      "needs": [
+        "r_atro"
+      ],
+      "delay": 15,
+      "note": "Mantiene la atropinización. Se revalora cada 15–30 min para ajustar: vigilar recaída colinérgica y toxicidad por atropina."
+    },
+    {
+      "id": "r_liq",
+      "n": "Cristaloides IV en bolo",
+      "min": 5,
+      "delay": 5,
+      "note": "Mejora un poco la presión; ha perdido líquidos por vómito, diarrea y sudor."
+    },
+    {
+      "id": "r_iot",
+      "n": "Intubación orotraqueal y ventilación mecánica",
+      "min": 8,
+      "effects": [
+        {
+          "when": [
+            "falla_resp"
+          ],
+          "goto": "intubado",
+          "note": "Se asegura la vía aérea; hay que seguir con atropina."
+        }
+      ],
+      "note": "Por ahora mantiene la respiración espontánea; se prepara el equipo por si se agota."
+    },
+    {
+      "id": "r_pam",
+      "n": "Pralidoxima (oxima) IV",
+      "min": 5,
+      "note": "Su papel en la intoxicación por inhibidores de colinesterasa es controvertido; si se usa, nunca sustituye a la atropina titulada."
+    },
+    {
+      "id": "r_nalox",
+      "n": "Naloxona IV",
+      "min": 3,
+      "delay": -5,
+      "note": "Sin respuesta: la miosis y la somnolencia no se deben a opioides. La broncorrea, la bradicardia y las fasciculaciones no encajan con el toxíndrome opioide."
+    },
+    {
+      "id": "r_fiso",
+      "n": "Fisostigmina IV para revertir la somnolencia",
+      "min": 3,
+      "harm": {
+        "msg": "La fisostigmina es un inhibidor de la colinesterasa: se usa en el toxíndrome antimuscarínico. Aquí suma acetilcolina a una crisis colinérgica y agrava la broncorrea, la bradicardia y la debilidad."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "parcial"
+          ],
+          "goto": "falla_resp"
+        }
+      ],
+      "note": "Se administra."
+    },
+    {
+      "id": "r_furo",
+      "n": "Furosemida IV por «edema pulmonar»",
+      "min": 3,
+      "harm": {
+        "msg": "Los estertores son broncorrea (efecto muscarínico), no edema pulmonar cardiogénico. El diurético no seca la vía aérea y agrava la hipotensión de un paciente deshidratado. Lo que seca el pulmón es la atropina."
+      },
+      "delay": -10,
+      "note": "Orina más, pero los estertores no cambian y la presión baja."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Toxíndrome opioide",
+      "Toxíndrome colinérgico por organofosforado",
+      "Toxíndrome antimuscarínico (anticolinérgico)",
+      "Bradicardia con hipotensión por calcioantagonista (verapamilo)",
+      "Intoxicación por amitraz",
+      "Edema pulmonar cardiogénico por infarto inferior"
+    ],
+    "correct": 1
+  },
+  "disposition": {
+    "options": [
+      "Unidad de cuidados intensivos",
+      "Hospitalización en medicina interna sin monitoreo",
+      "Observación en urgencias 6 h y alta",
+      "Alta con cita a psiquiatría",
+      "Traslado a salud mental en cuanto se estabilice la frecuencia"
+    ],
+    "correct": 0,
+    "why": "La intoxicación moderada a grave por organofosforado se maneja en terapia intensiva: requiere infusión de atropina con revaloración frecuente y puede presentar síndrome intermedio (debilidad proximal, de cuello y respiratoria) a las 24–72 h. La valoración por psiquiatría se hace al estabilizarse, sin darlo de alta antes."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Explorar las pupilas y el tórax al llegar",
+        "a": [
+          "e1",
+          "e2"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Oxígeno y aspiración de secreciones en los primeros 10 min",
+        "a": [
+          "r_o2",
+          "r_asp"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Atropina IV en los primeros 15 min",
+        "a": [
+          "r_atro"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Descontaminación de piel y ropa",
+        "a": [
+          "r_desc"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Infusión de atropina tras la carga",
+        "a": [
+          "r_infu"
+        ]
+      },
+      {
+        "label": "Identificar el tóxico y la vía de exposición",
+        "a": [
+          "h2",
+          "h3"
+        ]
+      },
+      {
+        "label": "Preguntar por intencionalidad",
+        "a": [
+          "h4"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "falla_resp",
+        "label": "Evitó la falla respiratoria"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Diagnóstico: Toxíndrome colinérgico (muscarínico y nicotínico) por intoxicación con insecticida organofosforado. Toxíndrome colinérgico mixto por insecticida organofosforado: efectos muscarínicos (miosis, sialorrea, broncorrea, broncoespasmo, bradicardia, hipotensión, diaforesis, vómito, diarrea y micción) y nicotínicos (fasciculaciones y debilidad). El reconocimiento clínico basta para iniciar atropina titulada; la colinesterasa baja lo apoya, pero no hay que esperarla.",
+    "points": [
+      "Los toxíndromes agrupan signos que orientan al tóxico cuando la historia es incompleta. Pupilas, piel (seca o sudorosa), ruidos intestinales, frecuencia cardiaca y estado mental son la clave.",
+      "Muscarínico: hipersalivación, broncoespasmo, broncorrea, bradicardia, hipotensión, miosis, diaforesis y aumento de la actividad intestinal y vesical. Antimuscarínico: lo contrario (piel seca, midriasis, taquicardia, retención, íleo, delirio).",
+      "Los inhibidores de la acetilcolinesterasa (organofosforados, carbamatos) producen además efectos nicotínicos: fasciculaciones, debilidad y parálisis, con impulso respiratorio que primero aumenta y luego cae.",
+      "En bradicardia con hipotensión, la miosis, el olor a pesticida y los signos gastrointestinales y respiratorios apuntan a organofosforado; verapamilo, betabloqueadores y digoxina no dan miosis.",
+      "Tratamiento del componente muscarínico: atropina titulada hasta metas (tórax limpio, axilas secas, FC > 80, PAS > 80 mmHg, pupilas no puntiformes). La dosis necesaria varía según el compuesto y la cantidad ingerida.",
+      "El componente nicotínico no responde a la atropina: si hay falla respiratoria se necesita ventilación. El papel de las oximas es controvertido.",
+      "Una actividad de colinesterasa <30 % de lo normal indica intoxicación sustancial; la eritrocitaria se correlaciona mejor con la gravedad que la plasmática.",
+      "Síndrome intermedio: debilidad proximal, de cuello y respiratoria a las 24–72 h; vigila en terapia intensiva. Puede haber secuelas neurocognitivas hasta 6 meses después.",
+      "En toda ingesta intencional mide paracetamol y, al estabilizar, solicita valoración por salud mental. Los plaguicidas causan cerca de 20 % de los suicidios en el mundo."
+    ],
+    "refs": [
+      "Roberts DM, Nic Ionmhain Ú, Trakulsrichai S, Peter JV, Hassanian-Moghaddam H, Wood DM. Toxidromes. Nat Rev Dis Primers. 2026;12:60. doi:10.1038/s41572-026-00736-4",
+      "Eddleston M, Buckley NA, Eyer P, Dawson AH. Management of acute organophosphorus pesticide poisoning. Lancet 371, 597–607 (2008).",
+      "Roberts DM, Aaron CK. Managing acute organophosphorus pesticide poisoning. BMJ 334, 629–634 (2007).",
+      "Eddleston M, et al. Early management after self-poisoning with an organophosphorus or carbamate pesticide — a treatment protocol for junior doctors. Crit Care 8, R391–R397 (2004)."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Hombre de 40 años con miosis, sialorrea, broncorrea, bradicardia, diaforesis y fasciculaciones tras manipular un insecticida. ¿Qué toxíndrome presenta?",
+      "options": [
+        "Opioide",
+        "Antimuscarínico",
+        "Colinérgico muscarínico y nicotínico",
+        "Simpaticomimético"
+      ],
+      "correct": 2,
+      "why": "Los inhibidores de la colinesterasa (organofosforados y carbamatos) producen efectos muscarínicos (secreciones, bradicardia, miosis) y nicotínicos (fasciculaciones, debilidad)."
+    },
+    {
+      "q": "En la intoxicación por organofosforados, ¿qué hallazgo indica que la atropinización es adecuada?",
+      "options": [
+        "Midriasis franca",
+        "Desaparición de las fasciculaciones",
+        "Tórax sin estertores y axilas secas, con FC > 80 y PAS > 80 mmHg",
+        "Temperatura mayor de 38 °C"
+      ],
+      "correct": 2,
+      "why": "La atropina se titula contra los efectos muscarínicos: pulmón seco, axilas secas, FC y PAS por arriba de 80. No revierte las fasciculaciones ni la debilidad, que son nicotínicas."
+    },
+    {
+      "q": "Un paciente intoxicado con organofosforado mejora con atropina. A las 48 h presenta debilidad de los músculos proximales y del cuello, y dificultad respiratoria. ¿Cuál es el diagnóstico más probable?",
+      "options": [
+        "Polineuropatía retardada",
+        "Síndrome intermedio",
+        "Toxicidad por atropina",
+        "Síndrome de Guillain-Barré"
+      ],
+      "correct": 1,
+      "why": "El síndrome intermedio aparece a las 24–72 h por estimulación nicotínica prolongada: debilidad proximal, de cuello y respiratoria que puede requerir ventilación mecánica."
+    }
+  ]
+}

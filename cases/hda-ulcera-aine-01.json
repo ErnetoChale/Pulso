@@ -1,0 +1,554 @@
+{
+  "id": "hda-ulcera-aine-01",
+  "v": 1,
+  "title": "Hombre de 71 años que vomitó sangre y se desmayó en el baño",
+  "specialty": "Urgencias · Gastroenterología",
+  "level": "Intermedio",
+  "source": "Caso modelo basado en: Baines A, Poncela M, Conthe A, Bañares Cañizares R. Hemorragia digestiva en urgencias. Medicine. 2023;13(89):5241-7",
+  "setting": "Sala de choque de urgencias, 07:40 h",
+  "patient": {
+    "name": "Rogelio M.",
+    "age": 71,
+    "sex": "M",
+    "weight": 78,
+    "cc": "Vómito con sangre y desmayo"
+  },
+  "intro": "Lo trae su hija en silla de ruedas. Está pálido, sudoroso y tiene la camisa manchada de sangre oscura. Dice que hace una hora vomitó «como café molido» y luego se desmayó en el baño.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Ingreso",
+      "rhythm": "st",
+      "v": {
+        "hr": 118,
+        "sbp": 92,
+        "dbp": 56,
+        "rr": 22,
+        "spo2": 96,
+        "t": 36.4
+      },
+      "d": "Pálido, diaforético, contesta bien pero lento. Pulso rápido y débil. Llenado capilar de 3 s.",
+      "worse": {
+        "after": 25,
+        "to": "choque"
+      }
+    },
+    "choque": {
+      "label": "Choque hemorrágico",
+      "rhythm": "st",
+      "v": {
+        "hr": 136,
+        "sbp": 74,
+        "dbp": 40,
+        "rr": 28,
+        "spo2": 94,
+        "t": 36.1
+      },
+      "d": "Vuelve a vomitar sangre roja. Está somnoliento, frío y con piel marmórea. Casi no orina.",
+      "worse": {
+        "after": 20,
+        "to": "paro"
+      }
+    },
+    "compensado": {
+      "label": "Respuesta a la reanimación",
+      "rhythm": "st",
+      "v": {
+        "hr": 102,
+        "sbp": 106,
+        "dbp": 64,
+        "rr": 20,
+        "spo2": 97,
+        "t": 36.5
+      },
+      "d": "Más despierto, mejor llenado capilar. Sigue con melena: la lesión no está tratada y puede volver a sangrar.",
+      "worse": {
+        "after": 45,
+        "to": "inicial"
+      }
+    },
+    "hemostasia": {
+      "label": "Hemostasia endoscópica lograda",
+      "goal": true,
+      "rhythm": "sinus",
+      "v": {
+        "hr": 92,
+        "sbp": 118,
+        "dbp": 70,
+        "rr": 18,
+        "spo2": 97,
+        "t": 36.7
+      },
+      "d": "Sin nuevos vómitos ni melena fresca. Hemodinámicamente estable, con infusión de IBP."
+    },
+    "paro": {
+      "label": "Paro cardiaco",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 35.8
+      },
+      "d": "Paro cardiaco por choque hemorrágico que no responde a la reanimación."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Cómo empezó el sangrado?",
+      "a": "Desde hace dos días hace popó negra, pegajosa y muy olorosa. Hoy en la mañana vomitó algo como café molido y luego sangre más roja. Al pararse se desmayó."
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué medicamentos toma?",
+      "a": "Acenocumarol desde hace dos meses por una trombosis en la pierna. Además toma naproxeno dos o tres veces al día desde hace tres semanas porque le duele mucho la rodilla."
+    },
+    {
+      "id": "h3",
+      "q": "¿Ha tenido úlceras o sangrados antes?",
+      "a": "Hace años le dijeron que tenía gastritis. Nunca le han hecho endoscopia ni ha sangrado."
+    },
+    {
+      "id": "h4",
+      "q": "¿Tiene dolor de estómago? ¿Cómo es?",
+      "a": "Desde hace semanas tiene ardor en la boca del estómago que se le calma un poco al comer."
+    },
+    {
+      "id": "h5",
+      "q": "¿Toma alcohol? ¿Le han dicho que tenga algo en el hígado?",
+      "a": "Toma una cerveza los domingos. Nunca le han dicho que tenga problemas del hígado."
+    },
+    {
+      "id": "h6",
+      "q": "¿Vomitó muchas veces antes de que saliera la sangre?",
+      "a": "No, la sangre salió desde el primer vómito."
+    },
+    {
+      "id": "h7",
+      "q": "¿Ha tenido dolor de pecho o le falta el aire?",
+      "a": "Solo se siente mareado y cansado. No tiene dolor en el pecho."
+    },
+    {
+      "id": "h8",
+      "q": "¿Otras enfermedades? ¿Alergias?",
+      "a": "Hipertensión controlada con losartán. Sin enfermedad renal conocida. Sin alergias."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Estado hemodinámico y perfusión",
+      "f": "Taquicárdico, PA 92/56, piel fría y sudorosa, llenado capilar de 3 s. Índice de choque mayor de 1."
+    },
+    {
+      "id": "e2",
+      "n": "Vía aérea y estado de alerta",
+      "f": "Glasgow 15, habla bien, protege la vía aérea. Restos de sangre oscura en la boca."
+    },
+    {
+      "id": "e3",
+      "n": "Cardiopulmonar",
+      "f": "Ruidos cardiacos rítmicos y rápidos, sin soplos. Pulmones limpios, sin estertores."
+    },
+    {
+      "id": "e4",
+      "n": "Abdomen",
+      "f": "Blando, dolor leve en epigastrio, sin rebote ni rigidez. Peristalsis aumentada. Sin ascitis ni hepatomegalia."
+    },
+    {
+      "id": "e5",
+      "n": "Tacto rectal",
+      "f": "Heces negras, pegajosas y fétidas (melena). Sin sangre roja ni masas."
+    },
+    {
+      "id": "e6",
+      "n": "Estigmas de hepatopatía",
+      "f": "Sin ictericia, sin arañas vasculares, sin eritema palmar ni circulación colateral."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_bh",
+      "n": "Biometría hemática",
+      "min": 15,
+      "r": {
+        "inicial": "Hb 7.6 g/dL · Hto 23 % · VCM 88 fL · Leucocitos 13.1 ×10³/µL · Plaquetas 214 ×10³/µL",
+        "choque": "Hb 6.4 g/dL · Hto 19 % · VCM 88 fL · Leucocitos 14.0 ×10³/µL · Plaquetas 198 ×10³/µL",
+        "compensado": "Hb 7.9 g/dL · Hto 24 % · Leucocitos 12.4 ×10³/µL · Plaquetas 205 ×10³/µL",
+        "hemostasia": "Hb 8.4 g/dL · Hto 25 % · Leucocitos 11.0 ×10³/µL · Plaquetas 210 ×10³/µL",
+        "*": "Hb 7.6 g/dL · Hto 23 % · VCM 88 fL · Leucocitos 13.1 ×10³/µL · Plaquetas 214 ×10³/µL"
+      }
+    },
+    {
+      "id": "t_coag",
+      "n": "Tiempos de coagulación",
+      "min": 15,
+      "r": "TP 38 s · INR 3.4 · TTPa 36 s · Fibrinógeno 310 mg/dL"
+    },
+    {
+      "id": "t_qs",
+      "n": "Química sanguínea, función hepática y electrolitos",
+      "min": 20,
+      "r": "Urea 98 mg/dL · Creatinina 1.1 mg/dL · Na 138 mEq/L · K 4.3 mEq/L · Albúmina 3.6 g/dL · Bilirrubina total 0.8 mg/dL · ALT 22 U/L. Relación urea/creatinina mayor de 60: apoya sangrado alto."
+    },
+    {
+      "id": "t_lac",
+      "n": "Gasometría venosa con lactato",
+      "min": 5,
+      "r": {
+        "inicial": "pH 7.33 · HCO₃⁻ 19 mmol/L · Lactato 3.8 mmol/L",
+        "choque": "pH 7.24 · HCO₃⁻ 15 mmol/L · Lactato 6.1 mmol/L",
+        "compensado": "pH 7.36 · HCO₃⁻ 21 mmol/L · Lactato 2.4 mmol/L",
+        "hemostasia": "pH 7.39 · HCO₃⁻ 23 mmol/L · Lactato 1.5 mmol/L",
+        "*": "pH 7.33 · HCO₃⁻ 19 mmol/L · Lactato 3.8 mmol/L"
+      }
+    },
+    {
+      "id": "t_cruz",
+      "n": "Grupo sanguíneo y pruebas cruzadas",
+      "min": 30,
+      "r": "O Rh positivo. Cuatro concentrados eritrocitarios compatibles reservados."
+    },
+    {
+      "id": "t_ecg",
+      "n": "Electrocardiograma",
+      "min": 3,
+      "r": {
+        "hemostasia": "Ritmo sinusal a 92 lpm, sin cambios isquémicos.",
+        "*": "Taquicardia sinusal a 118 lpm. Sin elevación ni depresión del ST."
+      }
+    },
+    {
+      "id": "t_gbs",
+      "n": "Calcular escala de Glasgow-Blatchford",
+      "min": 2,
+      "r": "15 puntos (urea 4, Hb 6, PAS 2, FC 1, melena 1, síncope 1): riesgo alto de necesitar transfusión, tratamiento endoscópico o de morir. Requiere ingreso y endoscopia."
+    },
+    {
+      "id": "t_tc",
+      "n": "Tomografía de abdomen con contraste",
+      "min": 40,
+      "r": "Sin hallazgos que expliquen el sangrado. El traslado a tomografía retrasó la reanimación."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_vias",
+      "n": "Monitorización, dos vías periféricas gruesas (16–18 G), ayuno y toma de muestras con pruebas cruzadas",
+      "min": 3,
+      "note": "Dos catéteres 16 G en ambos antebrazos. Monitor con PA, FC y oximetría."
+    },
+    {
+      "id": "r_crist",
+      "n": "Cristaloides (solución salina o balanceada) en bolos, con meta de PAM > 65 mmHg",
+      "min": 10,
+      "needs": [
+        "r_vias"
+      ],
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "compensado",
+          "note": "Mejora la PA y la perfusión. Se reevalúa tras cada bolo para no sobreexpandir."
+        },
+        {
+          "when": [
+            "choque"
+          ],
+          "goto": "inicial",
+          "note": "Respuesta parcial: sigue taquicárdico e hipotenso. Necesita sangre."
+        },
+        {
+          "when": [
+            "compensado",
+            "hemostasia"
+          ],
+          "note": "Sin necesidad de más volumen; se ajusta a mantenimiento."
+        }
+      ]
+    },
+    {
+      "id": "r_transf",
+      "n": "Transfundir concentrado eritrocitario (Hb < 8 g/dL con inestabilidad hemodinámica)",
+      "min": 15,
+      "needs": [
+        "r_vias"
+      ],
+      "delay": 20,
+      "effects": [
+        {
+          "when": [
+            "choque",
+            "inicial"
+          ],
+          "goto": "compensado",
+          "note": "Se transfunden 2 concentrados; mejora la perfusión."
+        },
+        {
+          "when": [
+            "compensado"
+          ],
+          "note": "Se transfunde un concentrado y se revalora la Hb; la meta es 7–9 g/dL, con criterio más liberal mientras siga inestable."
+        }
+      ],
+      "harm": {
+        "when": [
+          "hemostasia"
+        ],
+        "msg": "Ya está estable y con hemostasia: la estrategia restrictiva (umbral de Hb de 7–9 g/dL) se asocia a menor mortalidad."
+      }
+    },
+    {
+      "id": "r_ibp",
+      "n": "Omeprazol 80 mg IV en bolo y luego infusión de 8 mg/h",
+      "min": 3,
+      "delay": 10,
+      "note": "Se inicia el inhibidor de la bomba de protones; si el origen es péptico, se mantiene 72 h."
+    },
+    {
+      "id": "r_pcc",
+      "n": "Revertir el acenocumarol: concentrado de complejo protrombínico + vitamina K IV",
+      "min": 10,
+      "delay": 10,
+      "note": "Hemorragia grave con INR 3.4: se corrige con complejo protrombínico junto con vitamina K para evitar el rebote. El INR de control es 1.4."
+    },
+    {
+      "id": "r_vitk",
+      "n": "Solo vitamina K IV",
+      "min": 3,
+      "note": "La vitamina K sola tarda horas en corregir el INR; basta en hemorragias no graves, pero no en una hemorragia activa con inestabilidad."
+    },
+    {
+      "id": "r_eritro",
+      "n": "Eritromicina 250 mg IV 30 minutos antes de la endoscopia",
+      "min": 3,
+      "note": "Procinético: vacía el estómago de sangre y mejora la visión endoscópica."
+    },
+    {
+      "id": "r_endo",
+      "n": "Panendoscopia con tratamiento hemostático, una vez reanimado (dentro de las primeras 24 h)",
+      "min": 30,
+      "effects": [
+        {
+          "when": [
+            "compensado"
+          ],
+          "ifDone": [
+            "r_pcc"
+          ],
+          "goto": "hemostasia",
+          "note": "Úlcera de 12 mm en la cara posterior del bulbo duodenal con sangrado en babeo (Forrest Ib). Se trata con adrenalina diluida más hemoclips (terapia combinada): hemostasia lograda."
+        },
+        {
+          "when": [
+            "compensado"
+          ],
+          "note": "Úlcera bulbar con sangrado en babeo (Forrest Ib). Con INR de 3.4 la hemostasia no se sostiene y vuelve a sangrar: primero hay que corregir la anticoagulación."
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "choque"
+        ],
+        "msg": "Endoscopia en un paciente aún inestable y sin reanimar: primero se estabiliza; la endoscopia muy precoz en pacientes inestables se ha asociado a peor pronóstico."
+      }
+    },
+    {
+      "id": "r_sng",
+      "n": "Colocar sonda nasogástrica para lavado y confirmar el sangrado",
+      "min": 5,
+      "harm": {
+        "msg": "La sonda nasogástrica sistemática ya no se recomienda: la hematemesis y la melena ya confirman el origen alto."
+      },
+      "note": "Se coloca la sonda; sale material en posos de café. No cambia la conducta."
+    },
+    {
+      "id": "r_volmasivo",
+      "n": "Pasar 3 L de cristaloides a chorro para normalizar la presión",
+      "min": 10,
+      "needs": [
+        "r_vias"
+      ],
+      "harm": {
+        "msg": "La expansión excesiva aumenta el riesgo de edema pulmonar y de recidiva del sangrado. El volumen se ajusta a la respuesta, con meta de PAM > 65 mmHg."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "compensado"
+          ],
+          "goto": "choque",
+          "note": "La PA sube unos minutos y luego vuelve a vomitar sangre roja: resangrado con hemodilución."
+        }
+      ]
+    },
+    {
+      "id": "r_somato",
+      "n": "Somatostatina en bolo e infusión con ceftriaxona (tratamiento de várices)",
+      "min": 5,
+      "note": "Sin antecedentes ni datos de hepatopatía o hipertensión portal: el sangrado por várices es poco probable. No cambia la evolución."
+    },
+    {
+      "id": "r_alta",
+      "n": "Alta con omeprazol oral y cita a consulta",
+      "min": 5,
+      "harm": {
+        "msg": "Glasgow-Blatchford de 15: es de alto riesgo y requiere ingreso y endoscopia. Solo los pacientes de muy bajo riesgo pueden manejarse de forma ambulatoria."
+      },
+      "note": "El adscrito suspende el egreso."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Hemorragia por várices esofágicas por hipertensión portal",
+      "Síndrome de Mallory-Weiss",
+      "Hemorragia digestiva baja de origen diverticular",
+      "Gastritis erosiva por consumo de alcohol",
+      "Neoplasia gástrica sangrante",
+      "Úlcera duodenal sangrante por AINE y anticoagulante"
+    ],
+    "correct": 5
+  },
+  "disposition": {
+    "options": [
+      "Alta a domicilio con IBP oral",
+      "Observación en urgencias 6 horas",
+      "Hospitalización en piso de medicina interna sin monitor",
+      "Unidad de sangrantes o de cuidados intermedios con monitorización",
+      "Unidad de cuidados intensivos"
+    ],
+    "correct": [
+      3,
+      4
+    ],
+    "why": "Llegó con choque, necesitó transfusión y tuvo una úlcera con estigma de alto riesgo (Forrest Ib): requiere vigilancia estrecha del resangrado en una unidad de sangrantes o intermedios, o en UCI si sigue inestable."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Valorar la estabilidad hemodinámica al llegar",
+        "a": [
+          "e1"
+        ],
+        "by": 5
+      },
+      {
+        "label": "Dos vías gruesas, monitorización y pruebas cruzadas en los primeros 10 min",
+        "a": [
+          "r_vias"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Reanimación con cristaloides o sangre en los primeros 25 min",
+        "a": [
+          "r_crist",
+          "r_transf"
+        ],
+        "by": 25
+      },
+      {
+        "label": "Preguntar por anticoagulantes, antiagregantes y AINE",
+        "a": [
+          "h2"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Solicitar tiempos de coagulación",
+        "a": [
+          "t_coag"
+        ],
+        "by": 20
+      },
+      {
+        "label": "IBP IV en bolo e infusión antes de la endoscopia",
+        "a": [
+          "r_ibp"
+        ],
+        "before": "r_endo"
+      },
+      {
+        "label": "Revertir la anticoagulación con complejo protrombínico + vitamina K antes de la endoscopia",
+        "a": [
+          "r_pcc"
+        ],
+        "before": "r_endo"
+      },
+      {
+        "label": "Endoscopia con tratamiento hemostático tras reanimar",
+        "a": [
+          "r_endo"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "choque",
+        "label": "Evitó la progresión a choque hemorrágico"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Hemorragia digestiva alta grave (hematemesis, melena, síncope, taquicardia e hipotensión) por una úlcera duodenal Forrest Ib en un hombre de 71 años que tomaba naproxeno y acenocumarol con INR de 3.4. La reanimación temprana, la corrección de la anticoagulación, el IBP intravenoso y la endoscopia con terapia combinada controlan el sangrado.",
+    "points": [
+      "La úlcera péptica es la causa más frecuente de HDA; el uso de AINE y la infección por H. pylori explican cerca del 80 % de los casos. La edad, los AINE y los anticoagulantes son los factores de riesgo más importantes.",
+      "Prioriza la estabilidad hemodinámica, la vía aérea y el estado de alerta. Haz siempre tacto rectal para ver el color de las heces.",
+      "La Hb inicial puede subestimar la pérdida; repítela. Una relación urea/creatinina mayor de 60 apoya el origen alto del sangrado.",
+      "Usa escalas validadas (Glasgow-Blatchford, AIMS65, Rockall): una Glasgow-Blatchford alta indica que necesita ingreso y endoscopia.",
+      "Medidas iniciales: monitorización, ayuno, dos vías de 16–18 G, pruebas cruzadas y cristaloides con meta de PAM > 65 mmHg, sin sobreexpandir.",
+      "Transfusión restrictiva con umbral de Hb de 7–9 g/dL; más liberal en cardiópatas o mientras el paciente siga inestable.",
+      "Con antagonistas de la vitamina K y hemorragia grave, revierte con complejo protrombínico (o plasma) más vitamina K. Un INR < 2.5 no debe retrasar la endoscopia; si es mayor, intenta corregirlo antes.",
+      "Omeprazol 80 mg IV en bolo y luego 8 mg/h; eritromicina 250 mg IV 30 min antes de la endoscopia si hubo hematemesis. La sonda nasogástrica sistemática no se recomienda.",
+      "Endoscopia en las primeras 24 h tras reanimar. Forrest I–IIb requiere tratamiento endoscópico; la adrenalina diluida no se usa como único tratamiento. Al alta, IBP al menos 8 semanas en úlcera duodenal."
+    ],
+    "refs": [
+      "Baines A, Poncela M, Conthe A, Bañares Cañizares R. Hemorragia digestiva en urgencias. Medicine. 2023;13(89):5241-7.",
+      "Stanley AJ, Laine L. Management of acute upper gastrointestinal bleeding. BMJ. 2019;364:1-24.",
+      "Simon TG, Travis AC, Saltzman JR. Initial assessment and resuscitation in nonvariceal upper gastrointestinal bleeding. Gastrointest Endosc Clin N Am. 2015;25(3):429-42."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Un paciente con hemorragia digestiva alta tiene una Hb de 8.4 g/dL, está hemodinámicamente estable y no tiene cardiopatía. ¿Cuál es la conducta transfusional más adecuada?",
+      "options": [
+        "Transfundir hasta llevar la Hb a más de 10 g/dL",
+        "Estrategia restrictiva: transfundir si la Hb baja de un umbral de 7–9 g/dL",
+        "Transfundir 2 concentrados de rutina en toda HDA",
+        "Transfundir plasma fresco congelado en lugar de eritrocitos"
+      ],
+      "correct": 1,
+      "why": "La transfusión restrictiva, con umbral de Hb de 7–9 g/dL, se asocia a menor mortalidad. En cardiópatas o pacientes no estabilizados el criterio es más liberal."
+    },
+    {
+      "q": "En la clasificación de Forrest, ¿cuál de estos hallazgos endoscópicos NO requiere tratamiento endoscópico?",
+      "options": [
+        "Sangrado en chorro (Ia)",
+        "Vaso visible no sangrante (IIa)",
+        "Coágulo adherido (IIb)",
+        "Úlcera con base de fibrina (III)"
+      ],
+      "correct": 3,
+      "why": "Las lesiones Forrest I–IIb tienen alto riesgo de resangrado y se tratan por endoscopia. Las IIc (hematina) y III (base limpia) son de bajo riesgo."
+    },
+    {
+      "q": "Paciente con hematemesis activa y choque que toma acenocumarol, con INR de 4.1. ¿Qué es lo más adecuado para corregir la coagulación?",
+      "options": [
+        "Vitamina K oral y esperar 24 h para la endoscopia",
+        "Complejo protrombínico (o plasma) junto con vitamina K IV",
+        "Ácido acetilsalicílico para evitar trombosis",
+        "No corregir el INR porque retrasa la endoscopia"
+      ],
+      "correct": 1,
+      "why": "En hemorragia grave por antagonistas de la vitamina K se usa complejo protrombínico (o plasma) más vitamina K para evitar el rebote. Con INR > 2.5 se intenta corregir antes de la endoscopia."
+    }
+  ]
+}
