@@ -13,6 +13,7 @@ Es un solo archivo (`index.html`), sin servidor ni base de datos.
 - **Monitor vivo con sonido:** ECG, pletismografía, alarmas y pitido por latido.
 - **Retroalimentación:** puntaje, acciones críticas con el minuto en que se hicieron, errores con riesgo, gráfica de signos vitales, línea de tiempo, puntos clave y referencias.
 - **Biblioteca:** búsqueda y filtros por especialidad y dificultad.
+- **Cuaderno de razonamiento:** plantilla de cinco pasos para formular el problema, priorizar diferenciales, elegir estudios y planear la reevaluación; guarda y exporta ejercicios localmente.
 - **Cuentas locales:** historial, desempeño por especialidad, casos propios públicos o privados.
 - **Casos incluidos:** cetoacidosis diabética (ADA 2024), IAMCEST (ESC 2023), choque séptico por neumonía (SSC 2021) y crisis asmática grave pediátrica (GINA 2024).
 
@@ -32,6 +33,10 @@ Cada persona crea una cuenta con su nombre, su correo (opcional) y una contrase�
 **Recuperar la contraseña.** Al crear la cuenta, la app muestra un **código de recuperación** (formato `XXXX-XXXX-XXXX`) que hay que guardar fuera de la app. Con «¿Olvidaste tu contraseña?» se escribe el nombre o correo y ese código, y se elige una contraseña nueva; en ese momento se genera un código nuevo y el anterior deja de servir. Desde «Mi perfil» → «Cuenta y seguridad» se puede cambiar el correo y la contraseña, o generar un código nuevo (pide la contraseña actual).
 
 Las cuentas son **locales**: viven en el navegador y el dispositivo donde se crearon, sin servidor. Por eso la app no envía correos; el correo sirve para identificar la cuenta al recuperarla. La contraseña y el código se guardan como hash SHA-256, pero no es una medida de seguridad fuerte: no guardes datos de pacientes reales. Para pasar una cuenta a otro dispositivo, usa «Respaldar mi cuenta» y «Restaurar respaldo». Las cuentas creadas con PIN siguen funcionando; su PIN es su contraseña.
+
+## Cuaderno de razonamiento
+
+La sección «Cuaderno» ofrece una plantilla estructurada para practicar el razonamiento clínico en cinco pasos: representación del problema, problemas y datos clave, diagnóstico diferencial, estudios que cambian decisiones, y plan con reevaluación. Los ejercicios se guardan únicamente en el almacenamiento local del navegador (localStorage) y pueden exportarse como archivos de texto. No se sincronizan ni se envían a ningún servidor. No debe utilizarse para registrar información identificable de pacientes reales.
 
 ### Casos públicos
 
@@ -56,10 +61,10 @@ El token se guarda solo en el navegador donde lo escribes. No lo pongas en ning�
 
 ## Sala del paciente
 
-Arriba del monitor está la sala del paciente, en dos vistas:
+Arriba del monitor está la sala del paciente: una ilustración sencilla con el paciente en la cama, el monitor, el suero y la toma de oxígeno. No usa fotos.
 
-- **Ilustración animada (siempre disponible):** el paciente semisentado respira al ritmo de su FR, parpadea y cambia según su estado (palidez, cianosis, fiebre, diaforesis, ojos cerrados si está somnoliento o en paro). El médico se acerca cuando exploras, la enfermera va hacia el paciente con tratamientos y estudios, y aparece un familiar si el caso lo menciona. El equipo aparece según lo indicado: puntas nasales o mascarilla, suero con goteo, bomba de infusión, tubo endotraqueal, parches de desfibrilación (con destello al descargar) y sonda Foley.
-- **Foto realista:** los pacientes adultos usan por defecto una foto de sala de simulación en la que la pantalla de la pared se reemplaza por el monitor en vivo del caso (ondas, cifras y alarmas). Los cuatro casos incluidos traen su propia foto. Si el caso tiene su propia `room.img`, la sala muestra esa foto con monitor en vivo, «respiración» de la imagen, tono pálido o cianótico, borde de alarma y etiquetas de hallazgos y equipo. Se sube en «Mi perfil» → «Imágenes» → «Foto de la sala (realista)».
+- **Cambia con el caso:** el paciente respira al ritmo de su FR, cierra los ojos si está somnoliento o en paro, y se ve pálido, cianótico, febril o con dificultad respiratoria según su estado. El suero se llena cuando indicas líquidos.
+- **Se puede tocar:** el paciente, el monitor, el acceso IV y el oxígeno abren su ventana. Debajo están los mismos botones (Paciente, Monitor, Acceso IV, Oxígeno, Enfermería) para usarlos con teclado o en el celular.
 
 ## Imágenes
 
@@ -79,7 +84,26 @@ El sitio publicado en GitHub Pages envía conteos anónimos a GoatCounter (sin c
 - visitas por día, país, dispositivo y de dónde llegan;
 - eventos por caso: `caso/<id>/inicio`, `caso/<id>/objetivo` (llegó al objetivo terapéutico), `caso/<id>/terminado` y `caso/<id>/fallecio`.
 
-No se envían nombres, correos, puntajes ni respuestas. Para usar otro panel, cambia la dirección en `index.html` (busca `goatcounter`).
+GoatCounter no recibe nombres, correos, puntajes ni respuestas (eso solo va al estudio de aprendizaje si la persona acepta; ver abajo). Para usar otro panel, cambia la dirección en `index.html` (busca `goatcounter`).
+
+## Estudio de aprendizaje (registro anónimo)
+
+Al terminar su primer caso, cada persona ve una invitación para participar en un estudio. Si acepta, elige su etapa (pregrado, internado, servicio social, ENARM, residencia u otro) y desde entonces cada caso cerrado manda un registro anónimo a una hoja de Google:
+
+- **Fila `caso`:** caso, especialidad, puntaje, minutos, desenlace (objetivo, terminado o falleció), si acertó diagnóstico y destino, acciones críticas cumplidas con su minuto, errores con su minuto y la secuencia completa de acciones.
+- **Fila `preguntas`:** aciertos y respuesta elegida en cada pregunta tipo ENARM.
+- **Identificador:** cada navegador recibe un código aleatorio (`participante`) para unir los casos de una misma persona sin saber quién es. No se envían nombre, correo, notas ni contraseña.
+
+Quien no acepta juega igual y no se envía nada. En el pie de página se puede dejar de participar o volver a participar. Solo funciona en el sitio publicado y si `ESTUDIO_URL` tiene dirección; vacío, la función está apagada.
+
+**Activarlo (una vez):**
+
+1. Abre la hoja «Pulso · Estudio de aprendizaje (registros)» (pestaña `Registros`, con los encabezados en la fila 1).
+2. **Extensiones → Apps Script**, borra lo que haya y pega `estudio/apps-script.gs`. Guarda.
+3. **Implementar → Nueva implementación → Aplicación web**. «Ejecutar como»: tú; «Quién tiene acceso»: cualquier usuario. Autoriza.
+4. Copia la URL que termina en `/exec` y ponla en `const ESTUDIO_URL=''` en `index.html`.
+
+Para publicar resultados, consulta antes al comité de ética en investigación de tu institución y prepara un aviso de privacidad. Cualquiera puede enviar datos a la URL, así que revisa la hoja antes de analizarla.
 
 ## Sonido
 
@@ -118,7 +142,6 @@ Mándale el material a Claude con esta instrucción:
 | `diagnosis` | `{options: [...], correct: índice}` |
 | `scoring.critical` | `{label, a: [ids], by: minutos, before: id, w: peso}` |
 | `scoring.avoid` | `{state, label}`: estados que el estudiante debe evitar |
-| `room` | Opcional: `{img, cap, ratio, screen}`. `ratio` es la proporción de la foto (p. ej. `"16/9"`) y `screen` `{l, t, w, h}` en % marca dónde está la pantalla de la pared para dibujar ahí el monitor en vivo |
 | `img`, `cap` | En `patient`, `exam[]` y `tests[]`: imagen (texto o una por estado) y su pie |
 | `debrief` | `{summary, points: [...], refs: [...]}` |
 
@@ -139,6 +162,52 @@ En el sitio publicado aparece «Instalar app» (Android y computadora); en iPhon
 ## Preguntas tipo ENARM y repaso con Anki
 
 Al cerrar un caso hay preguntas de opción múltiple sobre el paciente (`quiz`). Las acciones críticas que faltaron, los errores y las preguntas falladas se convierten en tarjetas que se guardan en el perfil y se descargan como `.txt` para Anki (Archivo → Importar), en mazos `Pulso::Especialidad::Caso`.
+
+
+## Modelo de sostenibilidad y colaboraciones
+
+Pulso contempla un modelo freemium, sujeto a validación con estudiantes, docentes e instituciones:
+
+- **Pulso Gratis:** acceso a la simulación esencial, biblioteca inicial y herramientas básicas de aprendizaje.
+- **Pulso Pro:** propuesta de precio piloto de referencia de **$69 MXN al mes**, todavía no habilitada. La propuesta contempla una biblioteca ampliada, rutas por especialidad, analítica de desempeño, herramientas avanzadas del cuaderno y práctica orientada a ENARM.
+- **Pulso Institucional:** licencias por grupo, semestre o institución, con desarrollo futuro de panel docente, seguimiento de cohortes, reportes agregados y casos personalizados. Se cotizará de acuerdo con el alcance.
+
+La página «Planes» de la aplicación presenta estas propuestas. No existe actualmente procesamiento de pagos ni una suscripción activa. La cifra de Pulso Pro es orientativa y deberá validarse antes de ofrecerse comercialmente.
+
+### Publicidad y patrocinio
+
+Pulso puede recibir propuestas de publicidad o colaboración de editoriales académicas, plataformas educativas, centros de simulación, congresos, cursos, tecnología médica y organizaciones afines a la formación en salud. Los formatos potenciales incluyen espacios patrocinados en la página de inicio, difusión de actividades académicas, patrocinio de colecciones educativas y campañas por periodo. Las tarifas y disponibilidad se acuerdan mediante cotización.
+
+Criterios editoriales y de privacidad:
+
+- Todo contenido pagado debe identificarse claramente como publicidad o colaboración.
+- No se insertarán anuncios en el monitor, las decisiones terapéuticas, los resultados ni la retroalimentación de los casos.
+- El patrocinio no condiciona recomendaciones clínicas, inclusión en casos ni conclusiones científicas.
+- No se venderán datos personales ni notas del cuaderno, ni se segmentará publicidad con información clínica o desempeño individual.
+
+### Hoja de ruta hacia Pulso 1.0
+
+1. Ampliar la biblioteca a 20–30 casos clínicos revisados, con referencias y objetivos de aprendizaje.
+2. Diseñar cuentas sincronizadas con autenticación y respaldo seguros.
+3. Incorporar analítica de aprendizaje por tema, especialidad y competencia, con controles de privacidad.
+4. Desarrollar herramientas institucionales: administración de casos, cohortes, panel docente y reportes agregados.
+5. Perfeccionar la experiencia móvil.
+6. Establecer un proceso editorial de revisión, actualización y mantenimiento de casos.
+
+Estas funciones son objetivos de desarrollo y no deben anunciarse como disponibles hasta que estén implementadas y verificadas.
+
+## Interacción clínica inmersiva
+
+La vista de simulación incorpora herramientas contextuales para practicar la atención:
+
+- **Diálogo con el paciente:** las preguntas se construyen a partir de `history`; las respuestas son las escritas en el caso, consumen el tiempo configurado y se agregan al expediente.
+- **Comunicación con enfermería:** permite consultar situación, signos vitales, estudios pendientes e intervenciones ya registradas. Los reportes se derivan del estado del simulador y no agregan hallazgos clínicos nuevos.
+- **Exploración por regiones:** un mapa anatómico permite filtrar los elementos existentes en `exam`. La selección de un hallazgo utiliza el flujo habitual de exploración y su tiempo simulado.
+- **Equipo de la habitación:** los puntos interactivos de paciente, monitor, acceso intravenoso y oxígeno abren el módulo correspondiente. Las acciones disponibles proceden de `treatments`; si el caso no contiene una indicación relacionada, no se inventa una.
+- **Razonamiento clínico:** durante el caso se pueden documentar representación del problema, diagnóstico diferencial, justificación de decisiones y plan de reevaluación. Estas notas permanecen en memoria de la sesión y se muestran en la revisión final; no se envían a servicios externos.
+- **Evaluación del desempeño:** el cierre desglosa priorización, seguridad, diagnóstico, destino, desenlace y reevaluaciones. El puntaje continúa dependiendo de `scoring`, los errores registrados y las respuestas de diagnóstico/destino del caso. El texto libre de razonamiento no recibe una calificación automática.
+
+Las interacciones se adaptan a los datos disponibles en cada caso. La representación anatómica es un recurso de navegación educativa y no sustituye una exploración física real ni una valoración supervisada.
 
 ## Licencia
 

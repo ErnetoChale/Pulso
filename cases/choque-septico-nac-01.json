@@ -483,17 +483,6 @@
     ],
     "why": "Choque séptico con vasopresor: necesita monitoreo invasivo y titulación continua."
   },
-  "room": {
-    "img": "assets/sala-choque-septico.jpg",
-    "cap": "Box de urgencias: mujer mayor somnolienta con puntas nasales y soluciones",
-    "ratio": "2720/1536",
-    "screen": {
-      "l": 38.4,
-      "t": 3.1,
-      "w": 15.75,
-      "h": 18.2
-    }
-  },
   "quiz": [
     {
       "q": "Tras 30 mL/kg de cristaloides la PAM es de 62 mmHg. ¿Cuál es el siguiente paso?",

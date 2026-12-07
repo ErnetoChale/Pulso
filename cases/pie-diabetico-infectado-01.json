@@ -1,0 +1,636 @@
+{
+  "id": "pie-diabetico-infectado-01",
+  "v": 1,
+  "title": "Hombre con diabetes y una herida en la planta del pie que ya huele mal",
+  "specialty": "Cirugía · Angiología y pie diabético",
+  "level": "Intermedio",
+  "source": "Caso modelo basado en: Armstrong DG et al. Diabetic foot disease. Nat Rev Dis Primers 2026",
+  "setting": "Urgencias de hospital general, 18:40 h",
+  "patient": {
+    "name": "Rogelio M.",
+    "age": 61,
+    "sex": "M",
+    "weight": 82,
+    "cc": "Herida en la planta del pie derecho desde hace 2 meses; desde hace 4 días está roja, hinchada y supura"
+  },
+  "intro": "Llega caminando con chancla y cojeando poco. Dice que la herida «no le duele mucho», pero su esposa lo trajo porque el calcetín sale manchado de pus y huele mal.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Infección moderada del pie",
+      "v": {
+        "hr": 98,
+        "sbp": 142,
+        "dbp": 84,
+        "rr": 20,
+        "spo2": 96,
+        "t": 37.8
+      },
+      "d": "Úlcera plantar profunda bajo la cabeza del primer metatarsiano con celulitis de unos 4 cm y secreción purulenta. Alerta, sin datos de choque.",
+      "worse": {
+        "after": 60,
+        "to": "sepsis"
+      }
+    },
+    "sepsis": {
+      "label": "Infección grave con respuesta sistémica",
+      "v": {
+        "hr": 118,
+        "sbp": 102,
+        "dbp": 62,
+        "rr": 26,
+        "spo2": 94,
+        "t": 38.9
+      },
+      "rhythm": "st",
+      "d": "Escalofríos, taquicardia y taquipnea. La celulitis sube al dorso del pie y aparece crepitación leve en el antepié.",
+      "worse": {
+        "after": 45,
+        "to": "choque"
+      }
+    },
+    "choque": {
+      "label": "Choque séptico",
+      "v": {
+        "hr": 134,
+        "sbp": 78,
+        "dbp": 42,
+        "rr": 30,
+        "spo2": 91,
+        "t": 39.3
+      },
+      "rhythm": "st",
+      "d": "Confuso, piel marmórea y llenado capilar de 4 s. Ya no orina. Necrosis que avanza en el antepié.",
+      "worse": {
+        "after": 30,
+        "to": "muerte"
+      }
+    },
+    "antibiotico": {
+      "label": "Antibiótico iniciado, falta controlar el foco",
+      "v": {
+        "hr": 92,
+        "sbp": 138,
+        "dbp": 82,
+        "rr": 18,
+        "spo2": 97,
+        "t": 37.6
+      },
+      "d": "Recibe antibiótico IV. Sigue saliendo pus del trayecto plantar: sin drenaje y desbridamiento la infección volverá a avanzar.",
+      "worse": {
+        "after": 120,
+        "to": "sepsis"
+      }
+    },
+    "controlada": {
+      "label": "Foco controlado",
+      "goal": true,
+      "v": {
+        "hr": 86,
+        "sbp": 134,
+        "dbp": 80,
+        "rr": 16,
+        "spo2": 97,
+        "t": 37.1
+      },
+      "d": "Desbridamiento quirúrgico y drenaje hechos con antibiótico en curso. La celulitis se delimita y baja la fiebre. Queda pendiente revascularizar."
+    },
+    "muerte": {
+      "label": "Muerte por choque séptico",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 38.5
+      },
+      "d": "Falla orgánica múltiple por infección del pie sin control del foco. Paro cardiaco que no responde a la reanimación."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Cómo empezó la herida?",
+      "a": "Hace 2 meses le salió un callo que se abrió. Se lo curaba en casa con agua oxigenada. Hace 4 días se puso roja, hinchada y empezó a salir pus."
+    },
+    {
+      "id": "h2",
+      "q": "¿Le duele el pie?",
+      "a": "Casi no. Desde hace años siente los pies «dormidos» y a veces le arden en la noche."
+    },
+    {
+      "id": "h3",
+      "q": "¿Desde cuándo tiene diabetes y qué medicamentos toma?",
+      "a": "Diabetes tipo 2 desde hace 14 años. Toma metformina 850 mg cada 12 h y dapagliflozina 10 mg al día. También losartán y atorvastatina."
+    },
+    {
+      "id": "h4",
+      "q": "¿Le duelen las piernas al caminar?",
+      "a": "No camina mucho. Sí se le cansan las pantorrillas si camina dos cuadras, pero lo atribuye a la edad."
+    },
+    {
+      "id": "h5",
+      "q": "¿Ha tenido úlceras o amputaciones antes?",
+      "a": "Hace 3 años tuvo una úlcera en el mismo pie que cerró en 2 meses. Ninguna amputación."
+    },
+    {
+      "id": "h6",
+      "q": "¿Fuma? ¿Otras enfermedades?",
+      "a": "Fumó 20 años, lo dejó hace 5. Hipertensión. Nunca le han revisado los pies en su clínica."
+    },
+    {
+      "id": "h7",
+      "q": "¿Ha tomado antibióticos o le han hecho cultivos?",
+      "a": "Se tomó por su cuenta 3 días de amoxicilina que tenía en casa. Nunca le han hecho cultivos."
+    },
+    {
+      "id": "h8",
+      "q": "¿Ha tenido fiebre, escalofríos o se ha sentido confundido?",
+      "a": "Se sintió caliente anoche, sin escalofríos. Está orientado."
+    },
+    {
+      "id": "h9",
+      "q": "¿Cómo ha comido y tomado líquidos hoy?",
+      "a": "Comió poco y ha orinado menos de lo normal."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Úlcera y signos de infección",
+      "f": "Úlcera plantar de 2.5 × 2 cm bajo la cabeza del primer metatarsiano derecho con callo perilesional, fondo con esfacelo y salida de pus. Eritema, calor y edema que se extienden 4 cm del borde. Sin crepitación."
+    },
+    {
+      "id": "e2",
+      "n": "Prueba de sonda a hueso (probe-to-bone)",
+      "f": "La sonda metálica estéril toca una superficie dura y arenosa: prueba positiva."
+    },
+    {
+      "id": "e3",
+      "n": "Pulsos de miembros inferiores",
+      "f": "Femorales presentes. Poplíteo derecho débil. Pedio y tibial posterior derechos no palpables. Pie frío, piel delgada y sin vello."
+    },
+    {
+      "id": "e4",
+      "n": "Sensibilidad (monofilamento 10 g y diapasón 128 Hz)",
+      "f": "No percibe el monofilamento en 6 de 6 sitios ni la vibración en ambos ortejos mayores: pérdida de la sensibilidad protectora."
+    },
+    {
+      "id": "e5",
+      "n": "Deformidades del pie",
+      "f": "Dedos en garra y prominencia de las cabezas metatarsianas. El pie no está deformado como en Charcot, sin colapso del arco."
+    },
+    {
+      "id": "e6",
+      "n": "Estado general y perfusión",
+      "f": "Alerta y orientado, mucosas secas, llenado capilar en manos de 2 s."
+    },
+    {
+      "id": "e7",
+      "n": "Pie izquierdo",
+      "f": "Callo plantar en el primer metatarsiano sin herida. Pulsos distales débiles."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_lab",
+      "n": "Biometría hemática y química sanguínea",
+      "min": 30,
+      "r": {
+        "inicial": "Leucocitos 15 800/µL · Bandas 4 % · Hb 12.1 g/dL · Plaquetas 310 000/µL · Glucosa 286 mg/dL · Creatinina 1.1 mg/dL",
+        "antibiotico": "Leucocitos 15 200/µL · Bandas 4 % · Hb 12.0 g/dL · Plaquetas 305 000/µL · Glucosa 240 mg/dL · Creatinina 1.1 mg/dL",
+        "sepsis": "Leucocitos 21 400/µL · Bandas 12 % · Hb 11.8 g/dL · Plaquetas 190 000/µL · Glucosa 342 mg/dL · Creatinina 1.7 mg/dL",
+        "choque": "Leucocitos 24 900/µL · Bandas 18 % · Hb 11.2 g/dL · Plaquetas 98 000/µL · Glucosa 365 mg/dL · Creatinina 2.6 mg/dL",
+        "controlada": "Leucocitos 12 100/µL · Bandas 2 % · Hb 11.6 g/dL · Plaquetas 280 000/µL · Glucosa 190 mg/dL · Creatinina 1.0 mg/dL",
+        "*": "Leucocitos 15 800/µL · Bandas 4 % · Hb 12.1 g/dL · Plaquetas 310 000/µL · Glucosa 286 mg/dL · Creatinina 1.1 mg/dL"
+      }
+    },
+    {
+      "id": "t_gaso",
+      "n": "Gasometría venosa con lactato y cetonemia",
+      "min": 10,
+      "r": {
+        "inicial": "pH 7.38 · HCO₃⁻ 22 mEq/L · Lactato 1.6 mmol/L · Cetonemia 0.4 mmol/L",
+        "antibiotico": "pH 7.39 · HCO₃⁻ 23 mEq/L · Lactato 1.4 mmol/L · Cetonemia 0.4 mmol/L",
+        "sepsis": "pH 7.31 · HCO₃⁻ 18 mEq/L · Lactato 3.4 mmol/L · Cetonemia 1.2 mmol/L. Acidosis con cetonas en un paciente que toma un iSGLT2.",
+        "choque": "pH 7.19 · HCO₃⁻ 13 mEq/L · Lactato 6.8 mmol/L · Cetonemia 2.1 mmol/L",
+        "controlada": "pH 7.40 · HCO₃⁻ 24 mEq/L · Lactato 1.1 mmol/L · Cetonemia 0.2 mmol/L",
+        "*": "pH 7.38 · HCO₃⁻ 22 mEq/L · Lactato 1.6 mmol/L · Cetonemia 0.4 mmol/L"
+      }
+    },
+    {
+      "id": "t_hba",
+      "n": "Hemoglobina glucosilada",
+      "min": 60,
+      "r": "Glucohemoglobina 9.6 %. Descontrol crónico: con valores > 8 % aumenta el riesgo de amputación mayor."
+    },
+    {
+      "id": "t_rx",
+      "n": "Radiografía del pie derecho (AP y oblicua)",
+      "min": 20,
+      "r": "Erosión cortical y rarefacción de la cabeza del primer metatarsiano bajo la úlcera. Edema de partes blandas. Sin gas en tejidos ni fragmentación articular tipo Charcot."
+    },
+    {
+      "id": "t_itb",
+      "n": "Índice tobillo-brazo",
+      "min": 10,
+      "r": "Derecho 1.35, izquierdo 1.28: arterias no compresibles por calcificación de la media. Valor falsamente normal; no descarta isquemia."
+    },
+    {
+      "id": "t_pdedo",
+      "n": "Presión del primer ortejo e índice dedo-brazo",
+      "min": 15,
+      "r": "Presión del dedo derecho 32 mmHg (índice dedo-brazo 0.22); izquierdo 54 mmHg. Isquemia significativa en el pie de la úlcera (WIfI isquemia 2)."
+    },
+    {
+      "id": "t_cult",
+      "n": "Cultivo de tejido profundo (curetaje del lecho tras limpieza)",
+      "min": 90,
+      "r": "Preliminar: Staphylococcus aureus y Streptococcus agalactiae; antibiograma pendiente. Un hisopado superficial habría mostrado flora colonizante."
+    },
+    {
+      "id": "t_rm",
+      "n": "Resonancia magnética del pie",
+      "min": 120,
+      "r": "Edema de médula ósea y realce en la cabeza del primer metatarsiano compatibles con osteomielitis. Colección plantar de 2 × 1 cm."
+    },
+    {
+      "id": "t_hemo",
+      "n": "Hemocultivos (2 sets)",
+      "min": 60,
+      "r": {
+        "sepsis": "Cocos grampositivos en cadenas en 1 de 2 frascos a las 18 h.",
+        "choque": "Cocos grampositivos en ambos frascos.",
+        "*": "Sin crecimiento a las 48 h."
+      }
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_abx",
+      "n": "Antibiótico IV empírico de amplio espectro según gravedad y epidemiología local, tras tomar cultivo profundo",
+      "min": 5,
+      "delay": 20,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "antibiotico",
+          "note": "Infección moderada con isquemia: tratamiento empírico amplio y ajuste posterior con el cultivo."
+        },
+        {
+          "when": [
+            "sepsis"
+          ],
+          "note": "Antibiótico iniciado. Ahora necesita reanimación y control urgente del foco."
+        },
+        {
+          "when": [
+            "choque"
+          ],
+          "note": "Antibiótico iniciado. Sigue en choque: reanima y llama a cirugía."
+        }
+      ],
+      "note": "Se administra la primera dosis IV."
+    },
+    {
+      "id": "r_liq",
+      "n": "Cristaloide IV 30 mL/kg (2 460 mL) en 3 h con reevaluación",
+      "min": 5,
+      "delay": 15,
+      "effects": [
+        {
+          "when": [
+            "sepsis"
+          ],
+          "note": "Mejora un poco la presión; sigue taquicárdico."
+        },
+        {
+          "when": [
+            "choque"
+          ],
+          "note": "La presión responde poco a los líquidos."
+        }
+      ],
+      "note": "Se inicia el bolo con reevaluación de la respuesta."
+    },
+    {
+      "id": "r_nor",
+      "n": "Norepinefrina IV para PAM ≥ 65 mmHg",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "choque"
+          ],
+          "ifDone": [
+            "r_abx",
+            "r_liq"
+          ],
+          "goto": "sepsis",
+          "note": "Recupera la presión con vasopresor. Ahora el foco debe drenarse."
+        },
+        {
+          "when": [
+            "choque"
+          ],
+          "note": "Sube la presión de forma transitoria; sin antibiótico y líquidos no se sostiene."
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "antibiotico",
+          "controlada"
+        ],
+        "msg": "Vasopresor sin hipotensión: no tiene indicación y aumenta el riesgo de isquemia distal en un pie ya isquémico."
+      },
+      "note": "Se inicia por catéter."
+    },
+    {
+      "id": "r_desb",
+      "n": "Interconsulta urgente a cirugía: drenaje, desbridamiento y resección del hueso infectado (control del foco)",
+      "min": 30,
+      "effects": [
+        {
+          "when": [
+            "antibiotico"
+          ],
+          "goto": "controlada",
+          "note": "Se drena la colección plantar y se reseca la cabeza del primer metatarsiano. Se envía hueso a cultivo e histología."
+        },
+        {
+          "when": [
+            "sepsis"
+          ],
+          "ifDone": [
+            "r_abx",
+            "r_liq"
+          ],
+          "goto": "controlada",
+          "note": "Cirugía urgente con el paciente reanimado: se drena el absceso y se reseca el hueso infectado."
+        },
+        {
+          "when": [
+            "sepsis"
+          ],
+          "note": "Anestesia difiere la cirugía: primero antibiótico y reanimación con líquidos."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "note": "Cirugía acepta al paciente y pide iniciar ya el antibiótico IV; sin él no se puede controlar la infección."
+        },
+        {
+          "when": [
+            "choque"
+          ],
+          "note": "Paciente inestable: primero reanimar y estabilizar."
+        }
+      ],
+      "note": "Cirugía valora al paciente."
+    },
+    {
+      "id": "r_vasc",
+      "n": "Interconsulta temprana a angiología/cirugía vascular para valorar revascularización",
+      "min": 5,
+      "note": "Angiología programa angiotomografía o angiografía. Con presión del dedo < 40 mmHg e infección, la revascularización se considera pronto; los retrasos > 2 semanas casi triplican la probabilidad de amputación mayor."
+    },
+    {
+      "id": "r_descarga",
+      "n": "Descarga inmediata: sin apoyo del pie derecho (silla de ruedas o muletas) y curación húmeda",
+      "min": 5,
+      "note": "Se indica descarga total mientras haya infección e isquemia; el aparato no removible se deja para después."
+    },
+    {
+      "id": "r_insulina",
+      "n": "Suspender dapagliflozina y metformina; insulina basal-bolo con glucemias capilares",
+      "min": 5,
+      "delay": 5,
+      "note": "Se suspende el iSGLT2 por enfermedad aguda y cirugía (riesgo de cetoacidosis euglucémica) y se ajusta la insulina."
+    },
+    {
+      "id": "r_sglt2",
+      "n": "Continuar dapagliflozina y metformina para control glucémico",
+      "min": 2,
+      "harm": {
+        "msg": "Con úlcera activa, infección grave y cirugía en puerta se debe suspender el iSGLT2: riesgo de cetoacidosis aun sin hiperglucemia marcada."
+      },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_yeso",
+      "n": "Colocar yeso de contacto total (descarga no removible) hoy",
+      "min": 20,
+      "harm": {
+        "msg": "La descarga no removible es la primera opción para úlceras neuropáticas plantares, pero está contraindicada con infección grave o isquemia significativa: oculta el pie y empeora la isquemia."
+      },
+      "note": "Se coloca el yeso."
+    },
+    {
+      "id": "r_vac",
+      "n": "Terapia de presión negativa sobre la úlcera sin desbridar",
+      "min": 15,
+      "harm": {
+        "when": [
+          "inicial",
+          "antibiotico",
+          "sepsis",
+          "choque"
+        ],
+        "msg": "La presión negativa no se recomienda en úlceras no quirúrgicas ni sustituye el drenaje y desbridamiento. Solo se considera en heridas posquirúrgicas."
+      },
+      "note": "Se instala el sistema."
+    },
+    {
+      "id": "r_alta",
+      "n": "Alta con antibiótico oral, curación con antibiótico tópico y cita en 2 semanas",
+      "min": 5,
+      "harm": {
+        "msg": "Infección moderada con osteomielitis e isquemia requiere hospitalización y equipo multidisciplinario. Los antibióticos tópicos no sustituyen el tratamiento sistémico ni el control del foco; cada día de retraso aumenta el riesgo de amputación o muerte."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "antibiotico"
+          ],
+          "goto": "sepsis",
+          "note": "Regresa a las pocas horas con fiebre y escalofríos."
+        }
+      ],
+      "note": "Se le da de alta."
+    },
+    {
+      "id": "r_amput",
+      "n": "Amputación supracondílea de primera intención",
+      "min": 30,
+      "harm": {
+        "msg": "La extremidad es salvable: control del foco con cirugía conservadora del pie y revascularización. La amputación mayor tiene mortalidad a 5 años > 70 %."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "antibiotico",
+            "sepsis"
+          ],
+          "goto": "controlada",
+          "note": "Se controla la infección a costa de perder la pierna."
+        }
+      ],
+      "note": "Se realiza la amputación."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Celulitis no complicada del pie en paciente con diabetes",
+      "Neuroartropatía de Charcot activa",
+      "Úlcera neuropática pura no infectada",
+      "Pie diabético infectado con osteomielitis",
+      "Isquemia crítica de la extremidad sin infección",
+      "Gota tofácea sobreinfectada"
+    ],
+    "correct": 3
+  },
+  "disposition": {
+    "options": [
+      "Alta con antibiótico oral y cita en consulta externa",
+      "Hospitalización a cargo del equipo multidisciplinario de pie diabético (cirugía, angiología, infectología, endocrinología)",
+      "Observación 6 h en urgencias y alta si baja la fiebre",
+      "Terapia intensiva",
+      "Envío a clínica de heridas para curaciones diarias ambulatorias"
+    ],
+    "correct": 1,
+    "why": "Infección moderada con osteomielitis e isquemia requiere hospitalización, cirugía para controlar el foco y valoración temprana de revascularización por un equipo multidisciplinario. La terapia intensiva solo si evoluciona a choque."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Buscar hueso con la prueba de sonda a hueso",
+        "a": [
+          "e2"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Explorar pulsos y medir perfusión con presión del dedo (el ITB engaña)",
+        "a": [
+          "t_pdedo"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Antibiótico IV empírico en la primera hora",
+        "a": [
+          "r_abx"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Tomar cultivo de tejido profundo antes del antibiótico",
+        "a": [
+          "t_cult"
+        ],
+        "before": "r_abx"
+      },
+      {
+        "label": "Pedir a cirugía el control del foco",
+        "a": [
+          "r_desb"
+        ],
+        "by": 120
+      },
+      {
+        "label": "Interconsulta a cirugía vascular para revascularizar",
+        "a": [
+          "r_vasc"
+        ],
+        "by": 180
+      },
+      {
+        "label": "Suspender el iSGLT2 y pasar a insulina",
+        "a": [
+          "r_insulina"
+        ],
+        "by": 120
+      },
+      {
+        "label": "Descarga del pie desde el inicio",
+        "a": [
+          "r_descarga"
+        ],
+        "by": 120
+      }
+    ],
+    "avoid": [
+      {
+        "state": "sepsis",
+        "label": "Evitó que la infección se volviera sistémica"
+      },
+      {
+        "state": "choque",
+        "label": "Evitó el choque séptico"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Diagnóstico: Úlcera de pie diabético neuroisquémica con infección moderada (IWGDF/IDSA 3) y osteomielitis del primer metatarsiano. Úlcera plantar crónica en un pie neuroisquémico que se infectó y llegó al hueso. Hay que actuar sobre los cinco pilares al mismo tiempo: control de la infección (antibiótico más cirugía), revascularización, descarga, cuidado de la herida y control metabólico.",
+    "points": [
+      "La mayoría de las úlceras del pie diabético son neuroisquémicas: la neuropatía oculta la lesión y la enfermedad arterial periférica impide que cicatrice.",
+      "La infección se diagnostica con ≥ 2 signos locales de inflamación; la neuropatía y la isquemia pueden atenuarlos. Celulitis > 2 cm, pus u osteomielitis definen infección moderada; ≥ 2 criterios de SIRS, infección grave.",
+      "Sospecha osteomielitis si la úlcera es profunda o crónica o si la sonda toca hueso. La radiografía puede ser normal al inicio y la RM aclara la extensión; esperar radiografías seriadas no debe retrasar el tratamiento.",
+      "El ITB suele salir falsamente alto por calcificación de la media: mide presión del dedo, índice dedo-brazo o TcPO₂. Una presión del dedo < 40 mmHg obliga a referir pronto a cirugía vascular.",
+      "Infección moderada o grave: antibiótico empírico de amplio espectro y desescalar con cultivo de tejido profundo. Los antibióticos y antisépticos tópicos no sustituyen el tratamiento sistémico ni el control del foco.",
+      "La descarga no removible hasta la rodilla es la primera opción en úlceras neuropáticas plantares, pero no se usa con infección grave o isquemia.",
+      "Suspende los iSGLT2 durante la enfermedad aguda, el ayuno o la cirugía por riesgo de cetoacidosis euglucémica, y no los inicies con úlcera activa o gangrena.",
+      "El equipo multidisciplinario («toe and flow») reduce la amputación mayor. Tras cicatrizar, la recurrencia es de 40 % al año: es remisión, no curación."
+    ],
+    "refs": [
+      "Armstrong DG, Boulton AJM, Brennan MB, Lazzarini PA, Lo ZJ, Sen CK, Venermo M, Hicks CW. Diabetic foot disease. Nature Reviews Disease Primers. 2026;12:80. https://doi.org/10.1038/s41572-026-00752-4",
+      "Senneville É, et al. IWGDF/IDSA guidelines on the diagnosis and treatment of diabetes-related foot infections (IWGDF/IDSA 2023). Diabetes Metab Res Rev. 2024;40:e3687.",
+      "Bus SA, et al. Guidelines on offloading foot ulcers in persons with diabetes (IWGDF 2023 update). Diabetes Metab Res Rev. 2024;40:e3647.",
+      "Mills JL, et al. The Society for Vascular Surgery Lower Extremity Threatened Limb Classification System: risk stratification based on Wound, Ischemia, and foot Infection (WIfI). J Vasc Surg. 2014;59:220–234.e2."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Hombre de 64 años con diabetes y úlcera plantar crónica. ITB de 1.4 y pulsos pedios no palpables. ¿Cuál es el siguiente paso para evaluar la perfusión?",
+      "options": [
+        "Concluir que no hay isquemia porque el ITB es > 0.9",
+        "Medir la presión del dedo o la TcPO₂",
+        "Pedir prueba de esfuerzo en banda",
+        "Repetir el ITB en 6 meses"
+      ],
+      "correct": 1,
+      "why": "En diabetes el ITB suele estar falsamente elevado por calcificación arterial; la presión del dedo, el índice dedo-brazo o la TcPO₂ estiman mejor la isquemia y orientan la revascularización."
+    },
+    {
+      "q": "Según IWGDF/IDSA, ¿qué grado tiene una infección de pie diabético con celulitis de 4 cm, pus y sin datos de respuesta inflamatoria sistémica?",
+      "options": [
+        "No infectada",
+        "Leve",
+        "Moderada",
+        "Grave"
+      ],
+      "correct": 2,
+      "why": "Celulitis > 2 cm, pus u osteomielitis sin SIRS corresponden a infección moderada; con ≥ 2 criterios de SIRS es grave."
+    },
+    {
+      "q": "Paciente con diabetes, neuropatía y pie derecho caliente, rojo y edematoso, sin úlcera, con radiografía normal. ¿Qué se debe hacer de inmediato?",
+      "options": [
+        "Tratar como celulitis con antibiótico oral y dar de alta",
+        "Inmovilizar y descargar el pie mientras se estudia una neuroartropatía de Charcot activa",
+        "Indicar colchicina por probable gota",
+        "Iniciar caminata diaria para mejorar la circulación"
+      ],
+      "correct": 1,
+      "why": "El Charcot activo se confunde con celulitis, gota o TVP. Con radiografía inicial normal, se inmoviliza y descarga de inmediato (yeso de contacto total o dispositivo no removible) mientras se estudia."
+    }
+  ]
+}

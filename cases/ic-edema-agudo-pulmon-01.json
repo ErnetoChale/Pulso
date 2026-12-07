@@ -1,0 +1,612 @@
+{
+  "id": "ic-edema-agudo-pulmon-01",
+  "v": 1,
+  "title": "Hombre de 69 años que despertó ahogándose a medianoche",
+  "specialty": "Urgencias · Cardiología",
+  "level": "Intermedio",
+  "source": "Caso modelo basado en: Køber L, Adamo M, et al. 2026 ESC Guidelines for the management of heart failure. Eur Heart J. 2026",
+  "setting": "Urgencias de hospital general, 02:10 h",
+  "patient": {
+    "name": "Arturo G.",
+    "age": 69,
+    "sex": "M",
+    "weight": 84,
+    "cc": "Falta de aire intensa que lo despertó"
+  },
+  "intro": "Llega en ambulancia sentado en la camilla, sin poder acostarse. Está sudoroso, respira muy rápido, tose espuma rosada y solo puede decir dos o tres palabras seguidas.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Ingreso",
+      "rhythm": "st",
+      "v": {
+        "hr": 118,
+        "sbp": 188,
+        "dbp": 104,
+        "rr": 34,
+        "spo2": 84,
+        "t": 36.6
+      },
+      "d": "Sentado, angustiado, diaforético. Usa músculos accesorios. Estertores en ambos campos pulmonares hasta los vértices.",
+      "worse": {
+        "after": 20,
+        "to": "falla_resp"
+      }
+    },
+    "falla_resp": {
+      "label": "Insuficiencia respiratoria progresiva",
+      "rhythm": "st",
+      "v": {
+        "hr": 128,
+        "sbp": 170,
+        "dbp": 96,
+        "rr": 38,
+        "spo2": 76,
+        "t": 36.6
+      },
+      "d": "Somnoliento, respiración agotada, cianosis peribucal. Responde con monosílabos.",
+      "worse": {
+        "after": 15,
+        "to": "paro"
+      }
+    },
+    "soporte": {
+      "label": "Con ventilación no invasiva",
+      "rhythm": "st",
+      "v": {
+        "hr": 110,
+        "sbp": 176,
+        "dbp": 98,
+        "rr": 26,
+        "spo2": 91,
+        "t": 36.6
+      },
+      "d": "Tolera la mascarilla y baja el trabajo respiratorio, pero sigue hipertenso y con estertores hasta la mitad de los campos.",
+      "worse": {
+        "after": 30,
+        "to": "inicial"
+      }
+    },
+    "mejoria": {
+      "label": "Mejoría parcial",
+      "rhythm": "st",
+      "v": {
+        "hr": 98,
+        "sbp": 148,
+        "dbp": 84,
+        "rr": 22,
+        "spo2": 94,
+        "t": 36.6
+      },
+      "d": "Habla en frases completas. Menos estertores. Sigue con edema en las piernas y yugulares ingurgitadas: aún tiene sobrecarga de volumen.",
+      "worse": {
+        "after": 45,
+        "to": "soporte"
+      }
+    },
+    "estable": {
+      "label": "Estabilizado",
+      "goal": true,
+      "rhythm": "sinus",
+      "v": {
+        "hr": 90,
+        "sbp": 136,
+        "dbp": 78,
+        "rr": 20,
+        "spo2": 95,
+        "t": 36.6
+      },
+      "d": "Respira tranquilo, orina bien tras el diurético y ya tolera puntas nasales. Estertores solo en las bases."
+    },
+    "intubado": {
+      "label": "Intubado en UCI",
+      "rhythm": "st",
+      "v": {
+        "hr": 104,
+        "sbp": 118,
+        "dbp": 70,
+        "rr": 16,
+        "spo2": 94,
+        "t": 36.6
+      },
+      "d": "Intubado con ventilación mecánica y trasladado a terapia intensiva."
+    },
+    "paro": {
+      "label": "Paro cardiorrespiratorio",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 36.4
+      },
+      "d": "Paro por hipoxemia grave que no responde a la reanimación."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Cómo empezó?",
+      "a": "Llevaba una semana con más cansancio y se le hinchaban los pies. Dormía con tres almohadas. Hace dos horas despertó ahogándose y tuvo que sentarse en la orilla de la cama."
+    },
+    {
+      "id": "h2",
+      "q": "¿Tiene alguna enfermedad del corazón?",
+      "a": "Tuvo un infarto en 2019 y le dijeron que el corazón le «bombea al 30 %». Es hipertenso desde hace 20 años."
+    },
+    {
+      "id": "h_adh",
+      "q": "¿Está tomando sus medicamentos? ¿Comió algo diferente?",
+      "a": "Se le acabaron hace 10 días y no ha ido por la receta. El fin de semana fue a una posada y comió tamales, pozole y carnitas."
+    },
+    {
+      "id": "h4",
+      "q": "¿Qué medicamentos le recetaron?",
+      "a": "Enalapril 10 mg cada 12 h, metoprolol 50 mg cada 12 h y furosemida 40 mg al día. No toma otros."
+    },
+    {
+      "id": "h5",
+      "q": "¿Tiene dolor en el pecho?",
+      "a": "Solo opresión por la falta de aire. No tiene el dolor de cuando se infartó."
+    },
+    {
+      "id": "h6",
+      "q": "¿Ha tenido fiebre o flemas?",
+      "a": "No ha tenido fiebre. La flema es espumosa y rosada desde esta noche."
+    },
+    {
+      "id": "h7",
+      "q": "¿Siente palpitaciones?",
+      "a": "Siente el corazón rápido desde que empezó el ahogo, pero no irregular."
+    },
+    {
+      "id": "h8",
+      "q": "¿Alergias? ¿Función de los riñones?",
+      "a": "Sin alergias. Su último examen de riñón salió «un poco alto»."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Trabajo respiratorio y perfusión",
+      "f": "Taquipnea de 34 con músculos accesorios, habla en palabras sueltas. Piel sudorosa pero tibia, llenado capilar de 2 s: congestivo, sin hipoperfusión («caliente y húmedo»)."
+    },
+    {
+      "id": "e2",
+      "n": "Auscultación pulmonar",
+      "f": "Estertores crepitantes bilaterales hasta los vértices. Sibilancias espiratorias aisladas."
+    },
+    {
+      "id": "e3",
+      "n": "Cardiovascular",
+      "f": "Taquicardia rítmica, tercer ruido (galope). Soplo holosistólico mitral II/VI. Pulsos periféricos presentes."
+    },
+    {
+      "id": "e4",
+      "n": "Cuello y abdomen",
+      "f": "Ingurgitación yugular a 45° y reflujo hepatoyugular positivo. Hígado a 3 cm del reborde costal."
+    },
+    {
+      "id": "e5",
+      "n": "Extremidades",
+      "f": "Edema con fóvea hasta las rodillas en ambas piernas, simétrico."
+    },
+    {
+      "id": "e6",
+      "n": "Estado neurológico",
+      "f": "Alerta y orientado, ansioso. Glasgow 15."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_ecg",
+      "n": "Electrocardiograma",
+      "min": 3,
+      "r": {
+        "estable": "Ritmo sinusal a 90 lpm. Ondas Q en V1–V4 antiguas. Sin cambios agudos del ST.",
+        "*": "Taquicardia sinusal a 118 lpm. Ondas Q en V1–V4 (infarto antiguo) y crecimiento del VI. Sin elevación del ST ni cambios nuevos respecto al trazo previo."
+      }
+    },
+    {
+      "id": "t_gaso",
+      "n": "Gasometría arterial con lactato",
+      "min": 5,
+      "r": {
+        "inicial": "pH 7.31 · pCO₂ 46 mmHg · pO₂ 52 mmHg · HCO₃⁻ 22 mmol/L · Lactato 2.1 mmol/L",
+        "falla_resp": "pH 7.19 · pCO₂ 66 mmHg · pO₂ 44 mmHg · HCO₃⁻ 24 mmol/L · Lactato 3.4 mmol/L",
+        "soporte": "pH 7.36 · pCO₂ 42 mmHg · pO₂ 64 mmHg · HCO₃⁻ 23 mmol/L · Lactato 1.6 mmol/L",
+        "mejoria": "pH 7.40 · pCO₂ 38 mmHg · pO₂ 74 mmHg · HCO₃⁻ 24 mmol/L · Lactato 1.3 mmol/L",
+        "estable": "pH 7.42 · pCO₂ 37 mmHg · pO₂ 82 mmHg · HCO₃⁻ 24 mmol/L · Lactato 1.1 mmol/L",
+        "*": "pH 7.31 · pCO₂ 46 mmHg · pO₂ 52 mmHg · HCO₃⁻ 22 mmol/L · Lactato 2.1 mmol/L"
+      }
+    },
+    {
+      "id": "t_bnp",
+      "n": "NT-proBNP",
+      "min": 20,
+      "r": "NT-proBNP 8650 pg/mL"
+    },
+    {
+      "id": "t_trop",
+      "n": "Troponina I de alta sensibilidad (0 y 1 h)",
+      "min": 60,
+      "r": "Troponina I 46 ng/L a las 0 h y 49 ng/L a la hora (p99 < 20): elevación leve y estable, sin curva de infarto agudo."
+    },
+    {
+      "id": "t_rx",
+      "n": "Radiografía de tórax portátil",
+      "min": 15,
+      "r": "Cardiomegalia, redistribución de flujo, infiltrado alveolar bilateral perihiliar «en alas de mariposa» y derrame pleural bilateral pequeño."
+    },
+    {
+      "id": "t_usp",
+      "n": "Ultrasonido pulmonar y ecocardiograma en el punto de atención",
+      "min": 5,
+      "r": {
+        "estable": "Líneas B solo en las bases. VI dilatado con FEVI visual de 30 %. VCI con colapso parcial.",
+        "*": "Líneas B difusas y bilaterales en todas las zonas. VI dilatado con hipocinesia anterior y FEVI visual de 30 %. Insuficiencia mitral moderada. VCI dilatada sin colapso. Sin derrame pericárdico."
+      }
+    },
+    {
+      "id": "t_qs",
+      "n": "Química sanguínea, electrolitos y biometría hemática",
+      "min": 20,
+      "r": "Creatinina 1.4 mg/dL · Urea 64 mg/dL · Na 134 mEq/L · K 4.6 mEq/L · Glucosa 128 mg/dL · Hb 13.1 g/dL · Leucocitos 9.8 ×10³/µL · Plaquetas 221 ×10³/µL"
+    },
+    {
+      "id": "t_una",
+      "n": "Sodio urinario a las 2 h del diurético",
+      "min": 120,
+      "r": {
+        "estable": "Na urinario 96 mmol/L y diuresis de 1200 mL en 2 h: respuesta diurética adecuada (≥ 70 mmol/L).",
+        "*": "Se mide 2 h después del primer bolo de diurético de asa. Una respuesta adecuada es Na urinario ≥ 70 mmol/L o diuresis ≥ 100 mL/h."
+      }
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_o2",
+      "n": "Oxígeno con mascarilla con reservorio (SpO₂ < 90 %)",
+      "min": 2,
+      "delay": 5,
+      "note": "La SpO₂ sube a 88 %. Sigue con mucho trabajo respiratorio."
+    },
+    {
+      "id": "r_vmni",
+      "n": "Ventilación mecánica no invasiva (CPAP o BiPAP)",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "ifDone": [
+            "r_ntg",
+            "r_furo"
+          ],
+          "goto": "estable",
+          "note": "Con presión positiva, vasodilatador y diurético en marcha, mejora rápido."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "ifDone": [
+            "r_ntg"
+          ],
+          "goto": "mejoria",
+          "note": "Tolera la mascarilla; baja el trabajo respiratorio."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "soporte",
+          "note": "Tolera la mascarilla. Mejora la oxigenación y baja el trabajo respiratorio."
+        },
+        {
+          "when": [
+            "falla_resp"
+          ],
+          "goto": "inicial",
+          "note": "Se despierta un poco y mejora la saturación. Si no mejora pronto, habrá que intubar."
+        }
+      ],
+      "note": "Se mantiene la ventilación no invasiva con vigilancia de la PA."
+    },
+    {
+      "id": "r_ntg",
+      "n": "Nitroglicerina IV en infusión titulada según la PA (PAS > 110 mmHg)",
+      "min": 5,
+      "delay": 10,
+      "effects": [
+        {
+          "when": [
+            "soporte"
+          ],
+          "ifDone": [
+            "r_furo"
+          ],
+          "goto": "estable",
+          "note": "Baja la PA y la poscarga; los estertores disminuyen rápidamente."
+        },
+        {
+          "when": [
+            "soporte"
+          ],
+          "goto": "mejoria",
+          "note": "Baja la PA y mejora la congestión pulmonar."
+        },
+        {
+          "when": [
+            "inicial",
+            "falla_resp"
+          ],
+          "note": "Baja algo la PA, pero sin apoyo ventilatorio sigue muy hipoxémico."
+        }
+      ]
+    },
+    {
+      "id": "r_furo",
+      "n": "Furosemida 80 mg IV en bolo (el doble de su dosis oral diaria)",
+      "min": 3,
+      "delay": 10,
+      "effects": [
+        {
+          "when": [
+            "mejoria"
+          ],
+          "goto": "estable",
+          "note": "Orina 600 mL en la primera hora. Mejoran los estertores."
+        },
+        {
+          "when": [
+            "inicial",
+            "soporte",
+            "falla_resp"
+          ],
+          "note": "Empieza a orinar, pero el efecto tarda: necesita también apoyo respiratorio y vasodilatador."
+        }
+      ]
+    },
+    {
+      "id": "r_sglt2",
+      "n": "Empagliflozina 10 mg VO una vez estabilizado",
+      "min": 3,
+      "harm": {
+        "when": [
+          "inicial",
+          "falla_resp"
+        ],
+        "msg": "Los iSGLT2 se inician en la hospitalización, pero tras la estabilización inicial, no en plena insuficiencia respiratoria."
+      },
+      "note": "Se inicia durante la hospitalización: mejora la descongestión y reduce rehospitalizaciones."
+    },
+    {
+      "id": "r_morf",
+      "n": "Morfina 4 mg IV para la angustia y la disnea",
+      "min": 3,
+      "harm": {
+        "msg": "Los opiáceos no se recomiendan de rutina en la insuficiencia cardiaca descompensada: deprimen la respiración y aumentan el riesgo de intubación."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "soporte"
+          ],
+          "goto": "falla_resp",
+          "note": "Se calma, pero se pone somnoliento y respira más superficial."
+        }
+      ]
+    },
+    {
+      "id": "r_liq",
+      "n": "Solución salina 1 L para proteger el riñón (creatinina 1.4)",
+      "min": 5,
+      "harm": {
+        "msg": "Tiene sobrecarga de volumen: los líquidos empeoran la congestión pulmonar. Un aumento leve de la creatinina no contraindica el diurético."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "soporte",
+            "mejoria"
+          ],
+          "goto": "falla_resp",
+          "note": "Empeora la disnea y baja la SpO₂."
+        }
+      ]
+    },
+    {
+      "id": "r_dobu",
+      "n": "Dobutamina en infusión por la FEVI de 30 %",
+      "min": 5,
+      "harm": {
+        "msg": "Los inotrópicos solo se consideran con PAS < 90 mmHg e hipoperfusión que no responde al tratamiento estándar; aquí está hipertenso y bien perfundido. Aumentan arritmias e isquemia."
+      },
+      "note": "Aumenta la FC a 132 lpm con extrasístoles ventriculares frecuentes."
+    },
+    {
+      "id": "r_iot",
+      "n": "Intubación orotraqueal y ventilación mecánica",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "falla_resp"
+          ],
+          "goto": "intubado",
+          "note": "Se intuba por insuficiencia respiratoria progresiva con hipercapnia y deterioro del estado de alerta."
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "soporte",
+          "mejoria",
+          "estable"
+        ],
+        "msg": "La intubación se reserva para la insuficiencia respiratoria que progresa pese a oxígeno y ventilación no invasiva, deterioro neurológico o inestabilidad persistente."
+      },
+      "note": "Se intuba con secuencia rápida."
+    },
+    {
+      "id": "r_acetaz",
+      "n": "Acetazolamida 500 mg IV",
+      "min": 3,
+      "note": "Se puede añadir a corto plazo en pacientes que ya usaban diuréticos de asa y siguen congestionados; primero hay que ver la respuesta al diurético de asa."
+    },
+    {
+      "id": "r_abx",
+      "n": "Ceftriaxona IV por posible neumonía",
+      "min": 3,
+      "note": "Sin fiebre, sin leucocitosis y con un cuadro típico de edema pulmonar: no hay datos de neumonía."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Neumonía bilateral adquirida en la comunidad",
+      "Infarto agudo de miocardio con elevación del ST",
+      "Insuficiencia cardiaca aguda con edema pulmonar",
+      "Tromboembolia pulmonar",
+      "Exacerbación de EPOC",
+      "Choque cardiogénico"
+    ],
+    "correct": 2
+  },
+  "disposition": {
+    "options": [
+      "Alta con furosemida oral al mejorar",
+      "Observación en urgencias 6 horas",
+      "Piso de cardiología sin monitorización",
+      "Unidad de cuidados coronarios o intermedios con monitorización",
+      "Unidad de cuidados intensivos para intubación electiva"
+    ],
+    "correct": 3,
+    "why": "Necesitó ventilación no invasiva y vasodilatador IV: requiere monitorización continua mientras se completa la descongestión, se reinicia y optimiza el tratamiento de base y se busca la causa."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Valorar trabajo respiratorio y perfusión al llegar",
+        "a": [
+          "e1"
+        ],
+        "by": 5
+      },
+      {
+        "label": "Oxígeno o ventilación no invasiva en los primeros 10 min (SpO₂ < 90 %)",
+        "a": [
+          "r_o2",
+          "r_vmni"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Ventilación no invasiva por dificultad respiratoria en los primeros 15 min",
+        "a": [
+          "r_vmni"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Electrocardiograma para buscar un síndrome coronario en los primeros 15 min",
+        "a": [
+          "t_ecg"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Vasodilatador IV con PAS > 110 mmHg",
+        "a": [
+          "r_ntg"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Diurético de asa IV",
+        "a": [
+          "r_furo"
+        ],
+        "by": 40
+      },
+      {
+        "label": "Buscar el desencadenante (adherencia, sal)",
+        "a": [
+          "h_adh"
+        ]
+      },
+      {
+        "label": "Iniciar iSGLT2 tras la estabilización",
+        "a": [
+          "r_sglt2"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "falla_resp",
+        "label": "Evitó la insuficiencia respiratoria progresiva"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Edema agudo de pulmón en un hombre con insuficiencia cardiaca de FEVI reducida (30 %) que suspendió su tratamiento y comió con mucha sal. Llegó hipertenso, hipoxémico y bien perfundido. La ventilación no invasiva, la nitroglicerina IV y la furosemida IV lo estabilizaron sin intubarlo.",
+    "points": [
+      "Hay cuatro presentaciones de IC descompensada: izquierda, derecha, edema agudo de pulmón y choque cardiogénico. Clasifica por congestión e hipoperfusión: la hipoperfusión no es sinónimo de hipotensión; el lactato ayuda.",
+      "En el edema agudo de pulmón predomina la redistribución de líquido hacia el pulmón; a menudo no requiere dosis altas de diurético, pero sí vasodilatadores.",
+      "Oxígeno solo si SpO₂ < 90 % o PaO₂ < 60 mmHg: el oxígeno indiscriminado en pacientes sin hipoxemia puede dañar.",
+      "Ventilación no invasiva temprana si FR > 25 y SpO₂ < 90 %: reduce la intubación. Úsala con cautela en hipotensión o falla derecha.",
+      "Vasodilatadores IV (nitroglicerina, nitroprusiato) con PAS > 110 mmHg, vigilando la PA.",
+      "Furosemida IV: 40 mg en quien no usaba diuréticos o el doble de la dosis oral diaria en quien ya la tomaba. Respuesta adecuada: Na urinario ≥ 70 mmol/L a las 2 h o diuresis ≥ 100 mL/h en 6 h; si no, duplica la dosis o añade acetazolamida o tiazida.",
+      "Busca y trata el desencadenante (síndrome coronario, arritmia, hipertensión, infección, falta de adherencia, sal). El ECG y la troponina ayudan a descartar un infarto agudo.",
+      "No uses opiáceos de rutina ni inotrópicos si la PAS es > 90 mmHg y hay buena perfusión.",
+      "Tras estabilizar: inicia el iSGLT2 en el hospital y optimiza rápido el tratamiento de base (estrategia tipo STRONG-HF), con vigilancia de PA, creatinina y potasio."
+    ],
+    "refs": [
+      "Køber L, Adamo M, Ruwald AC, Tomasoni D, Anderson LJ, Andersson C, et al. 2026 ESC Guidelines for the management of heart failure. Eur Heart J. 2026;00:1–112. https://doi.org/10.1093/eurheartj/ehag100",
+      "Masip J, Roque M, Sanchez B, Fernandez R, Subirana M, Exposito JA. Noninvasive ventilation in acute cardiogenic pulmonary edema: systematic review and meta-analysis. JAMA 2005;294:3124–30. https://doi.org/10.1001/jama.294.24.3124",
+      "Voors AA, Angermann CE, Teerlink JR, Collins SP, Kosiborod M, Biegus J, et al. The SGLT2 inhibitor empagliflozin in patients hospitalized for acute heart failure: a multinational randomized trial. Nat Med 2022;28:568–74. https://doi.org/10.1038/s41591-021-01659-1"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Paciente con insuficiencia cardiaca que toma furosemida 40 mg VO al día y llega con congestión. ¿Qué dosis IV inicial de furosemida es la recomendada?",
+      "options": [
+        "20 mg IV",
+        "40 mg IV",
+        "80 mg IV (el doble de la dosis oral diaria)",
+        "600 mg IV en infusión"
+      ],
+      "correct": 2,
+      "why": "En quien ya usaba diuréticos de asa se recomienda una dosis IV del doble de su dosis oral diaria; 40 mg IV es para quien no los usaba."
+    },
+    {
+      "q": "¿Qué parámetro indica una respuesta diurética adecuada en la primera fase del tratamiento?",
+      "options": [
+        "Na urinario ≥ 70 mmol/L a las 2 h o diuresis ≥ 100 mL/h en las primeras 6 h",
+        "Pérdida de 3 kg en la primera hora",
+        "Normalización del NT-proBNP a las 6 h",
+        "Creatinina sin cambios a las 24 h"
+      ],
+      "correct": 0,
+      "why": "Na urinario ≥ 70 mmol/L a las 2 h o diuresis ≥ 100 mL/h en las primeras 6 h; si no se logra, se duplica la dosis del diurético de asa o se añade otro diurético."
+    },
+    {
+      "q": "Paciente con edema agudo de pulmón, FR 32, SpO₂ 85 % y PA 190/100. ¿Cuál de estas medidas NO se recomienda de rutina?",
+      "options": [
+        "Ventilación no invasiva",
+        "Nitroglicerina IV",
+        "Morfina IV",
+        "Furosemida IV"
+      ],
+      "correct": 2,
+      "why": "Los opiáceos no se recomiendan de rutina (clase III) por riesgo de depresión respiratoria; solo se usan con dolor o ansiedad graves que no responden a otras medidas."
+    }
+  ]
+}

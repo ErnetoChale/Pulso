@@ -1,0 +1,513 @@
+{
+  "id": "sincope-adulto-mayor-01",
+  "v": 1,
+  "title": "Hombre de 79 años que se cayó en la calle y no recuerda cómo",
+  "specialty": "Urgencias · Geriatría y cardiología",
+  "level": "Intermedio",
+  "source": "Caso modelo basado en: Kenny RA. Syncope. N Engl J Med 2026;395:582–91",
+  "setting": "Urgencias de hospital general, 16:10 h",
+  "patient": {
+    "name": "Ramiro G.",
+    "age": 79,
+    "sex": "M",
+    "weight": 72,
+    "cc": "Caída con herida en la ceja"
+  },
+  "intro": "Lo trae su hija. Tiene una herida en la ceja derecha ya cubierta con gasa. Está tranquilo y dice que «solo se tropezó».",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Ingreso",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 66,
+        "sbp": 146,
+        "dbp": 80,
+        "rr": 16,
+        "spo2": 97,
+        "t": 36.5
+      },
+      "d": "Acostado en la camilla, alerta y orientado. Herida de 2 cm en la ceja derecha. Sin monitor.",
+      "worse": {
+        "after": 45,
+        "to": "recurrencia"
+      }
+    },
+    "recurrencia": {
+      "label": "Nuevo síncope",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 52,
+        "sbp": 96,
+        "dbp": 58,
+        "rr": 18,
+        "spo2": 96,
+        "t": 36.5
+      },
+      "d": "Se levantó solo para ir al baño, giró la cabeza para buscar a su hija y cayó de lado. Recupera la conciencia en segundos. Se queja de dolor en la cadera izquierda.",
+      "worse": {
+        "after": 40,
+        "to": "fractura"
+      }
+    },
+    "fractura": {
+      "label": "Fractura de cadera",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 98,
+        "sbp": 132,
+        "dbp": 76,
+        "rr": 20,
+        "spo2": 96,
+        "t": 36.6
+      },
+      "d": "La radiografía confirma fractura del cuello femoral izquierdo. Necesitará cirugía y hospitalización prolongada: la lesión que había que prevenir."
+    },
+    "observacion": {
+      "label": "En unidad de observación con monitor",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 64,
+        "sbp": 144,
+        "dbp": 80,
+        "rr": 16,
+        "spo2": 97,
+        "t": 36.5
+      },
+      "d": "Monitoreo ECG continuo, barandales arriba, se levanta solo con ayuda. Falta definir el mecanismo.",
+      "worse": {
+        "after": 240,
+        "to": "recurrencia"
+      }
+    },
+    "parcial": {
+      "label": "Con marcapaso, aún con mareo al pararse",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 70,
+        "sbp": 138,
+        "dbp": 78,
+        "rr": 16,
+        "spo2": 97,
+        "t": 36.5
+      },
+      "d": "Ya no tiene pausas, pero sigue con mareo y PA 104/62 al ponerse de pie: la hipotensión ortostática no se ha tratado.",
+      "worse": {
+        "after": 120,
+        "to": "recurrencia"
+      }
+    },
+    "estable": {
+      "label": "Mecanismos tratados",
+      "goal": true,
+      "rhythm": "sinus",
+      "v": {
+        "hr": 70,
+        "sbp": 136,
+        "dbp": 76,
+        "rr": 16,
+        "spo2": 97,
+        "t": 36.5
+      },
+      "d": "Marcapaso bicameral funcionando. Sin pausas ni mareo al ponerse de pie después de ajustar los medicamentos."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué recuerda de la caída? ¿Hubo testigos?",
+      "a": "Iba a cruzar la calle y volteé la cabeza para ver si venía un coche. Lo siguiente que recuerdo es estar en el piso con gente alrededor. Un vecino dijo que caí «como costal» y que en unos segundos abrí los ojos."
+    },
+    {
+      "id": "h2",
+      "q": "¿Sintió algo antes: mareo, sudor, náusea, palpitaciones o dolor en el pecho?",
+      "a": "Nada. Ni tiempo de meter las manos."
+    },
+    {
+      "id": "h3",
+      "q": "¿Le ha pasado antes?",
+      "a": "En los últimos meses me he caído dos veces más «sin razón». Una fue al pararme después de comer y otra al rasurarme. También me mareo cuando me levanto de la cama."
+    },
+    {
+      "id": "h4",
+      "q": "¿Qué medicamentos toma? ¿Le cambiaron alguno?",
+      "a": "Hidroclorotiazida y amlodipino desde hace años. Hace un mes le agregaron doxazosina porque la presión salía alta en consulta. Para dormir toma trazodona. También aspirina."
+    },
+    {
+      "id": "h5",
+      "q": "¿Se mordió la lengua, se orinó o quedó confundido después?",
+      "a": "Se le mojó un poco el pantalón. No se mordió y en un minuto ya platicaba normal. (Responde la hija.)"
+    },
+    {
+      "id": "h6",
+      "q": "¿Enfermedades del corazón? ¿Alguien de su familia murió de repente joven?",
+      "a": "Solo la presión alta. Nunca le han dicho que tenga algo del corazón. Nadie en la familia murió joven."
+    },
+    {
+      "id": "h7",
+      "q": "¿Ha tenido algún derrame cerebral o debilidad en la cara o en un brazo?",
+      "a": "Nunca."
+    },
+    {
+      "id": "h8",
+      "q": "¿Toma alcohol o tiene diabetes?",
+      "a": "Una cerveza los domingos. No tiene diabetes."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto, conciencia y Glasgow",
+      "f": "Glasgow 15, orientado, sin confusión. Se ve bien."
+    },
+    {
+      "id": "e2",
+      "n": "Cabeza y neurológico",
+      "f": "Herida de 2 cm en la ceja derecha, sin hundimiento óseo. Pupilas isocóricas. Sin focalización, marcha no valorada por la caída."
+    },
+    {
+      "id": "e3",
+      "n": "Cardiovascular y cuello",
+      "f": "Ritmo regular. Sin soplos cardiacos. Sin soplos carotídeos. Sin datos de insuficiencia cardiaca."
+    },
+    {
+      "id": "e4",
+      "n": "Boca",
+      "f": "Sin mordedura lateral de la lengua."
+    },
+    {
+      "id": "e5",
+      "n": "Extremidades",
+      "f": "Movilidad completa de caderas, sin acortamiento ni rotación. Sin edema."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_ecg",
+      "n": "Electrocardiograma de 12 derivaciones",
+      "min": 3,
+      "r": "Ritmo sinusal 66 lpm. PR 180 ms, QRS 92 ms, QTc 430 ms. Sin bloqueos de rama, sin ondas Q, sin preexcitación ni patrón de Brugada."
+    },
+    {
+      "id": "t_orto",
+      "n": "Presión arterial acostado y de pie (3 min)",
+      "min": 6,
+      "r": {
+        "parcial": "Acostado 138/78 mmHg, FC 70 · De pie a los 3 min 104/62 mmHg, FC 72. Mareo. Persiste la hipotensión ortostática.",
+        "estable": "Acostado 136/76 mmHg · De pie a los 3 min 126/72 mmHg, sin síntomas.",
+        "*": "Acostado 146/80 mmHg, FC 66 · De pie a los 3 min 108/64 mmHg, FC 70. Se marea y pide sentarse. Caída de 38 mmHg: hipotensión ortostática clásica."
+      }
+    },
+    {
+      "id": "t_lab",
+      "n": "Biometría hemática y química",
+      "min": 30,
+      "r": "Hemoglobina 13.6 g/dL · Glucosa 104 mg/dL · Sodio 132 mEq/L · Potasio 3.6 mEq/L · Creatinina 1.1 mg/dL"
+    },
+    {
+      "id": "t_trop",
+      "n": "Troponina I de alta sensibilidad",
+      "min": 30,
+      "r": "Troponina I us 9 ng/L"
+    },
+    {
+      "id": "t_eco",
+      "n": "Ecocardiograma transtorácico",
+      "min": 40,
+      "r": "FEVI 60 %. Hipertrofia concéntrica leve. Sin estenosis aórtica, sin obstrucción del tracto de salida, sin hipertensión pulmonar."
+    },
+    {
+      "id": "t_tac",
+      "n": "TC de cráneo simple",
+      "min": 30,
+      "r": "Sin hemorragia intracraneal ni fracturas. Cambios por edad."
+    },
+    {
+      "id": "t_msc",
+      "n": "Masaje del seno carotídeo acostado y de pie con monitoreo de FC y PA",
+      "min": 10,
+      "r": {
+        "inicial": "Se debe hacer con registro continuo de FC y PA y con equipo de reanimación a la mano. Lo realizan en la unidad de observación: de pie, el masaje derecho provoca asistolia de 5.2 s y reproduce la pérdida de conciencia.",
+        "*": "Acostado: pausa de 2.4 s. De pie, el masaje derecho provoca asistolia de 5.2 s con pérdida de conciencia que reproduce sus síntomas. Síndrome del seno carotídeo cardioinhibitorio."
+      }
+    },
+    {
+      "id": "t_holter",
+      "n": "Holter de 24 h",
+      "min": 60,
+      "r": "Ritmo sinusal 52–96 lpm. Sin pausas mayores de 2.5 s. Sin síntomas durante el registro."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_monitor",
+      "n": "Unidad de observación de urgencias con monitoreo ECG continuo y medidas anticaídas",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "recurrencia"
+          ],
+          "goto": "observacion"
+        }
+      ],
+      "note": "Se le coloca monitor, barandales arriba y se indica no levantarse sin ayuda."
+    },
+    {
+      "id": "r_sutura",
+      "n": "Lavar y suturar la herida de la ceja; refuerzo antitetánico",
+      "min": 15,
+      "note": "Se sutura con 4 puntos."
+    },
+    {
+      "id": "r_despres",
+      "n": "Suspender doxazosina y trazodona y revisar la dosis del diurético",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "parcial"
+          ],
+          "goto": "estable"
+        }
+      ],
+      "note": "Se ajustan los medicamentos. Se explica levantarse por etapas, buena hidratación y evitar cuellos apretados y giros bruscos de la cabeza."
+    },
+    {
+      "id": "r_mcp",
+      "n": "Marcapaso definitivo bicameral",
+      "min": 30,
+      "needs": [
+        "t_msc"
+      ],
+      "effects": [
+        {
+          "when": [
+            "observacion"
+          ],
+          "ifDone": [
+            "r_despres"
+          ],
+          "goto": "estable"
+        },
+        {
+          "when": [
+            "observacion"
+          ],
+          "goto": "parcial"
+        },
+        {
+          "when": [
+            "inicial",
+            "recurrencia"
+          ],
+          "note": "Cardiología pide primero monitoreo y estudio completo."
+        }
+      ],
+      "note": "Se implanta sin complicaciones."
+    },
+    {
+      "id": "r_ilr",
+      "n": "Monitor cardiaco implantable y alta",
+      "min": 20,
+      "note": "Es una opción para síncope inexplicado, pero aquí el mecanismo ya puede demostrarse en la observación y las caídas causan lesiones. Cardiología sugiere completar el estudio antes."
+    },
+    {
+      "id": "r_fludro",
+      "n": "Fludrocortisona para la hipotensión ortostática",
+      "min": 3,
+      "note": "Se pospone: la evidencia de beneficio no es definitiva y antes hay que retirar los fármacos que bajan la presión."
+    },
+    {
+      "id": "r_antiepi",
+      "n": "Levetiracetam por probable crisis convulsiva (se orinó)",
+      "min": 3,
+      "harm": {
+        "msg": "La incontinencia urinaria no distingue síncope de epilepsia: ocurre en 10–20 % de los síncopes, sobre todo en adultos mayores. Recuperación en segundos, sin confusión ni mordedura lateral: es síncope."
+      },
+      "note": "Se indica. El mecanismo del síncope sigue sin tratarse."
+    },
+    {
+      "id": "r_antihta",
+      "n": "Aumentar amlodipino porque la PA acostado está en 146/80",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "observacion",
+            "parcial"
+          ],
+          "goto": "recurrencia"
+        }
+      ],
+      "harm": {
+        "msg": "En un adulto mayor con caídas, intensificar antihipertensivos empeora la hipotensión ortostática. Se debe desprescribir, no agregar."
+      },
+      "note": "Se aumenta la dosis. Horas después, al ponerse de pie, vuelve a desvanecerse."
+    },
+    {
+      "id": "r_alta",
+      "n": "Alta a domicilio con cita a consulta externa",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "observacion"
+          ],
+          "goto": "recurrencia"
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "observacion",
+          "recurrencia",
+          "parcial"
+        ],
+        "msg": "Síncope súbito, sin pródromo y con lesión en un hombre mayor: riesgo intermedio a alto. Requiere monitoreo y estudio del mecanismo antes del egreso."
+      },
+      "note": "Se tramita el alta; antes de salir se cae en el pasillo."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Crisis epiléptica tónico-clónica",
+      "Caída mecánica accidental",
+      "Síncope vasovagal típico",
+      "Ataque isquémico transitorio vertebrobasilar",
+      "Síncope cardiaco por bloqueo AV paroxístico",
+      "Síndrome del seno carotídeo con hipotensión ortostática"
+    ],
+    "correct": 5
+  },
+  "disposition": {
+    "options": [
+      "Alta con Holter de 24 h ambulatorio",
+      "Unidad de observación con monitoreo y después hospitalización en cardiología para marcapaso",
+      "Piso de medicina interna sin monitor",
+      "Unidad de cuidados intensivos",
+      "Alta con cita a neurología"
+    ],
+    "correct": 1,
+    "why": "Riesgo intermedio a alto: el protocolo de observación con monitoreo de 6 a 12 h define el mecanismo y reduce hospitalizaciones innecesarias. Al confirmar asistolia de 5 s con síntomas, se hospitaliza para marcapaso bicameral."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Obtener el relato del testigo y los desencadenantes",
+        "a": [
+          "h1"
+        ],
+        "by": 10
+      },
+      {
+        "label": "ECG de 12 derivaciones en los primeros 15 min",
+        "a": [
+          "t_ecg"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Monitoreo continuo en la primera media hora",
+        "a": [
+          "r_monitor"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Presión arterial acostado y de pie",
+        "a": [
+          "t_orto"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Revisar los medicamentos",
+        "a": [
+          "h4"
+        ]
+      },
+      {
+        "label": "Masaje del seno carotídeo antes del marcapaso",
+        "a": [
+          "t_msc"
+        ],
+        "before": "r_mcp"
+      },
+      {
+        "label": "Desprescribir los fármacos hipotensores",
+        "a": [
+          "r_despres"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "recurrencia",
+        "label": "Evitó un nuevo síncope en urgencias"
+      },
+      {
+        "state": "fractura",
+        "label": "Evitó la fractura de cadera"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Adulto mayor con caídas inexplicadas y síncope súbito sin pródromo al girar la cabeza. ECG y ecocardiograma sin cardiopatía. Tiene hipotensión ortostática por fármacos recién agregados, y el masaje del seno carotídeo de pie provoca una pausa de más de 3 s que reproduce los síntomas. Es un síncope complejo: dos mecanismos que se tratan a la vez con marcapaso bicameral y desprescripción.",
+    "points": [
+      "El síncope es pérdida transitoria de la conciencia por hipoperfusión cerebral, con recuperación rápida y espontánea. Puede ser reflejo, ortostático o cardiaco.",
+      "La evaluación inicial (interrogatorio con testigos, exploración, PA acostado y de pie y ECG) identifica la causa en la mayoría.",
+      "En adultos mayores, el síncope puede presentarse como caídas inexplicadas, y en más de una cuarta parte coexisten varios mecanismos (síncope complejo).",
+      "Hipotensión ortostática clásica: caída de la PAS de 20 mmHg o más, o de la PAD de 10 mmHg o más, en los primeros 3 min de pie.",
+      "Síndrome del seno carotídeo: pausa de 3 s o más o caída de la PAS de 50 mmHg o más con el masaje. Se hace acostado y de pie, con monitoreo, en mayores de 40 años con sospecha de síncope reflejo.",
+      "Sugieren causa cardiaca: edad mayor de 60 años, sexo masculino, cardiopatía, síncope de esfuerzo o en decúbito, palpitaciones previas, ECG anormal y muerte súbita familiar.",
+      "La incontinencia urinaria, los movimientos y la somnolencia posterior también ocurren en el síncope: no son prueba de epilepsia.",
+      "Riesgo intermedio: protocolo de observación con 6 a 12 h de monitoreo. Solo se hospitaliza a los de alto riesgo.",
+      "Tratamiento según el mecanismo: marcapaso para la bradicardia sintomática (reduce más de 50 % las recurrencias del síncope reflejo con bradicardia documentada) y retiro de fármacos hipotensores y psicotrópicos."
+    ],
+    "refs": [
+      "Kenny RA. Syncope. N Engl J Med 2026;395:582–91. DOI: 10.1056/NEJMcp2517255",
+      "Brignole M, Moya A, de Lange FJ, et al. 2018 ESC guidelines for the diagnosis and management of syncope. Eur Heart J 2018;39:1883-948.",
+      "Writing Committee Members, Shen W-K, Sheldon RS, et al. 2017 ACC/AHA/HRS guideline for the evaluation and management of patients with syncope: a report of the American College of Cardiology/American Heart Association Task Force on Clinical Practice Guidelines and the Heart Rhythm Society. Heart Rhythm 2017;14(8):e155-e217.",
+      "Kenny RA, Richardson DA, Steen N, Bexton RS, Shaw FE, Bond J. Carotid sinus syndrome: a modifiable risk factor for nonaccidental falls in older adults (SAFE PACE). J Am Coll Cardiol 2001;38:1491-6."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Hombre de 80 años con caídas inexplicadas. El masaje del seno carotídeo de pie provoca una pausa de 4 s con pérdida de conciencia. ¿Cuál es el tratamiento más efectivo?",
+      "options": [
+        "Fludrocortisona",
+        "Marcapaso bicameral",
+        "Betabloqueador",
+        "Anticonvulsivo"
+      ],
+      "correct": 1,
+      "why": "En el síncope reflejo con bradicardia documentada, incluido el síndrome del seno carotídeo, el marcapaso reduce más de 50 % las recurrencias."
+    },
+    {
+      "q": "¿Qué cifra define la hipotensión ortostática clásica?",
+      "options": [
+        "Caída de la PAS de 10 mmHg en 10 min",
+        "Caída de la PAS de 20 mmHg o de la PAD de 10 mmHg en los primeros 3 min de pie",
+        "Aumento de la FC de 30 lpm al ponerse de pie",
+        "PAS menor de 90 mmHg acostado"
+      ],
+      "correct": 1,
+      "why": "Se define por una caída sostenida de la PAS de 20 mmHg o más (30 o más con hipertensión en decúbito), o de la PAD de 10 mmHg o más, en los primeros 3 min de pie."
+    },
+    {
+      "q": "Un paciente presentó incontinencia urinaria durante una pérdida transitoria de la conciencia de pocos segundos, con recuperación completa inmediata. ¿Qué es lo correcto?",
+      "options": [
+        "La incontinencia confirma crisis epiléptica",
+        "La incontinencia no distingue el síncope de la epilepsia; la recuperación rápida sin confusión orienta a síncope",
+        "Debe iniciarse un anticonvulsivo",
+        "Hay que hacer un electroencefalograma antes que el ECG"
+      ],
+      "correct": 1,
+      "why": "La incontinencia ocurre en 10 a 20 % de los síncopes, sobre todo en adultos mayores. Lo que orienta a epilepsia es la pérdida de conciencia más larga con fase postictal."
+    }
+  ]
+}
