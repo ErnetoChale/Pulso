@@ -3457,6 +3457,38 @@ function chartHTML(){const c=S.c,tab=S.ctab||'exp';
     return `<p class="meta" style="margin:4px 0">Tratamientos indicados</p>${tx.length?`<ol class="ord">${tx.map(([t,n])=>`<li><span>${hhmm(t)}</span>${esc(n)}</li>`).join('')}</ol>`:'<p class="mute small">Ninguno todavía.</p>'}
       <p class="meta" style="margin:14px 0 4px">Estudios pendientes</p><div class="row" style="gap:6px">${pendHTML()}</div>`}
   return `<label class="fld">Tus notas y diagnóstico diferencial<textarea id="notes" placeholder="Ej.: DDx: CAD vs EHH. Pendiente K⁺ antes de insulina…" style="min-height:220px">${esc(S.notes||'')}</textarea></label><p class="small mute">Se muestran en la retroalimentación al cerrar el caso.</p>`}
+
+function examItemsForRegion(region){
+  const all=S.c.exam||[];if(!region||region==='all')return all;
+  const zone=EXAM_REGIONS.find(x=>x.id===region);if(!zone||!zone.re)return all;
+  const matched=all.filter(x=>zone.re.test(keyOf((x.n||'')+' '+(x.f||''))));
+  return matched.length?matched:all.filter(x=>EXAM_REGIONS.slice(1).every(z=>!z.re.test(keyOf((x.n||'')+' '+(x.f||'')))));
+}
+function examMapHTML(){
+  const regions=EXAM_REGIONS.filter(x=>x.id!=='all');
+  const count=id=>examItemsForRegion(id).length;
+  let out='<div class="anatomy-card"><div class="anatomy-figure" aria-hidden="true"><svg viewBox="0 0 150 260"><circle cx="75" cy="28" r="20"/><path d="M56 53 Q75 45 94 53 L105 111 Q104 123 94 126 L90 171 L102 238 L83 238 L75 178 L67 238 L48 238 L60 171 L56 126 Q46 123 45 111Z"/><path d="M55 59 L27 125 L35 132 L64 83 M95 59 L123 125 L115 132 L86 83" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><path d="M75 52 V125 M59 88 H91 M61 132 H89" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 4"/></svg><span>Mapa anatómico de exploración</span></div><div class="anatomy-zones" role="group" aria-label="Seleccionar región anatómica">';
+  out+=regions.map(z=>'<button class="zone-btn '+(S.region===z.id?'active':'')+'" data-region="'+z.id+'" aria-pressed="'+(S.region===z.id)+'"><b>'+esc(z.label)+'</b><small>'+esc(z.hint)+' · '+count(z.id)+' hallazgo(s)</small></button>').join('');
+  out+='<button class="zone-btn zone-all '+(S.region==='all'?'active':'')+'" data-region="all" aria-pressed="'+(S.region==='all')+'"><b>Ver toda la exploración</b><small>'+S.c.exam.length+' hallazgos disponibles</small></button></div></div>';
+  return out;
+}
+function nurseReport(topic){
+  const s=cur(),v=s.v||{},vitals='FC '+(v.hr??'—')+' lpm · PA '+(v.sbp??'—')+'/'+(v.dbp??'—')+' mmHg · FR '+(v.rr??'—')+' rpm · SpO₂ '+(v.spo2??'—')+' % · T '+(v.t??'—')+' °C';
+  if(topic==='pending')return S.pending.length?S.pending.map(p=>{const it=S.c.tests.find(x=>x.id===p.id);return (it?.n||p.id)+': resultado estimado en '+Math.max(0,p.due-S.t)+' min'}).join(' · '):'No hay estudios pendientes de resultado en este momento.';
+  if(topic==='actions'){const done=S.done.filter(d=>S.c.treatments.some(x=>x.id===d.id)).map(d=>{const it=S.c.treatments.find(x=>x.id===d.id);return hhmm(d.t)+' · '+(it?.n||d.id)});return done.length?'Intervenciones registradas: '+done.join(' · '):'Todavía no hay tratamientos registrados en el expediente.'}
+  if(topic==='vitals')return 'Los signos vitales registrados en el monitor son: '+vitals+'.';
+  return 'Situación actual: '+(s.label||S.st)+'. '+(s.d||'No hay una descripción adicional en este estado.')+' Signos vitales: '+vitals+'.';
+}
+function patientDialogueHTML(){
+  const answer=S.log.find(x=>x.k==='h');
+  let out='<section class="patient-dialogue"><p class="eyebrow">Conversación clínica</p><div class="speech-bubble">';
+  out+=answer?'<span class="meta">Paciente · respuesta más reciente</span><p>'+esc(answer.txt)+'</p><small>'+esc(answer.title||'Interrogatorio')+' · '+hhmm(answer.t)+'</small>':'<p>El paciente está disponible para responder. Inicia con una pregunta abierta y profundiza según los datos que obtengas.</p>';
+  out+='</div><p class="small mute">Cada respuesta procede del guion del caso y se registra en el expediente.</p><div class="dialogue-choices">';
+  out+=(S.c.history||[]).map(x=>'<button data-act="'+esc(x.id)+'" data-k="h" class="'+(S.done.some(d=>d.id===x.id)?'done':'')+'" '+(S.over?'disabled':'')+'><span>'+esc(x.q)+'</span><small>'+(S.done.some(d=>d.id===x.id)?'Respuesta registrada':(x.min??2)+' min')+'</small></button>').join('');
+  out+=S.c.history.length?'':'<p class="mute">Este caso no incluye preguntas de interrogatorio.</p>';
+  return out+'</div></section>';
+}
+
 function simDrawerHTML(){
   const c=S.c,p=c.patient||{};
   if(!S.window)return '';
