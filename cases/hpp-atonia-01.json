@@ -1,0 +1,653 @@
+{
+  "id": "hpp-atonia-01",
+  "v": 1,
+  "title": "Puérpera que sangra 20 minutos después del parto",
+  "specialty": "Ginecología y Obstetricia · Urgencias",
+  "level": "Intermedio",
+  "source": "Caso modelo basado en las guías consolidadas OMS/FIGO/ICM 2025 sobre hemorragia posparto (paquete MOTIVE)",
+  "setting": "Sala de recuperación de tococirugía, 03:40 h",
+  "patient": {
+    "name": "Rosa M.",
+    "age": 29,
+    "sex": "F",
+    "weight": 74,
+    "cc": "Sangrado transvaginal abundante en el puerperio inmediato"
+  },
+  "intro": "Parto vaginal hace 20 minutos. La enfermera te llama porque la bolsa colectora calibrada se sigue llenando y la paciente dice que se siente mareada.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Sangrado activo",
+      "v": {
+        "hr": 108,
+        "sbp": 104,
+        "dbp": 66,
+        "rr": 20,
+        "spo2": 98,
+        "t": 36.8
+      },
+      "d": "Pálida, consciente. Sangre roja que sale en chorro con coágulos al presionar el abdomen. El útero se siente blando.",
+      "worse": {
+        "after": 15,
+        "to": "hemorragia"
+      }
+    },
+    "hemorragia": {
+      "label": "Hemorragia que progresa",
+      "v": {
+        "hr": 126,
+        "sbp": 90,
+        "dbp": 54,
+        "rr": 24,
+        "spo2": 97,
+        "t": 36.6
+      },
+      "d": "Diaforética y ansiosa, extremidades frías. La sangre escurre del campo al piso.",
+      "worse": {
+        "after": 15,
+        "to": "choque"
+      }
+    },
+    "choque": {
+      "label": "Choque hemorrágico",
+      "v": {
+        "hr": 146,
+        "sbp": 72,
+        "dbp": 38,
+        "rr": 30,
+        "spo2": 94,
+        "t": 36.2
+      },
+      "d": "Confusa, palidez extrema, pulsos filiformes, llenado capilar de 5 s. Oliguria.",
+      "worse": {
+        "after": 15,
+        "to": "paro"
+      }
+    },
+    "respuesta": {
+      "label": "Útero contraído",
+      "v": {
+        "hr": 104,
+        "sbp": 106,
+        "dbp": 68,
+        "rr": 20,
+        "spo2": 98,
+        "t": 36.7
+      },
+      "d": "El útero se siente firme a nivel del ombligo. El sangrado disminuyó mucho, pero sigue saliendo un goteo constante.",
+      "worse": {
+        "after": 30,
+        "to": "hemorragia"
+      }
+    },
+    "estable": {
+      "label": "Hemorragia controlada",
+      "goal": true,
+      "v": {
+        "hr": 92,
+        "sbp": 112,
+        "dbp": 70,
+        "rr": 18,
+        "spo2": 98,
+        "t": 36.8
+      },
+      "d": "Útero firme y bien involucionado, loquios escasos. Se siente mejor y pregunta por su bebé."
+    },
+    "paro": {
+      "label": "Paro cardiaco",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 36.0
+      },
+      "d": "Paro cardiaco por choque hemorrágico que no responde a la reanimación."
+    }
+  },
+  "history": [
+    {
+      "id": "h_parto",
+      "q": "¿Cómo fue el trabajo de parto?",
+      "a": "Duró 16 horas y se condujo con oxitocina. Nació un niño de 4 150 g sin complicaciones."
+    },
+    {
+      "id": "h_alumb",
+      "q": "¿Cómo fue el alumbramiento?",
+      "a": "Se aplicó oxitocina 10 UI IM al nacer y la placenta salió a los 8 minutos."
+    },
+    {
+      "id": "h_gesta",
+      "q": "¿Embarazos y partos previos? ¿Cesáreas?",
+      "a": "Es su tercer embarazo; los dos anteriores fueron partos vaginales. Sin cesáreas ni cirugías uterinas."
+    },
+    {
+      "id": "h_emb",
+      "q": "¿Alguna enfermedad durante este embarazo?",
+      "a": "Hipertensión gestacional desde la semana 36, sin datos de severidad y sin medicamento. Hoy tuvo cifras de 142/92."
+    },
+    {
+      "id": "h_hb",
+      "q": "¿Tuvo anemia en el embarazo?",
+      "a": "Hb 11.2 g/dL en la semana 34; toma hierro y ácido fólico."
+    },
+    {
+      "id": "h_alerg",
+      "q": "¿Alergias a medicamentos?",
+      "a": "Ninguna conocida."
+    },
+    {
+      "id": "h_coag",
+      "q": "¿Sangrados anormales antes o problemas de coagulación en la familia?",
+      "a": "No."
+    },
+    {
+      "id": "h_sint",
+      "q": "¿Cómo se siente?",
+      "a": "«Mareada y con mucho frío, como si me fuera a desmayar.»"
+    }
+  ],
+  "exam": [
+    {
+      "id": "e_utero",
+      "n": "Palpación del fondo uterino",
+      "f": "Útero blando, mal definido, 2 cm por arriba de la cicatriz umbilical. Al comprimirlo salen coágulos."
+    },
+    {
+      "id": "e_canal",
+      "n": "Revisión del canal de parto con buena luz",
+      "f": "Desgarro perineal de primer grado sin sangrado activo. Cérvix y vagina íntegros. La sangre sale por el orificio cervical."
+    },
+    {
+      "id": "e_placenta",
+      "n": "Revisión de la placenta y membranas",
+      "f": "Placenta completa, cotiledones íntegros, membranas completas."
+    },
+    {
+      "id": "e_gen",
+      "n": "Estado general y perfusión",
+      "f": "Palidez de tegumentos, piel fría, llenado capilar de 3 s. Consciente y orientada."
+    },
+    {
+      "id": "e_vejiga",
+      "n": "Vejiga",
+      "f": "Vejiga palpable por arriba del pubis: no ha orinado desde antes del expulsivo."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_cuant",
+      "n": "Cuantificar el sangrado (bolsa colectora calibrada)",
+      "min": 1,
+      "r": {
+        "inicial": "350 mL acumulados desde el nacimiento y sigue llenándose. Con taquicardia, ya cumple criterio de hemorragia posparto.",
+        "hemorragia": "900 mL acumulados, con coágulos.",
+        "choque": "1 700 mL acumulados más lo que cayó al piso.",
+        "respuesta": "El acumulado ya casi no aumenta; goteo constante.",
+        "estable": "Acumulado estable; loquios escasos.",
+        "*": "350 mL acumulados."
+      }
+    },
+    {
+      "id": "t_bh",
+      "n": "Biometría hemática",
+      "min": 20,
+      "r": {
+        "inicial": "Hb 10.4 g/dL · Hto 31 % · Plaquetas 214 000 /µL. La Hb tarda en bajar: no descarta una hemorragia grave.",
+        "hemorragia": "Hb 9.1 g/dL · Hto 27 % · Plaquetas 188 000 /µL",
+        "choque": "Hb 6.9 g/dL · Hto 21 % · Plaquetas 121 000 /µL",
+        "*": "Hb 9.8 g/dL · Hto 29 % · Plaquetas 205 000 /µL"
+      }
+    },
+    {
+      "id": "t_coag",
+      "n": "Tiempos de coagulación y fibrinógeno",
+      "min": 30,
+      "r": {
+        "choque": "TP 15.8 s · TTPa 41 s · INR 1.4 · Fibrinógeno 160 mg/dL. Fibrinógeno bajo: anticipa coagulopatía.",
+        "*": "TP 12.1 s · TTPa 29 s · INR 1.0 · Fibrinógeno 390 mg/dL"
+      }
+    },
+    {
+      "id": "t_grupo",
+      "n": "Grupo sanguíneo, Rh y pruebas cruzadas",
+      "min": 30,
+      "r": "O Rh positivo. Pruebas cruzadas listas para 2 paquetes globulares."
+    },
+    {
+      "id": "t_lact",
+      "n": "Gasometría venosa con lactato",
+      "min": 10,
+      "r": {
+        "hemorragia": "pH 7.33 · HCO₃⁻ 19 · Lactato 3.1 mmol/L",
+        "choque": "pH 7.21 · HCO₃⁻ 15 · Lactato 6.2 mmol/L",
+        "*": "pH 7.38 · HCO₃⁻ 22 · Lactato 1.6 mmol/L"
+      }
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_ayuda",
+      "n": "Pedir ayuda: avisar al ginecólogo adscrito, anestesiología y banco de sangre",
+      "min": 1,
+      "note": "Llegan el adscrito y anestesiología; el banco de sangre queda avisado."
+    },
+    {
+      "id": "r_masaje",
+      "n": "Masaje uterino (fondo uterino)",
+      "min": 3,
+      "delay": 5,
+      "effects": [
+        {
+          "when": [
+            "hemorragia"
+          ],
+          "ifDone": [
+            "r_oxi"
+          ],
+          "goto": "respuesta",
+          "note": "Con el masaje y la oxitocina el útero por fin se contrae."
+        },
+        {
+          "when": [
+            "inicial",
+            "hemorragia"
+          ],
+          "note": "El útero se endurece mientras lo masajeas, pero se relaja al soltarlo."
+        },
+        {
+          "when": [
+            "respuesta"
+          ],
+          "note": "El útero se mantiene firme."
+        }
+      ],
+      "note": "Masaje firme sobre el fondo uterino; salen coágulos."
+    },
+    {
+      "id": "r_oxi",
+      "n": "Oxitocina 10 UI IV lenta y después infusión de mantenimiento",
+      "min": 2,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "respuesta",
+          "note": "El útero se contrae y el sangrado disminuye."
+        },
+        {
+          "when": [
+            "hemorragia"
+          ],
+          "ifDone": [
+            "r_masaje"
+          ],
+          "goto": "respuesta",
+          "note": "Con el masaje y la oxitocina el útero por fin se contrae."
+        },
+        {
+          "when": [
+            "hemorragia"
+          ],
+          "note": "Contracción parcial; el sangrado continúa. Falta el masaje uterino."
+        },
+        {
+          "when": [
+            "choque"
+          ],
+          "ifDone": [
+            "r_trans"
+          ],
+          "goto": "hemorragia",
+          "note": "Con sangre y uterotónico la presión sube un poco, pero el sangrado sigue."
+        },
+        {
+          "when": [
+            "choque"
+          ],
+          "note": "El útero apenas responde: sin reponer volumen con sangre la paciente sigue en choque."
+        }
+      ],
+      "note": "Uterotónico de primera línea. El bolo IV debe ser lento: rápido causa hipotensión."
+    },
+    {
+      "id": "r_atx",
+      "n": "Ácido tranexámico 1 g IV en 10 min",
+      "min": 3,
+      "delay": 10,
+      "effects": [
+        {
+          "when": [
+            "respuesta"
+          ],
+          "ifDone": [
+            "r_liq"
+          ],
+          "goto": "estable",
+          "note": "El goteo se detiene."
+        },
+        {
+          "when": [
+            "respuesta"
+          ],
+          "note": "El goteo disminuye; falta asegurar accesos y líquidos."
+        }
+      ],
+      "note": "Se repite 1 g si el sangrado sigue a los 30 min. Solo sirve si se da en las primeras 3 h."
+    },
+    {
+      "id": "r_liq",
+      "n": "Dos accesos venosos 16–18 G, tomar muestras y solución Hartmann 1 000 mL IV",
+      "min": 5,
+      "delay": 8,
+      "effects": [
+        {
+          "when": [
+            "respuesta"
+          ],
+          "ifDone": [
+            "r_atx"
+          ],
+          "goto": "estable",
+          "note": "La FC baja y la presión se recupera."
+        },
+        {
+          "when": [
+            "respuesta"
+          ],
+          "note": "La FC baja un poco."
+        }
+      ],
+      "note": "Accesos permeables y muestras enviadas al laboratorio."
+    },
+    {
+      "id": "r_trans",
+      "n": "Transfundir 2 paquetes globulares (O negativo de urgencia) y activar protocolo de transfusión masiva",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "choque"
+          ],
+          "goto": "hemorragia",
+          "note": "La presión sube a 88/52. Hay que controlar la causa."
+        },
+        {
+          "when": [
+            "hemorragia"
+          ],
+          "note": "Mejora la perfusión, pero el útero sigue sangrando."
+        }
+      ],
+      "harm": {
+        "when": [
+          "estable"
+        ],
+        "msg": "Sin choque ni sangrado activo, la transfusión se decide con la clínica y la Hb, no de rutina: expone a reacciones y sobrecarga."
+      },
+      "note": "Llegan los paquetes del banco de sangre."
+    },
+    {
+      "id": "r_ergo",
+      "n": "Ergometrina 0.2 mg IM",
+      "min": 2,
+      "harm": {
+        "msg": "Contraindicada en hipertensión gestacional o preeclampsia: puede causar crisis hipertensiva y evento vascular cerebral. Era una pista del interrogatorio."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "hemorragia"
+          ],
+          "note": "El útero se contrae algo, pero la presión sube a 168/104 y refiere cefalea."
+        }
+      ],
+      "note": "Se aplica."
+    },
+    {
+      "id": "r_balon",
+      "n": "Colocar balón de taponamiento intrauterino",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "hemorragia",
+            "choque"
+          ],
+          "ifDone": [
+            "r_oxi",
+            "r_trans"
+          ],
+          "goto": "respuesta",
+          "note": "Con el balón inflado el sangrado se detiene casi por completo."
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial"
+        ],
+        "msg": "El balón es para atonía que no responde al paquete inicial (masaje, uterotónico, ácido tranexámico, líquidos, revisión). Antes, retrasa lo que sí funciona."
+      },
+      "note": "Se coloca e infla con solución salina."
+    },
+    {
+      "id": "r_cristal",
+      "n": "Solución salina 3 000 mL en bolo rápido",
+      "min": 10,
+      "harm": {
+        "msg": "La reposición masiva con cristaloide diluye los factores de coagulación y empeora la coagulopatía. En choque hemorrágico se repone con sangre."
+      },
+      "note": "Se pasan los 3 L."
+    },
+    {
+      "id": "r_observar",
+      "n": "Vigilar y reevaluar en 15 min",
+      "min": 15,
+      "harm": {
+        "when": [
+          "inicial",
+          "hemorragia",
+          "choque"
+        ],
+        "msg": "Con 300 mL o más y un signo vital anormal ya es hemorragia posparto: hay que actuar, no esperar a 500 mL."
+      },
+      "note": "Pasan 15 minutos."
+    },
+    {
+      "id": "r_sonda",
+      "n": "Sonda Foley y cuantificar uresis",
+      "min": 3,
+      "note": "Se vacían 450 mL de orina. Una vejiga llena impide que el útero se contraiga."
+    },
+    {
+      "id": "r_o2",
+      "n": "Oxígeno por mascarilla",
+      "min": 2,
+      "note": "Se coloca la mascarilla."
+    },
+    {
+      "id": "r_qx",
+      "n": "Pasar a quirófano para control quirúrgico",
+      "min": 15,
+      "harm": {
+        "when": [
+          "inicial",
+          "respuesta",
+          "estable"
+        ],
+        "msg": "La cirugía es el último paso para la hemorragia que no responde al paquete MOTIVE y al balón."
+      },
+      "effects": [
+        {
+          "when": [
+            "choque",
+            "hemorragia"
+          ],
+          "ifDone": [
+            "r_trans"
+          ],
+          "goto": "respuesta",
+          "note": "Con suturas de compresión uterina se controla el sangrado."
+        }
+      ],
+      "note": "Se traslada a quirófano."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Hemorragia posparto por atonía uterina",
+      "Hemorragia por desgarro del canal de parto",
+      "Retención de restos placentarios",
+      "Coagulopatía por embolia de líquido amniótico",
+      "Inversión uterina",
+      "Preeclampsia con datos de severidad"
+    ],
+    "correct": 0
+  },
+  "disposition": {
+    "options": [
+      "Alta a domicilio a las 6 h",
+      "Alojamiento conjunto de bajo riesgo",
+      "Vigilancia estrecha en recuperación y después hospitalización",
+      "Terapia intensiva obstétrica",
+      "Quirófano"
+    ],
+    "correct": [
+      2,
+      3
+    ],
+    "why": "Tras una hemorragia posparto controlada se vigilan de cerca tono uterino, sangrado, signos y uresis al menos las primeras horas; si hubo choque o transfusión masiva, terapia intensiva."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Cuantificar el sangrado o palpar el útero en los primeros 5 min",
+        "a": [
+          "t_cuant",
+          "e_utero"
+        ],
+        "by": 5
+      },
+      {
+        "label": "Pedir ayuda en los primeros 10 min",
+        "a": [
+          "r_ayuda"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Masaje uterino en los primeros 10 min",
+        "a": [
+          "r_masaje"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Oxitocina en los primeros 10 min",
+        "a": [
+          "r_oxi"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Ácido tranexámico como parte del paquete inicial (primeros 20 min)",
+        "a": [
+          "r_atx"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Accesos venosos y líquidos en los primeros 20 min",
+        "a": [
+          "r_liq"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Revisar canal de parto y placenta",
+        "a": [
+          "e_canal",
+          "e_placenta"
+        ],
+        "by": 25
+      },
+      {
+        "label": "Preguntar por enfermedades del embarazo antes de dar ergometrina",
+        "a": [
+          "h_emb"
+        ],
+        "before": "r_ergo"
+      }
+    ],
+    "avoid": [
+      {
+        "state": "hemorragia",
+        "label": "Evitó que la hemorragia progresara"
+      },
+      {
+        "state": "choque",
+        "label": "Evitó el choque hemorrágico"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Hemorragia posparto por atonía uterina en una multípara con trabajo de parto prolongado, conducción con oxitocina y producto macrosómico. Con 350 mL y taquicardia ya cumple el criterio de la OMS 2025; el paquete MOTIVE aplicado de inmediato y en conjunto evita el choque.",
+    "points": [
+      "Diagnóstico OMS/FIGO/ICM 2025: actuar con 300 mL o más y cualquier signo vital anormal (taquicardia, hipotensión), o con 500 mL o más. Medir con bolsa colectora calibrada, no a ojo.",
+      "Paquete MOTIVE, todo junto y sin demora: Masaje uterino, Oxitócicos, Tranexámico, líquidos IntraVenosos, Examen del canal de parto y Escalar si no se controla.",
+      "Las 4 T de la causa: tono (atonía, la más frecuente), trauma, tejido (restos) y trombina (coagulopatía).",
+      "Oxitocina 10 UI IV lenta o IM es el uterotónico de primera línea.",
+      "Ácido tranexámico 1 g IV en 10 min lo antes posible y dentro de las primeras 3 h; segunda dosis de 1 g si el sangrado continúa a los 30 min.",
+      "La ergometrina está contraindicada en hipertensión gestacional y preeclampsia.",
+      "El índice de choque (FC/PAS) y la clínica avisan antes que la Hb, que tarda horas en bajar.",
+      "Si no responde: balón de taponamiento, transfusión y control quirúrgico. Evita la reposición masiva con cristaloide."
+    ],
+    "refs": [
+      "World Health Organization, International Federation of Gynecology and Obstetrics, International Confederation of Midwives. Consolidated guidelines for the prevention, diagnosis and treatment of postpartum haemorrhage. Geneva: World Health Organization; 2025.",
+      "Papageorghiou AT, Kihara AB, Dunkley-Bent J, et al. New guidelines for the prevention, diagnosis, and treatment of postpartum haemorrhage: ending the geography of risk. Lancet Glob Health. 2025;13(11):e1796–e1798.",
+      "Gallos I, Devall A, Martin J, et al. Randomized trial of early detection and treatment of postpartum hemorrhage (E-MOTIVE). N Engl J Med. 2023;389(1):11–21.",
+      "WOMAN Trial Collaborators. Effect of early tranexamic acid administration on mortality, hysterectomy, and other morbidities in women with post-partum haemorrhage (WOMAN): an international, randomised, double-blind, placebo-controlled trial. Lancet. 2017;389(10084):2105–2116.",
+      "World Health Organization. WHO recommendation on tranexamic acid for the treatment of postpartum haemorrhage. Geneva: World Health Organization; 2017."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Según las guías OMS/FIGO/ICM 2025, ¿cuándo se diagnostica hemorragia posparto y se inicia el tratamiento?",
+      "options": [
+        "Solo con pérdida de 1 000 mL o más",
+        "Con 500 mL o más, o con 300 mL o más y algún signo vital anormal",
+        "Cuando la Hb baja más de 2 g/dL",
+        "Cuando la paciente presenta hipotensión"
+      ],
+      "correct": 1,
+      "why": "La guía 2025 baja el umbral de acción a 300 mL si hay taquicardia, hipotensión u otro signo vital anormal, medido de forma objetiva."
+    },
+    {
+      "q": "¿Cuál es la indicación correcta del ácido tranexámico en la hemorragia posparto?",
+      "options": [
+        "1 g IV en 10 min lo antes posible y dentro de las 3 h; repetir 1 g si sigue sangrando a los 30 min",
+        "500 mg VO cada 8 h",
+        "1 g IV solo si el fibrinógeno es menor de 200 mg/dL",
+        "Solo cuando fallaron el balón y la cirugía"
+      ],
+      "correct": 0,
+      "why": "El beneficio se pierde con el retraso; fuera de las 3 h no se recomienda."
+    },
+    {
+      "q": "Puérpera con hipertensión gestacional y atonía uterina. ¿Qué uterotónico está contraindicado?",
+      "options": [
+        "Oxitocina",
+        "Carbetocina",
+        "Ergometrina",
+        "Misoprostol"
+      ],
+      "correct": 2,
+      "why": "La ergometrina produce vasoconstricción y puede desencadenar crisis hipertensiva, eclampsia o evento vascular cerebral."
+    }
+  ]
+}
