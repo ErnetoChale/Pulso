@@ -705,6 +705,27 @@ footer.foot b,
 .room-object-dock button:hover,.room-object-dock button:focus{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 @media(max-width:560px){.room-object-dock{flex-wrap:nowrap;overflow-x:auto;padding:2px 0 7px}.room-object-dock button{flex:none}}
 
+
+/* Pulso · escena clínica limpia: paciente protagonista, entorno en segundo plano */
+.sim-room-page .sim-scene-wrap{background:#f5f8fc;border-color:#e2e9f1;box-shadow:0 8px 24px #233b3b08}
+.sim-room-page .scene{background:#f5f8fc}
+.sim-room-page .scene>svg.clean-scene{display:block;width:100%;height:auto;max-height:360px;aspect-ratio:800/340;object-fit:contain;background:#f5f8fc}
+.clean-scene .room-hotspot rect{fill:#8fb5f2;fill-opacity:0;stroke:#7fa5d8;stroke-opacity:0;stroke-width:2;stroke-dasharray:4 4;transition:fill-opacity .18s,stroke-opacity .18s}
+.clean-scene .room-hotspot text{font:700 8px var(--sans);letter-spacing:1px;fill:#607c9d;opacity:0;stroke:none}
+.clean-scene .room-hotspot:hover rect,.clean-scene .room-hotspot:focus rect{fill-opacity:.12;stroke-opacity:.9}
+.clean-scene .room-hotspot:hover text,.clean-scene .room-hotspot:focus text{opacity:1}
+.clean-wave{stroke-dasharray:9 6;animation:clean-wave 1.2s linear infinite}
+.clean-patient-breath{transform-origin:455px 195px;animation:clean-breath var(--breath,3.5s) ease-in-out infinite}
+@keyframes clean-wave{to{stroke-dashoffset:-30}}
+@keyframes clean-breath{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.room-object-dock{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;padding:10px 12px;background:#fff;border-top:1px solid #e6edf4}
+.room-object-dock button{min-height:34px;padding:5px 11px;border-color:#e2e9f1;border-radius:7px;background:#fff;color:#63758a;font-size:11px;font-weight:650}
+.room-object-dock button:hover{background:#f0f5fb;border-color:#b9cce3;color:#2857a4}
+.sim-room-page .sim-current-state{border-color:#e3eaf2;background:#fff;box-shadow:none}
+.sim-room-page .sim-box{border-color:#e3eaf2;box-shadow:none}
+@media(max-width:760px){.sim-room-page .scene>svg.clean-scene{max-height:260px}.room-object-dock{gap:5px;padding:8px}.room-object-dock button{padding-inline:8px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.clean-wave,.clean-patient-breath{animation:none!important}}
+
 </style>
 <script>
 (()=> {
@@ -3316,9 +3337,72 @@ function wallMonitor(v,dead,alarm){const s=cur(),wave=(y,a,beat,len)=>{let d=`M4
     <text x="196" y="144" font-family="Arial" font-size="8" fill="#ffd23f">FR</text><text x="244" y="164" text-anchor="end" font-family="Arial" font-weight="700" font-size="18" fill="#ffd23f">${v.rr||'--'}</text>
     <text x="250" y="144" font-family="Arial" font-size="8" fill="#e8f0ee">T °C</text><text x="294" y="164" text-anchor="end" font-family="Arial" font-weight="700" font-size="14" fill="#e8f0ee">${v.t??'--'}</text>
     <rect y="176" width="300" height="22" fill="${alarm?'#5a0d16':'#0b1626'}"/><text x="6" y="191" font-family="Arial" font-weight="700" font-size="9.5" fill="${alarm?'#ffb3ba':'#cfe3ff'}" class="${alarm?'alm':''}">${esc(msg)}</text></svg>`}
-function sceneHTML(){const ph=roomImg(),mode=ph&&(S.view||'foto')==='foto'?'foto':'ilu';
-  const tog=ph?`<div class="vtog" role="group" aria-label="Vista de la sala"><button data-view="foto" aria-pressed="${mode==='foto'}">Foto</button><button data-view="ilu" aria-pressed="${mode==='ilu'}">Ilustración</button></div>`:'';
-  return tog+(mode==='foto'?photoHTML(ph):sceneSVG())}
+function cleanSceneSVG(){
+  const c=S.c,p=c.patient||{},s=cur(),v=s.v||{},d=((s.d||'')+' '+(s.label||'')).toLowerCase();
+  const done=S.done.map(x=>c.treatments.find(t=>t.id===x.id)?.n||'').join(' | ').toLowerCase();
+  const dead=S.over==='muerte'||!v.hr,asleep=dead||/somnolien|estupor|no responde|inconscien|sin pulso|paro|desvanece/.test(d);
+  const pale=dead||(v.sbp&&v.sbp<90)||/p[aá]lid|fr[ií]a|moteada/.test(d);
+  const cyan=!dead&&((v.spo2&&v.spo2<88)||/cian/.test(d));
+  const fever=!dead&&v.t>=38,distress=!dead&&(v.rr>28||/tiraje|accesori|agitad/.test(d));
+  const fluids=/soluci[oó]n|hartmann|salina|cristaloide|bolo|kcl|dextrosa/.test(done);
+  const oxygen=/ox[ií]geno|mascarilla|nebuliz|salbutamol|ipratropio|intubaci/.test(done);
+  const hr=v.hr||0,spo=v.spo2||0,alarm=dead||hr>130||hr<50||(v.sbp&&v.sbp<90)||(spo&&spo<90);
+  const skin=pale?'#e6d2c4':(p.skin||'#c88e68');
+  const face=asleep?'<path d="M544 153q7 5 14 0" fill="none" stroke="#76564a" stroke-width="2.2" stroke-linecap="round"/>':'<path d="M544 153q3 -2 6 0m6 0q3 -2 6 0" fill="none" stroke="#76564a" stroke-width="2.2" stroke-linecap="round"/>';
+  const monitor=`<g class="clean-monitor">
+    <rect x="92" y="82" width="154" height="104" rx="12" fill="#fff" stroke="#d7e0eb" stroke-width="2"/>
+    <rect x="103" y="94" width="132" height="64" rx="6" fill="#13263d"/>
+    <path d="M110 124h14l5 -8 7 17 7 -23 7 14h12l5 -6 5 6h55" fill="none" stroke="#77c9a5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${dead?'':'clean-wave'}"/>
+    <text x="111" y="108" font-size="8" fill="#b9cbe0" font-family="Arial">FC</text><text x="224" y="112" text-anchor="end" font-size="17" font-weight="700" fill="#8de0b6" font-family="Arial">${hr||'—'}</text>
+    <text x="111" y="148" font-size="8" fill="#b9cbe0" font-family="Arial">SpO₂</text><text x="224" y="149" text-anchor="end" font-size="12" font-weight="700" fill="#82cfee" font-family="Arial">${spo||'—'}%</text>
+    <text x="169" y="174" text-anchor="middle" font-size="8" fill="#71839a" font-family="Arial">MONITOR</text>
+  </g>`;
+  const iv=`<g class="clean-iv">
+    <path d="M684 83v204m-19 0h38m-19-204h18" fill="none" stroke="#9aa9b8" stroke-width="3" stroke-linecap="round"/>
+    <rect x="687" y="93" width="29" height="48" rx="7" fill="#fff" stroke="#a9c0d4" stroke-width="1.5"/>
+    <path d="M689 119h25v18q-12 7-25 0z" fill="${fluids?'#9fc9e4':'#e8f1f8'}" opacity=".9"/>
+    <path d="M701 141v37q0 18-35 28" fill="none" stroke="#9bb8cc" stroke-width="1.6"/>
+    <circle cx="666" cy="206" r="3" fill="#7ba7c8"/>
+  </g>`;
+  const oxygenPort=`<g><rect x="628" y="65" width="48" height="24" rx="6" fill="#fff" stroke="#d7e0eb"/><circle cx="641" cy="77" r="4" fill="#8fb5f2"/><path d="M653 77h14" stroke="#9aabba" stroke-width="2" stroke-linecap="round"/><text x="652" y="59" text-anchor="middle" font-size="8" fill="#74869a" font-family="Arial">O₂</text>${oxygen?'<path d="M642 89q-4 25-29 30" fill="none" stroke="#8fb5f2" stroke-width="2"/>':''}</g>`;
+  return `<svg viewBox="0 0 800 340" class="scn clean-scene" role="group" aria-label="Paciente ${esc(p.name||'en cama')} en una sala clínica simplificada">
+    <defs><linearGradient id="cleanBed" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#edf3f8"/></linearGradient></defs>
+    <rect width="800" height="340" rx="0" fill="#f5f8fc"/>
+    <path d="M0 278H800" stroke="#e1e8f0" stroke-width="2"/>
+    <path d="M0 0H800V48H0z" fill="#f9fbfd"/>
+    <path d="M0 48H800" stroke="#e9eef4"/>
+    <circle cx="400" cy="169" r="132" fill="#edf3fa"/>
+    <g opacity=".55" fill="none" stroke="#dbe5ef"><path d="M45 278h710"/><path d="M400 48v20"/></g>
+    ${monitor}
+    <g class="clean-bed">
+      <rect x="250" y="225" width="360" height="25" rx="8" fill="url(#cleanBed)" stroke="#cbd7e3" stroke-width="2"/>
+      <rect x="265" y="249" width="9" height="48" rx="3" fill="#aab8c6"/><rect x="585" y="249" width="9" height="48" rx="3" fill="#aab8c6"/>
+      <circle cx="270" cy="301" r="6" fill="#91a0af"/><circle cx="589" cy="301" r="6" fill="#91a0af"/>
+      <rect x="278" y="198" width="300" height="29" rx="12" fill="#fff" stroke="#d5e0eb"/>
+      <path d="M314 203q-5-6-13-2q-5 4-1 12q5 8 18 8h210q18 0 22-12q2-8-7-10z" fill="#dce9f5"/>
+      <g class="clean-patient-breath" style="--breath:${Math.min(6,Math.max(.7,60/(v.rr||16)))}s">
+        <path d="M355 191q16-20 43-20h104q30 0 42 19l-8 28H365z" fill="#8fb5d4"/>
+        <path d="M371 190q20-10 48-10h70q22 0 37 11" fill="none" stroke="#b8d0e4" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <ellipse cx="551" cy="177" rx="27" ry="29" fill="${skin}" stroke="#c9b29f" stroke-width="1.2"/>
+      <path d="M526 170q2-24 26-24q24 0 28 22q-12-8-28-8q-15 0-26 10z" fill="#34465b"/>
+      ${face}
+      ${fever?'<ellipse cx="543" cy="183" rx="5" ry="3" fill="#d87970" opacity=".35"/>':''}
+      ${cyan?'<ellipse cx="551" cy="178" rx="26" ry="28" fill="#7c9bd4" opacity=".17"/>':''}
+      ${distress?'<path d="M384 190q-7 9 0 18m13-18q-7 9 0 18" fill="none" stroke="#668eaf" stroke-width="2"/>':''}
+    </g>
+    ${iv}${oxygenPort}
+    <g class="clean-hotspots">
+      <g class="room-hotspot" data-object="monitor" role="button" tabindex="0" aria-label="Consultar monitor"><rect x="87" y="76" width="165" height="115" rx="14"/><text x="169" y="201" text-anchor="middle">MONITOR</text></g>
+      <g class="room-hotspot" data-object="patient" role="button" tabindex="0" aria-label="Interactuar con el paciente"><rect x="300" y="142" width="310" height="111" rx="22"/><text x="454" y="264" text-anchor="middle">PACIENTE</text></g>
+      <g class="room-hotspot" data-object="iv" role="button" tabindex="0" aria-label="Revisar acceso intravenoso"><rect x="653" y="78" width="73" height="220" rx="12"/><text x="689" y="314" text-anchor="middle">ACCESO IV</text></g>
+      <g class="room-hotspot" data-object="oxygen" role="button" tabindex="0" aria-label="Revisar oxígeno"><rect x="622" y="51" width="60" height="43" rx="8"/><text x="652" y="106" text-anchor="middle">OXÍGENO</text></g>
+    </g>
+    <text x="28" y="320" font-family="Arial" font-size="10" fill="#9aa9b8" letter-spacing="1.2">SALA DE SIMULACIÓN · ${esc(S.c.setting||'URGENCIAS')}</text>
+  </svg>`;
+}
+function sceneHTML(){return cleanSceneSVG()}
+
 function photoHTML(R){const src=R.src,c=S.c,s=cur(),v=s.v||{},d=((s.d||'')+' '+(s.label||'')).toLowerCase();
   const done=S.done.map(x=>c.treatments.find(t=>t.id===x.id)?.n||'').join(' | ').toLowerCase(),has=re=>re.test(done);
   const dead=S.over==='muerte'||!v.hr,pale=!dead&&((v.sbp&&v.sbp<90)||/p[aá]lid|fr[ií]a|moteada/.test(d)),cyan=!dead&&((v.spo2&&v.spo2<88)||/cian/.test(d));
