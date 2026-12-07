@@ -699,6 +699,12 @@ footer.foot b,
 .eval-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 26px}.eval-card{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.eval-card b{display:block;font-size:20px;color:var(--accent)}.eval-card span{display:block;margin-top:4px;font-weight:700}.eval-card small{display:block;margin-top:4px;color:var(--muted);line-height:1.4}
 @media(max-width:560px){.anatomy-card{grid-template-columns:1fr}.anatomy-figure svg{height:135px}.anatomy-figure{display:flex;align-items:center;justify-content:center}.eval-grid{grid-template-columns:1fr 1fr}}
 
+
+.room-object-dock{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;padding:0 2px}
+.room-object-dock button{padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:12px;font-weight:650}
+.room-object-dock button:hover,.room-object-dock button:focus{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+@media(max-width:560px){.room-object-dock{flex-wrap:nowrap;overflow-x:auto;padding:2px 0 7px}.room-object-dock button{flex:none}}
+
 </style>
 <script>
 (()=> {
@@ -3068,7 +3074,7 @@ const entHTML=(e,i)=>`<div class="ent k-${e.k}"><div class="t">${hhmm(e.t)} · $
 const bindThumbs=root=>root.querySelectorAll('[data-li]').forEach(b=>b.onclick=()=>{const e=S.log[+b.dataset.li];if(e)lightbox(e.img,e.cap||e.title)});
 const app=$('#app');
 let S=null,raf=0;
-const EXAM_REGIONS=[{id:'all',label:'Todos los hallazgos',hint:'Exploración completa',re:null},{id:'general',label:'General y conciencia',hint:'Estado general y Glasgow',re:/aspecto|conciencia|glasgow|estado general|alerta/},{id:'head',label:'Cabeza y neurología',hint:'Pupilas y estado neurológico',re:/neurol|pupila|cabeza|pares craneales|focaliz/},{id:'resp',label:'Tórax y respiratorio',hint:'Inspección y auscultación',re:/respir|pulmon|torax|tórax|ventil/},{id:'cardio',label:'Cardiovascular',hint:'Pulsos y perfusión',re:/cardio|corazon|corazón|pulso|perfus|llenado capilar|vascular/},{id:'abd',label:'Abdomen y renal',hint:'Abdomen y puño-percusión',re:/abdomen|digest|puño|percusion|renal|urin|hepat/},{id:'skin',label:'Piel e hidratación',hint:'Mucosas, turgencia y piel',re:/piel|hidrat|mucosa|turgencia|tegument/},{id:'limbs',label:'Extremidades',hint:'Fuerza, edema y movilidad',re:/extrem|fuerza|edema|movilidad|sensibilidad/}];
+const EXAM_REGIONS=[{id:'all',label:'Todos los hallazgos',hint:'Exploración completa',re:null},{id:'general',label:'General y conciencia',hint:'Estado general y Glasgow',re:/aspecto|conciencia|glasgow|estado general|alerta/},{id:'head',label:'Cabeza y neurología',hint:'Pupilas y estado neurológico',re:/neurol|pupila|cabeza|pares craneales|focaliz/},{id:'resp',label:'Tórax y respiratorio',hint:'Inspección y auscultación',re:/respir|pulmon|torax|tórax|ventil/},{id:'cardio',label:'Cardiovascular',hint:'Pulsos y perfusión',re:/cardio|corazon|corazón|pulso|perfus|llenado capilar|vascular/},{id:'abd',label:'Abdomen y renal',hint:'Abdomen y puño-percusión',re:/abdomen|digest|puno|percusion|renal|urin|hepat/},{id:'skin',label:'Piel e hidratación',hint:'Mucosas, turgencia y piel',re:/piel|hidrat|mucosa|turgencia|tegument/},{id:'limbs',label:'Extremidades',hint:'Fuerza, edema y movilidad',re:/extrem|fuerza|edema|movilidad|sensibilidad/}];
 
 function normalize(c){
   if(!c||typeof c!=='object')throw new Error('No es un objeto JSON.');
@@ -3562,7 +3568,7 @@ function renderSim(){
       <div class="sim-clock"><span class="meta">Tiempo simulado</span><b id="clk">${hhmm(S.t)}</b></div><button class="sndbtn" id="snd" aria-pressed="${snd.on}" title="${snd.on?'Silenciar':'Activar sonido'}">${snd.on?'◖)) Sonido':'◖ Silencio'}</button>
     </header>
     <div class="sim-layout">
-      <div class="sim-scene-wrap"><div class="scene" id="scene">${sceneHTML()}</div></div>
+      <div class="sim-scene-wrap"><div class="scene" id="scene">${sceneHTML()}</div><div class="room-object-dock" role="group" aria-label="Interacciones rápidas de la habitación"><button data-room-object="patient">Paciente</button><button data-room-object="monitor">Monitor</button><button data-room-object="iv">Acceso IV</button><button data-room-object="oxygen">Oxígeno</button><button data-room-object="nurse">Enfermería</button></div></div>
       <div class="sim-monitor-wrap"><div class="sim-monitor-title"><span class="meta">Monitor</span><span class="small mute">${esc(s.label||S.st)}</span></div>
         <div class="mon" role="group" aria-label="Monitor de signos vitales"><div class="scr"><div class="wave"><canvas id="cv"></canvas></div><div class="vit" id="vit"></div></div></div></div>
       <div class="sim-current-state"><div><span class="meta">Situación actual</span><p>${esc(s.d||'Sin cambios clínicos descritos.')}</p>${banner}</div>
@@ -3595,7 +3601,8 @@ function renderSim(){
   $('#fin').onclick=()=>S.over?debrief():finishModal();
   $('#rt').onchange=e=>{S.rt=e.target.checked;ls.set(RTK,S.rt);S.rt?startRT():stopRT()};
   $('#snd').onclick=()=>{snd.on=!snd.on;ls.set(SK,snd.on);if(snd.on){actx();sfx.tick()}renderSim()};
-  const openObject=key=>{if(key==='monitor'){S.window='record';S.ctab='sig'}else if(key==='iv'||key==='oxygen'){S.equipment=key;S.window='equipment'}else{S.window='patient';S.tab='h';S.q=''}renderSim()};
+  const openObject=key=>{if(key==='monitor'){S.window='record';S.ctab='sig'}else if(key==='iv'||key==='oxygen'){S.equipment=key;S.window='equipment'}else if(key==='nurse'){S.window='nurse'}else{S.window='patient';S.tab='h';S.q=''}renderSim()};
+   app.querySelectorAll('[data-room-object]').forEach(b=>b.onclick=()=>openObject(b.dataset.roomObject));
    const scene=$('#scene');if(scene){scene.addEventListener('click',e=>{if(e.target.closest('[data-view]'))return;const hit=e.target.closest('[data-object]');if(hit){e.stopPropagation();openObject(hit.dataset.object);return}S.window='patient';S.tab='h';S.q='';renderSim()});
      scene.querySelectorAll('[data-object]').forEach(hit=>hit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();openObject(hit.dataset.object)}}))}
   vitals();bindCanvas();
