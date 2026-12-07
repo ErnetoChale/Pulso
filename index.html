@@ -720,6 +720,18 @@ footer.foot b,
  .fc-handoff{grid-column:1/-1}.fc-right .fc-handoff{border-color:#243b5a}
 }
 @media(prefers-reduced-motion:reduce){.sim-drawer.from-left{animation:none!important}}
+
+/* Fluidez de las ventanas: abrir una vez, cambiar de pestaña sin cerrar */
+.sim-drawer.still,.sim-drawer-backdrop.still{animation:none}
+.fc-tab,.fc-pill button,.fc-person span{transition:background-color .15s,color .15s,border-color .15s,box-shadow .15s}
+.fc-tab.active{box-shadow:inset 0 0 0 2px var(--accent),0 4px 14px #18324f14}
+.sim-drawer-body{scroll-behavior:auto;overscroll-behavior:contain}
+.fc-now p{transition:color .2s}
+@media(min-width:901px){
+ .fc-sim .fc-rail{z-index:52}
+ .fc-sim .sim-drawer.from-left{left:48px}
+ .fc-sim .sim-drawer:not(.from-left){right:48px}
+}
 @keyframes drawer-in{from{opacity:.5;transform:translateX(35px)}to{opacity:1;transform:translateX(0)}}
 @keyframes drawer-fade{from{opacity:0}to{opacity:1}}
 @media(max-width:760px){
@@ -3239,6 +3251,7 @@ function actx(){if(!snd.ctx){try{snd.ctx=new(window.AudioContext||window.webkitA
 function unlockAudio(){if(!snd.on)return;try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
   const c=actx();if(!c)return;try{const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}}
 for(const ev of ['pointerdown','touchend','keydown'])document.addEventListener(ev,unlockAudio,{capture:true,passive:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S&&S.window&&app.dataset.view==='sim'&&!document.querySelector('.overlay')){S.window=null;S.q='';renderSim()}});
 
 function tone(f,d,type,vol,when){if(!snd.on)return;const c=actx();if(!c)return;const t=c.currentTime+(when||0),o=c.createOscillator(),g=c.createGain();
   o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||.08,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.03)}
@@ -3603,6 +3616,7 @@ function simDrawerHTML(){
 }
 function renderSim(){
   const c=S.c,p=c.patient,s=cur();
+  const prevBody=document.querySelector('.sim-drawer-body'),sameWin=!!S.window&&S._lastWin===S.window,keepTop=sameWin&&prevBody?prevBody.scrollTop:0,keepY=scrollY;
   const entering=!!S.entering;S.entering=false;
   const banner=S.over==='muerte'?'<div class="banner bad">El paciente falleció. Revisa la retroalimentación.</div>':s.goal?'<div class="banner good">Objetivo terapéutico alcanzado.</div>':'';
   const initials=String(p.name||'P').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
@@ -3643,6 +3657,10 @@ function renderSim(){
       </div>
     </div>${simDrawerHTML()}</section>`;
   const lb=$('#fc-lib');if(lb)lb.onclick=()=>{stopMon();stopRT();lib()};
+  if(S.window){const dr=app.querySelector('.sim-drawer'),bd=app.querySelector('.sim-drawer-backdrop');if(sameWin){dr&&dr.classList.add('still');bd&&bd.classList.add('still')}const nb=app.querySelector('.sim-drawer-body');if(nb&&keepTop)nb.scrollTop=keepTop;if(!sameWin&&dr){const f=dr.querySelector('.sim-close');f&&f.focus({preventScroll:true})}}
+  if(Math.abs(scrollY-keepY)>2)scrollTo(0,keepY);
+  if(S._lastWin&&!S.window){const t=app.querySelector(`.sim-tool[data-window="${S._lastWin}"]`);t&&t.focus({preventScroll:true})}
+  S._lastWin=S.window;
   if(S.window==='record')S.seen.record=S.log.length;if(S.window==='res'||(S.window==='record'&&S.ctab==='res'))S.seen.res=nRes;
   bindThumbs(app);
   app.querySelectorAll('[data-window]').forEach(b=>b.onclick=()=>{S.window=b.dataset.window;if(S.window==='record')S.ctab='exp';if(['h','e','t','r'].includes(S.window)){S.tab=S.window;S.q=''}renderSim()});
