@@ -690,6 +690,21 @@ footer.foot b,
 .room-hotspot:hover text,.room-hotspot:focus text{opacity:1}.room-hotspot:focus rect{stroke:#fff;stroke-width:3}
 @media(prefers-reduced-motion:reduce){.room-hotspot rect,.room-hotspot text{transition:none}}
 
+/* Experiencia inmersiva: diálogo, anatomía, enfermería y razonamiento */
+.patient-dialogue{margin-top:18px}.speech-bubble{padding:15px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg);line-height:1.55}.speech-bubble p{margin:5px 0}.speech-bubble small{color:var(--muted)}
+.dialogue-choices{display:grid;gap:7px;margin-top:12px}.dialogue-choices button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.dialogue-choices button.done{border-color:var(--ok);background:var(--accent-soft)}.dialogue-choices small{flex:none;color:var(--muted);font-size:10px}
+.anatomy-card{display:grid;grid-template-columns:125px minmax(0,1fr);gap:14px;align-items:center;margin:14px 0 18px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.anatomy-figure{display:grid;justify-items:center;gap:8px;color:var(--accent)}.anatomy-figure svg{width:100px;height:174px;fill:currentColor;opacity:.8}.anatomy-figure span{font-size:10px;text-align:center;color:var(--muted)}.anatomy-zones{display:grid;gap:6px}.zone-btn{display:grid;gap:2px;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}.zone-btn.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}.zone-btn small{font-size:10px;color:var(--muted)}.zone-all{margin-top:3px}
+.nurse-topics{display:grid;gap:8px;margin:16px 0}.nurse-topics button{padding:11px 13px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.nurse-topics button.active{border-color:var(--accent);background:var(--accent-soft)}.nurse-report{padding:16px;border-left:3px solid var(--accent);border-radius:0 12px 12px 0;background:var(--bg)}.nurse-report p{line-height:1.6;margin:8px 0 0}
+.reasoning-field{display:grid;gap:6px;margin:14px 0}.reasoning-field textarea{min-height:88px}.equipment-status{display:grid;gap:4px;margin:14px 0;padding:13px;border-radius:10px;background:var(--bg)}.equipment-status span{font-size:12px;color:var(--muted)}
+.eval-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 26px}.eval-card{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.eval-card b{display:block;font-size:20px;color:var(--accent)}.eval-card span{display:block;margin-top:4px;font-weight:700}.eval-card small{display:block;margin-top:4px;color:var(--muted);line-height:1.4}
+@media(max-width:560px){.anatomy-card{grid-template-columns:1fr}.anatomy-figure svg{height:135px}.anatomy-figure{display:flex;align-items:center;justify-content:center}.eval-grid{grid-template-columns:1fr 1fr}}
+
+
+.room-object-dock{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;padding:0 2px}
+.room-object-dock button{padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:12px;font-weight:650}
+.room-object-dock button:hover,.room-object-dock button:focus{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+@media(max-width:560px){.room-object-dock{flex-wrap:nowrap;overflow-x:auto;padding:2px 0 7px}.room-object-dock button{flex:none}}
+
 </style>
 <script>
 (()=> {
@@ -3059,6 +3074,7 @@ const entHTML=(e,i)=>`<div class="ent k-${e.k}"><div class="t">${hhmm(e.t)} · $
 const bindThumbs=root=>root.querySelectorAll('[data-li]').forEach(b=>b.onclick=()=>{const e=S.log[+b.dataset.li];if(e)lightbox(e.img,e.cap||e.title)});
 const app=$('#app');
 let S=null,raf=0;
+const EXAM_REGIONS=[{id:'all',label:'Todos los hallazgos',hint:'Exploración completa',re:null},{id:'general',label:'General y conciencia',hint:'Estado general y Glasgow',re:/aspecto|conciencia|glasgow|estado general|alerta/},{id:'head',label:'Cabeza y neurología',hint:'Pupilas y estado neurológico',re:/neurol|pupila|cabeza|pares craneales|focaliz/},{id:'resp',label:'Tórax y respiratorio',hint:'Inspección y auscultación',re:/respir|pulmon|torax|tórax|ventil/},{id:'cardio',label:'Cardiovascular',hint:'Pulsos y perfusión',re:/cardio|corazon|corazón|pulso|perfus|llenado capilar|vascular/},{id:'abd',label:'Abdomen y renal',hint:'Abdomen y puño-percusión',re:/abdomen|digest|puno|percusion|renal|urin|hepat/},{id:'skin',label:'Piel e hidratación',hint:'Mucosas, turgencia y piel',re:/piel|hidrat|mucosa|turgencia|tegument/},{id:'limbs',label:'Extremidades',hint:'Fuerza, edema y movilidad',re:/extrem|fuerza|edema|movilidad|sensibilidad/}];
 
 function normalize(c){
   if(!c||typeof c!=='object')throw new Error('No es un objeto JSON.');
@@ -3182,7 +3198,7 @@ function estFoot(){const b=document.getElementById('estlink');if(!b)return;const
   b.onclick=()=>{const x=est();if(x?.ok){setEst({...x,ok:false});estFoot()}else estudioModal()}}
 function play(id){
   const c=all().find(x=>x.id===id);if(!c)return lib();
-  stopRT();app.dataset.view='sim';S={c,st:c.start,t:0,tin:0,done:[],log:[],visited:new Set([c.start]),harms:[],tab:'h',over:null,dx:null,pending:[],trend:[],rt:ls.get(RTK,false),entering:true};
+  stopRT();app.dataset.view='sim';S={c,st:c.start,t:0,tin:0,done:[],log:[],visited:new Set([c.start]),harms:[],tab:'h',over:null,dx:null,pending:[],trend:[],rt:ls.get(RTK,false),entering:true,window:null,region:'all',equipment:'iv',nurseTopic:'status',reasoning:{representation:'',differential:'',justification:'',plan:''},rechecks:[]};
   track('caso/'+c.id+'/inicio',c.title);
   addLog('s',`${c.setting||''}. ${c.intro||''}`,'Llegada',undefined,imgOf(c.patient),c.patient.cap);snap();
   renderSim();startMon();if(S.rt)startRT();scrollTo(0,0);
@@ -3431,6 +3447,7 @@ function sceneSVG(){
        <g class="room-hotspot" data-object="patient" role="button" tabindex="0" aria-label="Acercarse al paciente"><rect x="330" y="104" width="285" height="105" rx="18"/><text x="472" y="116" text-anchor="middle">PACIENTE · INTERROGAR</text></g>
        <g class="room-hotspot" data-object="monitor" role="button" tabindex="0" aria-label="Consultar monitor y signos vitales"><rect x="596" y="7" width="188" height="94" rx="9"/><text x="690" y="109" text-anchor="middle">MONITOR · SIGNOS VITALES</text></g>
        <g class="room-hotspot" data-object="iv" role="button" tabindex="0" aria-label="Revisar acceso venoso y tratamiento"><rect x="615" y="104" width="65" height="145" rx="9"/><text x="650" y="260" text-anchor="middle">VÍA IV</text></g>
+       <g class="room-hotspot" data-object="oxygen" role="button" tabindex="0" aria-label="Revisar equipo de oxígeno"><rect x="452" y="58" width="96" height="48" rx="8"/><text x="500" y="112" text-anchor="middle">OXÍGENO</text></g>
      </g>
      <rect class="flash" width="800" height="300" fill="#fff"/></svg>`}
 
@@ -3455,33 +3472,85 @@ function chartHTML(){const c=S.c,tab=S.ctab||'exp';
     return `<p class="meta" style="margin:4px 0">Tratamientos indicados</p>${tx.length?`<ol class="ord">${tx.map(([t,n])=>`<li><span>${hhmm(t)}</span>${esc(n)}</li>`).join('')}</ol>`:'<p class="mute small">Ninguno todavía.</p>'}
       <p class="meta" style="margin:14px 0 4px">Estudios pendientes</p><div class="row" style="gap:6px">${pendHTML()}</div>`}
   return `<label class="fld">Tus notas y diagnóstico diferencial<textarea id="notes" placeholder="Ej.: DDx: CAD vs EHH. Pendiente K⁺ antes de insulina…" style="min-height:220px">${esc(S.notes||'')}</textarea></label><p class="small mute">Se muestran en la retroalimentación al cerrar el caso.</p>`}
+
+function examItemsForRegion(region){
+  const all=S.c.exam||[];if(!region||region==='all')return all;
+  const zone=EXAM_REGIONS.find(x=>x.id===region);if(!zone||!zone.re)return all;
+  const matched=all.filter(x=>zone.re.test(keyOf((x.n||'')+' '+(x.f||''))));
+  return matched.length?matched:all.filter(x=>EXAM_REGIONS.slice(1).every(z=>!z.re.test(keyOf((x.n||'')+' '+(x.f||'')))));
+}
+function examMapHTML(){
+  const regions=EXAM_REGIONS.filter(x=>x.id!=='all');
+  const count=id=>examItemsForRegion(id).length;
+  let out='<div class="anatomy-card"><div class="anatomy-figure" aria-hidden="true"><svg viewBox="0 0 150 260"><circle cx="75" cy="28" r="20"/><path d="M56 53 Q75 45 94 53 L105 111 Q104 123 94 126 L90 171 L102 238 L83 238 L75 178 L67 238 L48 238 L60 171 L56 126 Q46 123 45 111Z"/><path d="M55 59 L27 125 L35 132 L64 83 M95 59 L123 125 L115 132 L86 83" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><path d="M75 52 V125 M59 88 H91 M61 132 H89" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 4"/></svg><span>Mapa anatómico de exploración</span></div><div class="anatomy-zones" role="group" aria-label="Seleccionar región anatómica">';
+  out+=regions.map(z=>'<button class="zone-btn '+(S.region===z.id?'active':'')+'" data-region="'+z.id+'" aria-pressed="'+(S.region===z.id)+'"><b>'+esc(z.label)+'</b><small>'+esc(z.hint)+' · '+count(z.id)+' hallazgo(s)</small></button>').join('');
+  out+='<button class="zone-btn zone-all '+(S.region==='all'?'active':'')+'" data-region="all" aria-pressed="'+(S.region==='all')+'"><b>Ver toda la exploración</b><small>'+S.c.exam.length+' hallazgos disponibles</small></button></div></div>';
+  return out;
+}
+function nurseReport(topic){
+  const s=cur(),v=s.v||{},vitals='FC '+(v.hr??'—')+' lpm · PA '+(v.sbp??'—')+'/'+(v.dbp??'—')+' mmHg · FR '+(v.rr??'—')+' rpm · SpO₂ '+(v.spo2??'—')+' % · T '+(v.t??'—')+' °C';
+  if(topic==='pending')return S.pending.length?S.pending.map(p=>{const it=S.c.tests.find(x=>x.id===p.id);return (it?.n||p.id)+': resultado estimado en '+Math.max(0,p.due-S.t)+' min'}).join(' · '):'No hay estudios pendientes de resultado en este momento.';
+  if(topic==='actions'){const done=S.done.filter(d=>S.c.treatments.some(x=>x.id===d.id)).map(d=>{const it=S.c.treatments.find(x=>x.id===d.id);return hhmm(d.t)+' · '+(it?.n||d.id)});return done.length?'Intervenciones registradas: '+done.join(' · '):'Todavía no hay tratamientos registrados en el expediente.'}
+  if(topic==='vitals')return 'Los signos vitales registrados en el monitor son: '+vitals+'.';
+  return 'Situación actual: '+(s.label||S.st)+'. '+(s.d||'No hay una descripción adicional en este estado.')+' Signos vitales: '+vitals+'.';
+}
+function patientDialogueHTML(){
+  const answer=S.log.find(x=>x.k==='h');
+  let out='<section class="patient-dialogue"><p class="eyebrow">Conversación clínica</p><div class="speech-bubble">';
+  out+=answer?'<span class="meta">Paciente · respuesta más reciente</span><p>'+esc(answer.txt)+'</p><small>'+esc(answer.title||'Interrogatorio')+' · '+hhmm(answer.t)+'</small>':'<p>El paciente está disponible para responder. Inicia con una pregunta abierta y profundiza según los datos que obtengas.</p>';
+  out+='</div><p class="small mute">Cada respuesta procede del guion del caso y se registra en el expediente.</p><div class="dialogue-choices">';
+  out+=(S.c.history||[]).map(x=>'<button data-act="'+esc(x.id)+'" data-k="h" class="'+(S.done.some(d=>d.id===x.id)?'done':'')+'" '+(S.over?'disabled':'')+'><span>'+esc(x.q)+'</span><small>'+(S.done.some(d=>d.id===x.id)?'Respuesta registrada':(x.min??2)+' min')+'</small></button>').join('');
+  out+=S.c.history.length?'':'<p class="mute">Este caso no incluye preguntas de interrogatorio.</p>';
+  return out+'</div></section>';
+}
+
 function simDrawerHTML(){
   const c=S.c,p=c.patient||{};
   if(!S.window)return '';
-  const labels={patient:'Paciente',h:'Interrogatorio',e:'Exploración',t:'Estudios',r:'Tratamiento',record:'Expediente',res:'Resultados',not:'Notas'};
+  const labels={patient:'Paciente',h:'Interrogatorio',e:'Exploración física',t:'Estudios',r:'Tratamiento',record:'Expediente',res:'Resultados',not:'Notas',nurse:'Enfermería',reason:'Razonamiento clínico',equipment:S.equipment==='oxygen'?'Equipo de oxígeno':'Acceso intravenoso'};
   const title=labels[S.window]||'Herramientas clínicas';
   let body='';
   if(S.window==='patient'){
     const initials=String(p.name||'P').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
-    body=`<div class="sim-patient-profile"><div class="avatar">${esc(initials)}</div><div><h3>${esc(p.name||'Paciente')}</h3><p class="mute small">${esc(p.age??'')} años · ${esc(p.sex==='F'?'Femenino':p.sex==='M'?'Masculino':p.sex||'')}</p></div></div>
-      <p><b>Motivo de atención</b><br>${esc(p.cc||'No especificado')}</p><p><b>Contexto de llegada</b><br>${esc(c.intro||c.setting||'Sin información adicional.')}</p>
-      <p class="small mute">Selecciona una pregunta para iniciar el interrogatorio. Las respuestas se incorporarán al expediente y consumirán el tiempo simulado correspondiente.</p>
-      <div class="acts" id="acts">${actsHTML()}</div>`;
-  }else if(['h','e','t','r'].includes(S.window)){
+    body='<div class="sim-patient-profile"><div class="avatar">'+esc(initials)+'</div><div><h3>'+esc(p.name||'Paciente')+'</h3><p class="mute small">'+esc(p.age??'')+' años · '+esc(p.sex==='F'?'Femenino':p.sex==='M'?'Masculino':p.sex||'')+'</p></div></div>'+
+      '<p><b>Motivo de atención</b><br>'+esc(p.cc||'No especificado')+'</p><p><b>Contexto de llegada</b><br>'+esc(c.intro||c.setting||'Sin información adicional.')+'</p>'+patientDialogueHTML();
+  }else if(S.window==='e'){
+    const items=examItemsForRegion(S.region);
+    body='<p class="small mute">Selecciona una región anatómica para revisar los hallazgos disponibles en este caso. La exploración se registra al solicitarla.</p>'+examMapHTML()+
+      '<div class="acts" id="acts">'+items.map(x=>'<button data-act="'+esc(x.id)+'" data-k="e" class="'+(S.done.some(d=>d.id===x.id)?'done':'')+'" '+(S.over?'disabled':'')+'><span>'+esc(x.n)+'</span><span class="m">'+(x.min??3)+' min</span></button>').join('')+'</div>';
+    if(!items.length)body+='<p class="mute">No hay hallazgos configurados para esta región.</p>';
+  }else if(['h','t','r'].includes(S.window)){
     const tabs=[['h','Interrogar'],['e','Explorar'],['t','Estudios'],['r','Tratamiento']];
-    body=`<label class="osearch"><span aria-hidden="true">⌕</span><input id="oq" type="search" placeholder="Buscar una acción clínica…" value="${esc(S.q||'')}" aria-label="Buscar acción clínica" ${S.over?'disabled':''}></label>
-      <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${!S.q&&S.tab===k}" data-tab="${k}">${l}</button>`).join('')}</div>
-      ${S.log[0]&&S.log[0].k!=='s'?`<div class="sim-last"><span class="meta">Respuesta más reciente</span>${entHTML(S.log[0],0)}</div>`:''}
-      <div class="acts" id="acts">${actsHTML()}</div><div class="sim-pending"><span class="meta">Órdenes pendientes</span><div id="pend" class="row" style="gap:6px;margin-top:6px">${pendHTML()}</div></div>`;
-  }else if(S.window==='res'){S.ctab='res';body=`<div id="chart">${chartHTML()}</div>`;
-  }else if(S.window==='not'){S.ctab='not';body=`<div id="chart">${chartHTML()}</div>`;
+    body='<label class="osearch"><span aria-hidden="true">⌕</span><input id="oq" type="search" placeholder="Buscar una acción clínica…" value="'+esc(S.q||'')+'" aria-label="Buscar acción clínica" '+(S.over?'disabled':'')+'></label>'+
+      '<div class="tabs" role="tablist">'+tabs.map(([k,l])=>'<button role="tab" aria-selected="'+(!S.q&&S.tab===k)+'" data-tab="'+k+'">'+l+'</button>').join('')+'</div>'+
+      (S.log[0]&&S.log[0].k!=='s'?'<div class="sim-last"><span class="meta">Respuesta más reciente</span>'+entHTML(S.log[0],0)+'</div>':'')+
+      '<div class="acts" id="acts">'+actsHTML()+'</div><div class="sim-pending"><span class="meta">Órdenes pendientes</span><div id="pend" class="row" style="gap:6px;margin-top:6px">'+pendHTML()+'</div></div>';
+  }else if(S.window==='nurse'){
+    const topics=[['status','¿Cómo se encuentra ahora?'],['vitals','¿Cuáles son sus signos vitales?'],['pending','¿Qué estudios siguen pendientes?'],['actions','¿Qué intervenciones se han realizado?']];
+    const last=S.log.find(x=>x.k==='n');
+    body='<p class="small mute">Comunicación basada exclusivamente en los datos registrados en esta simulación. No se agregan hallazgos no documentados.</p>'+
+      '<div class="nurse-topics">'+topics.map(([k,l])=>'<button data-nurse-topic="'+k+'" class="'+(S.nurseTopic===k?'active':'')+'">'+l+'</button>').join('')+'</div>'+
+      '<div class="nurse-report"><span class="meta">Reporte de enfermería</span><p>'+esc(last?.txt||nurseReport(S.nurseTopic||'status'))+'</p></div>';
+  }else if(S.window==='reason'){
+    const fields=[['representation','Representación del problema','Resume el síndrome, gravedad y datos discriminantes.'],['differential','Diagnóstico diferencial','Prioriza hipótesis y explica qué datos las apoyan o contradicen.'],['justification','Justificación de decisiones','¿Qué dato cambió tu conducta? ¿Qué estudio o intervención era prioritario?'],['plan','Plan y reevaluación','Define objetivos, tiempos y criterios para escalar la atención.']];
+    body='<p class="small mute">Este espacio no modifica el curso clínico ni se envía a servicios externos. Se incorpora a tu revisión final para que puedas contrastar tu razonamiento con la rúbrica del caso.</p>'+
+      fields.map(([k,l,h])=>'<label class="fld reasoning-field"><b>'+l+'</b><small class="mute">'+h+'</small><textarea data-reasoning="'+k+'" rows="3" placeholder="Escribe tu razonamiento…">'+esc(S.reasoning?.[k]||'')+'</textarea></label>').join('');
+  }else if(S.window==='equipment'){
+    const oxygen=S.equipment==='oxygen';
+    const rx=oxygen?/ox[ií]geno|mascarilla|nebuliz|ventil|intub|salbutamol|ipratropio/i:/soluci[oó]n|cristaloide|bolo|acceso|infusi[oó]n|norepinefrina|insulina|kcl|sonda|foley/i;
+    const actions=c.treatments.filter(x=>rx.test(x.n||''));
+    const done=actions.filter(x=>S.done.some(d=>d.id===x.id));
+    body='<p class="small mute">'+(oxygen?'Revisa las indicaciones relacionadas con oxigenoterapia y soporte respiratorio disponibles en el guion de este caso.':'Revisa las indicaciones relacionadas con acceso venoso, soluciones e infusiones disponibles en el guion de este caso.')+'</p>'+
+      '<div class="equipment-status"><b>'+(done.length?'Intervenciones registradas':'Sin intervenciones registradas')+'</b><span>'+done.length+' de '+actions.length+' acciones relacionadas realizadas</span></div>'+
+      '<div class="acts" id="acts">'+actions.map(x=>'<button data-act="'+esc(x.id)+'" data-k="r" class="'+(S.done.some(d=>d.id===x.id)?'done':'')+'" '+(S.over?'disabled':'')+'><span>'+esc(x.n)+'</span><span class="m">'+(x.min??5)+' min</span></button>').join('')+'</div>';
+    if(!actions.length)body+='<p class="mute">Este caso no contiene indicaciones específicas para este equipo.</p>';
+  }else if(S.window==='res'){S.ctab='res';body='<div id="chart">'+chartHTML()+'</div>';
+  }else if(S.window==='not'){S.ctab='not';body='<div id="chart">'+chartHTML()+'</div>';
   }else if(S.window==='record'){
     const tabs=[['exp','Evolución'],['res','Resultados'],['sig','Signos vitales'],['ord','Órdenes'],['not','Notas']];
-    body=`<div class="tabs" role="tablist" aria-label="Expediente">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${(S.ctab||'exp')===k}" data-ct="${k}">${l}</button>`).join('')}</div><div id="chart">${chartHTML()}</div>`;
+    body='<div class="tabs" role="tablist" aria-label="Expediente">'+tabs.map(([k,l])=>'<button role="tab" aria-selected="'+((S.ctab||'exp')===k)+'" data-ct="'+k+'">'+l+'</button>').join('')+'</div><div id="chart">'+chartHTML()+'</div>';
   }
-  return `<div class="sim-drawer-backdrop" data-close-drawer></div><aside class="sim-drawer" role="dialog" aria-modal="true" aria-label="${title}">
-    <header class="sim-drawer-head"><div><p class="eyebrow">Interfaz clínica</p><h2>${title}</h2></div><button class="sim-close" id="sim-close" aria-label="Cerrar ventana">×</button></header>
-    <div class="sim-drawer-body">${body}</div></aside>`;
+  return '<div class="sim-drawer-backdrop" data-close-drawer></div><aside class="sim-drawer" role="dialog" aria-modal="true" aria-label="'+title+'"><header class="sim-drawer-head"><div><p class="eyebrow">Interfaz clínica</p><h2>'+title+'</h2></div><button class="sim-close" id="sim-close" aria-label="Cerrar ventana">×</button></header><div class="sim-drawer-body">'+body+'</div></aside>';
 }
 function renderSim(){
   const c=S.c,p=c.patient,s=cur();
@@ -3492,15 +3561,14 @@ function renderSim(){
   S.seen=S.seen||{record:0,res:0};const nRes=S.log.filter(e=>e.k==='t'&&!/· orden$/.test(e.title||'')).length;
   const newRec=Math.max(0,S.log.length-S.seen.record),newRes=Math.max(0,nRes-S.seen.res);
   const nv=n=>n?n+(n>1?' nuevos':' nuevo'):'';
-  const tools=[['h','Interrogar','?','Preguntas · '+cnt('h'),''],['e','Explorar','✚','Exploración · '+cnt('e'),''],['t','Estudios','⌕','Laboratorio e imagen · '+cnt('t'),S.pending.length?S.pending.length+' pendiente'+(S.pending.length>1?'s':''):''],['r','Tratamiento','＋','Indicaciones · '+cnt('r'),''],
-    ['record','Expediente','▤','Evolución y órdenes',nv(newRec)],['res','Resultados','≋','Laboratorio recibido',nv(newRes)],['not','Notas','✎',S.notes?'Tienes notas':'Tu razonamiento','']];
+  const tools=[['patient','Paciente','◉','Perfil y conversación',''],['h','Interrogar','?','Preguntas · '+cnt('h'),''],['e','Explorar','✚','Exploración · '+cnt('e'),''],['t','Estudios','⌕','Laboratorio e imagen · '+cnt('t'),S.pending.length?S.pending.length+' pendiente'+(S.pending.length>1?'s':''):''],['r','Tratamiento','＋','Indicaciones · '+cnt('r'),''],['nurse','Enfermería','✚','Comunicación y reportes',''],['reason','Razonamiento','✎','Hipótesis y plan',''],['record','Expediente','▤','Evolución y órdenes',nv(newRec)],['res','Resultados','≋','Laboratorio recibido',nv(newRes)],['not','Notas','▤',S.notes?'Tienes notas':'Notas clínicas','']]
   const last=S.log.slice(0,3);
   app.innerHTML=`<section class="band sim-page sim-room-page ${entering?'sim-enter':''}">
     <header class="sim-room-head"><button class="sim-room-ident" data-window="patient" title="Ver datos del paciente"><span class="avatar">${esc(initials)}</span><div><strong>${esc(p.name||'Paciente')}</strong><span>${esc(p.age??'')} años · ${esc(p.sex==='F'?'Femenino':p.sex==='M'?'Masculino':p.sex||'')} · ${esc(p.cc||'Atención en curso')}</span></div></button>
       <div class="sim-clock"><span class="meta">Tiempo simulado</span><b id="clk">${hhmm(S.t)}</b></div><button class="sndbtn" id="snd" aria-pressed="${snd.on}" title="${snd.on?'Silenciar':'Activar sonido'}">${snd.on?'◖)) Sonido':'◖ Silencio'}</button>
     </header>
     <div class="sim-layout">
-      <div class="sim-scene-wrap"><div class="scene" id="scene">${sceneHTML()}</div></div>
+      <div class="sim-scene-wrap"><div class="scene" id="scene">${sceneHTML()}</div><div class="room-object-dock" role="group" aria-label="Interacciones rápidas de la habitación"><button data-room-object="patient">Paciente</button><button data-room-object="monitor">Monitor</button><button data-room-object="iv">Acceso IV</button><button data-room-object="oxygen">Oxígeno</button><button data-room-object="nurse">Enfermería</button></div></div>
       <div class="sim-monitor-wrap"><div class="sim-monitor-title"><span class="meta">Monitor</span><span class="small mute">${esc(s.label||S.st)}</span></div>
         <div class="mon" role="group" aria-label="Monitor de signos vitales"><div class="scr"><div class="wave"><canvas id="cv"></canvas></div><div class="vit" id="vit"></div></div></div></div>
       <div class="sim-current-state"><div><span class="meta">Situación actual</span><p>${esc(s.d||'Sin cambios clínicos descritos.')}</p>${banner}</div>
@@ -3520,17 +3588,21 @@ function renderSim(){
   const close=()=>{S.window=null;S.q='';renderSim()};
   const closeBtn=$('#sim-close');if(closeBtn)closeBtn.onclick=close;
   const backdrop=app.querySelector('[data-close-drawer]');if(backdrop)backdrop.onclick=close;
-  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;S.q='';renderSim()});
+  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;S.window=S.tab;S.q='';if(S.window==='e')S.region='all';renderSim()});
   app.querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>{S.ctab=b.dataset.ct;renderSim()});
   const nt=$('#notes');if(nt)nt.oninput=()=>{S.notes=nt.value};
   const bindActs=()=>app.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,pool={h:c.history,e:c.exam,t:c.tests,r:c.treatments}[k],item=pool.find(x=>x.id===b.dataset.act);if(item)act(k,item)});
   const oq=$('#oq');if(oq)oq.oninput=e=>{S.q=e.target.value;const a=$('#acts');if(a)a.innerHTML=actsHTML();app.querySelectorAll('[data-tab]').forEach(t=>t.setAttribute('aria-selected',!S.q&&t.dataset.tab===S.tab));bindActs()};
   bindActs();
-  app.querySelectorAll('[data-wait]').forEach(b=>b.onclick=()=>{const m=+b.dataset.wait;advance(m);if(!S.over&&cur().d)addLog('s',cur().d,'Reevaluación');renderSim()});
+  app.querySelectorAll('[data-region]').forEach(b=>b.onclick=()=>{S.region=b.dataset.region;renderSim()});
+  app.querySelectorAll('[data-nurse-topic]').forEach(b=>b.onclick=()=>{const topic=b.dataset.nurseTopic;advance(1);if(S.over)return renderSim();S.nurseTopic=topic;const msg=nurseReport(topic);addLog('n',msg,'Comunicación con enfermería');renderSim()});
+  app.querySelectorAll('[data-reasoning]').forEach(el=>el.oninput=()=>{S.reasoning[el.dataset.reasoning]=el.value});
+  app.querySelectorAll('[data-wait]').forEach(b=>b.onclick=()=>{const m=+b.dataset.wait;advance(m);if(!S.over){if(cur().d)addLog('s',cur().d,'Reevaluación');S.rechecks.push({t:S.t,st:S.st,v:{...cur().v}})}renderSim()});
   $('#fin').onclick=()=>S.over?debrief():finishModal();
   $('#rt').onchange=e=>{S.rt=e.target.checked;ls.set(RTK,S.rt);S.rt?startRT():stopRT()};
   $('#snd').onclick=()=>{snd.on=!snd.on;ls.set(SK,snd.on);if(snd.on){actx();sfx.tick()}renderSim()};
-  const openObject=key=>{if(key==='monitor'){S.window='record';S.ctab='sig'}else if(key==='iv'){S.window='r';S.tab='r';S.q=''}else{S.window='patient';S.tab='h';S.q=''}renderSim()};
+  const openObject=key=>{if(key==='monitor'){S.window='record';S.ctab='sig'}else if(key==='iv'||key==='oxygen'){S.equipment=key;S.window='equipment'}else if(key==='nurse'){S.window='nurse'}else{S.window='patient';S.tab='h';S.q=''}renderSim()};
+   app.querySelectorAll('[data-room-object]').forEach(b=>b.onclick=()=>openObject(b.dataset.roomObject));
    const scene=$('#scene');if(scene){scene.addEventListener('click',e=>{if(e.target.closest('[data-view]'))return;const hit=e.target.closest('[data-object]');if(hit){e.stopPropagation();openObject(hit.dataset.object);return}S.window='patient';S.tab='h';S.q='';renderSim()});
      scene.querySelectorAll('[data-object]').forEach(hit=>hit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();openObject(hit.dataset.object)}}))}
   vitals();bindCanvas();
@@ -3650,9 +3722,20 @@ function debrief(){
   const list=[...items,...avoid],tot=list.reduce((a,b)=>a+b.w,0)||1,got=list.filter(i=>i.ok).reduce((a,b)=>a+b.w,0);
   const dxOk=S.dx!=null&&S.dx===c.diagnosis.correct;
   const dpOk=dispOk(c,S.dp);
+  const goal=[...S.visited].some(id=>c.states[id].goal);
+  const critMax=items.reduce((n,x)=>n+x.w,0),critGot=items.filter(x=>x.ok).reduce((n,x)=>n+x.w,0);
+  const avoidItems=list.filter(x=>x.avoid),avoidOk=avoidItems.filter(x=>x.ok).length;
+  const pct=(a,b)=>b?Math.round(100*a/b):null;
+  const evalCards=[
+    ['Priorización',critMax?pct(critGot,critMax)+'%':'—',items.filter(x=>x.ok).length+' de '+items.length+' acciones críticas cumplidas según tiempo y secuencia'],
+    ['Seguridad',avoidItems.length?avoidOk+'/'+avoidItems.length:'Sin criterios configurados',S.harms.length?S.harms.length+' error(es) con riesgo registrados':'Errores con riesgo: ninguno registrado'],
+    ['Diagnóstico',c.diagnosis.options?.length?(dxOk?'Correcto':'Por revisar'):'No evaluado',c.diagnosis.options?.length?'Respuesta: '+(S.dx==null?'sin respuesta':c.diagnosis.options[S.dx]):'El caso no incluye diagnóstico de opción múltiple'],
+    ['Destino',c.disposition?(dpOk===null?'No evaluado':dpOk?'Adecuado':'Por revisar'):'No evaluado',c.disposition?'Contraste con el destino recomendado del caso':'El caso no define un destino único'],
+    ['Desenlace',goal?'Objetivo alcanzado':'Objetivo no alcanzado',S.over==='muerte'?'El paciente falleció':(goal?'Se alcanzó un estado marcado como objetivo':'No se alcanzó un estado objetivo')],
+    ['Reevaluación',String(S.rechecks?.length||0),'Reevaluaciones manuales registradas durante la simulación']
+  ];
   let score=Math.round(100*got/tot)-10*S.harms.length-(S.over==='muerte'?30:0)+(c.diagnosis.options?.length?(dxOk?0:-10):0)+(c.disposition&&S.over!=='muerte'?(dpOk?0:-10):0);
   score=Math.max(0,Math.min(100,score));
-  const goal=[...S.visited].some(id=>c.states[id].goal);
   if(!S.tracked){S.tracked=true;track('caso/'+c.id+'/'+(S.over==='muerte'?'fallecio':goal?'objetivo':'terminado'),c.title)}
   if(!S.estSent){S.estSent=true;S.sesion=rid();
     estSend({tipo:'caso',sesion:S.sesion,caso:c.id,especialidad:c.specialty||'',nivel_caso:c.level||'',puntaje:score,minutos:S.t,
@@ -3674,6 +3757,7 @@ function debrief(){
     <p>${esc(c.debrief.summary||'')}</p>
     <div class="row"><button class="pri" id="again">Repetir caso</button><button id="back">Biblioteca</button></div>${saved}
   </div><div>
+    <h2>Evaluación del desempeño</h2><p class="small mute">Desglose descriptivo construido con los criterios configurados por el autor del caso. No es una evaluación automática de la calidad de tus notas.</p><div class="eval-grid">${evalCards.map(([l,v,d])=>`<div class="eval-card"><b>${esc(v)}</b><span>${esc(l)}</span><small>${esc(d)}</small></div>`).join('')}</div>
     <h2>Acciones críticas</h2><ul class="chk">${list.map(li).join('')}</ul>
     ${S.harms.length?`<h2 style="margin-top:20px">Errores con riesgo (−10 c/u)</h2><ul class="chk">${S.harms.map(h=>`<li><span class="n">⚠</span><span><b>${esc(h.n)}</b> <span class="mute small">${hhmm(h.t)}</span><br>${esc(h.msg)}</span></li>`).join('')}</ul>`:''}
   </div></div>
@@ -3687,6 +3771,9 @@ function debrief(){
     <div id="cards"></div><div class="row"><button class="pri" id="cdl">Descargar para Anki (.txt)</button><button id="ccp">Copiar</button><span class="small mute" id="cmsg"></span></div></section>
   <div class="two" style="margin-top:28px"><div><h2>Ruta recomendada</h2><ol class="route">${[...c.scoring.critical].sort((a,b)=>(a.by??999)-(b.by??999)).map(k=>`<li><span>${k.by!=null?'≤ '+k.by+' min':'—'}</span>${esc(k.label)}</li>`).join('')}</ol></div>
   <div>${S.notes?`<h2>Tus notas</h2><div class="notesbox">${esc(S.notes)}</div>`:`<h2>Tus notas</h2><p class="mute">No escribiste notas en este caso. Usa la pestaña «Notas» del expediente para tu diagnóstico diferencial.</p>`}</div></div>
+  <section class="review" style="margin-top:26px"><p class="eyebrow">Metacognición</p><h2>Tu razonamiento documentado</h2><p class="small mute">Estas notas son tuyas; Pulso no las califica automáticamente. Úsalas para comparar tu representación, hipótesis y plan con los puntos clave y las referencias del caso.</p>
+    ${[['Representación del problema','representation'],['Diagnóstico diferencial','differential'],['Justificación de decisiones','justification'],['Plan y reevaluación','plan']].map(([l,k])=>`<div style="margin:10px 0"><b>${l}</b><p class="small">${S.reasoning?.[k]?esc(S.reasoning[k]):'<span class="mute">Sin registro.</span>'}</p></div>`).join('')}
+  </section>
   <div class="two" style="margin-top:28px"><div><h2>Puntos clave</h2><ul>${(c.debrief.points||[]).map(p=>`<li style="margin-bottom:6px">${esc(p)}</li>`).join('')}</ul>
   <h2 style="font-size:17px">Referencias</h2><ul class="small mute">${(c.debrief.refs||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul><p class="small mute">${esc(c.source||'')}</p></div>
   <div><h2>Tu línea de tiempo</h2><div class="feed" style="max-height:520px">${S.log.map((e,i)=>[e,i]).reverse().map(([e,i])=>entHTML(e,i)).join('')}</div></div></div>
