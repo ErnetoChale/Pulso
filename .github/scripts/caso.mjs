@@ -28,6 +28,7 @@ function validate(c) {
   for (const [id, s] of Object.entries(c.states)) {
     if (s.worse && !c.states[s.worse.to]) throw new Error(`El estado "${id}" empeora hacia "${s.worse.to}", que no existe.`);
   }
+  delete c.room; // la sala ya no usa fotos
   for (const k of ['history', 'exam', 'tests', 'treatments']) if (c[k] && !Array.isArray(c[k])) throw new Error(`"${k}" debe ser una lista.`);
   if (JSON.stringify(c).length > 500_000) throw new Error('El caso es demasiado grande.');
   const acts = (c.history?.length || 0) + (c.exam?.length || 0) + (c.tests?.length || 0) + (c.treatments?.length || 0);
@@ -40,7 +41,7 @@ const ATT = /https:\/\/(?:github\.com\/user-attachments\/assets\/[\w-]+|(?:priva
 const attachments = () => [...new Set(BODY.match(ATT) || [])];
 function imgFields(c) {
   const out = [];
-  for (const o of [c.room || {}, c.patient || {}, ...(c.exam || []), ...(c.tests || [])]) {
+  for (const o of [c.patient || {}, ...(c.exam || []), ...(c.tests || [])]) {
     if (typeof o.img === 'string') out.push([o, null]);
     else if (o.img && typeof o.img === 'object') for (const k of Object.keys(o.img)) out.push([o, k]);
   }

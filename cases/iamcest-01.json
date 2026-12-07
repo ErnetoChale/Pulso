@@ -478,17 +478,6 @@
     ],
     "why": "ICP primaria y después unidad coronaria."
   },
-  "room": {
-    "img": "assets/sala-iamcest.jpg",
-    "cap": "Box de urgencias: hombre diaforético con dolor torácico",
-    "ratio": "2720/1536",
-    "screen": {
-      "l": 52.8,
-      "t": 11.8,
-      "w": 14.6,
-      "h": 18.0
-    }
-  },
   "quiz": [
     {
       "q": "Si el hospital no tuviera hemodinamia y el traslado para ICP tardara 150 minutos, ¿qué está indicado?",

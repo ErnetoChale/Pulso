@@ -1,8 +1,7 @@
 // Pulso: funciona sin internet con lo ya visitado.
-// App y fotos: primero caché. Casos del repositorio: primero red (para ver los nuevos) y caché de respaldo.
-const CACHE = 'pulso-v12';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
-  'assets/sala-adulto.jpg', 'assets/sala-cad.jpg', 'assets/sala-iamcest.jpg', 'assets/sala-choque-septico.jpg', 'assets/sala-asma-pediatrica.jpg'];
+// App: primero caché. Casos del repositorio: primero red (para ver los nuevos) y caché de respaldo.
+const CACHE = 'pulso-v13';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
