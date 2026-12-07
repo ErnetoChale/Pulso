@@ -3507,7 +3507,7 @@ function simDrawerHTML(){
   }else if(['h','t','r'].includes(S.window)){
     const tabs=[['h','Interrogar'],['e','Explorar'],['t','Estudios'],['r','Tratamiento']];
     body='<label class="osearch"><span aria-hidden="true">⌕</span><input id="oq" type="search" placeholder="Buscar una acción clínica…" value="'+esc(S.q||'')+'" aria-label="Buscar acción clínica" '+(S.over?'disabled':'')+'></label>'+
-      '<div class="tabs" role="tablist">'+tabs.filter(x=>x[0]!=='e').map(([k,l])=>'<button role="tab" aria-selected="'+(!S.q&&S.tab===k)+'" data-tab="'+k+'">'+l+'</button>').join('')+'</div>'+
+      '<div class="tabs" role="tablist">'+tabs.map(([k,l])=>'<button role="tab" aria-selected="'+(!S.q&&S.tab===k)+'" data-tab="'+k+'">'+l+'</button>').join('')+'</div>'+
       (S.log[0]&&S.log[0].k!=='s'?'<div class="sim-last"><span class="meta">Respuesta más reciente</span>'+entHTML(S.log[0],0)+'</div>':'')+
       '<div class="acts" id="acts">'+actsHTML()+'</div><div class="sim-pending"><span class="meta">Órdenes pendientes</span><div id="pend" class="row" style="gap:6px;margin-top:6px">'+pendHTML()+'</div></div>';
   }else if(S.window==='nurse'){
@@ -3546,8 +3546,7 @@ function renderSim(){
   S.seen=S.seen||{record:0,res:0};const nRes=S.log.filter(e=>e.k==='t'&&!/· orden$/.test(e.title||'')).length;
   const newRec=Math.max(0,S.log.length-S.seen.record),newRes=Math.max(0,nRes-S.seen.res);
   const nv=n=>n?n+(n>1?' nuevos':' nuevo'):'';
-  const tools=[['h','Interrogar','?','Preguntas · '+cnt('h'),''],['e','Explorar','✚','Exploración · '+cnt('e'),''],['t','Estudios','⌕','Laboratorio e imagen · '+cnt('t'),S.pending.length?S.pending.length+' pendiente'+(S.pending.length>1?'s':''):''],['r','Tratamiento','＋','Indicaciones · '+cnt('r'),''],
-    ['record','Expediente','▤','Evolución y órdenes',nv(newRec)],['res','Resultados','≋','Laboratorio recibido',nv(newRes)],['not','Notas','✎',S.notes?'Tienes notas':'Tu razonamiento','']];
+  const tools=[['patient','Paciente','◉','Perfil y conversación',''],['h','Interrogar','?','Preguntas · '+cnt('h'),''],['e','Explorar','✚','Exploración · '+cnt('e'),''],['t','Estudios','⌕','Laboratorio e imagen · '+cnt('t'),S.pending.length?S.pending.length+' pendiente'+(S.pending.length>1?'s':''):''],['r','Tratamiento','＋','Indicaciones · '+cnt('r'),''],['nurse','Enfermería','✚','Comunicación y reportes',''],['reason','Razonamiento','✎','Hipótesis y plan',''],['record','Expediente','▤','Evolución y órdenes',nv(newRec)],['res','Resultados','≋','Laboratorio recibido',nv(newRes)],['not','Notas','▤',S.notes?'Tienes notas':'Notas clínicas','']]
   const last=S.log.slice(0,3);
   app.innerHTML=`<section class="band sim-page sim-room-page ${entering?'sim-enter':''}">
     <header class="sim-room-head"><button class="sim-room-ident" data-window="patient" title="Ver datos del paciente"><span class="avatar">${esc(initials)}</span><div><strong>${esc(p.name||'Paciente')}</strong><span>${esc(p.age??'')} años · ${esc(p.sex==='F'?'Femenino':p.sex==='M'?'Masculino':p.sex||'')} · ${esc(p.cc||'Atención en curso')}</span></div></button>
@@ -3574,17 +3573,20 @@ function renderSim(){
   const close=()=>{S.window=null;S.q='';renderSim()};
   const closeBtn=$('#sim-close');if(closeBtn)closeBtn.onclick=close;
   const backdrop=app.querySelector('[data-close-drawer]');if(backdrop)backdrop.onclick=close;
-  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;S.q='';renderSim()});
+  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;S.window=S.tab;S.q='';if(S.window==='e')S.region='all';renderSim()});
   app.querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>{S.ctab=b.dataset.ct;renderSim()});
   const nt=$('#notes');if(nt)nt.oninput=()=>{S.notes=nt.value};
   const bindActs=()=>app.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,pool={h:c.history,e:c.exam,t:c.tests,r:c.treatments}[k],item=pool.find(x=>x.id===b.dataset.act);if(item)act(k,item)});
   const oq=$('#oq');if(oq)oq.oninput=e=>{S.q=e.target.value;const a=$('#acts');if(a)a.innerHTML=actsHTML();app.querySelectorAll('[data-tab]').forEach(t=>t.setAttribute('aria-selected',!S.q&&t.dataset.tab===S.tab));bindActs()};
   bindActs();
-  app.querySelectorAll('[data-wait]').forEach(b=>b.onclick=()=>{const m=+b.dataset.wait;advance(m);if(!S.over&&cur().d)addLog('s',cur().d,'Reevaluación');renderSim()});
+  app.querySelectorAll('[data-region]').forEach(b=>b.onclick=()=>{S.region=b.dataset.region;renderSim()});
+  app.querySelectorAll('[data-nurse-topic]').forEach(b=>b.onclick=()=>{const topic=b.dataset.nurseTopic;advance(1);if(S.over)return renderSim();S.nurseTopic=topic;const msg=nurseReport(topic);addLog('n',msg,'Comunicación con enfermería');renderSim()});
+  app.querySelectorAll('[data-reasoning]').forEach(el=>el.oninput=()=>{S.reasoning[el.dataset.reasoning]=el.value});
+  app.querySelectorAll('[data-wait]').forEach(b=>b.onclick=()=>{const m=+b.dataset.wait;advance(m);if(!S.over){if(cur().d)addLog('s',cur().d,'Reevaluación');S.rechecks.push({t:S.t,st:S.st,v:{...cur().v}})}renderSim()});
   $('#fin').onclick=()=>S.over?debrief():finishModal();
   $('#rt').onchange=e=>{S.rt=e.target.checked;ls.set(RTK,S.rt);S.rt?startRT():stopRT()};
   $('#snd').onclick=()=>{snd.on=!snd.on;ls.set(SK,snd.on);if(snd.on){actx();sfx.tick()}renderSim()};
-  const openObject=key=>{if(key==='monitor'){S.window='record';S.ctab='sig'}else if(key==='iv'){S.window='r';S.tab='r';S.q=''}else{S.window='patient';S.tab='h';S.q=''}renderSim()};
+  const openObject=key=>{if(key==='monitor'){S.window='record';S.ctab='sig'}else if(key==='iv'||key==='oxygen'){S.equipment=key;S.window='equipment'}else{S.window='patient';S.tab='h';S.q=''}renderSim()};
    const scene=$('#scene');if(scene){scene.addEventListener('click',e=>{if(e.target.closest('[data-view]'))return;const hit=e.target.closest('[data-object]');if(hit){e.stopPropagation();openObject(hit.dataset.object);return}S.window='patient';S.tab='h';S.q='';renderSim()});
      scene.querySelectorAll('[data-object]').forEach(hit=>hit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();openObject(hit.dataset.object)}}))}
   vitals();bindCanvas();
