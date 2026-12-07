@@ -623,6 +623,18 @@ footer.foot b,
 .sim-scene-label .tag{font-size:10px}.sim-scene-label .small{font-size:11px}
 .sim-room-page .scene{margin:0;border-radius:0;cursor:pointer;overflow:hidden}
 .sim-room-page .photo,.sim-room-page .scene>svg{display:block;width:100%;max-height:min(58vh,620px);object-fit:contain;background:#e8edf3}
+
+/* La sala clínica no utiliza fotografías: solo la escena SVG interactiva. */
+.sim-room-page #scene .photo,
+.sim-room-page #scene picture,
+.sim-room-page #scene img,
+.sim-room-page #scene video,
+.sim-room-page #scene canvas:not(#cv){
+  display:none!important;
+}
+.sim-room-page #scene{background:#f5f8fc}
+.sim-room-page #scene>.clean-scene{display:block;width:100%;height:auto;max-height:min(58vh,620px);object-fit:contain}
+
 .sim-monitor-wrap{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .sim-monitor-title{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}
 .sim-room-page .mon{padding:9px 10px;border-radius:8px;box-shadow:none}
