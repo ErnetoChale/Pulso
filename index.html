@@ -690,6 +690,15 @@ footer.foot b,
 .room-hotspot:hover text,.room-hotspot:focus text{opacity:1}.room-hotspot:focus rect{stroke:#fff;stroke-width:3}
 @media(prefers-reduced-motion:reduce){.room-hotspot rect,.room-hotspot text{transition:none}}
 
+/* Experiencia inmersiva: diálogo, anatomía, enfermería y razonamiento */
+.patient-dialogue{margin-top:18px}.speech-bubble{padding:15px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg);line-height:1.55}.speech-bubble p{margin:5px 0}.speech-bubble small{color:var(--muted)}
+.dialogue-choices{display:grid;gap:7px;margin-top:12px}.dialogue-choices button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.dialogue-choices button.done{border-color:var(--ok);background:var(--accent-soft)}.dialogue-choices small{flex:none;color:var(--muted);font-size:10px}
+.anatomy-card{display:grid;grid-template-columns:125px minmax(0,1fr);gap:14px;align-items:center;margin:14px 0 18px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.anatomy-figure{display:grid;justify-items:center;gap:8px;color:var(--accent)}.anatomy-figure svg{width:100px;height:174px;fill:currentColor;opacity:.8}.anatomy-figure span{font-size:10px;text-align:center;color:var(--muted)}.anatomy-zones{display:grid;gap:6px}.zone-btn{display:grid;gap:2px;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}.zone-btn.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}.zone-btn small{font-size:10px;color:var(--muted)}.zone-all{margin-top:3px}
+.nurse-topics{display:grid;gap:8px;margin:16px 0}.nurse-topics button{padding:11px 13px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.nurse-topics button.active{border-color:var(--accent);background:var(--accent-soft)}.nurse-report{padding:16px;border-left:3px solid var(--accent);border-radius:0 12px 12px 0;background:var(--bg)}.nurse-report p{line-height:1.6;margin:8px 0 0}
+.reasoning-field{display:grid;gap:6px;margin:14px 0}.reasoning-field textarea{min-height:88px}.equipment-status{display:grid;gap:4px;margin:14px 0;padding:13px;border-radius:10px;background:var(--bg)}.equipment-status span{font-size:12px;color:var(--muted)}
+.eval-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 26px}.eval-card{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.eval-card b{display:block;font-size:20px;color:var(--accent)}.eval-card span{display:block;margin-top:4px;font-weight:700}.eval-card small{display:block;margin-top:4px;color:var(--muted);line-height:1.4}
+@media(max-width:560px){.anatomy-card{grid-template-columns:1fr}.anatomy-figure svg{height:135px}.anatomy-figure{display:flex;align-items:center;justify-content:center}.eval-grid{grid-template-columns:1fr 1fr}}
+
 </style>
 <script>
 (()=> {
@@ -3706,6 +3715,17 @@ function debrief(){
   const list=[...items,...avoid],tot=list.reduce((a,b)=>a+b.w,0)||1,got=list.filter(i=>i.ok).reduce((a,b)=>a+b.w,0);
   const dxOk=S.dx!=null&&S.dx===c.diagnosis.correct;
   const dpOk=dispOk(c,S.dp);
+  const critMax=items.reduce((n,x)=>n+x.w,0),critGot=items.filter(x=>x.ok).reduce((n,x)=>n+x.w,0);
+  const avoidItems=list.filter(x=>x.avoid),avoidOk=avoidItems.filter(x=>x.ok).length;
+  const pct=(a,b)=>b?Math.round(100*a/b):null;
+  const evalCards=[
+    ['Priorización',critMax?pct(critGot,critMax)+'%':'—',items.filter(x=>x.ok).length+' de '+items.length+' acciones críticas cumplidas según tiempo y secuencia'],
+    ['Seguridad',avoidItems.length?avoidOk+'/'+avoidItems.length:'Sin criterios configurados',S.harms.length?S.harms.length+' error(es) con riesgo registrados':'Errores con riesgo: ninguno registrado'],
+    ['Diagnóstico',c.diagnosis.options?.length?(dxOk?'Correcto':'Por revisar'):'No evaluado',c.diagnosis.options?.length?'Respuesta: '+(S.dx==null?'sin respuesta':c.diagnosis.options[S.dx]):'El caso no incluye diagnóstico de opción múltiple'],
+    ['Destino',c.disposition?(dpOk===null?'No evaluado':dpOk?'Adecuado':'Por revisar'):'No evaluado',c.disposition?'Contraste con el destino recomendado del caso':'El caso no define un destino único'],
+    ['Desenlace',goal?'Objetivo alcanzado':'Objetivo no alcanzado',S.over==='muerte'?'El paciente falleció':(goal?'Se alcanzó un estado marcado como objetivo':'No se alcanzó un estado objetivo')],
+    ['Reevaluación',String(S.rechecks?.length||0),'Reevaluaciones manuales registradas durante la simulación']
+  ];
   let score=Math.round(100*got/tot)-10*S.harms.length-(S.over==='muerte'?30:0)+(c.diagnosis.options?.length?(dxOk?0:-10):0)+(c.disposition&&S.over!=='muerte'?(dpOk?0:-10):0);
   score=Math.max(0,Math.min(100,score));
   const goal=[...S.visited].some(id=>c.states[id].goal);
@@ -3730,6 +3750,7 @@ function debrief(){
     <p>${esc(c.debrief.summary||'')}</p>
     <div class="row"><button class="pri" id="again">Repetir caso</button><button id="back">Biblioteca</button></div>${saved}
   </div><div>
+    <h2>Evaluación del desempeño</h2><p class="small mute">Desglose descriptivo construido con los criterios configurados por el autor del caso. No es una evaluación automática de la calidad de tus notas.</p><div class="eval-grid">${evalCards.map(([l,v,d])=>`<div class="eval-card"><b>${esc(v)}</b><span>${esc(l)}</span><small>${esc(d)}</small></div>`).join('')}</div>
     <h2>Acciones críticas</h2><ul class="chk">${list.map(li).join('')}</ul>
     ${S.harms.length?`<h2 style="margin-top:20px">Errores con riesgo (−10 c/u)</h2><ul class="chk">${S.harms.map(h=>`<li><span class="n">⚠</span><span><b>${esc(h.n)}</b> <span class="mute small">${hhmm(h.t)}</span><br>${esc(h.msg)}</span></li>`).join('')}</ul>`:''}
   </div></div>
@@ -3743,6 +3764,9 @@ function debrief(){
     <div id="cards"></div><div class="row"><button class="pri" id="cdl">Descargar para Anki (.txt)</button><button id="ccp">Copiar</button><span class="small mute" id="cmsg"></span></div></section>
   <div class="two" style="margin-top:28px"><div><h2>Ruta recomendada</h2><ol class="route">${[...c.scoring.critical].sort((a,b)=>(a.by??999)-(b.by??999)).map(k=>`<li><span>${k.by!=null?'≤ '+k.by+' min':'—'}</span>${esc(k.label)}</li>`).join('')}</ol></div>
   <div>${S.notes?`<h2>Tus notas</h2><div class="notesbox">${esc(S.notes)}</div>`:`<h2>Tus notas</h2><p class="mute">No escribiste notas en este caso. Usa la pestaña «Notas» del expediente para tu diagnóstico diferencial.</p>`}</div></div>
+  <section class="review" style="margin-top:26px"><p class="eyebrow">Metacognición</p><h2>Tu razonamiento documentado</h2><p class="small mute">Estas notas son tuyas; Pulso no las califica automáticamente. Úsalas para comparar tu representación, hipótesis y plan con los puntos clave y las referencias del caso.</p>
+    ${[['Representación del problema','representation'],['Diagnóstico diferencial','differential'],['Justificación de decisiones','justification'],['Plan y reevaluación','plan']].map(([l,k])=>`<div style="margin:10px 0"><b>${l}</b><p class="small">${S.reasoning?.[k]?esc(S.reasoning[k]):'<span class="mute">Sin registro.</span>'}</p></div>`).join('')}
+  </section>
   <div class="two" style="margin-top:28px"><div><h2>Puntos clave</h2><ul>${(c.debrief.points||[]).map(p=>`<li style="margin-bottom:6px">${esc(p)}</li>`).join('')}</ul>
   <h2 style="font-size:17px">Referencias</h2><ul class="small mute">${(c.debrief.refs||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul><p class="small mute">${esc(c.source||'')}</p></div>
   <div><h2>Tu línea de tiempo</h2><div class="feed" style="max-height:520px">${S.log.map((e,i)=>[e,i]).reverse().map(([e,i])=>entHTML(e,i)).join('')}</div></div></div>
