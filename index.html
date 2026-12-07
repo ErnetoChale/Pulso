@@ -3715,6 +3715,7 @@ function debrief(){
   const list=[...items,...avoid],tot=list.reduce((a,b)=>a+b.w,0)||1,got=list.filter(i=>i.ok).reduce((a,b)=>a+b.w,0);
   const dxOk=S.dx!=null&&S.dx===c.diagnosis.correct;
   const dpOk=dispOk(c,S.dp);
+  const goal=[...S.visited].some(id=>c.states[id].goal);
   const critMax=items.reduce((n,x)=>n+x.w,0),critGot=items.filter(x=>x.ok).reduce((n,x)=>n+x.w,0);
   const avoidItems=list.filter(x=>x.avoid),avoidOk=avoidItems.filter(x=>x.ok).length;
   const pct=(a,b)=>b?Math.round(100*a/b):null;
@@ -3728,7 +3729,6 @@ function debrief(){
   ];
   let score=Math.round(100*got/tot)-10*S.harms.length-(S.over==='muerte'?30:0)+(c.diagnosis.options?.length?(dxOk?0:-10):0)+(c.disposition&&S.over!=='muerte'?(dpOk?0:-10):0);
   score=Math.max(0,Math.min(100,score));
-  const goal=[...S.visited].some(id=>c.states[id].goal);
   if(!S.tracked){S.tracked=true;track('caso/'+c.id+'/'+(S.over==='muerte'?'fallecio':goal?'objetivo':'terminado'),c.title)}
   if(!S.estSent){S.estSent=true;S.sesion=rid();
     estSend({tipo:'caso',sesion:S.sesion,caso:c.id,especialidad:c.specialty||'',nivel_caso:c.level||'',puntaje:score,minutos:S.t,
