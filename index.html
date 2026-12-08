@@ -3273,7 +3273,7 @@ const LF={q:'',sp:'',lv:'',sort:'relevance',view:'grid'};
 function track(path,title){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path,title,event:true})}catch(e){}}
 /* Estudio de aprendizaje: registro anónimo y voluntario de cómo se resuelven los casos.
    Solo se activa en el sitio publicado y si ESTUDIO_URL tiene la dirección del Apps Script (ver README). */
-const ESTUDIO_URL='https://script.google.com/macros/s/AKfycbx1aYhefgoC2G2G8brftY-fshCv4oC4nXARuvSXQGpbyCpBe3w5XTzcRYrvdAEcEj8JmA/exec';
+const ESTUDIO_URL='https://script.google.com/macros/s/AKfycbz80ZpFFLVuZx5rZAhvu9N6iKINXfqJ_J7k6BDbxVGFNAvidZEQi5HKAmM7cDbcOj6C_Q/exec';
 const EK='pulso.estudio.v1',NIVELES=['Pregrado: ciclos básicos','Pregrado: ciclos clínicos','Internado','Servicio social','Preparando el ENARM','Residencia','Otro'];
 const estOn=()=>!!ESTUDIO_URL&&/github\.io$/i.test(location.hostname);
 function est(){try{return JSON.parse(localStorage.getItem(EK)||'null')}catch(e){return null}}
