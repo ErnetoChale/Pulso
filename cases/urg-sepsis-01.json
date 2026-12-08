@@ -320,5 +320,40 @@
     ]
   },
   "author": "Ernesto Chale",
-  "submittedBy": "ErnetoChale"
+  "submittedBy": "ErnetoChale",
+  "quiz": [
+    {
+      "q": "Mujer de 68 años, diabética, con fiebre, Giordano derecho positivo y llenado capilar de 4 segundos. Gasometría: pH 7.28, pCO₂ 26 mmHg, HCO₃ 14 mEq/L, lactato 4.6 mmol/L y glucosa 265 mg/dL. ¿Cuál es la interpretación más probable?",
+      "options": [
+        "Cetoacidosis diabética desencadenada por infección",
+        "Estado hiperosmolar hiperglucémico puro",
+        "Alcalosis respiratoria primaria por taquipnea",
+        "Acidosis metabólica por lactato debida a hipoperfusión"
+      ],
+      "correct": 3,
+      "why": "Hay acidosis metabólica con compensación respiratoria y lactato elevado en una paciente con datos de hipoperfusión; la glucosa de 265 mg/dL no basta para explicar una cetoacidosis."
+    },
+    {
+      "q": "Tras tomar cultivos, iniciar ceftriaxona IV y pasar 30 mL/kg de Ringer lactato, la paciente sigue con PAM menor de 65 mmHg y oliguria. ¿Cuál es el siguiente paso?",
+      "options": [
+        "Repetir otro bolo de 30 mL/kg y reevaluar en 6 horas",
+        "Iniciar norepinefrina con meta de PAM ≥ 65 mmHg",
+        "Agregar un segundo antibiótico y esperar los cultivos",
+        "Transfundir concentrado eritrocitario para mejorar el aporte"
+      ],
+      "correct": 1,
+      "why": "La hipotensión persistente pese a la reanimación con líquidos obliga a iniciar vasopresor; la norepinefrina es el de primera elección y la meta es PAM ≥ 65 mmHg."
+    },
+    {
+      "q": "En esta paciente con choque séptico de origen urinario, ¿cuál de las siguientes indicaciones debe evitarse?",
+      "options": [
+        "Furosemida IV para tratar la oliguria",
+        "Ultrasonido renal para descartar obstrucción",
+        "Medición seriada del lactato sérico",
+        "Hemocultivos y urocultivo antes del antibiótico"
+      ],
+      "correct": 0,
+      "why": "La oliguria es prerrenal por hipoperfusión, así que el diurético empeora el colapso hemodinámico. El ultrasonido sí está indicado porque una pionefrosis necesitaría derivación urgente."
+    }
+  ]
 }

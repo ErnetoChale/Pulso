@@ -245,5 +245,40 @@
     ]
   },
   "author": "Ernesto Chale",
-  "submittedBy": "ErnetoChale"
+  "submittedBy": "ErnetoChale",
+  "quiz": [
+    {
+      "q": "Mujer de 58 años con neumonía, opacidades bilaterales y PaO2/FiO2 de 72 mmHg. ¿Qué hallazgo apoya más que se trata de ARDS y no de edema pulmonar cardiogénico?",
+      "options": [
+        "Crepitantes bibasales a la auscultación",
+        "Ecocardiograma con función sistólica conservada",
+        "Taquicardia con presión arterial limítrofe",
+        "Acidosis respiratoria leve en la gasometría"
+      ],
+      "correct": 1,
+      "why": "El ARDS requiere opacidades bilaterales no explicadas por completo por falla cardíaca o sobrecarga de líquidos; un ecocardiograma con función sistólica conservada hace poco probable el origen cardiogénico."
+    },
+    {
+      "q": "Si esta paciente requiere intubación, ¿qué estrategia ventilatoria ha demostrado reducir la mortalidad en el ARDS?",
+      "options": [
+        "Volumen tidal alto para reclutar alvéolos colapsados",
+        "Presión meseta por arriba de 35 cm H2O para mejorar la PaO2",
+        "Ventilación sin PEEP para evitar el barotrauma",
+        "Volumen tidal bajo con presión meseta ≤30 cm H2O"
+      ],
+      "correct": 3,
+      "why": "La ventilación protectora con volumen tidal bajo y presión meseta ≤30 cm H2O reduce la lesión pulmonar inducida por el ventilador y la mortalidad (ARDS Network)."
+    },
+    {
+      "q": "La paciente está hipotensa (88/52 mmHg) y con extremidades frías. ¿Cuál es la conducta correcta respecto a los líquidos?",
+      "options": [
+        "Diurético intravenoso en bolo para disminuir el edema pulmonar",
+        "Restricción hídrica estricta desde el ingreso",
+        "Aplicar la estrategia conservadora de líquidos una vez resuelto el choque",
+        "Furosemida en infusión continua para lograr balance negativo inmediato"
+      ],
+      "correct": 2,
+      "why": "En fase de choque la diuresis agresiva empeora la perfusión; la estrategia conservadora de líquidos se aplica después de resolver el choque."
+    }
+  ]
 }

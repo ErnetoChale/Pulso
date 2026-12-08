@@ -270,5 +270,40 @@
     ]
   },
   "author": "Ernesto Chale",
-  "submittedBy": "ErnetoChale"
+  "submittedBy": "ErnetoChale",
+  "quiz": [
+    {
+      "q": "Mujer de 72 años con palpitaciones de inicio brusco. El ECG muestra taquicardia regular de QRS estrecho (< 0.11 s) a 150 lpm, sin ondas P visibles porque quedan ocultas en la onda T. ¿Cuál es el diagnóstico más probable?",
+      "options": [
+        "Taquicardia sinusal secundaria a ansiedad",
+        "Fibrilación auricular con respuesta ventricular rápida",
+        "Taquicardia supraventricular paroxística por reentrada nodal",
+        "Taquicardia ventricular monomorfa sostenida"
+      ],
+      "correct": 2,
+      "why": "Una taquicardia completamente regular, de QRS estrecho y con ondas P ocultas en la T es típica de la TSVP por reentrada en el nodo AV. La FA es irregular y la TV tiene QRS ancho."
+    },
+    {
+      "q": "La misma paciente sigue estable (TA 120/70, buena perfusión), con vía venosa y monitorización ECG. La maniobra de Valsalva no revierte la taquicardia. No toma betabloqueadores ni tiene disfunción ventricular. ¿Cuál es la conducta más adecuada?",
+      "options": [
+        "Verapamilo IV lento bajo monitorización ECG",
+        "Cardioversión eléctrica sincronizada inmediata",
+        "Masaje carotídeo bilateral simultáneo",
+        "Alta con enalapril y cita en consulta externa"
+      ],
+      "correct": 0,
+      "why": "En TSVP estable que no cede con maniobras vagales sigue un antiarrítmico nodal IV (adenosina o verapamilo) con monitorización. La cardioversión se reserva para inestabilidad y el masaje bilateral está prohibido."
+    },
+    {
+      "q": "Antes de indicar verapamilo IV para revertir una TSVP, ¿cuál de los siguientes datos lo contraindicaría?",
+      "options": [
+        "Hipertensión arterial tratada con enalapril",
+        "Edad mayor de 70 años",
+        "Hija con diagnóstico de TSVP",
+        "Uso de betabloqueadores o disfunción ventricular"
+      ],
+      "correct": 3,
+      "why": "El verapamilo está contraindicado si el paciente toma betabloqueadores o tiene disfunción ventricular, por riesgo de bradicardia, hipotensión o insuficiencia cardiaca. Los demás datos no lo contraindican."
+    }
+  ]
 }

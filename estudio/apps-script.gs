@@ -30,3 +30,15 @@ function doPost(e) {
     lock.releaseLock();
   }
 }
+
+// Prueba de conexión: abre la URL /exec en el navegador (ventana de incógnito).
+// Debe decir «Pulso: conexión correcta». Con ?prueba=1 agrega una fila de prueba.
+function doGet(e) {
+  if (e && e.parameter && e.parameter.prueba) {
+    const hoja = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(HOJA);
+    if (!hoja) return ContentService.createTextOutput('Falta la pestaña «' + HOJA + '» en la hoja.');
+    hoja.appendRow([new Date().toISOString(), 'prueba', 'prueba-conexion']);
+    return ContentService.createTextOutput('Pulso: fila de prueba agregada. Bórrala de la hoja.');
+  }
+  return ContentService.createTextOutput('Pulso: conexión correcta');
+}

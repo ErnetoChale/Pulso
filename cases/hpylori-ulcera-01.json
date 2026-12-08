@@ -346,5 +346,40 @@
     ]
   },
   "author": "Ernesto Chale",
-  "submittedBy": "ErnetoChale"
+  "submittedBy": "ErnetoChale",
+  "quiz": [
+    {
+      "q": "Varón de 38 años con dolor epigástrico urente de 2 meses, sin signos de alarma y sin tratamiento previo para H. pylori. ¿Qué prueba no invasiva es adecuada para diagnosticar infección activa?",
+      "options": [
+        "Serología IgG anti-H. pylori",
+        "Serie esofagogastroduodenal con bario",
+        "Prueba de aliento con urea marcada (13C)",
+        "Coprológico con búsqueda de sangre oculta"
+      ],
+      "correct": 2,
+      "why": "La prueba de aliento con urea y el antígeno en heces tienen sensibilidad y especificidad de 95 a 100 % para infección activa. La serología no distingue infección actual de exposición previa."
+    },
+    {
+      "q": "En el mismo paciente se confirma úlcera gástrica antral con biopsia positiva para H. pylori y sin malignidad. No es alérgico a penicilina. ¿Cuál es el tratamiento empírico de primera línea recomendado?",
+      "options": [
+        "Triple con claritromicina sin prueba de susceptibilidad",
+        "Omeprazol en monoterapia hasta que cicatrice",
+        "Triple con levofloxacino sin prueba de susceptibilidad",
+        "Cuádruple con bismuto durante 14 días"
+      ],
+      "correct": 3,
+      "why": "La terapia cuádruple con bismuto por 14 días logra cerca de 90 % de erradicación y no se afecta por la resistencia a claritromicina o levofloxacino. Las triples empíricas tienen alta resistencia y el IBP solo no erradica."
+    },
+    {
+      "q": "El paciente termina la terapia de erradicación y sus síntomas desaparecen. ¿Cuál es el seguimiento adecuado?",
+      "options": [
+        "Serología de control dos semanas después",
+        "Prueba de aliento con urea al menos 4 semanas después, sin IBP",
+        "Ninguno, porque los síntomas ya desaparecieron",
+        "Omeprazol de mantenimiento sin prueba de control"
+      ],
+      "correct": 1,
+      "why": "La erradicación debe confirmarse con prueba de aliento o antígeno en heces al menos 4 semanas después de terminar el tratamiento y sin IBP, porque la infección persistente mantiene el riesgo de recidiva y cáncer gástrico."
+    }
+  ]
 }

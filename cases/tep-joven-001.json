@@ -461,5 +461,40 @@
     ]
   },
   "author": "Ernesto Chale",
-  "submittedBy": "ErnetoChale"
+  "submittedBy": "ErnetoChale",
+  "quiz": [
+    {
+      "q": "Hombre de 31 años con dolor torácico pleurítico, síncope y SpO₂ de 85 %, operado de artroscopia de rodilla hace un mes. El ECG muestra onda S profunda en DI y onda Q con T invertida en DIII. ¿Cuál es la interpretación correcta de este hallazgo?",
+      "options": [
+        "Confirma la tromboembolia pulmonar y hace innecesaria la imagen",
+        "Indica infarto inferior y obliga a cateterismo urgente",
+        "Apoya la sospecha de TEP, pero no confirma el diagnóstico",
+        "Es un hallazgo normal en adultos jóvenes con obesidad"
+      ],
+      "correct": 2,
+      "why": "El patrón S1Q3T3 (McGinn-White) traduce sobrecarga aguda del ventrículo derecho, pero se ve solo en una minoría de los pacientes con TEP y no es confirmatorio; el diagnóstico se confirma con angiotomografía pulmonar."
+    },
+    {
+      "q": "La angiotomografía confirma trombos en ramas pulmonares principales, segmentarias y subsegmentarias. En este momento el paciente tiene presión sistólica de 106 mmHg. ¿Cuál es la conducta terapéutica inicial?",
+      "options": [
+        "Anticoagulación con heparina de bajo peso molecular",
+        "Trombólisis sistémica inmediata en Urgencias",
+        "Analgesia y alta con cita a consulta externa",
+        "Colocación de filtro de vena cava inferior"
+      ],
+      "correct": 0,
+      "why": "En la TEP confirmada sin inestabilidad hemodinámica el tratamiento de base es la anticoagulación (en el caso, enoxaparina) con vigilancia estrecha; la reperfusión se reserva para el deterioro hemodinámico y el filtro, para contraindicación de anticoagular."
+    },
+    {
+      "q": "Durante la vigilancia hospitalaria la presión sistólica cae por debajo de 90 mmHg de forma sostenida. ¿Qué conducta es la adecuada?",
+      "options": [
+        "Repetir la angiotomografía antes de decidir",
+        "Continuar solo anticoagulación y observar 24 horas",
+        "Calcular de nuevo el PESI y esperar su resultado",
+        "Valorar reperfusión urgente con equipo multidisciplinario"
+      ],
+      "correct": 3,
+      "why": "La hipotensión sostenida define una TEP de alto riesgo con amenaza de falla ventricular derecha y choque obstructivo; debe valorarse de inmediato reperfusión (trombólisis, terapia por catéter o embolectomía quirúrgica). Retrasarla aumenta el riesgo de colapso."
+    }
+  ]
 }
