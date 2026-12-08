@@ -213,6 +213,12 @@ La vista de simulación incorpora herramientas contextuales para practicar la at
 
 Las interacciones se adaptan a los datos disponibles en cada caso. La representación anatómica es un recurso de navegación educativa y no sustituye una exploración física real ni una valoración supervisada.
 
-## Licencia
+## Licencia y autoría
 
-MIT
+© 2026 Alejandro Ernesto Chale de la Cruz.
+
+- **Código:** licencia MIT (`LICENSE`).
+- **Casos clínicos:** licencia CC BY-NC-SA 4.0 (`LICENSE-CASOS.md`). Se pueden usar y adaptar para estudiar o enseñar citando a Pulso y al autor del caso, pero no venderlos ni usarlos con fines comerciales, y las versiones modificadas deben compartirse con la misma licencia.
+- **En la app:** el pie de página muestra el aviso de autoría y licencias. Al final de cada caso aparece «Caso © autor · Pulso · Licencia CC BY-NC-SA 4.0». Al copiar o exportar un caso, el JSON incluye `license` y `copyright`.
+- **Casos de otras personas:** quien envía un caso a la biblioteca conserva su autoría y acepta publicarlo con esta licencia.
+- **Al compartir el enlace:** la página trae metadatos para la vista previa en WhatsApp, Facebook y TikTok (título, descripción e ícono).
