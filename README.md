@@ -88,17 +88,19 @@ El sitio publicado en GitHub Pages envía conteos anónimos a GoatCounter (sin c
 - visitas por día, país, dispositivo y de dónde llegan;
 - eventos por caso: `caso/<id>/inicio`, `caso/<id>/objetivo` (llegó al objetivo terapéutico), `caso/<id>/terminado` y `caso/<id>/fallecio`.
 
-GoatCounter no recibe nombres, correos, puntajes ni respuestas (eso solo va al estudio de aprendizaje si la persona acepta; ver abajo). Para usar otro panel, cambia la dirección en `index.html` (busca `goatcounter`).
+GoatCounter no recibe nombres, correos, puntajes ni respuestas (los puntajes van al registro anónimo de partidas; ver abajo). Para usar otro panel, cambia la dirección en `index.html` (busca `goatcounter`).
 
-## Estudio de aprendizaje (registro anónimo)
+## Registro anónimo de partidas y estudio de aprendizaje
 
-Al terminar su primer caso, cada persona ve una invitación para participar en un estudio. Si acepta, elige su etapa (pregrado, internado, servicio social, ENARM, residencia u otro) y desde entonces cada caso cerrado manda un registro anónimo a una hoja de Google:
+Cada partida terminada se guarda de forma anónima en una hoja de Google, con o sin cuenta y sin pedir permiso previo, para saber cómo se resuelven los casos y mejorarlos:
 
 - **Fila `caso`:** caso, especialidad, puntaje, minutos, desenlace (objetivo, terminado o falleció), si acertó diagnóstico y destino, acciones críticas cumplidas con su minuto, errores con su minuto y la secuencia completa de acciones.
 - **Fila `preguntas`:** aciertos y respuesta elegida en cada pregunta tipo ENARM.
-- **Identificador:** cada navegador recibe un código aleatorio (`participante`) para unir los casos de una misma persona sin saber quién es. No se envían nombre, correo, notas ni contraseña.
+- **Identificador:** cada navegador recibe un código aleatorio (`participante`) para unir las partidas de una misma persona sin saber quién es. No se envían nombre, correo, notas ni contraseña.
 
-Quien no acepta juega igual y no se envían sus datos detallados de desempeño. Para contar el uso básico, Pulso registra automáticamente una fila `uso_invitado` al cerrar un caso jugado sin cuenta: identificador aleatorio de esa sesión, caso, especialidad, nivel del caso, duración y desenlace. No incluye puntaje, respuestas, acciones clínicas ni un identificador persistente entre visitas. Este registro operativo no equivale a participar en el estudio de aprendizaje. En el pie de página se puede dejar de participar o volver a participar en el estudio. Solo funciona en el sitio publicado y si `ESTUDIO_URL` tiene dirección; vacío, ambas funciones de registro quedan apagadas.
+**Estudio:** al terminar su primer caso, cada persona ve una invitación al estudio de aprendizaje. Si acepta, elige su etapa (pregrado, internado, servicio social, ENARM, residencia u otro), que se guarda en la columna `nivel`. Para un estudio, analiza solo las filas con `nivel` lleno: son las de quienes dieron su consentimiento.
+
+**Pie de página:** se puede entrar o salir del estudio, y con «No registrar mis partidas» dejar de enviar cualquier dato. El registro solo funciona en el sitio publicado y si `ESTUDIO_URL` tiene dirección; vacío, queda apagado.
 
 **Activarlo (una vez):**
 
