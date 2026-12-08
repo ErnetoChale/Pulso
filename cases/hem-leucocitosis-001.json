@@ -377,5 +377,40 @@
     ]
   },
   "author": "Ernesto Chale",
-  "submittedBy": "ErnetoChale"
+  "submittedBy": "ErnetoChale",
+  "quiz": [
+    {
+      "q": "Hombre de 54 años con leucocitos de 68,400/mm³ y basófilos de 5 %. ¿Cuál es el recuento absoluto de basófilos y su interpretación?",
+      "options": [
+        "Unos 340/mm³; valor dentro de lo normal",
+        "Unos 34,200/mm³; diagnóstico de leucostasis",
+        "Unos 3,420/mm³; hallazgo típico de reacción leucemoide",
+        "Unos 3,420/mm³; basofilia que obliga a considerar LMC"
+      ],
+      "correct": 3,
+      "why": "68,400 × 0.05 ≈ 3,420/mm³, muy por arriba de 200/mm³; la basofilia con leucocitosis granulocítica persistente obliga a considerar leucemia mieloide crónica."
+    },
+    {
+      "q": "El frotis muestra granulocitos en todas las etapas de maduración, basofilia y sin aumento de blastos; hay esplenomegalia. ¿Cuál es el siguiente paso diagnóstico?",
+      "options": [
+        "Solicitar estudio molecular BCR::ABL1",
+        "Iniciar antibiótico empírico y repetir la biometría",
+        "Dar prednisona y valorar la respuesta leucocitaria",
+        "Catalogar como reacción leucemoide y dar de alta"
+      ],
+      "correct": 0,
+      "why": "Ante sospecha de neoplasia mieloproliferativa, BCR::ABL1 es el marcador molecular característico que confirma la leucemia mieloide crónica."
+    },
+    {
+      "q": "Si el recuento de este paciente superara 100,000/mm³ y apareciera confusión con disnea, ¿qué debe sospecharse?",
+      "options": [
+        "Reacción leucemoide por infección oculta",
+        "Leucostasis, una emergencia hematológica",
+        "Neutrofilia inducida por corticosteroides",
+        "Progresión esperada que no cambia el manejo"
+      ],
+      "correct": 1,
+      "why": "La hiperleucocitosis (>100,000/mm³) con síntomas neurológicos o respiratorios sugiere leucostasis, que es una emergencia hematológica."
+    }
+  ]
 }

@@ -280,5 +280,40 @@
     ]
   },
   "author": "Ernesto",
-  "submittedBy": "ErnetoChale"
+  "submittedBy": "ErnetoChale",
+  "quiz": [
+    {
+      "q": "Mujer de 58 años con diabetes tipo 2, fiebre de 39.2 °C, dolor en flanco derecho y puñopercusión positiva. ¿Qué hallazgo del sedimento urinario confirma afectación del parénquima renal (pielonefritis aguda)?",
+      "options": [
+        "Nitritos positivos en la tira reactiva",
+        "Cilindros leucocitarios en el sedimento",
+        "Microhematuria con eritrocitos dismórficos",
+        "Piuria mayor de 50 leucocitos por campo"
+      ],
+      "correct": 1,
+      "why": "Los cilindros leucocitarios se forman en los túbulos renales, por lo que localizan la infección en el riñón y son diagnósticos de pielonefritis aguda; nitritos y piuria también aparecen en la cistitis."
+    },
+    {
+      "q": "La misma paciente tiene náuseas, vomitó dos veces los líquidos y está taquicárdica. ¿Cuál es la conducta inicial más adecuada?",
+      "options": [
+        "Alta con ciprofloxacino oral por 3 días",
+        "Urocultivo y antibiótico oral ambulatorio",
+        "Ultrasonido renal y esperar el resultado del cultivo",
+        "Hospitalizar, tomar cultivos e iniciar antibiótico IV"
+      ],
+      "correct": 3,
+      "why": "La diabetes convierte la infección urinaria en complicada y la intolerancia oral impide el manejo ambulatorio; se hospitaliza, se toman urocultivo y hemocultivos y luego se inicia antibiótico parenteral. La pauta corta de 3 días es para cistitis no complicada."
+    },
+    {
+      "q": "Tras 72 h de antibiótico IV persiste la fiebre y empeora el dolor lumbar. La TAC muestra necrosis del parénquima y gas intrarrenal que se extiende al espacio perirrenal. ¿Cuál es el manejo indicado?",
+      "options": [
+        "Antibiótico intensivo más drenaje quirúrgico o nefrectomía",
+        "Cambiar a un carbapenémico sin otra intervención",
+        "Prolongar el mismo esquema IV hasta completar 14 días",
+        "Colocar sonda vesical y repetir la TAC en 1 semana"
+      ],
+      "correct": 0,
+      "why": "Es una pielonefritis enfisematosa, complicación casi exclusiva de diabéticos con mortalidad alta; además de antibióticos intensivos requiere drenaje quirúrgico o nefrectomía. Mantener solo antibióticos es un error crítico."
+    }
+  ]
 }

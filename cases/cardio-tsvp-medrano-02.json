@@ -248,5 +248,40 @@
     ]
   },
   "author": "Ernesto Chale",
-  "submittedBy": "ErnetoChale"
+  "submittedBy": "ErnetoChale",
+  "quiz": [
+    {
+      "q": "Varón de 52 años, fumador, en urgencias por malestar torácico vago. ECG: taquicardia regular de QRS estrecho a 215 lpm con infradesnivel del ST e inversión de onda T; troponina negativa. ¿Cómo debe interpretarse el ST?",
+      "options": [
+        "Infarto agudo que obliga a trombólisis inmediata",
+        "Isquemia coronaria que requiere cateterismo urgente",
+        "Pericarditis aguda asociada a la taquicardia",
+        "Cambios secundarios a la frecuencia que se revaloran al revertir"
+      ],
+      "correct": 3,
+      "why": "En la TSVP muy rápida el infradesnivel del ST y la inversión de T suelen ser secundarios a la frecuencia y se normalizan al volver a ritmo sinusal. Trombolizar por ese hallazgo expone a hemorragia grave sin indicación."
+    },
+    {
+      "q": "El mismo paciente está consciente, sin síncope, con TA 100/70 mmHg. ¿Cuál es la conducta inicial más adecuada?",
+      "options": [
+        "Cardioversión eléctrica sincronizada inmediata",
+        "Vía venosa, monitorización ECG y maniobra de Valsalva",
+        "Esperar el resultado de troponina antes de tratar",
+        "Trombólisis por las alteraciones del ST"
+      ],
+      "correct": 1,
+      "why": "En TSVP sin inestabilidad, la primera línea son las maniobras vagales, siempre con vía permeable y monitorización por el riesgo de bradicardia intensa, pausa sinusal o hipotensión."
+    },
+    {
+      "q": "Tras revertir a ritmo sinusal con Valsalva, el paciente está asintomático. ¿Qué es indispensable antes de darlo de alta?",
+      "options": [
+        "Enseñarle la maniobra de Valsalva y los signos de alarma",
+        "Iniciar anticoagulación oral por riesgo embólico",
+        "Programar cateterismo por los cambios del ST",
+        "Indicar verapamilo diario de forma indefinida"
+      ],
+      "correct": 0,
+      "why": "Hay que advertir sobre recurrencias y entrenar al paciente en la maniobra de Valsalva, que puede yugular hasta la mitad de futuras crisis, con seguimiento si las recaídas son frecuentes."
+    }
+  ]
 }

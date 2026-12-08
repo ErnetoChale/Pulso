@@ -256,5 +256,40 @@
     ]
   },
   "author": "Ernesto Chale",
-  "submittedBy": "ErnetoChale"
+  "submittedBy": "ErnetoChale",
+  "quiz": [
+    {
+      "q": "Mujer de 32 años con TVP recurrente no provocada y un aborto espontáneo a las 10 semanas. Tiene anticoagulante lúpico, anticardiolipina IgG y anti-β2-glicoproteína I positivos. ¿Qué se requiere para establecer el diagnóstico de síndrome antifosfolípido?",
+      "options": [
+        "Un solo resultado positivo de cualquiera de los tres anticuerpos",
+        "Anticuerpos antinucleares positivos además de los antifosfolípidos",
+        "Confirmar la persistencia de los anticuerpos a las 12 semanas",
+        "Descartar primero déficit de proteína C, proteína S y antitrombina"
+      ],
+      "correct": 2,
+      "why": "El APS exige una manifestación clínica (trombosis o morbilidad obstétrica) más positividad persistente de anticuerpos antifosfolípidos, confirmada idealmente a las 12 semanas; un resultado aislado no basta."
+    },
+    {
+      "q": "En esta paciente con TVP aguda confirmada por Doppler y sospecha de síndrome antifosfolípido, ¿cuál es la conducta terapéutica correcta?",
+      "options": [
+        "Anticoagulación terapéutica con HBPM y mantenerla a largo plazo",
+        "Anticoagulación con HBPM solo durante 3 meses y después suspender",
+        "Antiagregación con ácido acetilsalicílico como única terapia",
+        "Vigilancia sin anticoagular hasta tener la segunda determinación"
+      ],
+      "correct": 0,
+      "why": "En el APS trombótico la anticoagulación a largo plazo es la piedra angular del tratamiento; suspenderla aumenta el riesgo de una nueva trombosis."
+    },
+    {
+      "q": "Al alta, la paciente solicita un método anticonceptivo. ¿Cuál de las siguientes opciones debe evitarse?",
+      "options": [
+        "Dispositivo intrauterino de cobre",
+        "Métodos de barrera",
+        "Anticonceptivo de progestágeno solo",
+        "Anticonceptivo oral combinado con estrógeno"
+      ],
+      "correct": 3,
+      "why": "Los anticonceptivos orales combinados aumentan el riesgo trombótico en el APS; se prefieren métodos no hormonales o de progestágeno solo."
+    }
+  ]
 }
