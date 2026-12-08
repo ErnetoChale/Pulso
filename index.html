@@ -3282,6 +3282,12 @@ const rid=()=>{try{return crypto.randomUUID()}catch(e){return Date.now().toStrin
 let estPend=[];
 function estSend(d){if(!estOn())return;const e=est();if(!e){estPend.push(d);return}if(!e.ok)return;
   try{fetch(ESTUDIO_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({v:1,fecha:new Date().toISOString(),participante:e.id,nivel:e.nivel||'',...d})}).catch(()=>{})}catch(er){}}
+/* Registro operativo mínimo para invitados: una fila por caso cerrado.
+   No incluye puntaje, respuestas, acciones ni identificadores persistentes.
+   La participación en el estudio detallado sigue siendo voluntaria. */
+function usoInvitadoSend(d){if(!estOn())return;
+  try{fetch(ESTUDIO_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({v:1,fecha:new Date().toISOString(),participante:d.sesion,nivel:'',tipo:'uso_invitado',...d})}).catch(()=>{})}catch(er){}}
 function estudioModal(){if(!estOn()||document.querySelector('.overlay'))return;const e=est()||{};
   const ov=document.createElement('div');ov.className='overlay';
   ov.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="est-t"><p class="eyebrow" style="margin-bottom:8px">Estudio de aprendizaje</p><h2 id="est-t">¿Nos ayudas a mejorar la enseñanza clínica?</h2>
@@ -3897,6 +3903,7 @@ function debrief(){
       criticas_ok:items.filter(i=>i.ok).length,criticas_total:items.length,criticas:list.map(i=>(i.ok?'✓ ':'✗ ')+i.label+(i.why?' ('+i.why+')':'')).join(' | '),
       errores_n:S.harms.length,errores:S.harms.map(h=>h.n+' @'+h.t+' min').join(' | '),acciones:S.done.map(d=>d.id+'@'+d.t).join(' ')});
     if(estOn()&&!est())setTimeout(estudioModal,600)}
+  if(!S.usoInvitadoSent&&!me()){S.usoInvitadoSent=true;usoInvitadoSend({sesion:S.sesion,caso:c.id,especialidad:c.specialty||'',nivel_caso:c.level||'',minutos:S.t,desenlace:S.over==='muerte'?'fallecio':goal?'objetivo':'terminado'})}
   let saved='';if(!S.saved&&me()){const p=me();p.history=p.history||[];p.history.unshift({caseId:c.id,title:c.title,spec:c.specialty||'',score,date:new Date().toISOString(),dx:S.dx==null?null:dxOk,harms:S.harms.length,death:S.over==='muerte',min:S.t});saveAll();S.saved=true}
   saved=me()?'<p class="small mute">Guardado en tu historial.</p>':'<p class="small"><button id="savecta">Crea una cuenta para guardar tus puntajes</button></p>';
   const li=i=>`<li><span class="${i.ok?'y':'n'}">${i.ok?'✓':'✗'}</span><span>${esc(i.label)} <span class="mute small">${esc(i.why)}</span></span></li>`;
