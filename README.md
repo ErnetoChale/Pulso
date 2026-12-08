@@ -98,7 +98,7 @@ Al terminar su primer caso, cada persona ve una invitación para participar en u
 - **Fila `preguntas`:** aciertos y respuesta elegida en cada pregunta tipo ENARM.
 - **Identificador:** cada navegador recibe un código aleatorio (`participante`) para unir los casos de una misma persona sin saber quién es. No se envían nombre, correo, notas ni contraseña.
 
-Quien no acepta juega igual y no se envía nada. En el pie de página se puede dejar de participar o volver a participar. Solo funciona en el sitio publicado y si `ESTUDIO_URL` tiene dirección; vacío, la función está apagada.
+Quien no acepta juega igual y no se envían sus datos detallados de desempeño. Para contar el uso básico, Pulso registra automáticamente una fila `uso_invitado` al cerrar un caso jugado sin cuenta: identificador aleatorio de esa sesión, caso, especialidad, nivel del caso, duración y desenlace. No incluye puntaje, respuestas, acciones clínicas ni un identificador persistente entre visitas. Este registro operativo no equivale a participar en el estudio de aprendizaje. En el pie de página se puede dejar de participar o volver a participar en el estudio. Solo funciona en el sitio publicado y si `ESTUDIO_URL` tiene dirección; vacío, ambas funciones de registro quedan apagadas.
 
 **Activarlo (una vez):**
 
