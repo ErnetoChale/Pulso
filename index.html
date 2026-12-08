@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pulso · casos clínicos</title>
+<meta name="description" content="Simulador gratuito de casos clínicos basados en artículos y guías publicadas, para estudiantes de medicina, internos y preparación ENARM.">
+<meta name="author" content="Alejandro Ernesto Chale de la Cruz">
+<meta name="copyright" content="© 2026 Alejandro Ernesto Chale de la Cruz">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pulso">
+<meta property="og:title" content="Pulso · simulador de casos clínicos">
+<meta property="og:description" content="Atiende pacientes virtuales basados en artículos y guías publicadas: interroga, explora, trata y recibe retroalimentación con preguntas tipo ENARM.">
+<meta property="og:url" content="https://ernetochale.github.io/Pulso/">
+<meta property="og:image" content="https://ernetochale.github.io/Pulso/icons/icon-512.png">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><rect width='40' height='40' rx='9' fill='%232857a4'/><path d='M5 22h7l3-8 5 16 4-12 2 4h6' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='34' cy='22' r='3.2' fill='%23fff'/></svg>">
 <style>
 
@@ -878,7 +889,7 @@ footer.foot b,
 </header>
 <main id="app"></main>
 <footer class="foot"><div><b>Pulso</b><p style="margin:6px 0 0">Simulación clínica para aprender a decidir.</p><p style="margin:8px 0 0"><a href="#planes" id="footer-plans">Planes y colaboraciones</a></p></div>
-<div><p style="margin:0"><b style="font:700 14px Arial,sans-serif">Uso educativo.</b> Los casos son simulaciones para practicar el razonamiento clínico. No sustituyen las guías clínicas vigentes, el juicio médico ni la supervisión docente. Las dosis y decisiones deben verificarse en fuentes primarias antes de aplicarse a pacientes reales.</p><p style="margin:8px 0 0" id="iosinst" hidden><b style="font:700 14px Arial,sans-serif">En iPhone:</b> toca Compartir y luego «Agregar a pantalla de inicio» para usar Pulso como app.</p><p style="margin:8px 0 0">Este sitio cuenta visitas y casos jugados de forma anónima con GoatCounter, sin cookies ni datos personales.</p><p style="margin:8px 0 0" hidden><span id="eststate"></span> <button class="linkbtn" id="estlink" type="button"></button></p></div></footer>
+<div><p style="margin:0"><b style="font:700 14px Arial,sans-serif">Uso educativo.</b> Los casos son simulaciones para practicar el razonamiento clínico. No sustituyen las guías clínicas vigentes, el juicio médico ni la supervisión docente. Las dosis y decisiones deben verificarse en fuentes primarias antes de aplicarse a pacientes reales.</p><p style="margin:8px 0 0" id="iosinst" hidden><b style="font:700 14px Arial,sans-serif">En iPhone:</b> toca Compartir y luego «Agregar a pantalla de inicio» para usar Pulso como app.</p><p style="margin:8px 0 0"><b style="font:700 14px Arial,sans-serif">© 2026 Alejandro Ernesto Chale de la Cruz.</b> Pulso, su diseño y sus casos tienen autor. El código se publica con licencia MIT y los casos clínicos con licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>: puedes usarlos para estudiar citando la fuente, pero no venderlos ni usarlos con fines comerciales.</p><p style="margin:8px 0 0">Este sitio cuenta visitas y casos jugados de forma anónima con GoatCounter, sin cookies ni datos personales.</p><p style="margin:8px 0 0" hidden><span id="eststate"></span> <button class="linkbtn" id="estlink" type="button"></button></p></div></footer>
 
 <script type="application/json" id="builtin">
 [
@@ -3060,7 +3071,9 @@ const saveMine=()=>{const p=me();if(p){p.cases=mine;saveAll()}};
 const legacy=ls.get(KEY,[]);
 const othersPublic=()=>profiles.filter(p=>p.id!==active).flatMap(p=>(p.cases||[]).filter(c=>c._pub));
 const all=()=>{const out=[],ids=new Set();for(const c of [...BUILTIN,...repo,...mine,...othersPublic(),...shared])if(!ids.has(c.id)){ids.add(c.id);out.push(c)}return out};
-const clean=c=>{const o={...c};if(c._by)o.author=c._by;for(const k of Object.keys(o))if(k.startsWith('_'))delete o[k];return o};
+const OWNER='Alejandro Ernesto Chale de la Cruz',CASE_LIC='CC BY-NC-SA 4.0',CASE_LIC_URL='https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es';
+const caseOwner=c=>c.author||c._by||OWNER;
+const clean=c=>{const o={...c};if(c._by)o.author=c._by;for(const k of Object.keys(o))if(k.startsWith('_'))delete o[k];o.license=o.license||CASE_LIC;o.copyright=o.copyright||('© '+caseOwner(c)+' · Pulso');return o};
 async function hashPin(salt,pin){const s=salt+':'+pin;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let x=5381;for(const ch of s)x=((x<<5)+x+ch.charCodeAt(0))|0;return 'f'+(x>>>0).toString(16)}}
 function login(p){active=p.id;ls.set(AK,active);mine=p.cases=p.cases||[];
   if(legacy.length&&!p.cases.length){p.cases=mine=legacy.map(c=>({...c,_owner:p.id,_by:p.name,_pub:false}));ls.set(KEY,[]);legacy.length=0}saveAll();nav()}
@@ -3916,7 +3929,7 @@ function debrief(){
     ${[['Representación del problema','representation'],['Diagnóstico diferencial','differential'],['Justificación de decisiones','justification'],['Plan y reevaluación','plan']].map(([l,k])=>`<div style="margin:10px 0"><b>${l}</b><p class="small">${S.reasoning?.[k]?esc(S.reasoning[k]):'<span class="mute">Sin registro.</span>'}</p></div>`).join('')}
   </section>
   <div class="two" style="margin-top:28px"><div><h2>Puntos clave</h2><ul>${(c.debrief.points||[]).map(p=>`<li style="margin-bottom:6px">${esc(p)}</li>`).join('')}</ul>
-  <h2 style="font-size:17px">Referencias</h2><ul class="small mute">${(c.debrief.refs||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul><p class="small mute">${esc(c.source||'')}</p></div>
+  <h2 style="font-size:17px">Referencias</h2><ul class="small mute">${(c.debrief.refs||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul><p class="small mute">${esc(c.source||'')}</p><p class="small mute case-lic">Caso © ${esc(caseOwner(c))} · Pulso · Licencia <a href="${CASE_LIC_URL}" target="_blank" rel="noopener">${esc(c.license||CASE_LIC)}</a>. Puedes compartirlo para estudiar citando la fuente; no se permite su uso comercial.</p></div>
   <div><h2>Tu línea de tiempo</h2><div class="feed" style="max-height:520px">${S.log.map((e,i)=>[e,i]).reverse().map(([e,i])=>entHTML(e,i)).join('')}</div></div></div>
   </section>`;
   drawTrend(S.trend,S.t);bindThumbs(app);
@@ -4054,7 +4067,7 @@ function profile(){
       <div class="row"><button class="pri" data-play="${esc(c.id)}">Jugar</button>${c._pub?`<button data-share="${esc(c.id)}">Enlace para compartir</button><button data-sub="${esc(c.id)}">Enviar a la biblioteca</button>`:''}${c._pub&&gh.token?`<button data-gh="${esc(c.id)}">Publicar en GitHub</button>`:''}<button data-imgs="${esc(c.id)}">Imágenes${hasData(c)?` (${hasData(c)})`:''}</button><button class="ghost" data-del="${esc(c.id)}">Eliminar</button></div></div>`).join('')}</div>`:'<p class="mute">No has agregado casos.</p>'}
     <button style="margin-top:10px" id="pnew">Agregar un caso</button>
     <div id="shbox" hidden style="margin-top:14px"><p class="small"><b>Enlace del caso.</b> Quien lo abra puede jugarlo sin cuenta. Funciona con la app publicada en GitHub Pages.</p><textarea id="shl" readonly style="min-height:90px"></textarea><button id="shc">Copiar enlace</button></div>
-    <div id="subbox" hidden style="margin-top:14px;border:1px solid var(--line);padding:14px"><p class="small" style="margin-top:0"><b>Enviar a la biblioteca pública.</b> Se abre GitHub con tu caso ya escrito (necesitas una cuenta gratis de GitHub). Da clic en «Submit new issue». Cuando el dueño lo apruebe, aparece para todos.</p>
+    <div id="subbox" hidden style="margin-top:14px;border:1px solid var(--line);padding:14px"><p class="small" style="margin-top:0"><b>Enviar a la biblioteca pública.</b> Se abre GitHub con tu caso ya escrito (necesitas una cuenta gratis de GitHub). Da clic en «Submit new issue». Cuando el dueño lo apruebe, aparece para todos. Al enviarlo conservas la autoría y aceptas que se publique con licencia CC BY-NC-SA 4.0.</p>
       <p class="small" id="subimg" hidden></p>
       <p class="small" id="sublong" hidden>Tu caso es muy largo para ir en el enlace: ya copiamos el texto; pégalo en la descripción del issue.</p>
       <div class="row"><a class="pill" id="subgo" target="_blank" rel="noopener">Abrir GitHub</a><button class="ghost" id="subcp">Copiar texto del envío</button></div></div>
