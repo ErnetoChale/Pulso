@@ -1,0 +1,615 @@
+{
+  "id": "fistula-enterocutanea-01",
+  "v": 1,
+  "title": "Hombre de 58 años al que le sale líquido verde por la herida quirúrgica",
+  "specialty": "Cirugía general · Cirugía digestiva",
+  "level": "Intermedio",
+  "source": "Caso modelo basado en: Pastier C, et al. Enterocutaneous fistula: Update in 2026. J Visc Surg 2026",
+  "setting": "Piso de cirugía general, hospital general de zona, 07:30 h",
+  "patient": {
+    "name": "Arturo S.",
+    "age": 58,
+    "sex": "M",
+    "weight": 64,
+    "cc": "Salida de líquido verde por la herida, fiebre y debilidad, 12 días después de una cirugía abdominal"
+  },
+  "intro": "Está en el día 12 de una laparotomía por oclusión intestinal por bridas, en la que le resecaron 40 cm de íleon. La enfermera avisa que el apósito se empapa cada hora con líquido verde y que la piel alrededor «está en carne viva».",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Sepsis con deshidratación",
+      "v": {
+        "hr": 118,
+        "sbp": 96,
+        "dbp": 58,
+        "rr": 22,
+        "spo2": 95,
+        "t": 38.6
+      },
+      "d": "Febril, con mucosas secas y oliguria. Gasto por la herida de 1400 mL en 24 h, líquido bilioso. Piel periherida macerada.",
+      "worse": {
+        "after": 40,
+        "to": "choque"
+      }
+    },
+    "choque": {
+      "label": "Choque séptico",
+      "v": {
+        "hr": 134,
+        "sbp": 78,
+        "dbp": 42,
+        "rr": 28,
+        "spo2": 93,
+        "t": 39.1
+      },
+      "d": "Hipotenso, frío y somnoliento. Lactato alto. El absceso sigue sin drenar.",
+      "worse": {
+        "after": 30,
+        "to": "muerte"
+      }
+    },
+    "rehidratado": {
+      "label": "Rehidratado, sepsis no controlada",
+      "v": {
+        "hr": 102,
+        "sbp": 112,
+        "dbp": 68,
+        "rr": 20,
+        "spo2": 96,
+        "t": 38.3
+      },
+      "d": "Mejoró la presión y orina más, pero persiste la fiebre: el foco séptico no está controlado.",
+      "worse": {
+        "after": 60,
+        "to": "inicial"
+      }
+    },
+    "controlada": {
+      "label": "Sepsis controlada, fístula dirigida",
+      "goal": true,
+      "v": {
+        "hr": 88,
+        "sbp": 120,
+        "dbp": 72,
+        "rr": 16,
+        "spo2": 97,
+        "t": 37.4
+      },
+      "d": "Absceso drenado, sin fiebre, balance de líquidos en equilibrio y gasto de la fístula cuantificado en una bolsa colectora. Inicia la fase de optimización nutricional y estudio anatómico."
+    },
+    "relaparo": {
+      "label": "Relaparotomía temprana complicada",
+      "v": {
+        "hr": 124,
+        "sbp": 92,
+        "dbp": 54,
+        "rr": 24,
+        "spo2": 94,
+        "t": 38.8
+      },
+      "d": "Abdomen «congelado» por adherencias: durante la disección se producen tres enterotomías nuevas. Sale de quirófano con abdomen abierto y una fístula enteroatmosférica.",
+      "worse": {
+        "after": 40,
+        "to": "choque"
+      }
+    },
+    "realimentacion": {
+      "label": "Síndrome de realimentación",
+      "rhythm": "ectopia",
+      "v": {
+        "hr": 126,
+        "sbp": 100,
+        "dbp": 60,
+        "rr": 24,
+        "spo2": 94,
+        "t": 37.8
+      },
+      "d": "A las 48 h de nutrición a meta completa: debilidad, confusión, edema y extrasístoles ventriculares frecuentes. Fósforo, potasio y magnesio muy bajos.",
+      "worse": {
+        "after": 40,
+        "to": "muerte"
+      }
+    },
+    "muerte": {
+      "label": "Paro cardiaco",
+      "end": "muerte",
+      "rhythm": "fv",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 37.5
+      },
+      "d": "Fibrilación ventricular que no responde a la reanimación."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasó y cuándo empezó a salir líquido?",
+      "a": "Hace 4 días empezó a salir un líquido café por la parte baja de la herida; desde ayer es verde y mucho, me tienen que cambiar la gasa a cada rato. Tengo calentura y mucha sed."
+    },
+    {
+      "id": "h2",
+      "q": "¿Por qué lo operaron?",
+      "a": "Se me tapó el intestino por adherencias de una operación de apéndice de hace años. Me quitaron un pedazo de intestino delgado."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué enfermedades tiene?",
+      "a": "Presión alta controlada con losartán. Nunca me han dicho que tenga Crohn ni cáncer."
+    },
+    {
+      "id": "h4",
+      "q": "¿Qué medicamentos le están dando?",
+      "a": "Paracetamol y enoxaparina. El losartán me lo suspendieron al operarme."
+    },
+    {
+      "id": "h5",
+      "q": "¿Está comiendo? ¿Ha bajado de peso?",
+      "a": "Me dieron dieta blanda hace 5 días, pero lo que como sale por la herida. He bajado como 7 kilos desde antes de la cirugía."
+    },
+    {
+      "id": "h6",
+      "q": "¿Cuánto orina?",
+      "a": "Muy poco y oscuro."
+    },
+    {
+      "id": "h7",
+      "q": "¿Ha tenido calambres, mareo al pararse o debilidad?",
+      "a": "Sí, calambres en las piernas y me mareo cuando me siento en la orilla de la cama."
+    },
+    {
+      "id": "h8",
+      "q": "¿Toma alcohol o fuma?",
+      "a": "Tomaba cerveza los fines de semana. Dejé de fumar hace 10 años."
+    },
+    {
+      "id": "h9",
+      "q": "¿Es alérgico a algún medicamento?",
+      "a": "No."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Herida y orificio de la fístula",
+      "f": "Orificio único de unos 8 mm en el tercio inferior de la herida, con salida continua de líquido verde bilioso. Sin intestino expuesto."
+    },
+    {
+      "id": "e2",
+      "n": "Piel periférica a la fístula",
+      "f": "Dermatitis por contacto con el líquido intestinal: piel eritematosa, macerada y con erosiones de 4 cm alrededor del orificio."
+    },
+    {
+      "id": "e3",
+      "n": "Abdomen",
+      "f": "Dolor y empastamiento en la fosa iliaca derecha, sin rigidez generalizada ni rebote difuso."
+    },
+    {
+      "id": "e4",
+      "n": "Estado de hidratación",
+      "f": "Mucosas secas, ojos hundidos, llenado capilar de 3 s, hipotensión ortostática."
+    },
+    {
+      "id": "e5",
+      "n": "Estado nutricional",
+      "f": "Pérdida de masa muscular en temporales y cintura escapular. Edema maleolar leve."
+    },
+    {
+      "id": "e6",
+      "n": "Catéteres y accesos",
+      "f": "Solo un catéter venoso periférico en el antebrazo, sin datos de flebitis."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_quim",
+      "n": "Química sanguínea y electrolitos",
+      "min": 20,
+      "r": {
+        "inicial": "Creatinina 2.1 mg/dL · BUN 58 mg/dL · Na 131 mEq/L · K 2.9 mEq/L · Cl 109 mEq/L · Glucosa 132 mg/dL",
+        "choque": "Creatinina 2.8 mg/dL · BUN 72 mg/dL · Na 130 mEq/L · K 3.0 mEq/L · Cl 111 mEq/L",
+        "realimentacion": "Fósforo 0.9 mg/dL · K 2.6 mEq/L · Magnesio 1.0 mg/dL · Glucosa 248 mg/dL",
+        "*": "Creatinina 1.3 mg/dL · BUN 30 mg/dL · Na 135 mEq/L · K 3.7 mEq/L · Cl 104 mEq/L · Glucosa 118 mg/dL"
+      }
+    },
+    {
+      "id": "t_nut",
+      "n": "Magnesio, fósforo, albúmina y prealbúmina",
+      "min": 20,
+      "r": "Magnesio 1.4 mg/dL · Fósforo 2.6 mg/dL · Albúmina 2.3 g/dL · Prealbúmina 8 mg/dL"
+    },
+    {
+      "id": "t_bh",
+      "n": "Biometría hemática",
+      "min": 15,
+      "r": "Hb 10.8 g/dL · Leucocitos 18 900 /µL · Plaquetas 412 000 /µL · Bandas 12 %"
+    },
+    {
+      "id": "t_gaso",
+      "n": "Gasometría venosa con lactato",
+      "min": 5,
+      "r": {
+        "choque": "pH 7.22 · pCO₂ 30 mmHg · HCO₃⁻ 12 mEq/L · Lactato 5.6 mmol/L",
+        "inicial": "pH 7.31 · pCO₂ 32 mmHg · HCO₃⁻ 16 mEq/L · Lactato 2.9 mmol/L",
+        "*": "pH 7.38 · pCO₂ 36 mmHg · HCO₃⁻ 21 mEq/L · Lactato 1.4 mmol/L"
+      }
+    },
+    {
+      "id": "t_nau",
+      "n": "Sodio en orina",
+      "min": 20,
+      "r": "Natriuria 12 mEq/L. Menos de 20 mEq/L indica déficit de sodio."
+    },
+    {
+      "id": "t_tac",
+      "n": "TAC abdominopélvica con contraste IV y oral",
+      "min": 30,
+      "r": "Colección de 7 × 5 cm con gas en la fosa iliaca derecha, junto a la anastomosis ileal, que se comunica con la herida. Sin líquido libre generalizado ni neumoperitoneo libre."
+    },
+    {
+      "id": "t_liq",
+      "n": "Análisis del líquido de la fístula (bilirrubina, amilasa, creatinina)",
+      "min": 20,
+      "r": "Líquido verde bilioso con bilirrubina y amilasa muy elevadas; creatinina igual a la sérica (no es orina). Compatible con contenido de intestino delgado."
+    },
+    {
+      "id": "t_hemo",
+      "n": "Hemocultivos",
+      "min": 60,
+      "r": "Crecimiento de Escherichia coli en 2 de 2 frascos; antibiograma pendiente."
+    },
+    {
+      "id": "t_fistulo",
+      "n": "Fistulografía",
+      "min": 60,
+      "r": "Trayecto único de 1.5 cm hacia el íleon, cerca de la anastomosis. Sin estenosis distal ni otros orificios; el contraste pasa al colon."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_liq",
+      "n": "Reposición IV con cristaloides balanceados y potasio, guiada por el gasto de la fístula, la diuresis y los electrolitos",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "rehidratado",
+          "note": "Mejora la presión y la diuresis. Se registra balance estricto: la rehidratación es distinta de la nutrición."
+        },
+        {
+          "when": [
+            "choque"
+          ],
+          "goto": "inicial",
+          "note": "Sube la presión, pero sin controlar el foco la sepsis continúa."
+        },
+        {
+          "when": [
+            "rehidratado",
+            "controlada"
+          ],
+          "note": "Se mantiene la reposición del gasto medido."
+        }
+      ],
+      "note": "Se pasa un bolo y se deja reposición por turno."
+    },
+    {
+      "id": "r_abx",
+      "n": "Hemocultivos y antibiótico IV de amplio espectro con cobertura para gramnegativos y anaerobios",
+      "min": 5,
+      "delay": 20,
+      "effects": [
+        {
+          "when": [
+            "choque"
+          ],
+          "note": "Necesario, pero sin reanimación ni drenaje sigue en choque."
+        }
+      ],
+      "note": "Se ajustará con los cultivos."
+    },
+    {
+      "id": "r_drenaje",
+      "n": "Drenaje percutáneo del absceso guiado por TAC (radiología intervencionista)",
+      "min": 40,
+      "needs": [
+        "t_tac"
+      ],
+      "effects": [
+        {
+          "when": [
+            "rehidratado"
+          ],
+          "ifDone": [
+            "r_abx"
+          ],
+          "goto": "controlada",
+          "note": "Salen 180 mL de pus. A las pocas horas cede la fiebre."
+        },
+        {
+          "when": [
+            "rehidratado"
+          ],
+          "note": "Sale pus, pero sin antibiótico persiste la bacteriemia."
+        },
+        {
+          "when": [
+            "inicial",
+            "choque"
+          ],
+          "note": "Está inestable: primero hay que reanimar."
+        }
+      ],
+      "note": "Se deja un catéter de drenaje."
+    },
+    {
+      "id": "r_ibp",
+      "n": "Ayuno inicial e inhibidor de bomba de protones IV",
+      "min": 3,
+      "note": "Se evalúa el gasto y la piel durante 3 a 7 días."
+    },
+    {
+      "id": "r_somato",
+      "n": "Prueba con somatostatina 6 mg/24 h en infusión IV; suspender a las 72 h si el gasto no baja 25–50 %",
+      "min": 3,
+      "note": "Puede reducir el gasto; su efecto sobre el cierre es inconstante. Si funciona y el cierre no se espera pronto, puede cambiarse a lanreotida de depósito."
+    },
+    {
+      "id": "r_npt",
+      "n": "Nutrición parenteral por catéter central, inicio progresivo con tiamina y vigilancia de fósforo, potasio y magnesio (meta 25–35 kcal/kg/día y proteína 1.5 g/kg/día)",
+      "min": 10,
+      "note": "Se coloca catéter central con técnica estéril. Meta: 1600–2240 kcal y 96 g de proteína al día, que se alcanzan en varios días."
+    },
+    {
+      "id": "r_estoma",
+      "n": "Bolsa colectora adaptada con pasta protectora por terapeuta enterostomal, con medición del gasto",
+      "min": 10,
+      "note": "Protege la piel y permite cuantificar el gasto para reponerlo."
+    },
+    {
+      "id": "r_plan",
+      "n": "Plan: cirugía curativa en centro experto si no cierra tras 6 semanas de manejo óptimo, al menos 3 meses después de la última cirugía y con lista de verificación",
+      "min": 5,
+      "note": "Se informa al paciente y a la familia con claridad y se contacta al centro de referencia."
+    },
+    {
+      "id": "r_relaparo",
+      "n": "Relaparotomía hoy para cerrar la fístula",
+      "min": 60,
+      "harm": {
+        "when": [
+          "inicial",
+          "rehidratado",
+          "controlada"
+        ],
+        "msg": "Después del día 7 el abdomen está adherido y la reintervención no se recomienda: aumenta las lesiones intestinales, la recurrencia y la mortalidad. La cirugía curativa se planea tras controlar sepsis y nutrición."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "rehidratado",
+            "controlada"
+          ],
+          "goto": "relaparo"
+        }
+      ],
+      "note": "Se lleva a quirófano."
+    },
+    {
+      "id": "r_vac",
+      "n": "Terapia de presión negativa (VAC) directamente sobre el orificio de la fístula",
+      "min": 10,
+      "harm": {
+        "msg": "ESPEN no recomienda la presión negativa en fístulas enterocutáneas; en las de gasto alto causa más fugas y peor aspiración."
+      },
+      "note": "La esponja se despega a las pocas horas y el líquido escurre por el abdomen."
+    },
+    {
+      "id": "r_npt_rapida",
+      "n": "Nutrición a meta calórica completa desde el primer día, sin tiamina ni control de fósforo",
+      "min": 5,
+      "harm": {
+        "msg": "En un paciente desnutrido, la realimentación rápida causa hipofosfatemia, hipopotasemia, hipomagnesemia y déficit de tiamina (síndrome de realimentación y encefalopatía de Wernicke)."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "rehidratado",
+            "controlada"
+          ],
+          "goto": "realimentacion"
+        }
+      ],
+      "note": "Se inicia a 35 kcal/kg/día."
+    },
+    {
+      "id": "r_realim",
+      "n": "Reducir el aporte calórico, tiamina IV y reponer fósforo, potasio y magnesio con monitoreo cardiaco",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "realimentacion"
+          ],
+          "ifDone": [
+            "r_drenaje"
+          ],
+          "goto": "controlada",
+          "note": "Desaparecen las extrasístoles y mejora la fuerza."
+        },
+        {
+          "when": [
+            "realimentacion"
+          ],
+          "goto": "rehidratado",
+          "note": "Se corrigen los electrolitos; falta controlar el foco séptico."
+        },
+        {
+          "when": [
+            "inicial",
+            "rehidratado",
+            "controlada",
+            "choque",
+            "relaparo"
+          ],
+          "note": "Sin datos de realimentación. La tiamina se da de rutina al iniciar la nutrición."
+        }
+      ],
+      "note": "Se ajusta la mezcla."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Fístula enterocutánea de gasto alto con absceso",
+      "Dehiscencia de herida con seroma infectado",
+      "Peritonitis generalizada por fuga de anastomosis",
+      "Íleo posoperatorio con infección de la herida",
+      "Fístula urinaria por lesión ureteral inadvertida",
+      "Fístula colocutánea de bajo gasto"
+    ],
+    "correct": 0
+  },
+  "disposition": {
+    "options": [
+      "Alta a domicilio con curaciones diarias",
+      "Quirófano hoy para cierre definitivo de la fístula",
+      "Hospitalización sin catéter central y dieta normal",
+      "Hospitalización con equipo multidisciplinario y enlace a centro experto",
+      "Cuidados paliativos exclusivos"
+    ],
+    "correct": 3,
+    "why": "Necesita control de la sepsis, reposición de líquidos, nutrición parenteral, cuidado de la piel por terapeuta enterostomal y un plan quirúrgico en un centro experto. El manejo es multidisciplinario y la cirugía curativa no se hace en la fase aguda."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Reposición inmediata de líquidos y electrolitos",
+        "a": [
+          "r_liq"
+        ],
+        "by": 15
+      },
+      {
+        "label": "TAC para buscar colecciones",
+        "a": [
+          "t_tac"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Hemocultivos y antibiótico de amplio espectro",
+        "a": [
+          "r_abx"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Drenaje percutáneo del absceso",
+        "a": [
+          "r_drenaje"
+        ],
+        "by": 120
+      },
+      {
+        "label": "Bolsa colectora y medición del gasto",
+        "a": [
+          "r_estoma"
+        ]
+      },
+      {
+        "label": "Ayuno, IBP y prueba de somatostatina",
+        "a": [
+          "r_somato"
+        ]
+      },
+      {
+        "label": "Nutrición parenteral progresiva con tiamina",
+        "a": [
+          "r_npt"
+        ]
+      },
+      {
+        "label": "Plan quirúrgico diferido en centro experto",
+        "a": [
+          "r_plan"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "choque",
+        "label": "Evitó el choque séptico"
+      },
+      {
+        "state": "relaparo",
+        "label": "Evitó la relaparotomía temprana"
+      },
+      {
+        "state": "realimentacion",
+        "label": "Evitó el síndrome de realimentación"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Fístula enterocutánea posoperatoria de intestino delgado, de gasto alto (1400 mL/día), con absceso, sepsis, deshidratación, lesión renal e hipopotasemia. La prioridad sigue el orden SOWATS/SNAP: controlar la sepsis (antibiótico y drenaje percutáneo), reponer líquidos y electrolitos, nutrir sin realimentar de golpe, cuidar la piel, estudiar la anatomía y planear la cirugía en un centro experto.",
+    "points": [
+      "La fístula enterocutánea es iatrogénica en 85–95 % de los casos y afecta al intestino delgado en 70 %.",
+      "Gasto bajo < 200 mL/día, intermedio 200–500 y alto > 500. El gasto alto reduce la posibilidad de cierre espontáneo.",
+      "Favorecen el cierre: origen colónico, gasto bajo, trayecto > 2 cm, orificio único < 1 cm, sin estenosis distal y abdomen cerrado.",
+      "Prioridades al ingreso: sepsis, líquidos y electrolitos, nutrición, anatomía y plan. Busca colecciones con TAC y drénalas por vía percutánea si es posible.",
+      "La rehidratación no es nutrición: repón el gasto medido. Natriuria < 20 mEq/L o elevación de creatinina indican déficit.",
+      "Fase inicial de 3–7 días: ayuno, IBP, prueba de somatostatina (suspender si a las 72 h el gasto no baja 25–50 %) y nutrición parenteral temprana por catéter central.",
+      "Meta nutricional: 25–35 kcal/kg/día y 1.5 g/kg/día de proteína (hasta 2.5 en fístula enteroatmosférica). Inicia de forma progresiva con tiamina y vigilancia de fósforo: riesgo de realimentación y Wernicke.",
+      "Terapeuta enterostomal para proteger la piel y cuantificar el gasto. No se recomienda la presión negativa (VAC) sobre la fístula.",
+      "Cirugía: reintervenir solo antes del día 7; la cirugía curativa se indica si no cierra tras 6 semanas de manejo óptimo, al menos 3 meses después de la última cirugía, sin sepsis, bien nutrido y en un centro experto."
+    ],
+    "refs": [
+      "Pastier C, Collard MK, Challine A, Chafai N, Lefevre JH, Parc Y. Enterocutaneous fistula: Update in 2026. J Visc Surg. 2026;163:351–364. doi:10.1016/j.jviscsurg.2026.02.006",
+      "Pironi L, Cuerda C, Jeppesen PB, et al. ESPEN guideline on chronic intestinal failure in adults — Update 2023. Clin Nutr 2023;42:1940—2021, http://dx.doi.org/10.1016/j.clnu.2023.07.019.",
+      "Gefen R, Garoufalia Z, Zhou P, et al. Treatment of enterocutaneous fistula: a systematic review and meta-analysis. Tech Coloproctol 2022;26:863—74, http://dx.doi.org/10.1007/s10151-022-02656-3."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "¿A partir de qué gasto en 24 horas se considera de gasto alto una fístula enterocutánea?",
+      "options": [
+        "Más de 500 mL",
+        "Más de 100 mL",
+        "Más de 200 mL",
+        "Más de 2000 mL"
+      ],
+      "correct": 0,
+      "why": "Bajo < 200 mL/día, intermedio 200–500 mL/día y alto > 500 mL/día; el gasto define la reposición y el pronóstico de cierre."
+    },
+    {
+      "q": "¿Cuál es el orden correcto de prioridades al ingreso de un paciente con fístula enterocutánea?",
+      "options": [
+        "Nutrición, cirugía, sepsis y anatomía",
+        "Fistulografía y después cirugía de cierre",
+        "Sepsis, líquidos y electrolitos, nutrición, anatomía y plan",
+        "Cirugía de cierre inmediato y luego nutrición"
+      ],
+      "correct": 2,
+      "why": "Los algoritmos SNAP y SOWATS coinciden: primero controlar la sepsis, luego hidratación y electrolitos, nutrición, estudio anatómico y plan quirúrgico."
+    },
+    {
+      "q": "Una fístula posoperatoria no cierra tras 6 semanas de tratamiento médico óptimo. ¿Cuándo se recomienda la cirugía curativa?",
+      "options": [
+        "De inmediato, aunque persista la sepsis",
+        "Con sepsis controlada, buena nutrición y al menos 3 meses tras la última cirugía",
+        "Solo cuando el gasto baje a menos de 200 mL/día",
+        "Nunca; siempre se espera el cierre espontáneo"
+      ],
+      "correct": 1,
+      "why": "La cirugía curativa se indica si no cierra tras 6 semanas de manejo óptimo, en un paciente sin sepsis y bien nutrido, con TAC sin colecciones y al menos 3 meses después de la última cirugía."
+    }
+  ]
+}

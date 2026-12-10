@@ -1,0 +1,561 @@
+{
+  "id": "hiponatremia-grave-01",
+  "v": 1,
+  "title": "Mujer de 63 años confundida y con vómito que convulsionó en su casa",
+  "specialty": "Urgencias · Nefrología",
+  "level": "Intermedio",
+  "source": "Caso modelo basado en: Moritz ML, Ciapponi A, et al. Hyponatremia treatment guidelines: a necessary course correction. Kidney Int. 2026",
+  "setting": "Sala de choque de urgencias, 19:40 h",
+  "patient": {
+    "name": "Leticia G.",
+    "age": 63,
+    "sex": "F",
+    "weight": 58,
+    "cc": "Confusión, vómito y una crisis convulsiva en casa"
+  },
+  "intro": "La trae la ambulancia. Su esposo cuenta que convulsionó en la sala hace 40 minutos. Ahora está somnolienta, vomita y repite las mismas preguntas.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Encefalopatía hiponatrémica",
+      "v": {
+        "hr": 92,
+        "sbp": 146,
+        "dbp": 84,
+        "rr": 18,
+        "spo2": 95,
+        "t": 36.6
+      },
+      "d": "Somnolienta (Glasgow 13), desorientada, con vómito en proyectil. Sin datos de deshidratación ni edema.",
+      "worse": {
+        "after": 30,
+        "to": "convulsion"
+      }
+    },
+    "convulsion": {
+      "label": "Nueva crisis convulsiva",
+      "v": {
+        "hr": 118,
+        "sbp": 168,
+        "dbp": 96,
+        "rr": 8,
+        "spo2": 86,
+        "t": 37.0
+      },
+      "d": "Crisis tónico-clónica generalizada que no cede. Respiraciones irregulares y desaturación.",
+      "worse": {
+        "after": 15,
+        "to": "herniacion"
+      }
+    },
+    "herniacion": {
+      "label": "Datos de herniación cerebral",
+      "v": {
+        "hr": 48,
+        "sbp": 190,
+        "dbp": 100,
+        "rr": 6,
+        "spo2": 80,
+        "t": 37.1
+      },
+      "d": "Glasgow 5, pupila derecha dilatada, bradicardia con hipertensión y respiración irregular: edema cerebral grave.",
+      "worse": {
+        "after": 10,
+        "to": "muerte"
+      }
+    },
+    "muerte": {
+      "label": "Paro por herniación cerebral",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 36.8
+      },
+      "d": "Paro cardiorrespiratorio por herniación cerebral secundaria a encefalopatía hiponatrémica no tratada."
+    },
+    "respuesta1": {
+      "label": "Respuesta al primer bolo",
+      "v": {
+        "hr": 86,
+        "sbp": 138,
+        "dbp": 80,
+        "rr": 16,
+        "spo2": 96,
+        "t": 36.6
+      },
+      "d": "Más despierta (Glasgow 14), ya no vomita. El sodio subió unos 3 mmol/L. Sigue con riesgo de nuevas crisis hasta subirlo 4 a 6 mmol/L.",
+      "worse": {
+        "after": 40,
+        "to": "inicial"
+      }
+    },
+    "objetivo": {
+      "label": "Síntomas graves resueltos",
+      "goal": true,
+      "v": {
+        "hr": 80,
+        "sbp": 132,
+        "dbp": 78,
+        "rr": 15,
+        "spo2": 97,
+        "t": 36.6
+      },
+      "d": "Alerta, orientada, sin vómito. El sodio subió 5–6 mmol/L en la primera hora y queda un plan de vigilancia con límite de corrección individualizado."
+    },
+    "rescate": {
+      "label": "Crisis controlada, aún grave",
+      "v": {
+        "hr": 104,
+        "sbp": 156,
+        "dbp": 90,
+        "rr": 14,
+        "spo2": 92,
+        "t": 36.9
+      },
+      "d": "Cedió la crisis y respira mejor, pero sigue estuporosa. El sodio continúa muy bajo y necesita más solución hipertónica.",
+      "worse": {
+        "after": 20,
+        "to": "convulsion"
+      }
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasó y cómo empezó?",
+      "a": "(Esposo) Hace 3 días empezó con náusea y dolor de cabeza. Ayer la notamos lenta y confundida, hoy vomitó varias veces y en la tarde convulsionó, como 2 minutos."
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué medicamentos toma?",
+      "a": "(Esposo) Hace un mes el psiquiatra le empezó sertralina para la depresión. También toma losartán para la presión."
+    },
+    {
+      "id": "h3",
+      "q": "¿Toma alcohol? ¿Cuánto?",
+      "a": "(Esposo) No toma alcohol, nunca ha tomado."
+    },
+    {
+      "id": "h4",
+      "q": "¿Ha tomado mucha agua o líquidos últimamente?",
+      "a": "(Esposo) No más de lo normal; por la náusea casi no ha comido ni bebido."
+    },
+    {
+      "id": "h5",
+      "q": "¿Tiene enfermedades del hígado, corazón o riñón?",
+      "a": "(Esposo) No. Solo la presión alta y la depresión. Come bien, no ha bajado de peso."
+    },
+    {
+      "id": "h6",
+      "q": "¿Había convulsionado antes o se golpeó la cabeza?",
+      "a": "(Esposo) Nunca había convulsionado y no se golpeó; la acosté en el piso."
+    },
+    {
+      "id": "h7",
+      "q": "¿Alergias a medicamentos?",
+      "a": "(Esposo) Ninguna."
+    },
+    {
+      "id": "h8",
+      "q": "¿Fuma o usa alguna droga?",
+      "a": "(Esposo) No fuma ni usa drogas."
+    },
+    {
+      "id": "h9",
+      "q": "¿Toma diuréticos, carbamazepina u otras pastillas nuevas?",
+      "a": "(Esposo) No, solo la sertralina y el losartán."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Neurológico",
+      "f": "Glasgow 13 (O3 V4 M6). Desorientada, bradipsíquica. Sin déficit focal. Pupilas isocóricas reactivas. Sin rigidez de nuca."
+    },
+    {
+      "id": "e2",
+      "n": "Estado de volumen",
+      "f": "Mucosas húmedas, sin ingurgitación yugular, sin edema, sin cambios ortostáticos referidos. Llenado capilar de 2 s: euvolémica."
+    },
+    {
+      "id": "e3",
+      "n": "Cardiopulmonar",
+      "f": "Ruidos cardiacos rítmicos, campos pulmonares limpios."
+    },
+    {
+      "id": "e4",
+      "n": "Abdomen",
+      "f": "Blando, sin hepatomegalia, sin ascitis ni estigmas de hepatopatía."
+    },
+    {
+      "id": "e5",
+      "n": "Piel y cabeza",
+      "f": "Sin hiperpigmentación, sin heridas ni hematomas en el cráneo. Mordedura lateral de la lengua."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_gv",
+      "n": "Gasometría venosa con electrolitos",
+      "min": 5,
+      "r": {
+        "respuesta1": "Na 117 mmol/L · K 4.0 mmol/L · Glucosa 104 mg/dL",
+        "objetivo": "Na 119–120 mmol/L · K 4.0 mmol/L · Glucosa 106 mg/dL",
+        "rescate": "Na 114 mmol/L · K 3.9 mmol/L · Lactato 3.1 mmol/L",
+        "convulsion": "Na 113 mmol/L · K 4.1 mmol/L · Lactato 4.2 mmol/L",
+        "*": "Na 114 mmol/L · K 4.0 mmol/L · Cl 82 mmol/L · Glucosa 102 mg/dL"
+      }
+    },
+    {
+      "id": "t_qs",
+      "n": "Química sanguínea y osmolalidad sérica",
+      "min": 15,
+      "r": "Osmolalidad 238 mOsm/kg · Creatinina 0.6 mg/dL · BUN 8 mg/dL · Ácido úrico 2.4 mg/dL · Glucosa 102 mg/dL · K 4.0 mmol/L · Fósforo 3.4 mg/dL"
+    },
+    {
+      "id": "t_orina",
+      "n": "Osmolalidad y sodio urinarios",
+      "min": 15,
+      "r": "Osmolalidad urinaria 480 mOsm/kg · Na urinario 52 mmol/L. La orina está concentrada pese a la hipoosmolalidad: patrón compatible con SIADH."
+    },
+    {
+      "id": "t_endo",
+      "n": "TSH y cortisol matutino",
+      "min": 60,
+      "r": "TSH 2.1 mUI/L · Cortisol 18 µg/dL. Normales: se descartan hipotiroidismo e insuficiencia suprarrenal."
+    },
+    {
+      "id": "t_tc",
+      "n": "Tomografía de cráneo simple",
+      "min": 25,
+      "r": "Borramiento leve de surcos, compatible con edema cerebral difuso. Sin hemorragia, sin lesiones ocupativas."
+    },
+    {
+      "id": "t_lip",
+      "n": "Perfil de lípidos y proteínas totales",
+      "min": 30,
+      "r": "Triglicéridos 140 mg/dL · Colesterol 190 mg/dL · Proteínas totales 7.0 g/dL. Se descarta pseudohiponatremia."
+    },
+    {
+      "id": "t_ecg",
+      "n": "Electrocardiograma",
+      "min": 3,
+      "r": "Ritmo sinusal 92 lpm, sin alteraciones agudas."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_hts",
+      "n": "Bolo de NaCl 3 % 150 mL IV en 20 min (repetible según el sodio)",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "respuesta1",
+          "note": "Primer bolo: mejora el estado de alerta."
+        },
+        {
+          "when": [
+            "respuesta1"
+          ],
+          "goto": "objetivo",
+          "note": "Segundo bolo: el sodio sube 5–6 mmol/L y los síntomas graves ceden."
+        },
+        {
+          "when": [
+            "convulsion"
+          ],
+          "goto": "rescate",
+          "note": "El aumento rápido del sodio ayuda a controlar la crisis."
+        },
+        {
+          "when": [
+            "rescate"
+          ],
+          "goto": "respuesta1",
+          "note": "Recupera el estado de alerta."
+        },
+        {
+          "when": [
+            "herniacion"
+          ],
+          "goto": "convulsion",
+          "note": "Revierte parcialmente la herniación, sigue crítica."
+        }
+      ],
+      "note": "Se mide el sodio después de cada bolo."
+    },
+    {
+      "id": "r_bzd",
+      "n": "Lorazepam 4 mg IV para la crisis convulsiva",
+      "min": 2,
+      "delay": 8,
+      "effects": [
+        {
+          "when": [
+            "convulsion"
+          ],
+          "note": "Cede temporalmente la actividad motora; sin corregir el sodio, la crisis puede regresar."
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "respuesta1",
+          "objetivo"
+        ],
+        "msg": "No está convulsionando: la benzodiacepina deprime la respiración y el estado de alerta sin tratar la causa."
+      },
+      "note": "Se administra con vigilancia de la vía aérea."
+    },
+    {
+      "id": "r_stop",
+      "n": "Suspender la sertralina",
+      "min": 2,
+      "note": "Se retira la causa probable del SIADH. Se avisa a psiquiatría para buscar otra opción."
+    },
+    {
+      "id": "r_plan",
+      "n": "Sodio cada 4–6 h, límite individualizado (sin riesgo: no más de 15–20 mmol/L en 48 h) y uresis horaria",
+      "min": 3,
+      "note": "Sin factores de riesgo de desmielinización, una corrección de 8 mmol/L o más en las primeras 24 h es aceptable. Se vigila la diuresis acuosa por si aparece."
+    },
+    {
+      "id": "r_ddavp",
+      "n": "Desmopresina profiláctica con meta de solo 4–6 mmol/L en 24 h",
+      "min": 3,
+      "note": "Es la estrategia de las guías 2013–2014. Moritz y colaboradores proponen reservar la desmopresina para pacientes con factores de riesgo de desmielinización y diuresis acuosa. La corrección muy lenta (menos de 4–6 mmol/L en 24 h) se asoció con más mortalidad."
+    },
+    {
+      "id": "r_ss09",
+      "n": "Solución salina 0.9 % 1 L IV rápido",
+      "min": 10,
+      "harm": {
+        "msg": "En el SIADH con orina concentrada (480 mOsm/kg), la salina isotónica no corrige el sodio y puede bajarlo: el riñón excreta la sal y retiene el agua. Tampoco trata los síntomas graves."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "respuesta1",
+            "rescate"
+          ],
+          "goto": "convulsion"
+        }
+      ],
+      "note": "Se administra."
+    },
+    {
+      "id": "r_restric",
+      "n": "Solo restricción de líquidos a 800 mL/día y observar «para no corregir rápido»",
+      "min": 3,
+      "harm": {
+        "when": [
+          "inicial",
+          "convulsion",
+          "rescate",
+          "herniacion",
+          "respuesta1"
+        ],
+        "msg": "Los síntomas graves (convulsión, vómito, somnolencia) exigen solución hipertónica de inmediato. Por miedo a la desmielinización se deja sin tratar la encefalopatía hiponatrémica, que puede ser mortal."
+      },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_infusion",
+      "n": "Infusión continua de NaCl 3 % a 100 mL/h por 24 h sin medir el sodio",
+      "min": 5,
+      "harm": {
+        "msg": "Sin vigilancia, esta infusión puede subir el sodio más de 25 mmol/L, un rango que sí se asocia con lesión cerebral en la hiponatremia crónica grave. La corrección debe ser activa, pero controlada."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "rescate"
+          ],
+          "goto": "respuesta1",
+          "note": "El sodio empieza a subir, pero sin control el riesgo es pasarse."
+        }
+      ],
+      "note": "Se inicia."
+    },
+    {
+      "id": "r_tolva",
+      "n": "Tolvaptán VO",
+      "min": 3,
+      "harm": {
+        "msg": "Los vaptanos no están indicados en la hiponatremia grave sintomática: su efecto es lento e impredecible. Aquí se necesita solución hipertónica."
+      },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_iot",
+      "n": "Intubación orotraqueal para proteger la vía aérea",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "herniacion"
+          ],
+          "note": "Protege la vía aérea, pero sin solución hipertónica la herniación progresa."
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "respuesta1",
+          "objetivo"
+        ],
+        "msg": "Protege su vía aérea: intubarla retrasa el tratamiento que necesita (solución hipertónica)."
+      },
+      "delay": 5,
+      "note": "Secuencia rápida."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Hiponatremia hipovolémica por vómito",
+      "Polidipsia primaria con intoxicación hídrica",
+      "Hiponatremia crónica grave sintomática por SIADH",
+      "Insuficiencia suprarrenal primaria",
+      "Pseudohiponatremia por hipertrigliceridemia",
+      "Crisis convulsiva por evento vascular cerebral"
+    ],
+    "correct": 2
+  },
+  "disposition": {
+    "options": [
+      "Alta con restricción hídrica y cita en una semana",
+      "Hospitalización en piso general sin monitoreo",
+      "Observación en urgencias por 6 horas y alta",
+      "Unidad de cuidados intensivos o intermedios con sodio seriado",
+      "Traslado a psiquiatría"
+    ],
+    "correct": 3,
+    "why": "Hiponatremia grave con convulsión que recibe solución hipertónica: necesita monitoreo estrecho, mediciones frecuentes de sodio y vigilancia neurológica en una unidad de cuidados intensivos o intermedios."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Medir el sodio de inmediato",
+        "a": [
+          "t_gv"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Valorar el estado de volumen",
+        "a": [
+          "e2"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Primer bolo de NaCl 3 % en los primeros 30 min",
+        "a": [
+          "r_hts"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Preguntar por fármacos y por factores de riesgo de desmielinización",
+        "a": [
+          "h2",
+          "h3"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Osmolalidad y sodio urinarios",
+        "a": [
+          "t_orina"
+        ]
+      },
+      {
+        "label": "Suspender el fármaco causal",
+        "a": [
+          "r_stop"
+        ]
+      },
+      {
+        "label": "Plan de vigilancia del sodio con límite individualizado",
+        "a": [
+          "r_plan"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "convulsion",
+        "label": "Evitó una nueva convulsión"
+      },
+      {
+        "state": "herniacion",
+        "label": "Evitó la herniación cerebral"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Hiponatremia crónica grave (Na 114 mmol/L), euvolémica, por SIADH asociado a sertralina, con síntomas graves: convulsión, vómito y somnolencia. Requiere solución hipertónica en bolos de inmediato. No tiene factores de riesgo de desmielinización, así que el miedo a corregir rápido no debe retrasar el tratamiento.",
+    "points": [
+      "Los síntomas graves (convulsiones, vómito, somnolencia, coma) requieren NaCl 3 % en bolos de inmediato. La meta inicial es subir el sodio 4 a 6 mmol/L para revertir la encefalopatía.",
+      "Las guías de 2013 y 2014 limitan la corrección a 8–10 mmol/L en 24 h y proponen volver a bajar el sodio con agua libre o desmopresina si se excede. Fueron opiniones de expertos con evidencia de baja certeza.",
+      "En 14 estudios observacionales (25 311 pacientes con Na ≤ 120 mmol/L), la desmielinización ocurrió en 0.24 %. Corregir 8 mmol/L o menos en 24 h no siempre la previene.",
+      "Un metaanálisis de 16 cohortes encontró menor mortalidad ajustada con la corrección rápida (≥ 8–10 mmol/L en 24 h) que con la lenta (OR 0.67) o la muy lenta (OR 0.29), sin diferencia significativa en desmielinización.",
+      "La desmielinización es multifactorial. Ocurre sobre todo con Na < 115 mmol/L por más de 48 h y factores de riesgo: alcoholismo, hepatopatía avanzada, desnutrición, hipokalemia, hipofosfatemia e hipoxemia.",
+      "Propuesta de Moritz y colaboradores: aceptar 8 mmol/L o más en las primeras 24 h, un solo límite de 15–20 mmol/L en 48 h ajustado al riesgo, y desmopresina solo en pacientes con riesgo y diuresis acuosa. Es una postura en debate: otros autores defienden mantener los límites actuales.",
+      "Los aumentos extremos (más de 25 mmol/L) sí pueden lesionar el cerebro en la hiponatremia crónica grave: la corrección es activa, pero vigilada.",
+      "En el SIADH con orina concentrada, la salina 0.9 % no corrige y puede empeorar el sodio. Los vaptanos no son para síntomas graves.",
+      "Busca la causa (fármacos como los ISRS) y descarta hipotiroidismo e insuficiencia suprarrenal."
+    ],
+    "refs": [
+      "Moritz ML, Ciapponi A, Hsu CY, Nigwekar SU, Singhal AB, Rhee CM, Kalantar-Zadeh K, Waikar S, Kovesdy CP, Ayus JC. Hyponatremia treatment guidelines: a necessary course correction. Kidney International (2026) 110, 1116–1119; https://doi.org/10.1016/j.kint.2026.04.039",
+      "Spasovski G, Vanholder R, Allolio B, et al. Clinical practice guideline on diagnosis and treatment of hyponatraemia. Nephrol Dial Transplant. 2014;29(suppl 2):i1–i39.",
+      "Ayus JC, Moritz ML, Fuentes NA, et al. Correction rates and clinical outcomes in hospitalized adults with severe hyponatremia: a systematic review and meta-analysis. JAMA Intern Med. 2025;185:38–51.",
+      "Sterns RH, Rondon-Berrios H, Adrogue HJ, et al. Treatment guidelines for hyponatremia: stay the course. Clin J Am Soc Nephrol. 2024;19:129–135."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "¿Cuál de los siguientes NO es un factor de riesgo reconocido de desmielinización asociada a la corrección de la hiponatremia?",
+      "options": [
+        "Trastorno por consumo de alcohol",
+        "Hipokalemia",
+        "Hipertensión arterial controlada",
+        "Hepatopatía avanzada"
+      ],
+      "correct": 2,
+      "why": "Los factores de riesgo son hiponatremia crónica grave (< 115 mmol/L por más de 48 h), alcoholismo, hepatopatía avanzada, desnutrición, hipokalemia, hipofosfatemia e hipoxemia."
+    },
+    {
+      "q": "En el metaanálisis de Ayus y colaboradores, ¿qué se observó con la corrección rápida (≥ 8–10 mmol/L en 24 h) frente a la lenta?",
+      "options": [
+        "Menor mortalidad ajustada, sin diferencia significativa en desmielinización",
+        "Mayor mortalidad por desmielinización",
+        "Ninguna diferencia en mortalidad ni en estancia",
+        "Más convulsiones por sobrecorrección"
+      ],
+      "correct": 0,
+      "why": "La mortalidad hospitalaria ajustada fue 33 % menor (OR 0.67) frente a la corrección lenta. La desmielinización fue rara (0.25 %) y sin diferencia significativa."
+    },
+    {
+      "q": "Mujer con Na de 112 mmol/L y convulsión, sin alcoholismo, hepatopatía ni hipokalemia. Según la propuesta de Moritz y colaboradores, ¿qué es lo adecuado?",
+      "options": [
+        "Restricción hídrica sola para no pasar de 4 mmol/L en 24 h",
+        "Bolos de NaCl 3 %, aceptando ≥ 8 mmol/L en 24 h, con límite de 15–20 mmol/L en 48 h",
+        "Salina 0.9 % y repetir el sodio al día siguiente",
+        "Desmopresina profiláctica a todos los pacientes"
+      ],
+      "correct": 1,
+      "why": "Sin factores de riesgo, proponen tratar activamente con solución hipertónica y aceptar una corrección de 8 mmol/L o más en las primeras 24 h, con un solo límite de 15–20 mmol/L en 48 h. La desmopresina queda para pacientes con riesgo y diuresis acuosa."
+    }
+  ]
+}

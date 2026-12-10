@@ -1,0 +1,538 @@
+{
+  "id": "torsade-qt-largo-01",
+  "v": 1,
+  "title": "Mujer de 58 años que se ha desmayado dos veces en una hora",
+  "specialty": "Urgencias · Arritmias",
+  "level": "Intermedio",
+  "source": "Caso modelo basado en: Santiago R, Krenz J, Szczesniak P, McKinley K. Applications of intravenous magnesium sulfate in the emergency department: A narrative review. Am J Emerg Med 2027",
+  "setting": "Urgencias de hospital general, 19:05 h",
+  "patient": {
+    "name": "Leticia G.",
+    "age": 58,
+    "sex": "F",
+    "weight": 64,
+    "cc": "Se ha desmayado dos veces en la última hora"
+  },
+  "intro": "Llega en camilla, pálida y asustada. Al conectarla al monitor se ven extrasístoles y una racha corta de complejos anchos que cambian de forma y se detiene sola.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Rachas autolimitadas de taquicardia polimorfa",
+      "rhythm": "ectopia",
+      "v": {
+        "hr": 58,
+        "sbp": 112,
+        "dbp": 64,
+        "rr": 18,
+        "spo2": 97,
+        "t": 36.8
+      },
+      "d": "Consciente, pálida. Bradicardia con extrasístoles frecuentes y rachas de taquicardia polimorfa que ceden solas; durante una se marea.",
+      "worse": {
+        "after": 25,
+        "to": "tdp"
+      }
+    },
+    "tdp": {
+      "label": "Torsade de pointes sostenida sin pulso",
+      "rhythm": "fv",
+      "v": {
+        "hr": 250,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 36.8
+      },
+      "d": "Pierde el estado de alerta. Taquicardia polimorfa sostenida, sin pulso palpable.",
+      "worse": {
+        "after": 8,
+        "to": "muerte"
+      }
+    },
+    "sin_rachas": {
+      "label": "Sin recurrencias tras magnesio",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 66,
+        "sbp": 118,
+        "dbp": 68,
+        "rr": 16,
+        "spo2": 98,
+        "t": 36.8
+      },
+      "d": "Sin rachas en el monitor. El QT sigue largo mientras persistan la hipopotasemia y los fármacos.",
+      "worse": {
+        "after": 40,
+        "to": "inicial"
+      }
+    },
+    "estable": {
+      "label": "QT en descenso y sin ectopia",
+      "goal": true,
+      "rhythm": "sinus",
+      "v": {
+        "hr": 72,
+        "sbp": 120,
+        "dbp": 70,
+        "rr": 16,
+        "spo2": 98,
+        "t": 36.7
+      },
+      "d": "Ritmo sinusal sin extrasístoles. El QTc se acorta con la corrección de electrolitos y el retiro de fármacos."
+    },
+    "muerte": {
+      "label": "Muerte súbita",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 36.6
+      },
+      "d": "La torsade degenera en fibrilación ventricular y luego asistolia pese a la reanimación."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasó y cómo empezó?",
+      "a": "Desde hace 4 días tengo diarrea y vómito. Hoy sentí el corazón como aleteo, me mareé y me desmayé dos veces. Me recuperé rápido."
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué enfermedades tiene?",
+      "a": "Presión alta y depresión."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué medicamentos toma?",
+      "a": "Hidroclorotiazida 25 mg y citalopram 40 mg. Hace 2 días el doctor de la farmacia me dio ondansetrón para el vómito y levofloxacino para la diarrea."
+    },
+    {
+      "id": "h4",
+      "q": "¿Es alérgica a algún medicamento?",
+      "a": "No."
+    },
+    {
+      "id": "h5",
+      "q": "¿Fuma, toma alcohol o usa drogas?",
+      "a": "No."
+    },
+    {
+      "id": "h6",
+      "q": "¿Alguien en su familia murió de repente siendo joven?",
+      "a": "No, que yo sepa."
+    },
+    {
+      "id": "h7",
+      "q": "¿Ha tenido dolor de pecho?",
+      "a": "No."
+    },
+    {
+      "id": "h8",
+      "q": "¿Todavía le baja la regla o puede estar embarazada?",
+      "a": "No, ya no menstrúo desde los 51 años."
+    },
+    {
+      "id": "h9",
+      "q": "¿Se convulsionó o se mordió la lengua al desmayarse?",
+      "a": "Mi hija dice que no; fue como un desmayo de unos segundos."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto y estado de alerta",
+      "f": "Consciente, orientada, pálida y diaforética durante las rachas."
+    },
+    {
+      "id": "e2",
+      "n": "Cardiovascular",
+      "f": "Ruidos irregulares por extrasístoles frecuentes, sin soplos. Pulsos presentes."
+    },
+    {
+      "id": "e3",
+      "n": "Auscultación pulmonar",
+      "f": "Murmullo vesicular normal, sin estertores."
+    },
+    {
+      "id": "e4",
+      "n": "Hidratación",
+      "f": "Mucosas secas, ojos hundidos, llenado capilar de 3 s."
+    },
+    {
+      "id": "e5",
+      "n": "Neurológico y reflejos",
+      "f": "Sin focalización. Reflejos osteotendinosos presentes y simétricos: sirven de referencia para vigilar el magnesio."
+    },
+    {
+      "id": "e6",
+      "n": "Abdomen",
+      "f": "Blando, peristalsis aumentada, dolor leve difuso sin rebote."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_ecg",
+      "n": "Electrocardiograma de 12 derivaciones",
+      "min": 3,
+      "r": {
+        "inicial": "Ritmo sinusal de 58 lpm con QTc de unos 590 ms y ondas U prominentes. Extrasístoles ventriculares que caen sobre la onda T y rachas de taquicardia polimorfa cuyos complejos giran alrededor de la línea basal.",
+        "tdp": "Taquicardia ventricular polimorfa sostenida con complejos que cambian de amplitud y eje (torsade de pointes).",
+        "sin_rachas": "Sinusal de 66 lpm, QTc de unos 560 ms, sin extrasístoles.",
+        "estable": "Sinusal de 72 lpm, QTc de unos 490 ms y bajando. Sin ondas U.",
+        "*": "QTc prolongado."
+      }
+    },
+    {
+      "id": "t_elec",
+      "n": "Electrolitos séricos",
+      "min": 15,
+      "r": {
+        "estable": "Potasio 4.4 mEq/L · Magnesio 2.6 mg/dL · Calcio 9.0 mg/dL · Sodio 136 mEq/L · Creatinina 1.0 mg/dL",
+        "*": "Potasio 2.7 mEq/L · Magnesio 1.1 mg/dL · Calcio 8.9 mg/dL · Sodio 133 mEq/L · Creatinina 1.2 mg/dL"
+      }
+    },
+    {
+      "id": "t_gaso",
+      "n": "Gasometría venosa",
+      "min": 10,
+      "r": "pH 7.48 · pCO₂ 41 mmHg · HCO₃⁻ 30 mEq/L"
+    },
+    {
+      "id": "t_glu",
+      "n": "Glucosa capilar",
+      "min": 2,
+      "r": "Glucosa 96 mg/dL"
+    },
+    {
+      "id": "t_trop",
+      "n": "Troponina",
+      "min": 30,
+      "r": "Troponina I de alta sensibilidad 9 ng/L"
+    },
+    {
+      "id": "t_eco",
+      "n": "Ecocardiograma en cama",
+      "min": 8,
+      "r": "FEVI conservada, sin alteraciones de la movilidad, sin derrame pericárdico."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_mg",
+      "n": "Sulfato de magnesio 2 g IV en 15 min",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "sin_rachas",
+          "note": "Desaparecen las rachas en el monitor."
+        },
+        {
+          "when": [
+            "tdp"
+          ],
+          "note": "Sigue en torsade sin pulso: el magnesio no termina una TdP sostenida."
+        }
+      ],
+      "harm": {
+        "when": [
+          "tdp"
+        ],
+        "msg": "En TV polimorfa sostenida sin pulso lo primero es desfibrilar; el magnesio previene recurrencias pero no termina la arritmia."
+      },
+      "note": "Se vigilan la presión y los reflejos durante la infusión."
+    },
+    {
+      "id": "r_mg_lento",
+      "n": "Sulfato de magnesio 1 g/h en infusión (esquema de reposición)",
+      "min": 5,
+      "harm": {
+        "when": [
+          "inicial",
+          "tdp",
+          "sin_rachas"
+        ],
+        "msg": "La velocidad de reposición (1 g/h) no da el efecto rápido que se necesita en torsade: se da en bolo de 1–2 g en unos 15 min."
+      },
+      "note": "Se inicia la infusión lenta; las rachas siguen."
+    },
+    {
+      "id": "r_desfib",
+      "n": "Desfibrilación no sincronizada (bifásico 200 J) y RCP",
+      "min": 2,
+      "effects": [
+        {
+          "when": [
+            "tdp"
+          ],
+          "ifDone": [
+            "r_mg"
+          ],
+          "goto": "sin_rachas",
+          "note": "Recupera pulso y ya no hay recurrencias."
+        },
+        {
+          "when": [
+            "tdp"
+          ],
+          "goto": "inicial",
+          "note": "Recupera pulso, pero siguen las rachas: falta prevenir la recurrencia."
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "sin_rachas",
+          "estable"
+        ],
+        "msg": "Tiene pulso y está consciente: la descarga no está indicada fuera de una TV polimorfa sostenida."
+      },
+      "note": "Se carga y se descarga."
+    },
+    {
+      "id": "r_sync",
+      "n": "Cardioversión sincronizada",
+      "min": 3,
+      "harm": {
+        "msg": "La TV polimorfa no se puede sincronizar: la sostenida se trata con desfibrilación no sincronizada."
+      },
+      "note": "El equipo no logra sincronizar con los complejos."
+    },
+    {
+      "id": "r_amio",
+      "n": "Amiodarona 300 mg IV",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "tdp"
+        },
+        {
+          "when": [
+            "sin_rachas"
+          ],
+          "goto": "inicial"
+        }
+      ],
+      "harm": {
+        "msg": "La amiodarona alarga el QT: en torsade por QT largo empeora la arritmia."
+      },
+      "note": "Se administra."
+    },
+    {
+      "id": "r_k",
+      "n": "Cloruro de potasio 10 mEq/h IV por vía periférica con monitoreo",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "sin_rachas"
+          ],
+          "ifDone": [
+            "r_suspender"
+          ],
+          "goto": "estable"
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "note": "Solo con potasio no basta: con magnesio bajo el riñón sigue perdiendo potasio."
+        }
+      ],
+      "delay": 5,
+      "note": "Se repone y se repite el potasio en 2–4 h."
+    },
+    {
+      "id": "r_suspender",
+      "n": "Suspender ondansetrón, levofloxacino, citalopram e hidroclorotiazida",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "sin_rachas"
+          ],
+          "ifDone": [
+            "r_k"
+          ],
+          "goto": "estable"
+        }
+      ],
+      "delay": 5,
+      "note": "Se retiran los fármacos que alargan el QT y el diurético que causa pérdida de potasio y magnesio."
+    },
+    {
+      "id": "r_halo",
+      "n": "Haloperidol 5 mg IV por ansiedad",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "tdp"
+        },
+        {
+          "when": [
+            "sin_rachas"
+          ],
+          "goto": "inicial"
+        }
+      ],
+      "harm": {
+        "msg": "El haloperidol alarga el QT y puede desencadenar torsade."
+      },
+      "note": "Se administra."
+    },
+    {
+      "id": "r_marcapaso",
+      "n": "Colocar parches y dejar listo el marcapasos transcutáneo",
+      "min": 3,
+      "note": "Queda preparado por si recurre pese a magnesio y potasio."
+    },
+    {
+      "id": "r_liquidos",
+      "n": "Solución Hartmann 1 L IV por deshidratación",
+      "min": 5,
+      "note": "Mejoran las mucosas y la presión."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "TV monomórfica por cicatriz de infarto previo",
+      "Fibrilación auricular preexcitada por vía accesoria",
+      "TV polimorfa por isquemia aguda con QT normal",
+      "Torsade de pointes por QT largo adquirido",
+      "Síncope vasovagal por deshidratación y dolor",
+      "Síndrome de Brugada desenmascarado por fiebre"
+    ],
+    "correct": 3
+  },
+  "disposition": {
+    "options": [
+      "Alta al corregir el potasio y cita en 1 semana",
+      "Unidad coronaria o terapia intermedia con monitor",
+      "Piso de medicina interna sin monitor",
+      "Observación 2 h y alta con ondansetrón",
+      "Electrofisiología para ablación urgente"
+    ],
+    "correct": 1,
+    "why": "Torsade con QTc muy largo: requiere monitoreo continuo hasta normalizar electrolitos y QTc, con desfibrilador y marcapasos disponibles."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Electrocardiograma de 12 derivaciones y medir el QTc",
+        "a": [
+          "t_ecg"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Preguntar por medicamentos que alargan el QT",
+        "a": [
+          "h3"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Sulfato de magnesio 2 g IV en bolo",
+        "a": [
+          "r_mg"
+        ],
+        "by": 25
+      },
+      {
+        "label": "Medir potasio y magnesio",
+        "a": [
+          "t_elec"
+        ],
+        "by": 25
+      },
+      {
+        "label": "Suspender fármacos que alargan el QT",
+        "a": [
+          "r_suspender"
+        ],
+        "by": 45
+      },
+      {
+        "label": "Reponer potasio",
+        "a": [
+          "r_k"
+        ],
+        "by": 60
+      }
+    ],
+    "avoid": [
+      {
+        "state": "tdp",
+        "label": "Evitó la torsade sostenida sin pulso"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Torsade de pointes por QT largo adquirido en una mujer con hipopotasemia e hipomagnesemia (diarrea, vómito y tiazida) que recibía cuatro fármacos que alargan el QT. El sulfato de magnesio IV en bolo previno las recurrencias; la torsade sostenida sin pulso se desfibrila. Luego hay que corregir el potasio y retirar los fármacos.",
+    "points": [
+      "La torsade es una TV polimorfa con QT largo cuyos complejos giran alrededor de la línea basal; puede ceder sola o degenerar en fibrilación ventricular.",
+      "La TV polimorfa sostenida se trata con desfibrilación no sincronizada inmediata. El magnesio no termina la torsade, pero ayuda a prevenir su recurrencia.",
+      "Dosis con pulso: sulfato de magnesio 1–2 g IV en unos 15 min; puede repetirse y, si persiste, usar infusión continua. En paro puede darse en bolo IV.",
+      "El magnesio no sirve en la TV polimorfa con QT normal ni de rutina en el paro por FV o TV monomórfica.",
+      "Fuera de la reposición electrolítica (1 g/h), el magnesio se pasa en 15–30 min: una infusión lenta no logra el efecto terapéutico.",
+      "Más de la mitad de las hipopotasemias importantes tienen déficit de magnesio; sin corregirlo, el riñón sigue perdiendo potasio. Mide el magnesio en toda hipopotasemia significativa.",
+      "Causas de déficit combinado de potasio y magnesio: diuréticos de asa y tiazidas, pérdidas digestivas, alcohol, desnutrición y nefrotóxicos.",
+      "Efectos adversos: rubor, náusea y, a dosis altas, hipotensión, bloqueo cardiaco, hiporreflexia y depresión respiratoria; la pérdida de reflejos precede a la depresión respiratoria."
+    ],
+    "refs": [
+      "Santiago R, Krenz J, Szczesniak P, McKinley K. Applications of intravenous magnesium Sulfate in the emergency department: A narrative review. American Journal of Emergency Medicine 2027;111:191–198. https://doi.org/10.1016/j.ajem.2026.11.004",
+      "Wigginton J, Agarwal S, Bartos J, Coute R, Drennan I, Haamid A, et al. Part 9: adult advanced life support: 2025 American Heart Association guidelines for cardiopulmonary resuscitation and emergency cardiovascular care. Circulation. 2025;152(16_suppl_2):S538–77. https://doi.org/10.1161/CIR.0000000000001376.",
+      "Sangawa M, Shiomi H, Hiraoka E, Sakamoto K, Iijima K, Kawaji T, et al. Safety and efficacy of intravenous magnesium for torsade de pointes- a scoping review. Circ Rep. 2025;7(11):1037–43. https://doi.org/10.1253/circrep.CR-25-0175.",
+      "Huang CL, Kuo E. Mechanism of hypokalemia in magnesium deficiency. J Am Soc Nephrol. 2007;18(10):2649–52. https://doi.org/10.1681/ASN.2007070792."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Paciente con torsade de pointes que tiene pulso y episodios autolimitados. ¿Cuál es la dosis inicial de sulfato de magnesio?",
+      "options": [
+        "10 g IM en cada glúteo",
+        "1 g/h en infusión continua por 24 h",
+        "1–2 g IV en unos 15 min",
+        "6 g IV en bolo rápido"
+      ],
+      "correct": 2,
+      "why": "En torsade con pulso se dan 1–2 g IV en unos 15 min; puede repetirse y, si persiste, pasar a infusión continua."
+    },
+    {
+      "q": "Paciente con TV polimorfa y QT normal durante un infarto agudo. ¿Qué papel tiene el sulfato de magnesio?",
+      "options": [
+        "Es el tratamiento de primera línea",
+        "No tiene beneficio y no se recomienda de rutina",
+        "Sustituye a la desfibrilación",
+        "Solo si el magnesio sérico es normal"
+      ],
+      "correct": 1,
+      "why": "Las guías no recomiendan el magnesio de rutina en TV polimorfa con QT normal (clase 3, sin beneficio)."
+    },
+    {
+      "q": "Mujer con hipopotasemia que no corrige pese a dosis repetidas de potasio y toma hidroclorotiazida. ¿Qué debe medirse?",
+      "options": [
+        "Magnesio sérico",
+        "Calcio iónico",
+        "Hormona estimulante de tiroides",
+        "Cortisol"
+      ],
+      "correct": 0,
+      "why": "El déficit de magnesio libera los canales ROMK renales y aumenta la pérdida urinaria de potasio: sin corregir el magnesio, la hipopotasemia es refractaria."
+    }
+  ]
+}

@@ -1,0 +1,597 @@
+{
+  "id": "hipernatremia-uci-01",
+  "v": 1,
+  "title": "Paciente intubado en terapia intensiva cuyo sodio sube día con día",
+  "specialty": "Medicina crítica · Nefrología",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Paraskevas T, Ostermann M, Joannidis M. Hypernatremia in the critically ill: beyond free water replacement. Intensive Care Med. 2026",
+  "setting": "Unidad de cuidados intensivos, día 5 de estancia, 08:00 h",
+  "patient": {
+    "name": "Arturo P.",
+    "age": 58,
+    "sex": "M",
+    "weight": 85,
+    "cc": "Sodio sérico de 156 mmol/L en el pase de visita (149 hace 48 h)"
+  },
+  "intro": "Ingresó por choque séptico de origen pulmonar. Está intubado y sedado, con noradrenalina en descenso. La enfermera avisa que el sodio de la mañana salió en 156 y que la sonda urinaria lleva más de 3 litros en 24 horas.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Hipernatremia adquirida en UCI",
+      "v": {
+        "hr": 104,
+        "sbp": 108,
+        "dbp": 62,
+        "rr": 20,
+        "spo2": 94,
+        "t": 37.6
+      },
+      "d": "Sedado (RASS −3), con edema generalizado y balance acumulado de +7 L. Recibe noradrenalina a dosis baja, hidrocortisona, nutrición enteral hiperproteica y antibióticos diluidos en solución salina.",
+      "worse": {
+        "after": 40,
+        "to": "grave"
+      }
+    },
+    "grave": {
+      "label": "Hipernatremia progresiva",
+      "v": {
+        "hr": 116,
+        "sbp": 98,
+        "dbp": 56,
+        "rr": 22,
+        "spo2": 92,
+        "t": 37.8
+      },
+      "d": "Sodio en 161 mmol/L, glucosa más alta y requerimiento de noradrenalina en aumento. Al bajar la sedación no despierta y presenta mioclonías.",
+      "worse": {
+        "after": 40,
+        "to": "critico"
+      }
+    },
+    "critico": {
+      "label": "Hiperosmolalidad grave con sobrecarga de volumen",
+      "v": {
+        "hr": 128,
+        "sbp": 86,
+        "dbp": 48,
+        "rr": 24,
+        "spo2": 88,
+        "t": 38.0
+      },
+      "d": "Sodio en 166 mmol/L, edema pulmonar y vasopresor al alza. Ya no se puede administrar más agua libre sin empeorar la sobrecarga de volumen."
+    },
+    "parcial": {
+      "label": "Corrección iniciada",
+      "v": {
+        "hr": 100,
+        "sbp": 110,
+        "dbp": 64,
+        "rr": 20,
+        "spo2": 94,
+        "t": 37.5
+      },
+      "d": "Se corrigió una parte del problema, pero el balance de sodio y de agua libre sigue en contra.",
+      "worse": {
+        "after": 45,
+        "to": "grave"
+      }
+    },
+    "mejoria": {
+      "label": "Sodio en descenso",
+      "v": {
+        "hr": 96,
+        "sbp": 112,
+        "dbp": 66,
+        "rr": 18,
+        "spo2": 95,
+        "t": 37.3
+      },
+      "d": "Sin carga oculta de sodio y con agua libre por la sonda, el sodio empieza a bajar. Persiste la sobrecarga de sodio y de volumen.",
+      "worse": {
+        "after": 90,
+        "to": "parcial"
+      }
+    },
+    "objetivo": {
+      "label": "Balance de sodio negativo y sodio en descenso controlado",
+      "goal": true,
+      "v": {
+        "hr": 90,
+        "sbp": 116,
+        "dbp": 68,
+        "rr": 18,
+        "spo2": 96,
+        "t": 37.2
+      },
+      "d": "Sodio en 151 mmol/L a las 12 h, con natriuresis y balance negativo. La glucosa está controlada y el sodio se mide de forma seriada."
+    },
+    "trr": {
+      "label": "Terapia de reemplazo renal continua",
+      "v": {
+        "hr": 112,
+        "sbp": 96,
+        "dbp": 56,
+        "rr": 22,
+        "spo2": 91,
+        "t": 37.8
+      },
+      "d": "Se inicia hemodiafiltración continua con líquido de reposición bajo en sodio para retirar volumen y corregir el sodio de forma gradual. Sigue grave."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué pasó y cómo ha evolucionado el sodio?",
+      "a": "(Expediente) Ingresó hace 5 días por neumonía con choque séptico y LRA. El sodio era 139 al ingreso, 149 hace 48 h y hoy 156. La creatinina bajó de 3.0 a 1.6 y desde ayer orina mucho."
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué soluciones y medicamentos intravenosos recibe?",
+      "a": "(Hoja de enfermería) Meropenem, vancomicina y omeprazol diluidos en solución salina 0.9 % (unos 1.5 L al día), noradrenalina en salina, solución de mantenimiento salina a 40 mL/h y bicarbonato de sodio en bolos ayer por la acidosis."
+    },
+    {
+      "id": "h3",
+      "q": "¿Recibe esteroides?",
+      "a": "(Indicaciones) Hidrocortisona 50 mg IV cada 6 horas desde el día 1 por choque séptico."
+    },
+    {
+      "id": "h4",
+      "q": "¿Qué nutrición recibe y la tolera?",
+      "a": "(Nutrición) Fórmula enteral hiperproteica por sonda nasogástrica a meta, sin residuo gástrico elevado. No recibe agua libre por la sonda."
+    },
+    {
+      "id": "h5",
+      "q": "¿Cuánto orina y cuál es el balance?",
+      "a": "(Hoja de enfermería) Uresis de 3 200 mL en 24 h. Balance acumulado de +7 L desde el ingreso."
+    },
+    {
+      "id": "h6",
+      "q": "¿Qué enfermedades tenía antes?",
+      "a": "(Familia) Hipertensión con losartán. Sin diabetes conocida, sin problemas renales, de hipófisis ni tiroides."
+    },
+    {
+      "id": "h7",
+      "q": "¿Tiene alergias a medicamentos?",
+      "a": "(Familia) Ninguna conocida."
+    },
+    {
+      "id": "h8",
+      "q": "¿Fuma o toma alcohol?",
+      "a": "(Familia) Fumó 20 años y lo dejó. Toma alcohol solo los fines de semana, sin excesos."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Estado de volumen: edema, ultrasonido pulmonar y vena cava",
+      "f": "Edema con fóvea en extremidades y pared abdominal. Líneas B bilaterales en el ultrasonido pulmonar. Vena cava de 2.3 cm con poca variación respiratoria."
+    },
+    {
+      "id": "e2",
+      "n": "Neurológico",
+      "f": "Sedado con propofol y fentanilo. Pupilas isocóricas reactivas. Sin focalización evidente."
+    },
+    {
+      "id": "e3",
+      "n": "Cardiovascular",
+      "f": "Taquicardia rítmica. Llenado capilar de 3 s. Noradrenalina a 0.08 µg/kg/min."
+    },
+    {
+      "id": "e4",
+      "n": "Respiratorio",
+      "f": "Ventilación controlada, FiO₂ 0.4, PEEP 8. Estertores en ambas bases."
+    },
+    {
+      "id": "e5",
+      "n": "Abdomen",
+      "f": "Blando, peristalsis presente, tolera la nutrición enteral."
+    },
+    {
+      "id": "e6",
+      "n": "Piel y mucosas",
+      "f": "Mucosas secas pese al edema periférico."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_qs",
+      "n": "Electrolitos, química y osmolalidad sérica",
+      "min": 10,
+      "r": {
+        "grave": "Na 161 mmol/L · K 3.5 mmol/L · Cl 126 mmol/L · BUN 84 mg/dL · Creatinina 1.5 mg/dL · Glucosa 248 mg/dL · Osmolalidad 365 mOsm/kg",
+        "critico": "Na 166 mmol/L · K 3.4 mmol/L · BUN 90 mg/dL · Glucosa 270 mg/dL · Osmolalidad 379 mOsm/kg",
+        "mejoria": "Na 153 mmol/L · K 3.7 mmol/L · BUN 76 mg/dL · Glucosa 188 mg/dL",
+        "objetivo": "Na 151 mmol/L · K 3.8 mmol/L · BUN 70 mg/dL · Glucosa 162 mg/dL",
+        "*": "Na 156 mmol/L · K 3.6 mmol/L · Cl 122 mmol/L · BUN 78 mg/dL · Creatinina 1.6 mg/dL · Glucosa 210 mg/dL · Osmolalidad 351 mOsm/kg"
+      }
+    },
+    {
+      "id": "t_orina",
+      "n": "Electrolitos y osmolalidad urinaria",
+      "min": 15,
+      "r": "Osmolalidad urinaria 640 mOsm/kg · Na urinario 38 mmol/L · K urinario 30 mmol/L · Urea urinaria alta. Orina concentrada con pocos electrolitos: diuresis osmótica por urea."
+    },
+    {
+      "id": "t_calc",
+      "n": "Cálculo del déficit de agua libre y del aclaramiento de agua libre de electrolitos",
+      "min": 3,
+      "r": "Déficit de agua libre ≈ 0.6 × 85 × (156/140 − 1) ≈ 5.8 L. Aclaramiento de agua libre clásico: 3.2 × (1 − 640/351), negativo y engañoso. Aclaramiento de agua libre de electrolitos: 3.2 × (1 − 68/156) ≈ +1.8 L/día, que se pierden por orina además del déficit."
+    },
+    {
+      "id": "t_carga",
+      "n": "Cuantificación de la carga diaria de sodio",
+      "min": 5,
+      "r": "Diluyentes en salina ~1.5 L (≈230 mmol), mantenimiento salina ~1 L (≈154 mmol), bicarbonato de ayer ≈100 mmol, más el sodio de la nutrición. Ingresan más de 480 mmol de sodio al día sin agua libre."
+    },
+    {
+      "id": "t_gaso",
+      "n": "Gasometría arterial",
+      "min": 5,
+      "r": {
+        "critico": "pH 7.30 · PaO₂ 58 · PaCO₂ 44 · HCO₃⁻ 21 · Lactato 3.8 mmol/L",
+        "*": "pH 7.38 · PaO₂ 76 · PaCO₂ 40 · HCO₃⁻ 23 · Lactato 1.9 mmol/L"
+      }
+    },
+    {
+      "id": "t_glu",
+      "n": "Glucemia capilar",
+      "min": 2,
+      "r": {
+        "grave": "252 mg/dL",
+        "critico": "275 mg/dL",
+        "objetivo": "158 mg/dL",
+        "*": "214 mg/dL"
+      }
+    },
+    {
+      "id": "t_rx",
+      "n": "Radiografía de tórax portátil",
+      "min": 15,
+      "r": {
+        "critico": "Edema pulmonar bilateral con derrames.",
+        "*": "Consolidación basal derecha en resolución, redistribución vascular y derrame pleural pequeño bilateral."
+      }
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_diluyente",
+      "n": "Cambiar los diluyentes de salina a glucosa 5 % y suspender la solución de mantenimiento con sodio",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "parcial"
+          ],
+          "ifDone": [
+            "r_agua"
+          ],
+          "goto": "mejoria",
+          "note": "Ya no entra sodio oculto y el agua libre empieza a corregir el déficit."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "parcial",
+          "note": "Se elimina la principal carga oculta de sodio. Falta reponer agua libre."
+        },
+        {
+          "when": [
+            "grave"
+          ],
+          "goto": "inicial",
+          "note": "Frena el ascenso del sodio, pero el paciente sigue grave."
+        }
+      ],
+      "note": "Se revisa con farmacia la compatibilidad y estabilidad de cada fármaco en glucosa 5 %."
+    },
+    {
+      "id": "r_agua",
+      "n": "Agua libre por la sonda enteral según el déficit y las pérdidas en curso",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "parcial"
+          ],
+          "ifDone": [
+            "r_diluyente"
+          ],
+          "goto": "mejoria",
+          "note": "Con el sodio oculto suspendido, el agua libre baja el sodio de forma sostenida."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "parcial",
+          "note": "Se repone agua, pero sigue entrando mucho sodio en los diluyentes."
+        },
+        {
+          "when": [
+            "grave"
+          ],
+          "goto": "inicial",
+          "note": "Mejora parcial."
+        }
+      ],
+      "note": "El tubo digestivo funciona: se usa la vía enteral y se reponen el déficit y el aclaramiento de agua libre de electrolitos."
+    },
+    {
+      "id": "r_furo",
+      "n": "Furosemida IV junto con el agua libre para lograr balance negativo de sodio",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "mejoria"
+          ],
+          "goto": "objetivo",
+          "note": "Natriuresis con reposición de agua libre: balance de sodio negativo y el sodio baja."
+        },
+        {
+          "when": [
+            "inicial",
+            "grave"
+          ],
+          "note": "Sin reponer agua libre, el diurético de asa pierde orina hipotónica y el sodio sigue subiendo."
+        },
+        {
+          "when": [
+            "parcial"
+          ],
+          "note": "Útil, pero primero hay que cerrar las dos fugas: el sodio oculto y la falta de agua libre."
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "grave"
+        ],
+        "msg": "La furosemida sola puede elevar el sodio: en el estudio citado por el documento, el grupo que solo recibió furosemida aumentó su sodio a las 24 h. Hay que darla junto con agua libre."
+      },
+      "note": "Se vigila la uresis y el potasio."
+    },
+    {
+      "id": "r_insulina",
+      "n": "Infusión de insulina con meta de glucosa de 140 a 180 mg/dL",
+      "min": 3,
+      "delay": 10,
+      "note": "La hiperglucemia agrega diuresis osmótica, y la hipernatremia empeora la acción de la insulina."
+    },
+    {
+      "id": "r_mon",
+      "n": "Sodio sérico cada 4 a 6 horas y balance horario",
+      "min": 2,
+      "note": "Permite ajustar el agua libre y evitar tanto la corrección insuficiente como los cambios bruscos."
+    },
+    {
+      "id": "r_sf",
+      "n": "Bolo de solución salina 0.9 % de 1 L «porque está deshidratado»",
+      "min": 10,
+      "harm": {
+        "msg": "El paciente está hipervolémico. Cada litro aporta 154 mmol de sodio: la salina agrava la sobrecarga de sodio y de volumen. Las soluciones isotónicas se priorizan solo en la hipernatremia hipovolémica."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "parcial",
+            "mejoria"
+          ],
+          "goto": "grave"
+        },
+        {
+          "when": [
+            "grave"
+          ],
+          "goto": "critico"
+        }
+      ],
+      "note": "Se administra."
+    },
+    {
+      "id": "r_bicarb",
+      "n": "Repetir bicarbonato de sodio IV",
+      "min": 3,
+      "harm": {
+        "msg": "No hay acidosis que lo justifique, y el bicarbonato de sodio es una fuente poco reconocida de sodio en la UCI."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "parcial"
+          ],
+          "goto": "grave"
+        }
+      ],
+      "note": "Se administra."
+    },
+    {
+      "id": "r_ddavp",
+      "n": "Desmopresina IV por «diabetes insípida»",
+      "min": 3,
+      "harm": {
+        "msg": "No hay diabetes insípida: la orina está concentrada (640 mOsm/kg). La poliuria es osmótica por urea y la desmopresina no la corrige."
+      },
+      "note": "Se administra; la uresis no cambia."
+    },
+    {
+      "id": "r_hctz",
+      "n": "Hidroclorotiazida por sonda para eliminar sodio",
+      "min": 3,
+      "note": "La evidencia en hipernatremia adquirida en UCI se limita a un ensayo pequeño sin efecto significativo. No resuelve el problema."
+    },
+    {
+      "id": "r_trr",
+      "n": "Terapia de reemplazo renal continua",
+      "min": 20,
+      "effects": [
+        {
+          "when": [
+            "critico"
+          ],
+          "goto": "trr"
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "parcial",
+          "mejoria",
+          "objetivo"
+        ],
+        "msg": "Tiene uresis adecuada: aún puede corregirse con menos sodio, agua libre enteral y diurético. La terapia de reemplazo renal se reserva para cuando el agua libre no puede darse sin sobrecargar de volumen."
+      },
+      "note": "Se coloca catéter y se inicia."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Diabetes insípida central tras el choque séptico",
+      "Hipernatremia hipovolémica por pérdidas gastrointestinales",
+      "Diabetes insípida nefrogénica por la LRA",
+      "Estado hiperosmolar hiperglucémico de inicio en UCI",
+      "Hipernatremia hipervolémica por carga de sodio y diuresis por urea",
+      "Hiperaldosteronismo primario descompensado"
+    ],
+    "correct": 4
+  },
+  "disposition": {
+    "options": [
+      "Alta a piso de medicina interna",
+      "Traslado a hemodiálisis intermitente diaria",
+      "Continuar en UCI con sodio seriado y balance de sodio y agua",
+      "Interconsulta a endocrinología y esperar su valoración",
+      "Limitación del esfuerzo terapéutico"
+    ],
+    "correct": 2,
+    "why": "Sigue en choque séptico, con vasopresor, ventilación mecánica e hipernatremia en corrección. Requiere UCI con mediciones seriadas de sodio y control de lo que entra y sale."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Valorar el estado de volumen",
+        "a": [
+          "e1"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Revisar las fuentes de sodio (soluciones, diluyentes, bicarbonato)",
+        "a": [
+          "h2",
+          "t_carga"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Pedir electrolitos y osmolalidad urinaria",
+        "a": [
+          "t_orina"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Calcular el déficit y el aclaramiento de agua libre de electrolitos",
+        "a": [
+          "t_calc"
+        ],
+        "by": 25
+      },
+      {
+        "label": "Retirar la carga oculta de sodio",
+        "a": [
+          "r_diluyente"
+        ],
+        "by": 40
+      },
+      {
+        "label": "Reponer agua libre por vía enteral",
+        "a": [
+          "r_agua"
+        ],
+        "by": 45
+      },
+      {
+        "label": "Diurético de asa junto con agua libre",
+        "a": [
+          "r_furo"
+        ]
+      },
+      {
+        "label": "Vigilar el sodio de forma seriada",
+        "a": [
+          "r_mon"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "grave",
+        "label": "Evitó el ascenso del sodio"
+      },
+      {
+        "state": "critico",
+        "label": "Evitó la hiperosmolalidad grave con sobrecarga de volumen"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Hipernatremia adquirida en UCI en un paciente hipervolémico. La causan una carga oculta de sodio (diluyentes, mantenimiento y bicarbonato), la falta de agua libre por estar sedado e intubado y una diuresis osmótica por urea (LRA en recuperación, hidrocortisona y nutrición hiperproteica). No basta con «dar agua»: hay que cuantificar y retirar el sodio que entra, reponer agua libre según las pérdidas reales y lograr un balance de sodio negativo.",
+    "points": [
+      "La hipernatremia (Na > 145 mmol/L) siempre implica hiperosmolalidad. Afecta del 6 al 47 % de los pacientes en UCI y se asocia con mayor mortalidad.",
+      "Mecanismos: menor ingesta de agua (sedación, intubación), pérdida de agua (renal o extrarrenal), menor excreción de sodio (esteroides, choque) y mayor aporte de sodio (todas las soluciones con sodio, diluyentes en salina, bicarbonato, antibióticos, citrato y nutrición).",
+      "La diuresis osmótica por urea está subdiagnosticada. Ocurre con sepsis, quemaduras, politrauma, nutrición hiperproteica, recuperación de LRA y glucocorticoides.",
+      "Evalúa el volumen y la uresis; si hay poliuria, mide la osmolalidad sérica y urinaria.",
+      "Déficit de agua libre = agua corporal total × (Na actual/140 − 1). En la UCI, el aclaramiento de agua libre de electrolitos, V × (1 − (UNa + UK)/PNa), refleja mejor las pérdidas que el clásico.",
+      "Hipernatremia hipovolémica: primero soluciones isotónicas y, ya estable, agua libre.",
+      "Hipernatremia euvolémica o hipervolémica: cuantifica la carga diaria de sodio, cambia los diluyentes en salina por glucosa 5 %, usa soluciones de mantenimiento bajas en sodio y evita el exceso de líquidos.",
+      "Furosemida con agua libre para eliminar sodio. La furosemida sola puede subir el sodio; la hidroclorotiazida no mostró efecto en un ensayo pequeño. Si dar agua libre sobrecarga de volumen, considera terapia de reemplazo renal.",
+      "El límite clásico de corrección de menos de 0.5 mmol/L por hora ha sido cuestionado: una corrección más rápida pudo ser segura en un análisis observacional."
+    ],
+    "refs": [
+      "Paraskevas T, Ostermann M, Joannidis M. Hypernatremia in the critically Ill: beyond free water replacement. Intensive Care Med (2026) 52:2236–2239. https://doi.org/10.1007/s00134-026-08566-4",
+      "Hardenberg JB, Kunz JV, Rubarth K, Mittermaier M, Pigorsch M, Balzer F et al (2024) Pre-emptive use of glucose 5% as the standard drug solvent reduces hypernatremia in critically ill patients. Clin Kidney J 17(11):sfae328. https://doi.org/10.1093/ckj/sfae328",
+      "Bihari S, Holt AW, Prakash S, Bersten AD (2016) Addition of indapamide to frusemide increases natriuresis and creatinine clearance, but not diuresis, in fluid overloaded ICU patients. J Crit Care 33:200–206. https://doi.org/10.1016/j.jcrc.2016.01.017",
+      "Feigin E, Feigin L, Ingbir M, Ben-Bassat OK, Shepshelovich D (2023) Rate of Correction and All-Cause Mortality in Patients With Severe Hypernatremia. JAMA Netw Open 6(9):e2335415. https://doi.org/10.1001/jamanetworkopen.2023.35415"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "En un paciente de UCI con hipernatremia y diuresis por urea, ¿qué fórmula refleja mejor la pérdida de agua libre por la orina?",
+      "options": [
+        "Aclaramiento de agua libre clásico, V × (1 − Uosm/Posm)",
+        "Aclaramiento de agua libre de electrolitos, V × (1 − (UNa + UK)/PNa)",
+        "Fracción excretada de sodio",
+        "Brecha aniónica urinaria"
+      ],
+      "correct": 1,
+      "why": "La urea eleva la osmolalidad urinaria sin retener agua. Por eso el aclaramiento clásico puede salir negativo aunque se pierda agua libre. El de electrolitos usa solo sodio y potasio y refleja mejor las pérdidas."
+    },
+    {
+      "q": "Paciente hipervolémico con hipernatremia y uresis adecuada. ¿Cuál es la primera medida?",
+      "options": [
+        "Cuantificar y reducir la carga diaria de sodio, por ejemplo con diluyentes en glucosa 5 %",
+        "Bolo de solución salina 0.9 % para restaurar el volumen",
+        "Desmopresina intravenosa",
+        "Hidroclorotiazida como tratamiento único"
+      ],
+      "correct": 0,
+      "why": "En la hipernatremia euvolémica o hipervolémica, lo esencial es cuantificar y restringir el sodio que entra. Cambiar los diluyentes en salina por glucosa 5 % redujo la incidencia de hipernatremia."
+    },
+    {
+      "q": "¿Cuál de estos es un mecanismo de hipernatremia adquirida en UCI que suele pasarse por alto?",
+      "options": [
+        "Exceso de agua libre en la nutrición enteral",
+        "Secreción inapropiada de hormona antidiurética",
+        "Hipotiroidismo",
+        "Diuresis osmótica por urea con nutrición hiperproteica o glucocorticoides"
+      ],
+      "correct": 3,
+      "why": "El aumento de la producción de urea (sepsis, trauma, nutrición hiperproteica, recuperación de LRA, esteroides) causa diuresis osmótica con pérdida de agua libre."
+    }
+  ]
+}

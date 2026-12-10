@@ -1,0 +1,591 @@
+{
+  "id": "erc-aldosterona-residual-01",
+  "v": 1,
+  "title": "Mujer de 61 años con diabetes cuya presión y proteína en orina no bajan pese al tratamiento",
+  "specialty": "Nefrología · Enfermedad renal crónica",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Tuttle KR, Trbojevic-Stankovic JB, et al. Aldosterone synthase inhibition for treatment of people with chronic kidney disease. Clin Kidney J. 2026",
+  "setting": "Consulta externa de nefrología, 12:00 h",
+  "patient": {
+    "name": "Graciela R.",
+    "age": 61,
+    "sex": "F",
+    "weight": 82,
+    "cc": "Envío por presión arterial alta y albuminuria persistentes"
+  },
+  "intro": "La envía su médico familiar con una nota: «albuminuria que no baja y presión fuera de meta con tres fármacos». Trae una libreta con sus tomas de presión en casa.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Consulta: riesgo residual sin atender",
+      "v": {
+        "hr": 78,
+        "sbp": 152,
+        "dbp": 88,
+        "rr": 16,
+        "spo2": 97,
+        "t": 36.4
+      },
+      "d": "Asintomática. Edema leve maleolar. Las tomas de su libreta están casi todas por arriba de 140/85.",
+      "worse": {
+        "after": 50,
+        "to": "progresion"
+      }
+    },
+    "parcial": {
+      "label": "Optimización parcial",
+      "v": {
+        "hr": 76,
+        "sbp": 144,
+        "dbp": 84,
+        "rr": 16,
+        "spo2": 97,
+        "t": 36.4
+      },
+      "d": "Se agregó una pieza de la protección renal, pero persiste el riesgo residual por albuminuria y presión.",
+      "worse": {
+        "after": 50,
+        "to": "progresion"
+      }
+    },
+    "objetivo": {
+      "label": "Plan cardiorrenal completo",
+      "goal": true,
+      "v": {
+        "hr": 74,
+        "sbp": 134,
+        "dbp": 78,
+        "rr": 15,
+        "spo2": 98,
+        "t": 36.4
+      },
+      "d": "Bloqueo del SRA a dosis máxima, iSGLT2, bloqueo de la vía de la aldosterona con vigilancia de potasio y TFGe, y restricción de sodio. Control de laboratorio en 4 semanas."
+    },
+    "progresion": {
+      "label": "Progresión a 6 meses sin optimizar",
+      "v": {
+        "hr": 80,
+        "sbp": 160,
+        "dbp": 92,
+        "rr": 16,
+        "spo2": 97,
+        "t": 36.4
+      },
+      "d": "Regresa a los 6 meses: TFGe de 41, albuminuria de 980 mg/g y primer internamiento por insuficiencia cardiaca. El riesgo residual no atendido se tradujo en daño."
+    },
+    "hiperk": {
+      "label": "Hiperkalemia moderada",
+      "v": {
+        "hr": 56,
+        "sbp": 138,
+        "dbp": 80,
+        "rr": 18,
+        "spo2": 97,
+        "t": 36.4
+      },
+      "d": "A las 2 semanas acude con debilidad. Potasio de 6.4 mmol/L y ondas T picudas. Hay que suspender el fármaco causal y tratar la hiperkalemia.",
+      "worse": {
+        "after": 30,
+        "to": "arritmia"
+      }
+    },
+    "arritmia": {
+      "label": "Hiperkalemia grave con bradiarritmia",
+      "v": {
+        "hr": 38,
+        "sbp": 86,
+        "dbp": 50,
+        "rr": 20,
+        "spo2": 94,
+        "t": 36.3
+      },
+      "d": "Bradicardia extrema con QRS ancho. Ingresa a urgencias para manejo de la hiperkalemia."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasa y desde cuándo?",
+      "a": "Me siento bien, pero desde hace un año me dicen que tengo proteína en la orina y que la presión no baja aunque tomo mis pastillas."
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué enfermedades tiene?",
+      "a": "Diabetes tipo 2 desde hace 15 años e hipertensión desde hace 10. Hace 2 años me dijeron que el riñón «ya no filtra igual»."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué medicamentos toma y a qué dosis?",
+      "a": "Losartán 100 mg, amlodipino 10 mg, clortalidona 25 mg, metformina 850 mg dos veces al día y atorvastatina 40 mg. Todos los días, no se me olvidan."
+    },
+    {
+      "id": "h4",
+      "q": "¿Ha tomado empagliflozina o dapagliflozina?",
+      "a": "Me dieron empagliflozina hace 6 meses, pero la dejé al mes porque en un análisis la creatinina subió un poco y me asusté."
+    },
+    {
+      "id": "h5",
+      "q": "¿Cuánta sal come?",
+      "a": "Bastante: le pongo sal a todo y como pan y embutidos casi diario."
+    },
+    {
+      "id": "h6",
+      "q": "¿Toma antiinflamatorios o productos naturistas?",
+      "a": "No, nada de eso."
+    },
+    {
+      "id": "h7",
+      "q": "¿Alergias a medicamentos?",
+      "a": "Ninguna."
+    },
+    {
+      "id": "h8",
+      "q": "¿Fuma o toma alcohol?",
+      "a": "No fumo. Tomo una copa de vino en fiestas."
+    },
+    {
+      "id": "h9",
+      "q": "¿Alguien en su familia tiene enfermedad renal o cardiaca?",
+      "a": "Mi mamá estuvo en diálisis por diabetes y mi hermano tuvo un infarto a los 58."
+    },
+    {
+      "id": "h10",
+      "q": "¿Ha tenido calambres, debilidad o le han dicho que el potasio está bajo?",
+      "a": "No, nunca me han dicho que el potasio esté bajo."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Presión arterial bien medida (3 tomas, sentada, brazalete adecuado)",
+      "f": "152/88, 150/86 y 154/90 mmHg. Promedio 152/88."
+    },
+    {
+      "id": "e2",
+      "n": "Aspecto e índice de masa corporal",
+      "f": "Buen estado general. IMC 31 kg/m²."
+    },
+    {
+      "id": "e3",
+      "n": "Cardiovascular",
+      "f": "Ruidos rítmicos, sin soplos. Choque de punta desplazado ligeramente."
+    },
+    {
+      "id": "e4",
+      "n": "Abdomen",
+      "f": "Sin soplos abdominales ni masas."
+    },
+    {
+      "id": "e5",
+      "n": "Extremidades",
+      "f": "Edema maleolar leve bilateral. Pulsos pedios presentes, sensibilidad disminuida en calcetín."
+    },
+    {
+      "id": "e6",
+      "n": "Fondo de ojo",
+      "f": "Retinopatía diabética no proliferativa moderada y cruces arteriovenosos."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_qs",
+      "n": "Química sanguínea",
+      "min": 10,
+      "r": {
+        "hiperk": "K 6.4 mmol/L · Creatinina 1.42 mg/dL · Na 137 mmol/L · HCO3 19 mmol/L",
+        "arritmia": "K 7.2 mmol/L · Creatinina 1.55 mg/dL · HCO3 17 mmol/L",
+        "progresion": "Creatinina 1.45 mg/dL · K 4.9 mmol/L · Na 138 mmol/L · Glucosa 162 mg/dL",
+        "*": "Creatinina 1.28 mg/dL · K 4.7 mmol/L · Na 139 mmol/L · HCO3 23 mmol/L · Glucosa 148 mg/dL"
+      }
+    },
+    {
+      "id": "t_tfge",
+      "n": "TFGe (CKD-EPI 2021)",
+      "min": 2,
+      "r": {
+        "progresion": "TFGe 41 mL/min/1.73 m².",
+        "*": "TFGe 48 mL/min/1.73 m² (G3a), estable en el último año."
+      }
+    },
+    {
+      "id": "t_acr",
+      "n": "Cociente albúmina/creatinina en orina",
+      "min": 15,
+      "r": {
+        "progresion": "980 mg/g (A3).",
+        "*": "620 mg/g (A3) en dos muestras separadas por 3 meses."
+      }
+    },
+    {
+      "id": "t_a1c",
+      "n": "Hemoglobina glucosilada",
+      "min": 15,
+      "r": "HbA1c 7.6 %"
+    },
+    {
+      "id": "t_mapa",
+      "n": "Monitoreo ambulatorio de presión arterial (MAPA) de 24 h",
+      "min": 20,
+      "r": "Promedio de 24 h 148/86 mmHg; nocturno 142/82 sin descenso nocturno. Confirma hipertensión no controlada; no es efecto de bata blanca."
+    },
+    {
+      "id": "t_ara",
+      "n": "Aldosterona y actividad de renina plasmática",
+      "min": 30,
+      "r": "Aldosterona 18 ng/dL · ARP 2.4 ng/mL/h · Cociente 7.5. No sugiere hiperaldosteronismo primario; es una aldosterona inapropiadamente alta para una paciente que ya recibe bloqueo del SRA."
+    },
+    {
+      "id": "t_ego",
+      "n": "Examen general de orina",
+      "min": 15,
+      "r": "Proteínas 2+ · Glucosa negativa · Sin hematuria ni cilindros eritrocitarios."
+    },
+    {
+      "id": "t_ecg",
+      "n": "Electrocardiograma",
+      "min": 3,
+      "r": {
+        "hiperk": "Bradicardia sinusal 56 lpm con ondas T picudas.",
+        "arritmia": "Bradicardia de 38 lpm con QRS ancho y ondas P aplanadas.",
+        "*": "Ritmo sinusal 78 lpm, criterios de voltaje de hipertrofia ventricular izquierda."
+      }
+    },
+    {
+      "id": "t_us",
+      "n": "Ultrasonido renal con Doppler",
+      "min": 30,
+      "r": "Riñones de 10.2 y 10.4 cm con aumento de ecogenicidad. Índices de resistencia simétricos, sin datos de estenosis de arteria renal."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_isglt2",
+      "n": "Reiniciar empagliflozina 10 mg al día y explicar que el descenso inicial de la TFGe es esperado",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "parcial"
+          ],
+          "ifDone": [
+            "r_fine"
+          ],
+          "goto": "objetivo",
+          "note": "Con iSGLT2 y bloqueo de la aldosterona se cubren dos vías complementarias; el iSGLT2 además amortigua el aumento de potasio."
+        },
+        {
+          "when": [
+            "parcial"
+          ],
+          "ifDone": [
+            "r_ensayo"
+          ],
+          "goto": "objetivo",
+          "note": "Se completa el esquema de base que exigen los ensayos de inhibidores de aldosterona sintasa."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "parcial",
+          "note": "Reduce la albuminuria y el riesgo de hiperkalemia. Persiste el riesgo residual por aldosterona."
+        }
+      ],
+      "note": "Se le explica que una caída pequeña y temprana de la TFGe refleja menor presión intraglomerular, no daño."
+    },
+    {
+      "id": "r_fine",
+      "n": "Agregar finerenona (ARM no esteroideo) con K basal de 4.7 y control de K y creatinina en 4 semanas",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "parcial"
+          ],
+          "ifDone": [
+            "r_isglt2"
+          ],
+          "goto": "objetivo",
+          "note": "Se bloquea la vía de la aldosterona sobre un esquema con iSGLT2, con vigilancia de potasio."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "parcial",
+          "note": "Bloquea el receptor mineralocorticoide. Falta el iSGLT2, que suma protección y amortigua el potasio."
+        }
+      ],
+      "note": "Dosis según la TFGe y la ficha técnica; se suspende si el potasio sube de forma significativa."
+    },
+    {
+      "id": "r_ensayo",
+      "n": "Referir a un ensayo clínico de inhibidor de aldosterona sintasa (vicadrostat o baxdrostat con iSGLT2)",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "parcial"
+          ],
+          "ifDone": [
+            "r_isglt2"
+          ],
+          "goto": "objetivo",
+          "note": "Candidata: ERC con albuminuria e HTA no controlada, con iSGLT2 y bloqueo del SRA de base."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "note": "Los ensayos exigen tratamiento de base optimizado: primero reinicia el iSGLT2."
+        }
+      ],
+      "note": "Los inhibidores de aldosterona sintasa siguen en fase 3; se usan dentro de un ensayo clínico."
+    },
+    {
+      "id": "r_sodio",
+      "n": "Restricción de sodio con apoyo de nutrición",
+      "min": 3,
+      "delay": 15,
+      "note": "La sal amplifica el daño mediado por aldosterona y reduce el efecto de los antihipertensivos."
+    },
+    {
+      "id": "r_dual",
+      "n": "Agregar enalapril al losartán para «bloquear más» el SRA",
+      "min": 3,
+      "harm": {
+        "msg": "El doble bloqueo IECA + ARA2 no mejora los desenlaces renales y aumenta la hiperkalemia y la LRA. La vía residual es la aldosterona, no la angiotensina."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "parcial",
+            "objetivo"
+          ],
+          "goto": "hiperk"
+        }
+      ],
+      "note": "Se indica."
+    },
+    {
+      "id": "r_espiro",
+      "n": "Espironolactona 50 mg al día sin plan de vigilancia de potasio",
+      "min": 3,
+      "harm": {
+        "msg": "Los ARM esteroideos elevan mucho el potasio, sobre todo la espironolactona cuando la TFGe está disminuida, y además tienen efectos antiandrogénicos. Sin vigilancia ni iSGLT2 de base, el riesgo de hiperkalemia es alto."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "parcial",
+            "objetivo"
+          ],
+          "goto": "hiperk"
+        }
+      ],
+      "note": "Se indica."
+    },
+    {
+      "id": "r_stop_ara",
+      "n": "Suspender losartán porque «el riñón ya está dañado»",
+      "min": 2,
+      "harm": {
+        "when": [
+          "inicial",
+          "parcial",
+          "objetivo"
+        ],
+        "msg": "El bloqueo del SRA es la base del tratamiento de la ERC con albuminuria. Suspenderlo aumenta la albuminuria y la presión."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "parcial"
+          ],
+          "goto": "progresion"
+        }
+      ],
+      "note": "Se suspende."
+    },
+    {
+      "id": "r_prazo",
+      "n": "Solo agregar un cuarto antihipertensivo (prazosina) y citar en 6 meses",
+      "min": 2,
+      "note": "Puede bajar algo la presión, pero no actúa sobre la albuminuria ni sobre la vía de la aldosterona."
+    },
+    {
+      "id": "r_tx_hk",
+      "n": "Suspender el fármaco causal y tratar la hiperkalemia (gluconato de calcio, insulina con glucosa, quelante de potasio)",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "hiperk"
+          ],
+          "goto": "inicial",
+          "note": "El potasio baja y desaparecen las ondas T picudas. Hay que replantear el esquema."
+        },
+        {
+          "when": [
+            "arritmia"
+          ],
+          "goto": "hiperk",
+          "note": "Mejora la conducción, pero sigue en riesgo."
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "parcial",
+          "objetivo",
+          "progresion"
+        ],
+        "msg": "No tiene hiperkalemia: este tratamiento no está indicado."
+      },
+      "note": "Se aplica con monitoreo."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Hiperaldosteronismo primario por adenoma suprarrenal",
+      "ERC diabética A3 con riesgo residual por aldosterona",
+      "Estenosis bilateral de las arterias renales",
+      "Hipertensión de bata blanca con ERC estable",
+      "Nefropatía membranosa sobrepuesta a diabetes"
+    ],
+    "correct": 1
+  },
+  "disposition": {
+    "options": [
+      "Hospitalizar para control intravenoso de la presión",
+      "Alta a primer nivel sin cambios en el tratamiento",
+      "Referir a cirugía para suprarrenalectomía",
+      "Ajuste ambulatorio con control de potasio y TFGe en 4 semanas",
+      "Iniciar programa de diálisis peritoneal"
+    ],
+    "correct": 3,
+    "why": "No hay urgencia hipertensiva. El plan es ambulatorio: completar iSGLT2 y bloqueo de la vía de la aldosterona y medir potasio, creatinina y albuminuria en unas semanas."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Medir bien la presión en consultorio",
+        "a": [
+          "e1"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Revisar el tratamiento actual y preguntar por el iSGLT2",
+        "a": [
+          "h3",
+          "h4"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Cuantificar la albuminuria y la TFGe",
+        "a": [
+          "t_acr",
+          "t_tfge"
+        ],
+        "by": 25
+      },
+      {
+        "label": "Reiniciar el iSGLT2",
+        "a": [
+          "r_isglt2"
+        ],
+        "by": 40
+      },
+      {
+        "label": "Bloquear la vía de la aldosterona con vigilancia (finerenona o ensayo de inhibidor de aldosterona sintasa)",
+        "a": [
+          "r_fine",
+          "r_ensayo"
+        ]
+      },
+      {
+        "label": "Indicar restricción de sodio",
+        "a": [
+          "r_sodio"
+        ]
+      },
+      {
+        "label": "Medir el potasio antes de agregar un fármaco que lo eleva",
+        "a": [
+          "t_qs"
+        ],
+        "before": "r_fine"
+      }
+    ],
+    "avoid": [
+      {
+        "state": "hiperk",
+        "label": "Evitó la hiperkalemia iatrogénica"
+      },
+      {
+        "state": "progresion",
+        "label": "Evitó la progresión por riesgo residual no atendido"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Mujer con diabetes tipo 2 y ERC G3a A3 con hipertensión no controlada y albuminuria persistente pese a losartán a dosis máxima. Abandonó el iSGLT2 por un descenso esperado de la TFGe. La aldosterona, que escapa al bloqueo del SRA, explica parte del riesgo residual: hay que completar el esquema y bloquear esa vía vigilando el potasio.",
+    "points": [
+      "La aldosterona daña riñón, corazón y vasos más allá de la presión: promueve inflamación, estrés oxidativo y fibrosis por vías genómicas y no genómicas, dependientes e independientes del receptor mineralocorticoide.",
+      "Escape de aldosterona: sus niveles pueden subir pese al bloqueo del SRA y del receptor mineralocorticoide. Esto deja un riesgo residual renal y cardiovascular.",
+      "Base del tratamiento de la ERC con albuminuria: bloqueo del SRA a dosis máxima tolerada, iSGLT2 y, en diabetes tipo 2, finerenona. No se combinan IECA y ARA2.",
+      "El descenso pequeño y temprano de la TFGe con iSGLT2, ARM o inhibidores de aldosterona sintasa es hemodinámico y esperado. No es motivo para suspenderlos.",
+      "Los inhibidores de aldosterona sintasa (baxdrostat, lorundrostat, vicadrostat) bajan la síntesis de aldosterona sin afectar el cortisol de forma relevante. En ERC reducen la presión sistólica y la albuminuria; vicadrostat la redujo hasta 39 % solo y más de 60 % con empagliflozina.",
+      "Una reducción de la albuminuria de 30 % o más se asocia con menos desenlaces renales.",
+      "El principal efecto adverso es la hiperkalemia: el potasio sube en promedio alrededor de 0.3 mmol/L. Los iSGLT2 reducen el riesgo de hiperkalemia cerca de 16 % y facilitan usar fármacos que elevan el potasio.",
+      "Los inhibidores de aldosterona sintasa siguen en ensayos fase 3 de desenlaces; hoy se usan dentro de estudios clínicos.",
+      "Un cociente aldosterona/renina bajo con potasio normal-alto no orienta a hiperaldosteronismo primario, que suele cursar con hipokalemia y renina suprimida."
+    ],
+    "refs": [
+      "Tuttle KR, Trbojevic-Stankovic JB, Alicic RZ, Caramori ML, Cherney D, Correa Rotter R, Herrington WG, Judge PK, Levin A, Rossing P. Aldosterone synthase inhibition for treatment of people with chronic kidney disease. Clin Kidney J. 2026;19(Suppl 1):i14–i22, sfag229. https://doi.org/10.1093/ckj/sfag229",
+      "Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group. KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int 2024;105:S117–314. https://doi.org/10.1016/j.kint.2023.10.018",
+      "Neuen BL, Oshima M, Agarwal R, Arnott C et al. Sodium-glucose cotransporter 2 inhibitors and risk of hyperkalemia in people with type 2 diabetes: a meta-analysis of individual participant data from randomized. Circulation 2022;145:1460–70. https://doi.org/10.1161/CIRCULATIONAHA.121.057736",
+      "Agarwal R, Green JB, Heerspink HJL, Mann JFE et al. Finerenone with empagliflozin in chronic kidney disease and type 2 diabetes. N Engl J Med 2025;393:533–43. https://doi.org/10.1056/NEJMoa2410659"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "¿A qué se refiere el «escape de aldosterona» en un paciente con ERC?",
+      "options": [
+        "Caída de la aldosterona por exceso de potasio en la dieta",
+        "Pérdida urinaria de aldosterona en el síndrome nefrótico",
+        "Aumento de aldosterona pese al bloqueo del SRA y del receptor",
+        "Conversión periférica de aldosterona en cortisol"
+      ],
+      "correct": 2,
+      "why": "Con IECA, ARA2 o ARM la aldosterona puede subir de forma compensatoria. Esto deja un riesgo residual y es la base para inhibir directamente su síntesis."
+    },
+    {
+      "q": "¿Por qué la selectividad por CYP11B2 es clave en los inhibidores de aldosterona sintasa?",
+      "options": [
+        "Porque CYP11B2 se parece en 90 % a la enzima que sintetiza cortisol",
+        "Porque evita que bajen la presión arterial",
+        "Porque así no elevan el potasio sérico",
+        "Porque CYP11B2 solo existe en el riñón"
+      ],
+      "correct": 0,
+      "why": "La aldosterona sintasa comparte cerca de 90 % de homología con la 11β-hidroxilasa (CYP11B1). Los compuestos antiguos causaban hipocortisolismo; los actuales son 250–300 veces más selectivos."
+    },
+    {
+      "q": "Una paciente con ERC diabética inicia un fármaco que bloquea la vía de la aldosterona. ¿Qué medida reduce mejor su riesgo de hiperkalemia?",
+      "options": [
+        "Agregar un IECA al ARA2",
+        "Suplementos de potasio para evitar la hipokalemia",
+        "Suspender el diurético tiazídico",
+        "Mantener un iSGLT2 de base y medir el potasio"
+      ],
+      "correct": 3,
+      "why": "Los iSGLT2 bajan cerca de 16 % el riesgo de hiperkalemia y amortiguan el aumento de potasio con estos fármacos. Siempre se vigila el potasio al iniciarlos."
+    }
+  ]
+}

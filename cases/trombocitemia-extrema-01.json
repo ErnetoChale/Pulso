@@ -1,0 +1,533 @@
+{
+  "id": "trombocitemia-extrema-01",
+  "v": 1,
+  "title": "Mujer joven con sangrado nasal que no para",
+  "specialty": "Hematología · Urgencias",
+  "level": "Intermedio",
+  "source": "Caso modelo basado en: Sönmez Ö, Eşkazan AE. When platelets reach a million: insights from hematologists. Ann Hematol 2026",
+  "setting": "Urgencias de adultos, 22:10 h",
+  "patient": {
+    "name": "Valeria S.",
+    "age": 31,
+    "sex": "F",
+    "weight": 60,
+    "cc": "Sangrado por la nariz desde hace 3 horas"
+  },
+  "intro": "Llega presionándose la nariz con una toalla manchada. Trae unos estudios de hace un mes con «plaquetas en 1 400 000» y dice que su médico le empezó una aspirina «para que no se le tapen las venas».",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Epistaxis anterior activa",
+      "v": {
+        "hr": 108,
+        "sbp": 118,
+        "dbp": 72,
+        "rr": 18,
+        "spo2": 98,
+        "t": 36.7
+      },
+      "d": "Sangrado continuo por fosa nasal derecha pese a presión casera. Ansiosa, hemodinámicamente estable.",
+      "worse": {
+        "after": 30,
+        "to": "grave"
+      }
+    },
+    "grave": {
+      "label": "Sangrado persistente con inestabilidad",
+      "v": {
+        "hr": 128,
+        "sbp": 94,
+        "dbp": 56,
+        "rr": 22,
+        "spo2": 98,
+        "t": 36.6
+      },
+      "d": "Sangra por ambas narinas y escupe sangre deglutida. Pálida, diaforética, mareada al sentarse.",
+      "worse": {
+        "after": 40,
+        "to": "choque"
+      }
+    },
+    "choque": {
+      "label": "Choque hemorrágico",
+      "v": {
+        "hr": 142,
+        "sbp": 76,
+        "dbp": 42,
+        "rr": 26,
+        "spo2": 96,
+        "t": 36.3
+      },
+      "d": "Hipotensa, somnolienta, extremidades frías. Requiere reanimación con hemoderivados y control quirúrgico del sangrado."
+    },
+    "controlado": {
+      "label": "Sangrado controlado localmente",
+      "v": {
+        "hr": 96,
+        "sbp": 120,
+        "dbp": 74,
+        "rr": 16,
+        "spo2": 99,
+        "t": 36.7
+      },
+      "d": "Taponamiento anterior en su sitio, sin sangrado activo. Mientras siga con la aspirina y la causa sin tratar, puede volver a sangrar.",
+      "worse": {
+        "after": 90,
+        "to": "inicial"
+      }
+    },
+    "plan": {
+      "label": "Sangrado controlado y causa en tratamiento",
+      "goal": true,
+      "v": {
+        "hr": 86,
+        "sbp": 118,
+        "dbp": 72,
+        "rr": 15,
+        "spo2": 99,
+        "t": 36.6
+      },
+      "d": "Sin sangrado, aspirina suspendida, von Willebrand adquirido demostrado y citorreducción indicada para bajar las plaquetas. Cita prioritaria con hematología."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Cómo empezó el sangrado?",
+      "a": "Empezó solo hace 3 horas viendo la tele. Se apretó la nariz 20 minutos dos veces y no paró."
+    },
+    {
+      "id": "h2",
+      "q": "¿Le ha pasado antes o sangra de otros lados?",
+      "a": "En los últimos meses le sangran las encías al cepillarse y le salen moretones con golpes mínimos. Desde que toma la aspirina es peor."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué medicamentos toma?",
+      "a": "Aspirina 100 mg diarios desde hace 10 días. Nada más."
+    },
+    {
+      "id": "h4",
+      "q": "¿Ha tenido trombosis, infarto o embolia?",
+      "a": "Nunca. Tampoco abortos ni problemas de circulación."
+    },
+    {
+      "id": "h5",
+      "q": "¿Tiene presión alta, diabetes, colesterol alto o fuma?",
+      "a": "No tiene ninguno de esos factores. No fuma."
+    },
+    {
+      "id": "h6",
+      "q": "¿Ha tenido infecciones, cirugías, anemia o pérdida de sangre recientes?",
+      "a": "No. Nunca le han dicho que tenga anemia ni le han quitado el bazo."
+    },
+    {
+      "id": "h7",
+      "q": "¿Cuándo fue su última regla y planea embarazarse?",
+      "a": "Hace una semana, reglas abundantes últimamente. Prueba de embarazo negativa en casa ayer. Quiere embarazarse en uno o dos años."
+    },
+    {
+      "id": "h8",
+      "q": "¿Alergias?",
+      "a": "Ninguna."
+    },
+    {
+      "id": "h9",
+      "q": "¿Toma alcohol o usa drogas?",
+      "a": "Alcohol social. No usa drogas."
+    },
+    {
+      "id": "h10",
+      "q": "¿Alguien en su familia sangra fácil?",
+      "a": "No. Su mamá tuvo partos y cirugías sin problemas."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Rinoscopia anterior",
+      "f": "Sangrado activo del plexo de Kiesselbach derecho. Sin masa ni cuerpo extraño."
+    },
+    {
+      "id": "e2",
+      "n": "Piel y mucosas",
+      "f": "Equimosis en brazos y piernas de distintos tiempos. Encías con sangrado leve. Sin petequias."
+    },
+    {
+      "id": "e3",
+      "n": "Abdomen",
+      "f": "Bazo palpable 1 cm bajo el reborde costal. Sin hepatomegalia."
+    },
+    {
+      "id": "e4",
+      "n": "Cardiovascular",
+      "f": "Taquicardia rítmica. Llenado capilar 2 s. Sin soplos."
+    },
+    {
+      "id": "e5",
+      "n": "Extremidades y neurológico",
+      "f": "Sin datos de trombosis venosa. Neurológico normal, sin eritromelalgia."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_bh",
+      "n": "Biometría hemática",
+      "min": 15,
+      "r": {
+        "grave": "Hb 9.4 g/dL · Leucocitos 10.2 10³/µL · Plaquetas 1610 10³/µL",
+        "choque": "Hb 7.6 g/dL · Leucocitos 11.0 10³/µL · Plaquetas 1580 10³/µL",
+        "*": "Hb 11.3 g/dL · Leucocitos 9.6 10³/µL · Plaquetas 1640 10³/µL · VCM 86 fL"
+      }
+    },
+    {
+      "id": "t_frotis",
+      "n": "Frotis de sangre periférica",
+      "min": 20,
+      "r": "Trombocitosis marcada con anisocitosis plaquetaria y plaquetas gigantes. Sin blastos, sin basofilia, sin dacriocitos."
+    },
+    {
+      "id": "t_coag",
+      "n": "TP, TTPa y fibrinógeno",
+      "min": 20,
+      "r": "TP 12.1 s · TTPa 39 s (control 30 s) · Fibrinógeno 310 mg/dL"
+    },
+    {
+      "id": "t_fe",
+      "n": "Ferritina, PCR y hierro",
+      "min": 30,
+      "r": "Ferritina 68 ng/mL · PCR 0.3 mg/dL · Saturación de transferrina 28 %"
+    },
+    {
+      "id": "t_vwf",
+      "n": "Factor von Willebrand: antígeno y actividad (vWF:RCo)",
+      "min": 60,
+      "r": "vWF:Ag 64 % · vWF:RCo 22 % · Cociente RCo/Ag 0.34 · Factor VIII 70 %"
+    },
+    {
+      "id": "t_mut",
+      "n": "JAK2 V617F, CALR y MPL",
+      "min": 120,
+      "r": "JAK2 V617F negativo · CALR tipo 1 positivo · MPL negativo"
+    },
+    {
+      "id": "t_bcr",
+      "n": "BCR-ABL1 por PCR",
+      "min": 120,
+      "r": "BCR-ABL1 no detectado"
+    },
+    {
+      "id": "t_mo",
+      "n": "Aspirado y biopsia de médula ósea",
+      "min": 240,
+      "r": "Megacariocitos grandes, maduros e hiperlobulados en grupos laxos. Sin fibrosis reticulínica significativa. Sin aumento de blastos."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_local",
+      "n": "Compresión dirigida y taponamiento nasal anterior",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "controlado"
+        },
+        {
+          "when": [
+            "grave"
+          ],
+          "goto": "inicial",
+          "note": "Disminuye el sangrado, pero sigue escurriendo."
+        },
+        {
+          "when": [
+            "choque"
+          ],
+          "goto": "grave",
+          "note": "Control parcial; se requiere reanimación."
+        }
+      ],
+      "note": "Se coloca taponamiento anterior."
+    },
+    {
+      "id": "r_suspasa",
+      "n": "Suspender la aspirina",
+      "min": 2,
+      "delay": 30,
+      "note": "Se suspende y se explica por qué."
+    },
+    {
+      "id": "r_atx",
+      "n": "Ácido tranexámico (antifibrinolítico)",
+      "min": 5,
+      "delay": 20,
+      "effects": [
+        {
+          "when": [
+            "grave"
+          ],
+          "goto": "inicial",
+          "note": "Se reduce el sangrado."
+        }
+      ],
+      "note": "Se administra."
+    },
+    {
+      "id": "r_liq",
+      "n": "Dos accesos venosos, cristaloides y pruebas cruzadas",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "grave"
+          ],
+          "goto": "inicial",
+          "note": "Mejora la presión arterial."
+        },
+        {
+          "when": [
+            "choque"
+          ],
+          "goto": "grave",
+          "note": "Responde parcialmente a la reanimación."
+        }
+      ],
+      "note": "Se canaliza y se reserva sangre."
+    },
+    {
+      "id": "r_citor",
+      "n": "Indicar citorreducción (interferón pegilado por deseo de embarazo; hidroxiurea como alternativa)",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "controlado"
+          ],
+          "ifDone": [
+            "r_suspasa",
+            "t_vwf"
+          ],
+          "goto": "plan"
+        },
+        {
+          "when": [
+            "controlado",
+            "inicial"
+          ],
+          "note": "Antes de decidir, suspende la aspirina y documenta el estado del factor von Willebrand."
+        }
+      ],
+      "note": "Se indica con hematología; bajar las plaquetas corrige el von Willebrand adquirido."
+    },
+    {
+      "id": "r_asa",
+      "n": "Continuar aspirina por la trombocitosis extrema",
+      "min": 2,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "controlado"
+          ],
+          "goto": "grave"
+        }
+      ],
+      "harm": {
+        "msg": "Con trombocitosis extrema hay que medir vWF:RCo antes de dar aspirina; con von Willebrand adquirido la aspirina aumenta el sangrado. En TE de bajo riesgo con CALR, la aspirina no reduce la trombosis y sí aumenta el sangrado."
+      },
+      "note": "Se mantiene la aspirina."
+    },
+    {
+      "id": "r_ketor",
+      "n": "Ketorolaco IV para el dolor",
+      "min": 2,
+      "effects": [
+        {
+          "when": [
+            "controlado"
+          ],
+          "goto": "inicial"
+        }
+      ],
+      "harm": {
+        "msg": "Los AINE alteran la función plaquetaria y agravan el sangrado en el von Willebrand adquirido."
+      },
+      "note": "Se aplica."
+    },
+    {
+      "id": "r_plaq",
+      "n": "Transfundir concentrados plaquetarios",
+      "min": 15,
+      "harm": {
+        "msg": "El problema no es la cantidad de plaquetas sino el von Willebrand adquirido por su exceso. Transfundir plaquetas no tiene sentido aquí."
+      },
+      "note": "Se solicitan al banco de sangre."
+    },
+    {
+      "id": "r_enox",
+      "n": "Enoxaparina profiláctica por plaquetas > 1 millón",
+      "min": 2,
+      "harm": {
+        "msg": "No hay trombosis y sí sangrado activo con von Willebrand adquirido: anticoagular está contraindicado."
+      },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_alta",
+      "n": "Alta como trombocitosis reactiva, control en 6 meses",
+      "min": 2,
+      "harm": {
+        "when": [
+          "inicial",
+          "grave",
+          "choque",
+          "controlado"
+        ],
+        "msg": "Plaquetas > 1.5 millones sin causa reactiva (ferritina y PCR normales) obligan a estudiar una neoplasia mieloproliferativa y el factor von Willebrand."
+      },
+      "note": "El adscrito detiene el egreso."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Trombocitemia esencial con von Willebrand adquirido",
+      "Trombocitosis reactiva por deficiencia de hierro oculta",
+      "Leucemia mieloide crónica en fase crónica",
+      "Policitemia vera con trombocitosis asociada",
+      "Enfermedad de von Willebrand hereditaria tipo 1"
+    ],
+    "correct": 0
+  },
+  "disposition": {
+    "options": [
+      "Alta inmediata sin seguimiento",
+      "Observación en urgencias y cita prioritaria con hematología",
+      "Unidad de cuidados intensivos",
+      "Hospitalización en hematología",
+      "Alta con aspirina y control en 6 meses"
+    ],
+    "correct": [
+      1,
+      3
+    ],
+    "why": "Con el sangrado controlado y estable, puede vigilarse en urgencias y egresar con cita prioritaria en hematología; si resangra o la hemoglobina cae, se hospitaliza."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Control local del sangrado en los primeros 10 min",
+        "a": [
+          "r_local"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Suspender la aspirina",
+        "a": [
+          "r_suspasa"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Biometría hemática temprana",
+        "a": [
+          "t_bh"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Medir factor von Willebrand (vWF:RCo)",
+        "a": [
+          "t_vwf"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Descartar trombocitosis reactiva (ferritina, PCR)",
+        "a": [
+          "t_fe"
+        ]
+      },
+      {
+        "label": "Pedir mutaciones conductoras y BCR-ABL1",
+        "a": [
+          "t_mut",
+          "t_bcr"
+        ]
+      },
+      {
+        "label": "Indicar citorreducción",
+        "a": [
+          "r_citor"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "grave",
+        "label": "Evitó el sangrado con inestabilidad"
+      },
+      {
+        "state": "choque",
+        "label": "Evitó el choque hemorrágico"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Trombocitemia esencial CALR positiva con trombocitosis extrema (1.6 millones) y enfermedad de von Willebrand adquirida (vWF:RCo bajo con cociente RCo/Ag < 0.7) en una mujer de 31 años sin factores de riesgo cardiovascular. La aspirina iniciada «para prevenir trombosis» desencadenó el sangrado.",
+    "points": [
+      "Trombocitosis extrema: umbral arbitrario de ≥ 1000 o ≥ 1500 × 10⁹/L según el experto. Se asocia sobre todo a von Willebrand adquirido y sangrado.",
+      "Mide vWF:RCo al diagnóstico cuando las plaquetas superan 1000 × 10⁹/L (lo hace el 79 % de los hematólogos encuestados) y antes de dar aspirina.",
+      "Las guías no indican citorreducción solo por la cifra: deciden el riesgo (IPSET-T revisado) y los síntomas. La ELN sí propone citorreducción con plaquetas ≥ 1500 × 10⁹/L.",
+      "En la encuesta, 41 % de los hematólogos daría citorreducción con ≥ 1000 y 84 % con ≥ 1500 en pacientes de muy bajo o bajo riesgo; todos la darían con trombosis y > 1500.",
+      "Con factores de riesgo cardiovascular y sin von Willebrand adquirido, la mayoría usaría aspirina; en TE de bajo riesgo con CALR la aspirina no reduce la trombosis y aumenta el sangrado.",
+      "JAK2 se asocia más a trombosis; los pacientes CALR suelen ser más jóvenes y de menor riesgo trombótico.",
+      "Antes de llamar «esencial» a una trombocitosis: descarta causas reactivas (hierro, inflamación) y LMC con BCR-ABL1.",
+      "Evidencia controversial: en baja edad y bajo riesgo, la trombocitosis extrema no cambió la supervivencia libre de trombosis ni la mielofibrosis; la citorreducción solo para prevenir eventos no tiene evidencia sólida, pero el sangrado con von Willebrand adquirido sí la justifica."
+    ],
+    "refs": [
+      "Sönmez Ö, Eşkazan AE. When platelets reach a million: insights from hematologists. Annals of Hematology. 2026;105:492. https://doi.org/10.1007/s00277-026-07183-x",
+      "Alvarez-Larrán A, Sant'Antonio E, Harrison C, Kiladjian JJ, Griesshammer M, Mesa R et al (2021) Unmet clinical needs in the management of CALR-mutated essential thrombocythaemia: a consensus-based proposal from the European LeukemiaNet. Lancet Haematol 8(9):e658–e665",
+      "Alvarez-Larrán A, Pereira A, Guglielmelli P, Hernández-Boluda JC, Arellano-Rodrigo E, Ferrer-Marín F et al (2016) Antiplatelet therapy versus observation in low-risk essential thrombocythemia with a CALR mutation. Haematologica 101(8):926–931",
+      "Tefferi A, Vannucchi AM, Barbui T (2024) Essential thrombocythemia: 2024 update on diagnosis, risk stratification, and management. Am J Hematol 99(4):697–718"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Paciente con trombocitemia esencial y plaquetas de 1 300 000/µL. Antes de indicar aspirina, ¿qué estudio debe realizarse?",
+      "options": [
+        "Tiempo de sangrado",
+        "Actividad del factor von Willebrand (vWF:RCo)",
+        "Dímero D",
+        "Ultrasonido Doppler venoso"
+      ],
+      "correct": 1,
+      "why": "Con trombocitosis extrema puede haber von Willebrand adquirido; la aspirina en ese contexto aumenta el sangrado."
+    },
+    {
+      "q": "Mujer de 40 años con TE CALR positiva, sin trombosis ni factores de riesgo cardiovascular. ¿Qué se sabe de la aspirina a dosis baja?",
+      "options": [
+        "Reduce a la mitad el riesgo de trombosis",
+        "Previene la progresión a mielofibrosis",
+        "Es obligatoria con plaquetas > 600 000",
+        "No reduce la trombosis y puede aumentar el sangrado"
+      ],
+      "correct": 3,
+      "why": "En TE de bajo riesgo con CALR, la aspirina no mostró menos trombosis y sí más sangrado frente a la observación."
+    },
+    {
+      "q": "Según la propuesta de la European LeukemiaNet, ¿a partir de qué cifra de plaquetas se recomienda citorreducción en TE con CALR?",
+      "options": [
+        "≥ 1500 × 10⁹/L",
+        "≥ 450 × 10⁹/L",
+        "≥ 800 × 10⁹/L",
+        "No se recomienda nunca"
+      ],
+      "correct": 0,
+      "why": "La ELN recomienda citorreducción con plaquetas ≥ 1500 × 10⁹/L y uso cauteloso de antiagregantes en pacientes CALR de bajo riesgo con trombocitosis extrema."
+    }
+  ]
+}

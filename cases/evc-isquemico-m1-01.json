@@ -1,0 +1,645 @@
+{
+  "id": "evc-isquemico-m1-01",
+  "v": 1,
+  "title": "Hombre de 64 años que de pronto no puede hablar ni mover el brazo derecho",
+  "specialty": "Neurología · Enfermedad vascular cerebral",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Albers GW, Heit JJ. Treatment of Acute Ischemic Stroke: A Review. JAMA 2026",
+  "setting": "Urgencias de hospital con unidad de ictus y hemodinamia, 10:40 h",
+  "patient": {
+    "name": "Ramón T.",
+    "age": 64,
+    "sex": "M",
+    "weight": 80,
+    "cc": "Desde hace 70 minutos no habla bien y se le «cayó» la cara del lado derecho"
+  },
+  "intro": "Llega en ambulancia con prealerta de código cerebral. Está despierto, mira hacia la izquierda, intenta hablar pero solo emite sonidos. Su esposa trae la lista de sus medicamentos.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Déficit agudo, ventana abierta",
+      "v": {
+        "hr": 96,
+        "sbp": 196,
+        "dbp": 112,
+        "rr": 18,
+        "spo2": 96,
+        "t": 36.8
+      },
+      "rhythm": "ectopia",
+      "d": "Afasia global, hemiparesia derecha de predominio braquiofacial y desviación de la mirada a la izquierda. Pulso irregular. La presión está por arriba de 185/110.",
+      "worse": {
+        "after": 45,
+        "to": "progresion"
+      }
+    },
+    "ta_controlada": {
+      "label": "Presión controlada, listo para reperfusión",
+      "v": {
+        "hr": 92,
+        "sbp": 172,
+        "dbp": 98,
+        "rr": 18,
+        "spo2": 96,
+        "t": 36.8
+      },
+      "rhythm": "ectopia",
+      "d": "La presión bajó a menos de 185/110. El déficit neurológico sigue igual.",
+      "worse": {
+        "after": 40,
+        "to": "progresion"
+      }
+    },
+    "trombolisis": {
+      "label": "Tenecteplasa administrada",
+      "v": {
+        "hr": 90,
+        "sbp": 168,
+        "dbp": 96,
+        "rr": 17,
+        "spo2": 97,
+        "t": 36.8
+      },
+      "rhythm": "ectopia",
+      "d": "Recibió el bolo de tenecteplasa. Mueve un poco los dedos de la mano derecha, pero la afasia y la hemiparesia persisten: la arteria sigue ocluida.",
+      "worse": {
+        "after": 60,
+        "to": "progresion"
+      }
+    },
+    "progresion": {
+      "label": "Crecimiento del infarto",
+      "v": {
+        "hr": 98,
+        "sbp": 188,
+        "dbp": 104,
+        "rr": 20,
+        "spo2": 95,
+        "t": 37.0
+      },
+      "rhythm": "ectopia",
+      "d": "El déficit empeora: plejía del brazo y la pierna derechos, más somnoliento. El núcleo del infarto está creciendo hacia la penumbra.",
+      "worse": {
+        "after": 60,
+        "to": "infarto_extenso"
+      }
+    },
+    "infarto_extenso": {
+      "label": "Infarto extenso establecido",
+      "v": {
+        "hr": 104,
+        "sbp": 182,
+        "dbp": 100,
+        "rr": 22,
+        "spo2": 94,
+        "t": 37.4
+      },
+      "rhythm": "ectopia",
+      "d": "Infarto de todo el territorio de la arteria cerebral media izquierda. Hemiplejía derecha y afasia global; la recuperación funcional será muy limitada."
+    },
+    "reperfundido": {
+      "label": "Arteria recanalizada",
+      "goal": true,
+      "v": {
+        "hr": 84,
+        "sbp": 158,
+        "dbp": 88,
+        "rr": 16,
+        "spo2": 98,
+        "t": 36.7
+      },
+      "rhythm": "ectopia",
+      "d": "La trombectomía recanalizó la M1 izquierda. Ya dice algunas palabras y levanta el brazo derecho contra la gravedad. Pasa a la unidad de ictus con presión menor de 180/105."
+    },
+    "reperfusion_tardia": {
+      "label": "Recanalización tardía con infarto establecido",
+      "v": {
+        "hr": 90,
+        "sbp": 164,
+        "dbp": 92,
+        "rr": 18,
+        "spo2": 97,
+        "t": 37.0
+      },
+      "rhythm": "ectopia",
+      "d": "La arteria se abrió, pero ya hay un infarto grande. Sobrevive con discapacidad moderada a grave; la trombectomía todavía redujo el daño respecto a no hacerla."
+    },
+    "hemorragia": {
+      "label": "Transformación hemorrágica sintomática",
+      "v": {
+        "hr": 58,
+        "sbp": 214,
+        "dbp": 120,
+        "rr": 10,
+        "spo2": 91,
+        "t": 37.2
+      },
+      "rhythm": "sinus",
+      "d": "Cefalea súbita, vómito y caída del estado de alerta. Pupila izquierda dilatada. La tomografía muestra un hematoma en el territorio infartado.",
+      "worse": {
+        "after": 30,
+        "to": "muerte"
+      }
+    },
+    "muerte": {
+      "label": "Herniación cerebral",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 37.0
+      },
+      "d": "El hematoma produce herniación transtentorial y paro cardiorrespiratorio sin respuesta a la reanimación."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasó y cómo empezó?",
+      "a": "Contesta la esposa: «Estaba desayunando bien y de repente empezó a hablar raro, se le cayó el pan de la mano derecha y se le chuequeó la boca»."
+    },
+    {
+      "id": "h2",
+      "q": "¿A qué hora lo vieron bien por última vez?",
+      "a": "«A las 9:30 en punto estaba platicando conmigo normal; a las 9:35 ya hablaba mal». Han pasado unos 70 minutos."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué enfermedades tiene?",
+      "a": "Hipertensión desde hace 10 años. Hace meses dice que «el corazón le brinca», pero nunca se estudió."
+    },
+    {
+      "id": "h4",
+      "q": "¿Qué medicamentos toma? ¿Algún anticoagulante?",
+      "a": "Losartán 50 mg al día. No toma anticoagulantes, aspirina ni otros medicamentos."
+    },
+    {
+      "id": "h5",
+      "q": "¿Ha tenido cirugías, golpes en la cabeza o sangrados recientes?",
+      "a": "No. Ninguna cirugía, traumatismo ni sangrado en los últimos meses. Nunca ha tenido un derrame cerebral."
+    },
+    {
+      "id": "h6",
+      "q": "¿Es alérgico a algo?",
+      "a": "No tiene alergias conocidas."
+    },
+    {
+      "id": "h7",
+      "q": "¿Fuma, toma alcohol o usa drogas?",
+      "a": "Fumó una cajetilla diaria por 30 años; lo dejó hace 5. Toma cerveza los fines de semana. No usa drogas."
+    },
+    {
+      "id": "h8",
+      "q": "¿Convulsionó o se desmayó al inicio?",
+      "a": "No. No perdió el conocimiento ni tuvo movimientos anormales."
+    },
+    {
+      "id": "h9",
+      "q": "¿Es diabético? ¿Comió hoy?",
+      "a": "No es diabético. Desayunó normal antes de que empezaran los síntomas."
+    },
+    {
+      "id": "h10",
+      "q": "¿Antecedentes familiares?",
+      "a": "Su papá murió de un infarto cerebral a los 70 años."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Escala NIHSS",
+      "f": "NIHSS 16: afasia global, desviación forzada de la mirada a la izquierda, hemianopsia derecha, parálisis facial central derecha, brazo derecho sin esfuerzo contra gravedad, pierna derecha con caída en 5 s. El déficit es claramente incapacitante."
+    },
+    {
+      "id": "e2",
+      "n": "Vía aérea y estado de alerta",
+      "f": "Alerta, protege la vía aérea, respira sin dificultad. Glasgow 13 por la afasia (O4 V3 M6)."
+    },
+    {
+      "id": "e3",
+      "n": "Cardiovascular",
+      "f": "Ruidos cardiacos irregularmente irregulares, sin soplos. Pulsos carotídeos presentes sin soplos."
+    },
+    {
+      "id": "e4",
+      "n": "Cabeza y cuello",
+      "f": "Sin huellas de traumatismo. Sin rigidez de nuca."
+    },
+    {
+      "id": "e5",
+      "n": "Piel y mucosas",
+      "f": "Sin petequias, equimosis ni sangrado activo."
+    },
+    {
+      "id": "e6",
+      "n": "Deglución",
+      "f": "Tamiz de deglución no realizado aún: dejar en ayuno hasta valorarla."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_glu",
+      "n": "Glucosa capilar",
+      "min": 2,
+      "r": "Glucosa 128 mg/dL"
+    },
+    {
+      "id": "t_tac",
+      "n": "Tomografía de cráneo simple",
+      "min": 5,
+      "r": {
+        "hemorragia": "Hematoma intraparenquimatoso de 45 mL en el territorio de la arteria cerebral media izquierda con desplazamiento de la línea media.",
+        "infarto_extenso": "Hipodensidad que abarca más de un tercio del territorio de la arteria cerebral media izquierda. Sin hemorragia.",
+        "progresion": "Sin hemorragia. Borramiento de la ínsula y de los ganglios basales izquierdos; ASPECTS 6.",
+        "*": "Sin hemorragia. Arteria cerebral media izquierda hiperdensa. Cambios isquémicos tempranos mínimos; ASPECTS 9."
+      }
+    },
+    {
+      "id": "t_angio",
+      "n": "Angiotomografía de cráneo y cuello",
+      "min": 5,
+      "r": "Oclusión del segmento M1 de la arteria cerebral media izquierda. Circulación colateral moderada. Carótidas cervicales sin estenosis significativa."
+    },
+    {
+      "id": "t_perf",
+      "n": "Tomografía de perfusión",
+      "min": 10,
+      "r": {
+        "progresion": "Núcleo isquémico 48 mL, penumbra 70 mL.",
+        "*": "Núcleo isquémico 14 mL, penumbra 120 mL: gran volumen de tejido rescatable."
+      }
+    },
+    {
+      "id": "t_bh",
+      "n": "Biometría hemática",
+      "min": 20,
+      "r": "Hb 14.6 g/dL · Leucocitos 8 900 /µL · Plaquetas 245 000 /µL"
+    },
+    {
+      "id": "t_coag",
+      "n": "Tiempos de coagulación",
+      "min": 25,
+      "r": "INR 1.0 · TTPa 29 s · TP 12.4 s"
+    },
+    {
+      "id": "t_qs",
+      "n": "Química sanguínea y electrolitos",
+      "min": 20,
+      "r": "Na 139 mEq/L · K 4.2 mEq/L · Creatinina 1.0 mg/dL · Glucosa 126 mg/dL"
+    },
+    {
+      "id": "t_ecg",
+      "n": "Electrocardiograma",
+      "min": 5,
+      "r": "Fibrilación auricular con respuesta ventricular de 94 lpm. Sin elevación del ST."
+    },
+    {
+      "id": "t_rm",
+      "n": "Resonancia magnética con difusión",
+      "min": 45,
+      "r": "Restricción a la difusión en la ínsula y ganglios basales izquierdos. Retrasar la reperfusión para obtenerla no estaba indicado."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_codigo",
+      "n": "Activar código cerebral: equipo de ictus y hemodinamia",
+      "min": 2,
+      "delay": 5,
+      "note": "El equipo de ictus y la sala de hemodinamia quedan avisados."
+    },
+    {
+      "id": "r_labetalol",
+      "n": "Labetalol 10–20 mg IV en 1–2 min para llevar la presión a menos de 185/110",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "ta_controlada"
+        },
+        {
+          "when": [
+            "progresion"
+          ],
+          "note": "La presión baja a 176/98."
+        }
+      ],
+      "harm": {
+        "when": [
+          "reperfundido",
+          "reperfusion_tardia"
+        ],
+        "msg": "Tras la reperfusión la meta es mantener < 180/105; bajar más la presión sin indicación puede reducir el flujo al tejido en riesgo."
+      },
+      "note": "Se administra con monitoreo de la presión cada 5 minutos."
+    },
+    {
+      "id": "r_tnk",
+      "n": "Tenecteplasa 0.25 mg/kg (máx. 25 mg) en bolo IV único: 20 mg",
+      "min": 2,
+      "needs": [
+        "t_tac",
+        "t_glu"
+      ],
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "hemorragia"
+        },
+        {
+          "when": [
+            "ta_controlada"
+          ],
+          "goto": "trombolisis"
+        },
+        {
+          "when": [
+            "progresion"
+          ],
+          "note": "Se administra todavía dentro de 4.5 h, pero el núcleo ya creció."
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial"
+        ],
+        "msg": "Se trombolizó con presión ≥ 185/110: es contraindicación hasta controlarla, por el riesgo de hemorragia intracraneal."
+      },
+      "note": "Bolo IV de 5 a 10 segundos."
+    },
+    {
+      "id": "r_alteplasa",
+      "n": "Alteplasa 0.9 mg/kg (máx. 90 mg): 72 mg, 10 % en bolo y el resto en 60 min",
+      "min": 5,
+      "needs": [
+        "t_tac",
+        "t_glu"
+      ],
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "hemorragia"
+        },
+        {
+          "when": [
+            "ta_controlada"
+          ],
+          "goto": "trombolisis"
+        },
+        {
+          "when": [
+            "progresion"
+          ],
+          "note": "Se inicia la infusión, pero el núcleo ya creció."
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial"
+        ],
+        "msg": "Se trombolizó con presión ≥ 185/110: es contraindicación hasta controlarla, por el riesgo de hemorragia intracraneal."
+      },
+      "note": "Alternativa válida; la infusión de 1 hora puede retrasar traslados."
+    },
+    {
+      "id": "r_trombectomia",
+      "n": "Trombectomía mecánica (stent retriever o aspiración)",
+      "min": 30,
+      "needs": [
+        "t_angio"
+      ],
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "ta_controlada",
+            "trombolisis"
+          ],
+          "goto": "reperfundido"
+        },
+        {
+          "when": [
+            "progresion",
+            "infarto_extenso"
+          ],
+          "goto": "reperfusion_tardia"
+        }
+      ],
+      "harm": {
+        "when": [
+          "hemorragia"
+        ],
+        "msg": "Con hemorragia intracraneal la prioridad es neuroquirúrgica; no hay indicación de trombectomía."
+      },
+      "note": "Se realiza en hemodinamia por neurorradiología intervencionista."
+    },
+    {
+      "id": "r_dapt",
+      "n": "Aspirina + clopidogrel con carga y observar",
+      "min": 3,
+      "harm": {
+        "when": [
+          "inicial",
+          "ta_controlada",
+          "trombolisis",
+          "progresion"
+        ],
+        "msg": "La doble antiagregación es para EVC menor no incapacitante (NIHSS ≤ 3) o AIT de alto riesgo. Con déficit incapacitante y oclusión de vaso grande lo indicado es la reperfusión."
+      },
+      "note": "Se administra."
+    },
+    {
+      "id": "r_heparina",
+      "n": "Heparina no fraccionada IV en bolo por la fibrilación auricular",
+      "min": 3,
+      "harm": {
+        "msg": "La anticoagulación es prevención secundaria, no tratamiento agudo de reperfusión. La heparina reciente con TTPa prolongado contraindica la trombolisis y aumenta el riesgo de hemorragia."
+      },
+      "effects": [
+        {
+          "when": [
+            "trombolisis",
+            "reperfundido"
+          ],
+          "goto": "hemorragia"
+        }
+      ],
+      "note": "Se administra."
+    },
+    {
+      "id": "r_esperar",
+      "n": "Esperar coagulación y resonancia antes de decidir trombolisis",
+      "min": 30,
+      "harm": {
+        "when": [
+          "inicial",
+          "ta_controlada"
+        ],
+        "msg": "No se retrasa la trombolisis por estudios innecesarios: sin anticoagulantes ni sospecha de coagulopatía basta con la glucosa y la tomografía simple. Cada minuto cuenta (meta puerta-aguja ≤ 60 min)."
+      },
+      "note": "Pasan 30 minutos."
+    },
+    {
+      "id": "r_o2",
+      "n": "Oxígeno por puntas nasales",
+      "min": 2,
+      "note": "Con SpO₂ de 96 % no aporta beneficio; se deja solo si baja la saturación."
+    },
+    {
+      "id": "r_unidad",
+      "n": "Ingreso a unidad de ictus: TA < 180/105 por 24 h, ayuno hasta tamiz de deglución",
+      "min": 5,
+      "note": "Se indica vigilancia neurológica y de la presión cada 15 min."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Hemorragia intraparenquimatosa hipertensiva",
+      "Crisis convulsiva con parálisis de Todd",
+      "Encefalopatía hipertensiva aguda",
+      "EVC isquémico por oclusión de M1 izquierda",
+      "Hipoglucemia con déficit neurológico focal"
+    ],
+    "correct": 3
+  },
+  "disposition": {
+    "options": [
+      "Piso de medicina interna con antiagregante",
+      "Observación 24 h en urgencias sin reperfusión",
+      "Hemodinamia para trombectomía y luego unidad de ictus",
+      "Alta con cita a neurología en una semana",
+      "Traslado a hospital sin sala de hemodinamia"
+    ],
+    "correct": 2,
+    "why": "Oclusión de vaso grande dentro de 6 h: trombolisis IV y trombectomía lo antes posible (meta puerta-dispositivo ≤ 90 min), seguidas de vigilancia en unidad de ictus con presión < 180/105 durante 24 h."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Establecer la hora en que lo vieron bien por última vez",
+        "a": [
+          "h2"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Glucosa capilar antes de la trombolisis",
+        "a": [
+          "t_glu"
+        ],
+        "by": 15,
+        "before": "r_tnk"
+      },
+      {
+        "label": "Tomografía simple en los primeros 20 min",
+        "a": [
+          "t_tac"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Bajar la presión a < 185/110 antes de trombolizar",
+        "a": [
+          "r_labetalol"
+        ],
+        "before": "r_tnk"
+      },
+      {
+        "label": "Trombolisis IV (puerta-aguja ≤ 60 min)",
+        "a": [
+          "r_tnk",
+          "r_alteplasa"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Angiotomografía para buscar oclusión de vaso grande",
+        "a": [
+          "t_angio"
+        ],
+        "by": 40
+      },
+      {
+        "label": "Trombectomía mecánica sin esperar la respuesta a la trombolisis",
+        "a": [
+          "r_trombectomia"
+        ],
+        "by": 90
+      }
+    ],
+    "avoid": [
+      {
+        "state": "progresion",
+        "label": "Evitó el crecimiento del infarto"
+      },
+      {
+        "state": "hemorragia",
+        "label": "Evitó la hemorragia intracraneal"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "EVC isquémico agudo por oclusión de M1 izquierda (NIHSS 16) a 70 minutos del inicio, probablemente cardioembólico por fibrilación auricular no diagnosticada. La ruta correcta: hora de inicio, glucosa, tomografía simple, control de la presión a < 185/110, tenecteplasa y angiotomografía seguida de trombectomía sin esperar respuesta.",
+    "points": [
+      "El tiempo se cuenta desde la última vez que se vio bien al paciente; establecerlo es lo primero.",
+      "La tomografía simple descarta hemorragia y basta, junto con la glucosa, para decidir la trombolisis; no hay que retrasarla por otros estudios.",
+      "Trombolisis IV en las primeras 4.5 h si el déficit es incapacitante: tenecteplasa 0.25 mg/kg (máx. 25 mg) en bolo o alteplasa 0.9 mg/kg (máx. 90 mg, 10 % en bolo y el resto en 60 min).",
+      "Antes de trombolizar la presión debe ser < 185/110 y mantenerse < 180/105 las siguientes 24 h.",
+      "La decisión depende de si el déficit es incapacitante, no solo del puntaje NIHSS.",
+      "Si hay oclusión de vaso grande (carótida interna, M1, basilar), trombectomía: recomendación clase 1 en 0–6 h y en pacientes seleccionados hasta 24 h; la trombolisis previa no debe retrasarla.",
+      "Contraindicaciones mayores: hemorragia, trauma craneal o cirugía intracraneal reciente, presión persistente > 185/110, plaquetas < 100 000, INR > 1.7, heparina reciente con TTPa alto, infarto extenso (> 1/3 de la ACM).",
+      "La doble antiagregación por 21 días es para EVC menor no incapacitante o AIT de alto riesgo, no para este paciente.",
+      "Con fibrilación auricular, la prevención secundaria es anticoagulación oral, no antiagregación ni heparina aguda."
+    ],
+    "refs": [
+      "Albers GW, Heit JJ. Treatment of Acute Ischemic Stroke: A Review. JAMA. Published online November 12, 2026. doi:10.1001/jama.2026.19482",
+      "Prabhakaran S, Gonzalez NR, Zachrison KS, et al. 2026 Guideline for the early management of patients with acute ischemic stroke: a guideline from the American Heart Association/American Stroke Association. Stroke. 2026;57(8):e316-e436. doi:10.1161/STR.0000000000000513",
+      "Goyal M, Menon BK, van Zwam WH, et al; HERMES Collaborators. Endovascular thrombectomy after large-vessel ischaemic stroke: a meta-analysis of individual patient data from five randomised trials. Lancet. 2016;387(10029):1723-1731. doi:10.1016/S0140-6736(16)00163-X"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "¿Cuál es la dosis de tenecteplasa para trombolisis en EVC isquémico agudo?",
+      "options": [
+        "0.9 mg/kg, máximo 90 mg, en bolo único",
+        "0.25 mg/kg, máximo 25 mg, en bolo único",
+        "0.1 mg/kg en infusión durante 60 min",
+        "0.5 mg/kg, máximo 50 mg, en dos bolos"
+      ],
+      "correct": 1,
+      "why": "Tenecteplasa 0.25 mg/kg (máximo 25 mg) en un bolo de 5–10 s. La dosis de 0.9 mg/kg (máx. 90 mg) corresponde a la alteplasa."
+    },
+    {
+      "q": "Paciente con EVC isquémico de 1 hora, candidato a trombolisis, con TA de 196/112. ¿Qué meta de presión se requiere antes de trombolizar?",
+      "options": [
+        "Menos de 140/90 mm Hg",
+        "Menos de 160/100 mm Hg",
+        "No importa la presión si la tomografía es normal",
+        "Menos de 185/110 mm Hg"
+      ],
+      "correct": 3,
+      "why": "Hay que bajar la presión a < 185/110 antes de la trombolisis y mantenerla < 180/105 durante las primeras 24 h, sin retrasar el tratamiento una vez controlada."
+    },
+    {
+      "q": "Paciente con oclusión de M1 a las 2 horas del inicio, sin contraindicaciones. ¿Cuál es la conducta correcta?",
+      "options": [
+        "Trombolisis IV y trombectomía sin esperar la respuesta",
+        "Solo trombectomía; la trombolisis siempre la retrasa",
+        "Trombolisis IV y valorar trombectomía a las 24 h",
+        "Aspirina más clopidogrel durante 21 días"
+      ],
+      "correct": 0,
+      "why": "Las guías recomiendan trombolisis IV antes de la trombectomía en pacientes elegibles dentro de 4.5 h, y la trombectomía debe hacerse lo antes posible; solo se omite la trombolisis si está contraindicada."
+    }
+  ]
+}

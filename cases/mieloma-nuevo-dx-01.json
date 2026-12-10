@@ -1,0 +1,517 @@
+{
+  "id": "mieloma-nuevo-dx-01",
+  "v": 1,
+  "title": "Hombre de 76 años con dolor de espalda, sed y somnolencia",
+  "specialty": "Hematología · Urgencias",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Perrot A, Manier S, et al. IFM 2026 Recommendations for First-line Treatment of Newly Diagnosed Multiple Myeloma. Clin Lymphoma Myeloma Leuk 2026",
+  "setting": "Urgencias de adultos, 16:20 h",
+  "patient": {
+    "name": "Ernesto V.",
+    "age": 76,
+    "sex": "M",
+    "weight": 70,
+    "cc": "Dolor de espalda de 2 meses; desde hace 3 días está somnoliento y orina poco"
+  },
+  "intro": "Lo trae su hija. Hasta hace dos meses caminaba 3 km diarios y cuidaba su huerto. Ahora casi no se levanta por el dolor lumbar, tiene mucha sed y hoy está somnoliento.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Hipercalcemia con lesión renal aguda",
+      "v": {
+        "hr": 98,
+        "sbp": 142,
+        "dbp": 84,
+        "rr": 18,
+        "spo2": 96,
+        "t": 36.8
+      },
+      "d": "Somnoliento pero orientado, mucosas secas. Dolor lumbar a la movilización.",
+      "worse": {
+        "after": 40,
+        "to": "grave"
+      }
+    },
+    "grave": {
+      "label": "Hipercalcemia grave con oliguria",
+      "v": {
+        "hr": 112,
+        "sbp": 104,
+        "dbp": 60,
+        "rr": 20,
+        "spo2": 95,
+        "t": 36.9
+      },
+      "d": "Confuso, deshidratado, diuresis < 0.3 mL/kg/h. QT corto en el monitor.",
+      "worse": {
+        "after": 40,
+        "to": "falla"
+      }
+    },
+    "falla": {
+      "label": "Falla renal oligúrica y encefalopatía",
+      "v": {
+        "hr": 124,
+        "sbp": 88,
+        "dbp": 50,
+        "rr": 24,
+        "spo2": 93,
+        "t": 37.0
+      },
+      "d": "Estuporoso, anúrico, con bradiarritmias intermitentes en el monitor.",
+      "worse": {
+        "after": 30,
+        "to": "muerte"
+      }
+    },
+    "hidratado": {
+      "label": "Respuesta a la hidratación",
+      "v": {
+        "hr": 88,
+        "sbp": 132,
+        "dbp": 78,
+        "rr": 16,
+        "spo2": 97,
+        "t": 36.7
+      },
+      "d": "Más despierto, orina 60 mL/h. El calcio y la creatinina empiezan a bajar, pero sin tratar la clona volverán a subir.",
+      "worse": {
+        "after": 120,
+        "to": "inicial"
+      }
+    },
+    "plan": {
+      "label": "Estabilizado e inicio de primera línea adecuada",
+      "goal": true,
+      "v": {
+        "hr": 82,
+        "sbp": 130,
+        "dbp": 76,
+        "rr": 16,
+        "spo2": 97,
+        "t": 36.6
+      },
+      "d": "Calcio en descenso, función renal mejorando. Inicia anti-CD38 con bortezomib y dexametasona, con plan de pasar a anti-CD38-VRd cuando la función renal lo permita."
+    },
+    "muerte": {
+      "label": "Paro cardiaco",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 36.5
+      },
+      "d": "Hipercalcemia extrema con falla renal que termina en arritmia y paro cardiaco."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasó y cómo empezó?",
+      "a": "Hace 2 meses empezó con dolor en la espalda baja que no se quita con reposo. Desde hace 3 días tiene mucha sed, vomitó dos veces, orina poco y está muy dormido."
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué enfermedades tiene?",
+      "a": "Hipertensión controlada. Nada más. Nunca le habían dicho que tuviera problemas de riñón."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué medicamentos toma?",
+      "a": "Amlodipino. Para el dolor de espalda ha tomado diclofenaco casi diario el último mes."
+    },
+    {
+      "id": "h4",
+      "q": "¿Ha bajado de peso o tenido infecciones?",
+      "a": "Bajó 5 kg en 2 meses. Tuvo una neumonía hace 6 semanas."
+    },
+    {
+      "id": "h5",
+      "q": "¿Cómo era su vida diaria antes de enfermar?",
+      "a": "Totalmente independiente: caminaba, manejaba, hacía sus compras y cuidaba su huerto. Desde hace 2 meses el dolor lo tiene casi en cama."
+    },
+    {
+      "id": "h6",
+      "q": "¿Alergias?",
+      "a": "Ninguna."
+    },
+    {
+      "id": "h7",
+      "q": "¿Fuma, toma alcohol o usa drogas?",
+      "a": "Dejó de fumar hace 30 años. Una cerveza los domingos. Sin drogas."
+    },
+    {
+      "id": "h8",
+      "q": "¿Antecedentes familiares de cáncer?",
+      "a": "Un hermano con cáncer de próstata."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Estado de alerta e hidratación",
+      "f": "Somnoliento, responde a la voz, orientado. Mucosas secas, llenado capilar 3 s."
+    },
+    {
+      "id": "e2",
+      "n": "Columna y esqueleto",
+      "f": "Dolor a la percusión de L2–L3 y de la 6.ª costilla derecha. Sin déficit neurológico en piernas, esfínteres conservados."
+    },
+    {
+      "id": "e3",
+      "n": "Piel y mucosas",
+      "f": "Palidez de tegumentos. Sin púrpura ni macroglosia."
+    },
+    {
+      "id": "e4",
+      "n": "Cardiopulmonar",
+      "f": "Taquicardia rítmica, sin soplos. Pulmones limpios."
+    },
+    {
+      "id": "e5",
+      "n": "Abdomen y ganglios",
+      "f": "Sin hepatoesplenomegalia ni adenopatías."
+    },
+    {
+      "id": "e6",
+      "n": "Tacto rectal",
+      "f": "Próstata de tamaño grado I, lisa, sin nódulos."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_lab",
+      "n": "BH, química, calcio, albúmina y electrolitos",
+      "min": 20,
+      "r": {
+        "hidratado": "Hb 8.6 g/dL · Leucocitos 4.8 10³/µL · Plaquetas 168 10³/µL · Calcio 12.4 mg/dL · Creatinina 2.6 mg/dL · Albúmina 3.1 g/dL · Proteínas totales 9.8 g/dL",
+        "plan": "Hb 8.8 g/dL · Calcio 11.1 mg/dL · Creatinina 2.1 mg/dL · Albúmina 3.1 g/dL",
+        "grave": "Hb 8.3 g/dL · Calcio 14.9 mg/dL · Creatinina 4.2 mg/dL · Potasio 5.4 mmol/L",
+        "falla": "Hb 8.1 g/dL · Calcio 15.6 mg/dL · Creatinina 5.8 mg/dL · Potasio 6.1 mmol/L",
+        "*": "Hb 8.4 g/dL · Leucocitos 4.9 10³/µL · Plaquetas 172 10³/µL · Calcio 13.8 mg/dL · Creatinina 3.1 mg/dL · Albúmina 3.1 g/dL · Proteínas totales 10.1 g/dL"
+      }
+    },
+    {
+      "id": "t_ecg",
+      "n": "Electrocardiograma",
+      "min": 5,
+      "r": "Taquicardia sinusal, QT corto (QTc 360 ms), sin bloqueos."
+    },
+    {
+      "id": "t_ego",
+      "n": "Examen general de orina",
+      "min": 20,
+      "r": "Densidad 1.010 · Tira reactiva con proteínas trazas · Sin hematuria · Sedimento sin cilindros celulares"
+    },
+    {
+      "id": "t_eps",
+      "n": "Electroforesis e inmunofijación en suero y orina",
+      "min": 90,
+      "r": "Pico monoclonal 4.1 g/dL · Inmunofijación IgG kappa · Proteinuria de Bence Jones kappa"
+    },
+    {
+      "id": "t_clc",
+      "n": "Cadenas ligeras libres en suero",
+      "min": 90,
+      "r": "Kappa libre 980 mg/L · Lambda libre 9 mg/L · Cociente kappa/lambda 109"
+    },
+    {
+      "id": "t_b2m",
+      "n": "β2-microglobulina y DHL",
+      "min": 60,
+      "r": "β2-microglobulina 6.8 mg/L · DHL 210 U/L"
+    },
+    {
+      "id": "t_tc",
+      "n": "TAC de cuerpo entero de baja dosis sin contraste",
+      "min": 40,
+      "r": "Múltiples lesiones líticas en columna lumbar, costillas y pelvis; aplastamiento parcial de L3 sin invasión del canal."
+    },
+    {
+      "id": "t_mo",
+      "n": "Aspirado y biopsia de médula ósea con perfil genómico",
+      "min": 180,
+      "r": "38 % de células plasmáticas clonales kappa · Perfil genómico por NGS solicitado para definir riesgo alto (pendiente)"
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_sal",
+      "n": "Hidratación IV con solución salina 0.9 % y vigilancia de diuresis",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "hidratado"
+        },
+        {
+          "when": [
+            "grave"
+          ],
+          "goto": "inicial",
+          "note": "Mejora parcial; sigue con oliguria."
+        },
+        {
+          "when": [
+            "falla"
+          ],
+          "goto": "grave",
+          "note": "Respuesta mínima; valorar terapia de reemplazo renal."
+        }
+      ],
+      "note": "Se vigila balance hídrico para evitar sobrecarga."
+    },
+    {
+      "id": "r_suspaine",
+      "n": "Suspender diclofenaco y nefrotóxicos",
+      "min": 2,
+      "delay": 15,
+      "note": "Se suspenden AINE y se revisan todos los fármacos."
+    },
+    {
+      "id": "r_bifos",
+      "n": "Antirresortivo (bisfosfonato con dosis ajustada a función renal o denosumab)",
+      "min": 5,
+      "delay": 20,
+      "note": "Para la hipercalcemia y la enfermedad ósea."
+    },
+    {
+      "id": "r_analg",
+      "n": "Analgesia con paracetamol y opioide a dosis ajustada",
+      "min": 3,
+      "note": "Mejora el dolor; se evita AINE."
+    },
+    {
+      "id": "r_dvd",
+      "n": "Anti-CD38 + bortezomib + dexametasona (sin lenalidomida) en los primeros ciclos",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "hidratado"
+          ],
+          "ifDone": [
+            "t_eps",
+            "t_mo"
+          ],
+          "goto": "plan"
+        },
+        {
+          "when": [
+            "hidratado",
+            "inicial"
+          ],
+          "note": "Antes de iniciar, confirma el diagnóstico (proteína monoclonal y médula ósea)."
+        }
+      ],
+      "delay": 20,
+      "note": "Por la lesión renal se difiere la lenalidomida; se planea regresar pronto a anti-CD38-VRd. Bortezomib dos veces por semana en el primer ciclo por carga tumoral y daño renal y óseo."
+    },
+    {
+      "id": "r_qfull",
+      "n": "Dara-VRd con lenalidomida 25 mg días 1–21 desde el ciclo 1",
+      "min": 10,
+      "harm": {
+        "msg": "La lenalidomida se elimina por riñón y su dosis se ajusta con depuración < 50 mL/min. Con lesión renal aguda conviene iniciar sin ella (anti-CD38 + Vd) y agregarla al recuperarse la función renal."
+      },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_dr",
+      "n": "Daratumumab + lenalidomida (DR, sin bortezomib)",
+      "min": 10,
+      "harm": {
+        "msg": "DR con dexametasona solo 2 ciclos es para pacientes frágiles por comorbilidad. Este paciente era apto y su fragilidad actual se debe al mieloma; además, la lenalidomida es difícil con lesión renal."
+      },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_vrd",
+      "n": "VRd (bortezomib, lenalidomida y dexametasona) sin anti-CD38",
+      "min": 10,
+      "harm": {
+        "msg": "Los tripletes como VRd ya no son estándar: en pacientes aptos hasta 80 años, los cuádruples con anti-CD38 dan más enfermedad residual medible negativa y mejor supervivencia libre de progresión."
+      },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_aine",
+      "n": "Ketorolaco IV para el dolor lumbar",
+      "min": 2,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "hidratado"
+          ],
+          "goto": "grave"
+        }
+      ],
+      "harm": {
+        "msg": "Los AINE empeoran la lesión renal en el mieloma; el paciente ya tomaba diclofenaco a diario."
+      },
+      "note": "Se aplica."
+    },
+    {
+      "id": "r_tacph",
+      "n": "Referir a trasplante autólogo con melfalán 200 mg/m²",
+      "min": 5,
+      "harm": {
+        "msg": "A los 76 años con lesión renal no es candidato habitual a trasplante; la aptitud fisiológica, más que la edad sola, decide. Melfalán 200 mg/m² es la dosis estándar en candidatos y 140 mg/m² se reserva para falla renal o comorbilidad."
+      },
+      "note": "Se envía la referencia."
+    },
+    {
+      "id": "r_vigil",
+      "n": "Vigilancia como gammapatía sin tratamiento",
+      "min": 2,
+      "harm": {
+        "msg": "Con hipercalcemia, lesión renal, anemia y lesiones líticas es un mieloma con daño de órgano: requiere tratamiento, no vigilancia."
+      },
+      "note": "Se cita a consulta en 3 meses."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Gammapatía monoclonal de significado incierto",
+      "Mieloma múltiple de nuevo diagnóstico con daño CRAB",
+      "Mieloma múltiple latente sin daño de órgano",
+      "Metástasis óseas de cáncer de próstata",
+      "Hiperparatiroidismo primario con nefrocalcinosis"
+    ],
+    "correct": 1
+  },
+  "disposition": {
+    "options": [
+      "Alta con cita a hematología en 2 semanas",
+      "Unidad de cuidados intensivos para hemodiálisis",
+      "Hospitalización en hematología para estabilizar e iniciar tratamiento",
+      "Hospicio por edad avanzada",
+      "Observación 6 h en urgencias y alta"
+    ],
+    "correct": 2,
+    "why": "Hipercalcemia y lesión renal requieren hidratación y vigilancia hospitalaria; con el diagnóstico confirmado, se inicia la primera línea en hematología. La edad no excluye un tratamiento eficaz en un paciente apto."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Química con calcio y creatinina al llegar",
+        "a": [
+          "t_lab"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Hidratación IV en los primeros 20 min",
+        "a": [
+          "r_sal"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Suspender AINE y nefrotóxicos",
+        "a": [
+          "r_suspaine"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Proteína monoclonal (EPS/IFE) y cadenas ligeras",
+        "a": [
+          "t_eps",
+          "t_clc"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Médula ósea con perfil genómico de riesgo",
+        "a": [
+          "t_mo"
+        ]
+      },
+      {
+        "label": "Valorar la funcionalidad previa (fragilidad)",
+        "a": [
+          "h5"
+        ]
+      },
+      {
+        "label": "Elegir anti-CD38 + Vd sin lenalidomida mientras haya daño renal",
+        "a": [
+          "r_dvd"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "grave",
+        "label": "Evitó la hipercalcemia grave con oliguria"
+      },
+      {
+        "state": "falla",
+        "label": "Evitó la falla renal y la encefalopatía"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Mieloma múltiple IgG kappa de nuevo diagnóstico con hipercalcemia, lesión renal, anemia y lesiones líticas en un hombre de 76 años que era apto antes de enfermar. Tras hidratar y confirmar el diagnóstico, la lesión renal obliga a iniciar anti-CD38 + bortezomib + dexametasona sin lenalidomida, con regreso pronto a un cuádruple anti-CD38-VRd.",
+    "points": [
+      "Daño de órgano del mieloma (CRAB): hipercalcemia, insuficiencia renal, anemia y lesiones óseas. Si existe, se trata; la GMSI y el mieloma latente se vigilan.",
+      "Estratifica a todo paciente no candidato a trasplante con una escala de fragilidad (IMWG o la simplificada del IFM) y define riesgo alto con perfil genómico por NGS.",
+      "La fragilidad es dinámica: si se debe a dolor, anemia o daño renal del propio mieloma, puede mejorar con el tratamiento y no cierra la puerta a un cuádruple adaptado.",
+      "Paciente apto hasta 80 años: Isa-VRd o Dara-VRd con bortezomib semanal (menos neuropatía); DRd o Isa-Rd es una opción equivalente en supervivencia libre de progresión hasta ahora.",
+      "Paciente frágil por comorbilidad: daratumumab + lenalidomida, suspendiendo la dexametasona tras 2 ciclos (IFM2017-03).",
+      "Con citopenias importantes o daño renal, iniciar sin lenalidomida (anti-CD38 + Vd o Dara-VMP) y volver a anti-CD38-(V)Rd en cuanto sea posible.",
+      "Bortezomib dos veces por semana en el primer ciclo si hay carga tumoral alta o daño renal u óseo, para una respuesta rápida.",
+      "Candidato a trasplante: Dara-VRd o Isa-VRd 4–6 ciclos, recolección tras el 3.er ciclo, melfalán 200 mg/m² y mantenimiento con daratumumab-lenalidomida 2 años.",
+      "La meta moderna es la enfermedad residual medible negativa sostenida (umbral 10⁻⁵), base del concepto de curación funcional."
+    ],
+    "refs": [
+      "Perrot A, Manier S, Hulin C, Demarquette H, Bobin A, Frenzel L, Karlin L, Decaux O, Mohty M, Arnulf B, Lambert J, Corre J, Facon T, Moreau P, Touzeau C, Leleu X; Intergroupe Francophone du Myélome (IFM). IFM 2026 Recommendations for First-line Treatment of Newly Diagnosed Multiple Myeloma. Clin Lymphoma Myeloma Leuk. 2026. https://doi.org/10.1016/j.clml.2026.09.002",
+      "Dimopoulos MA, Terpos E, Boccadoro M, et al. EHA–EMN Evidence-based guidelines for diagnosis, treatment and follow-up of patients with multiple myeloma. Nat Rev Clin Oncol. 2025;22(9):680–700.",
+      "Usmani SZ, Facon T, Hungria V, et al. Daratumumab plus bortezomib, lenalidomide and dexamethasone for transplant-ineligible or transplant-deferred newly diagnosed multiple myeloma: the randomized phase 3 CEPHEUS trial. Nat Med. 2025;31(4):1195–1202.",
+      "Manier S, Lambert J, Hulin C, et al. Safety and efficacy of a dexamethasone-sparing regimen with daratumumab and lenalidomide in patients with frailty and newly diagnosed multiple myeloma (IFM2017-03): a phase 3, open-label, multicentre, randomised, controlled trial. Lancet Oncol. 2025;26(10):1323–1333."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Mujer de 74 años con mieloma de nuevo diagnóstico, no candidata a trasplante, independiente y sin comorbilidad relevante. Según el IFM 2026, ¿cuál es el estándar de inducción?",
+      "options": [
+        "Daratumumab + lenalidomida sin dexametasona",
+        "VRd por 8 ciclos",
+        "Anti-CD38-VRd con bortezomib semanal",
+        "Melfalán-prednisona"
+      ],
+      "correct": 2,
+      "why": "En pacientes aptos hasta 80 años, Isa-VRd o Dara-VRd son el nuevo estándar; el bortezomib semanal limita la neuropatía."
+    },
+    {
+      "q": "Hombre de 83 años con mieloma, dependiente para varias actividades por comorbilidades (puntaje de fragilidad ≥ 2). ¿Qué esquema se prefiere?",
+      "options": [
+        "Daratumumab + lenalidomida, con dexametasona solo 2 ciclos",
+        "Dara-VRd con bortezomib dos veces por semana",
+        "Trasplante autólogo con melfalán 140 mg/m²",
+        "Solo cuidados paliativos sin tratamiento"
+      ],
+      "correct": 0,
+      "why": "En el ensayo IFM2017-03, el esquema DR ahorrador de esteroide duplicó la supervivencia libre de progresión frente a Rd sin más infecciones graves."
+    },
+    {
+      "q": "En un candidato a trasplante con mieloma de nuevo diagnóstico, ¿cuál es el mantenimiento recomendado por el IFM 2026?",
+      "options": [
+        "Bortezomib solo por 1 año",
+        "Ninguno si alcanza respuesta completa",
+        "Dexametasona semanal indefinida",
+        "Daratumumab + lenalidomida por 2 años"
+      ],
+      "correct": 3,
+      "why": "Tras inducción con anti-CD38-VRd y trasplante, el mantenimiento es daratumumab-lenalidomida por 2 años o adaptado a enfermedad residual medible."
+    }
+  ]
+}

@@ -1,0 +1,627 @@
+{
+  "id": "no-reflow-icp-01",
+  "v": 1,
+  "title": "Mujer de 67 años a la que le regresa el dolor justo después de colocarle un stent",
+  "specialty": "Cardiología · Hemodinamia",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Cenko E, et al. Pathophysiology, prevention, and management of coronary microvascular obstruction. Eur Heart J 2026 (consenso ESC/EAPCI)",
+  "setting": "Sala de hemodinamia, 03:10 h. Eres el residente de cardiología que asiste al hemodinamista.",
+  "patient": {
+    "name": "Guadalupe R.",
+    "age": 67,
+    "sex": "F",
+    "weight": 72,
+    "cc": "IAMCEST anterior con 5 h de evolución; dolor recurrente tras implantar el stent"
+  },
+  "intro": "Llegó con 5 h de dolor e IAMCEST anterior. La angiografía mostró oclusión de la descendente anterior proximal con mucho trombo. Se predilató, se implantó un stent y se posdilató a alta presión. Ahora el contraste avanza muy lento, la paciente vuelve a quejarse de dolor y el ST sube otra vez en el monitor.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Flujo lento tras el stent",
+      "rhythm": "st",
+      "v": {
+        "hr": 96,
+        "sbp": 104,
+        "dbp": 64,
+        "rr": 22,
+        "spo2": 94,
+        "t": 36.6
+      },
+      "d": "Dolor 7/10 y el ST vuelve a subir en V1–V4. El contraste de la descendente anterior avanza lento y no llena el lecho distal (TIMI 1).",
+      "worse": {
+        "after": 25,
+        "to": "choque"
+      }
+    },
+    "choque": {
+      "label": "Choque cardiogénico incipiente",
+      "rhythm": "st",
+      "v": {
+        "hr": 118,
+        "sbp": 78,
+        "dbp": 48,
+        "rr": 28,
+        "spo2": 89,
+        "t": 36.4
+      },
+      "d": "Fría y sudorosa, con estertores en ambas bases. El flujo distal casi no avanza (TIMI 0–1).",
+      "worse": {
+        "after": 15,
+        "to": "fv"
+      }
+    },
+    "fv": {
+      "label": "Fibrilación ventricular",
+      "rhythm": "fv",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 36.3
+      },
+      "d": "Pierde el estado de alerta y no tiene pulso.",
+      "worse": {
+        "after": 6,
+        "to": "muerte"
+      }
+    },
+    "rosc": {
+      "label": "Tras desfibrilación",
+      "rhythm": "st",
+      "v": {
+        "hr": 112,
+        "sbp": 80,
+        "dbp": 50,
+        "rr": 26,
+        "spo2": 90,
+        "t": 36.3
+      },
+      "d": "Recupera el pulso, pero sigue hipotensa y con flujo distal muy lento.",
+      "worse": {
+        "after": 15,
+        "to": "fv"
+      }
+    },
+    "parcial": {
+      "label": "Flujo parcial",
+      "rhythm": "st",
+      "v": {
+        "hr": 90,
+        "sbp": 106,
+        "dbp": 66,
+        "rr": 20,
+        "spo2": 95,
+        "t": 36.6
+      },
+      "d": "El flujo mejora a TIMI 2. Dolor 4/10 y el ST baja un poco.",
+      "worse": {
+        "after": 25,
+        "to": "inicial"
+      }
+    },
+    "flujo": {
+      "label": "Flujo TIMI 3 recuperado",
+      "goal": true,
+      "rhythm": "sinus",
+      "v": {
+        "hr": 84,
+        "sbp": 112,
+        "dbp": 70,
+        "rr": 18,
+        "spo2": 96,
+        "t": 36.6
+      },
+      "d": "Flujo TIMI 3 con blush miocárdico grado 2. Dolor 1/10 y el ST baja más de 50 %. Persiste el riesgo de lesión microvascular, así que hay que estratificarla."
+    },
+    "muerte": {
+      "label": "Muerte",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 36.0
+      },
+      "d": "Fibrilación ventricular refractaria que termina en asistolia."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué siente ahora y cuándo empezó?",
+      "a": "«Me volvió el dolor en el pecho, igual que en la casa», justo después del último inflado del balón."
+    },
+    {
+      "id": "h2",
+      "q": "¿Cuánto tiempo pasó desde que empezó el dolor hasta que llegó?",
+      "a": "Empezó a las 22:00 en su casa; esperó a que se le pasara y llegó a urgencias pasada la medianoche. En total, unas 5 horas de isquemia."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué enfermedades tiene?",
+      "a": "Diabetes tipo 2 desde hace 15 años, hipertensión y colesterol alto."
+    },
+    {
+      "id": "h4",
+      "q": "¿Qué medicamentos recibió antes del cateterismo?",
+      "a": "En urgencias le dieron aspirina 300 mg y ticagrelor 180 mg; en la sala recibió heparina no fraccionada."
+    },
+    {
+      "id": "h5",
+      "q": "¿Es alérgica a algún medicamento o al medio de contraste?",
+      "a": "No."
+    },
+    {
+      "id": "h6",
+      "q": "¿Fuma, toma alcohol o usa drogas?",
+      "a": "Nunca ha fumado. No toma alcohol ni usa drogas."
+    },
+    {
+      "id": "h7",
+      "q": "¿Tiene estenosis aórtica, miocardiopatía hipertrófica o bloqueos del corazón?",
+      "a": "No que ella sepa. El ecocardiograma de urgencias no mostró estenosis aórtica ni hipertrofia septal y el ECG no tiene bloqueo AV."
+    },
+    {
+      "id": "h8",
+      "q": "¿Alguien en su familia ha tenido infartos?",
+      "a": "Su hermano mayor tuvo un infarto a los 60 años."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto general",
+      "f": "Despierta, ansiosa y sudorosa, con dolor visible."
+    },
+    {
+      "id": "e2",
+      "n": "Monitor y presión arterial invasiva",
+      "f": "Taquicardia sinusal con elevación del ST en V1–V4. Presión aórtica por el catéter guía de 104/64 mmHg, sin amortiguamiento de la curva."
+    },
+    {
+      "id": "e3",
+      "n": "Pulmones",
+      "f": "Estertores finos en ambas bases."
+    },
+    {
+      "id": "e4",
+      "n": "Corazón",
+      "f": "Ruidos rítmicos con S3, sin soplos nuevos."
+    },
+    {
+      "id": "e5",
+      "n": "Acceso radial y extremidades",
+      "f": "Sitio radial derecho sin hematoma. Llenado capilar de 3 s."
+    },
+    {
+      "id": "e6",
+      "n": "Estado neurológico",
+      "f": "Orientada, sin déficit focal."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_angio",
+      "n": "Angiografía en proyecciones ortogonales con imagen intravascular (IVUS/OCT)",
+      "min": 5,
+      "r": {
+        "inicial": "Stent bien expandido y aposicionado. No hay disección en los bordes, ni trombo dentro del stent, ni espasmo epicárdico. Se ve material aterotrombótico que protruye entre los struts. Flujo TIMI 1 con blush grado 0–1: obstrucción microvascular por embolización distal.",
+        "choque": "Sin causa mecánica. Flujo TIMI 0–1 con contraste que va y viene sin progresar.",
+        "rosc": "Sin causa mecánica. Flujo TIMI 1.",
+        "parcial": "Flujo TIMI 2, blush grado 1. Sin disección ni trombo en el stent.",
+        "flujo": "Flujo TIMI 3, blush grado 2, conteo TIMI corregido de 26 cuadros.",
+        "*": "Sin obstrucción mecánica epicárdica. Flujo distal lento."
+      }
+    },
+    {
+      "id": "t_ecg",
+      "n": "ECG de 12 derivaciones",
+      "min": 2,
+      "r": {
+        "inicial": "Ritmo sinusal 96 lpm. Elevación del ST de 4 mm en V1–V4 (había bajado a 2 mm al abrir la arteria).",
+        "choque": "Taquicardia sinusal 118 lpm, elevación del ST de 5 mm en V1–V5 con extrasístoles ventriculares.",
+        "parcial": "Elevación del ST de 2.5 mm en V1–V4.",
+        "flujo": "Resolución del ST mayor de 50 %; ondas Q en V1–V3.",
+        "*": "Elevación del ST anterior."
+      }
+    },
+    {
+      "id": "t_act",
+      "n": "Tiempo de coagulación activado (ACT)",
+      "min": 2,
+      "r": "ACT 290 s: anticoagulación adecuada para la ICP."
+    },
+    {
+      "id": "t_labs",
+      "n": "Gasometría arterial, lactato y química rápida",
+      "min": 5,
+      "r": {
+        "choque": "pH 7.28 · Lactato 4.6 mmol/L · Potasio 4.5 mmol/L · Glucosa 262 mg/dL · Hemoglobina 12.4 g/dL",
+        "rosc": "pH 7.22 · Lactato 6.1 mmol/L · Potasio 4.7 mmol/L · Glucosa 270 mg/dL · Hemoglobina 12.3 g/dL",
+        "*": "pH 7.38 · Lactato 2.4 mmol/L · Potasio 4.3 mmol/L · Glucosa 248 mg/dL · Hemoglobina 12.6 g/dL"
+      }
+    },
+    {
+      "id": "t_eco",
+      "n": "Ecocardiograma en la sala",
+      "min": 5,
+      "r": {
+        "choque": "Acinesia anterior, septal y apical extensa, FEVI de 25 %. Sin derrame pericárdico ni insuficiencia mitral grave.",
+        "*": "Acinesia anteroapical, FEVI de 35 %. Sin derrame pericárdico, sin insuficiencia mitral grave, sin comunicación interventricular."
+      }
+    },
+    {
+      "id": "t_imr",
+      "n": "Índice de resistencia microcirculatoria (IMR) al terminar la ICP",
+      "min": 10,
+      "r": {
+        "flujo": "IMR de 52 U (más de 40: lesión microvascular de alto riesgo). Junto con la resonancia, identifica a quien necesita seguimiento estrecho.",
+        "*": "No se puede medir de forma confiable con el flujo y la presión inestables."
+      }
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_micro",
+      "n": "Avanzar un microcatéter distal para dar fármacos directamente en el lecho microvascular",
+      "min": 3,
+      "note": "El microcatéter queda distal al stent, en la descendente anterior media."
+    },
+    {
+      "id": "r_adeno",
+      "n": "Adenosina intracoronaria distal (120 µg en bolo rápido y luego 2 mg en bolo lento)",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "ifDone": [
+            "r_micro"
+          ],
+          "goto": "parcial"
+        },
+        {
+          "when": [
+            "parcial"
+          ],
+          "ifDone": [
+            "r_micro"
+          ],
+          "goto": "flujo"
+        },
+        {
+          "when": [
+            "inicial",
+            "parcial"
+          ],
+          "note": "Se inyecta por el catéter guía y casi todo se va a la aorta: el flujo distal apenas cambia."
+        }
+      ],
+      "note": "Bradicardia transitoria de 3 s que se recupera sola."
+    },
+    {
+      "id": "r_nitrop",
+      "n": "Nitroprusiato intracoronario distal (60 µg en bolo y luego 100 µg)",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "ifDone": [
+            "r_micro"
+          ],
+          "goto": "parcial"
+        },
+        {
+          "when": [
+            "parcial"
+          ],
+          "ifDone": [
+            "r_micro"
+          ],
+          "goto": "flujo"
+        },
+        {
+          "when": [
+            "inicial",
+            "parcial"
+          ],
+          "note": "Se inyecta por el catéter guía; buena parte no llega al lecho distal. Mejora mínima."
+        }
+      ],
+      "harm": {
+        "when": [
+          "choque",
+          "rosc"
+        ],
+        "msg": "Un vasodilatador arterial potente con PAS menor de 80 mmHg baja aún más la presión de perfusión coronaria."
+      },
+      "note": "La PA baja 8 mmHg y luego se recupera."
+    },
+    {
+      "id": "r_verap",
+      "n": "Verapamilo intracoronario distal",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "ifDone": [
+            "r_micro"
+          ],
+          "goto": "parcial"
+        }
+      ],
+      "harm": {
+        "when": [
+          "choque",
+          "rosc"
+        ],
+        "msg": "Verapamilo y diltiazem están contraindicados en choque cardiogénico y en bloqueo AV."
+      },
+      "note": "Se administra en bolos lentos."
+    },
+    {
+      "id": "r_epi",
+      "n": "Epinefrina intracoronaria (dosis estudiadas de 100 a 600 µg) para no-reflow refractario con hipotensión",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "choque"
+          ],
+          "goto": "parcial",
+          "note": "Sube la presión y mejora el flujo a TIMI 2."
+        }
+      ],
+      "harm": {
+        "when": [
+          "rosc"
+        ],
+        "msg": "Acaba de salir de una fibrilación ventricular: la epinefrina intracoronaria se evita cuando hay arritmias ventriculares."
+      },
+      "note": "Se administra por el microcatéter."
+    },
+    {
+      "id": "r_gp",
+      "n": "Inhibidor de glucoproteína IIb/IIIa (tirofibán) de rescate",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "parcial"
+          ],
+          "goto": "flujo"
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "parcial"
+        }
+      ],
+      "note": "Se usa como rescate por la carga trombótica; aumenta el riesgo de sangrado. No es de uso rutinario con un inhibidor P2Y12 potente."
+    },
+    {
+      "id": "r_nitro",
+      "n": "Nitroglicerina intracoronaria",
+      "min": 2,
+      "harm": {
+        "when": [
+          "choque",
+          "rosc"
+        ],
+        "msg": "Nitrato con hipotensión: baja la presión de perfusión sin mejorar la microcirculación."
+      },
+      "note": "La arteria epicárdica se dilata un poco, pero el flujo distal no cambia: la nitroglicerina actúa poco en la microcirculación."
+    },
+    {
+      "id": "r_posdil",
+      "n": "Nueva posdilatación a alta presión para «empujar» el flujo",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "parcial"
+          ],
+          "goto": "choque"
+        }
+      ],
+      "harm": {
+        "msg": "No hay obstrucción mecánica. Más inflados a alta presión aumentan la embolización distal y empeoran el no-reflow."
+      },
+      "note": "Después del inflado el flujo empeora."
+    },
+    {
+      "id": "r_tpa",
+      "n": "Alteplasa intracoronaria a dosis baja (10–20 mg)",
+      "min": 5,
+      "harm": {
+        "msg": "T-TIME y STRIVE no mostraron beneficio; con 4–6 h o más de isquemia hubo señales de daño y más fibrilación ventricular transitoria. No se recomienda de rutina."
+      },
+      "note": "Se administra sin cambio en el flujo."
+    },
+    {
+      "id": "r_norepi",
+      "n": "Norepinefrina IV en infusión para PAM ≥ 65 mmHg",
+      "min": 3,
+      "delay": 10,
+      "effects": [
+        {
+          "when": [
+            "choque",
+            "rosc"
+          ],
+          "note": "La PA sube a 92/58; el flujo coronario sigue lento."
+        }
+      ],
+      "note": "Se inicia la infusión."
+    },
+    {
+      "id": "r_desfib",
+      "n": "Desfibrilación 200 J bifásica y RCP",
+      "min": 2,
+      "effects": [
+        {
+          "when": [
+            "fv"
+          ],
+          "goto": "rosc"
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "choque",
+          "parcial",
+          "flujo",
+          "rosc"
+        ],
+        "msg": "Desfibrilar a una paciente con pulso puede provocar una arritmia letal."
+      },
+      "note": "Descarga entregada."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Disección coronaria en el borde distal del stent",
+      "Trombosis aguda del stent por falta de heparina",
+      "Espasmo epicárdico de la descendente anterior",
+      "Oclusión de una diagonal por desplazamiento de placa",
+      "No-reflow por obstrucción microvascular coronaria",
+      "Rotura de la pared libre con taponamiento"
+    ],
+    "correct": 4
+  },
+  "disposition": {
+    "options": [
+      "Piso de cardiología con alta en 48 h",
+      "Unidad coronaria con estratificación de la lesión microvascular",
+      "Cirugía de revascularización urgente",
+      "Terapia intensiva general sin seguimiento cardiológico",
+      "Alta temprana por ICP exitosa"
+    ],
+    "correct": 1,
+    "why": "Después del no-reflow necesita unidad coronaria, resonancia en los primeros días (tamaño del infarto, obstrucción microvascular y hemorragia intramiocárdica), prevención secundaria intensiva y tratamiento temprano de la disfunción del VI."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Descartar una causa mecánica (disección, trombo, espasmo) en los primeros 5 min",
+        "a": [
+          "t_angio"
+        ],
+        "by": 5
+      },
+      {
+        "label": "Verificar que la anticoagulación sea adecuada (ACT)",
+        "a": [
+          "t_act"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Colocar un microcatéter para administrar fármacos de forma distal",
+        "a": [
+          "r_micro"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Vasodilatador microvascular intracoronario distal en los primeros 20 min",
+        "a": [
+          "r_adeno",
+          "r_nitrop",
+          "r_verap"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Microcatéter antes del vasodilatador",
+        "a": [
+          "r_micro"
+        ],
+        "before": "r_adeno"
+      },
+      {
+        "label": "Estratificar la lesión microvascular (IMR al terminar)",
+        "a": [
+          "t_imr"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "choque",
+        "label": "Evitó el choque cardiogénico"
+      },
+      {
+        "state": "fv",
+        "label": "Evitó la fibrilación ventricular"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "No-reflow tras la ICP primaria de un IAMCEST anterior: la arteria epicárdica quedó abierta, pero el tejido no se perfunde por obstrucción microvascular (embolización distal de trombo y placa, espasmo y lesión endotelial). Hay muchos factores de riesgo: mujer, diabetes, 5 h de isquemia, mucho trombo y posdilatación a alta presión. Primero se descarta una causa mecánica; luego se dan vasodilatadores de forma distal y, si hace falta, un inhibidor IIb/IIIa de rescate. Después se estratifica la lesión microvascular.",
+    "points": [
+      "Definición: perfusión tisular inadecuada pese a recanalizar la arteria epicárdica, sin obstrucción mecánica (disección, espasmo o pérdida de una rama).",
+      "En la sala se diagnostica por flujo TIMI ≤ 2, blush ≤ 2 o conteo TIMI corregido alto; el TIMI 3 no excluye la lesión microvascular.",
+      "Factores de riesgo: tiempo total de isquemia largo, sexo femenino, diabetes, clase Killip alta, mucho trombo, placas ricas en lípidos, injertos de safena y aterectomía rotacional.",
+      "Prevención: acortar el tiempo total de isquemia, stent directo cuando se pueda y evitar posdilataciones agresivas. La aspiración de trombo y el stent diferido no son de rutina.",
+      "Tratamiento: adenosina, nitroprusiato o calcioantagonistas por vía intracoronaria distal (por microcatéter). Su beneficio clínico no está probado. La nitroglicerina actúa poco en la microcirculación.",
+      "Contraindicaciones: adenosina con bloqueo AV; verapamilo o diltiazem con choque o bloqueo; nitroprusiato con estenosis aórtica grave o miocardiopatía hipertrófica; epinefrina con arritmias ventriculares.",
+      "Los inhibidores IIb/IIIa son una opción de rescate y no de rutina con un P2Y12 potente, por el sangrado. La fibrinólisis intracoronaria no se recomienda de rutina.",
+      "Pronóstico: IMR > 40 U o MRR ≤ 1.25, y en la resonancia obstrucción microvascular extensa o hemorragia intramiocárdica, señalan riesgo alto de remodelado, IC y muerte.",
+      "La resolución del ST menor de 50–70 % a los 60–90 min es un marcador sencillo de mala reperfusión tisular."
+    ],
+    "refs": [
+      "Cenko E, Badimon L, Vadalà G, Merkus D, Antoniades C, Collet C, et al. Pathophysiology, prevention, and management of coronary microvascular obstruction. A clinical consensus statement of the ESC Working Group on Coronary Pathophysiology & Microcirculation, the ESC Working Group on Thrombosis, and the EAPCI. Eur Heart J. 2026;00:1–27. doi:10.1093/eurheartj/ehag334",
+      "Byrne RA, Rossello X, Coughlan JJ, Barbato E, Berry C, Chieffo A, et al. 2023 ESC guidelines for the management of acute coronary syndromes. Eur Heart J 2023;44:3720–826. https://doi.org/10.1093/eurheartj/ehad191",
+      "McCartney PJ, Eteiba H, Maznyczka AM, McEntegart M, Greenwood JP, Muir DF, et al. Effect of low-dose intracoronary alteplase during primary percutaneous coronary intervention on microvascular obstruction in patients with acute myocardial infarction: a randomized clinical trial. JAMA 2019;321:56–68. https://doi.org/10.1001/jama.2018.19802"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Tras implantar un stent en un IAMCEST, el flujo cae a TIMI 1. ¿Qué haces primero?",
+      "options": [
+        "Dar adenosina intracoronaria por el catéter guía",
+        "Repetir la posdilatación a mayor presión",
+        "Descartar disección, trombo o espasmo con angiografía e imagen intravascular",
+        "Iniciar alteplasa intracoronaria"
+      ],
+      "correct": 2,
+      "why": "El no-reflow se diagnostica después de excluir una causa mecánica epicárdica; la imagen intravascular ayuda a confirmarlo."
+    },
+    {
+      "q": "Paciente con no-reflow y PA de 76/46 mmHg. ¿Qué fármaco intracoronario está contraindicado?",
+      "options": [
+        "Verapamilo",
+        "Epinefrina",
+        "Inhibidor de glucoproteína IIb/IIIa",
+        "Heparina no fraccionada"
+      ],
+      "correct": 0,
+      "why": "Los calcioantagonistas no dihidropiridínicos están contraindicados en choque cardiogénico y en bloqueo AV."
+    },
+    {
+      "q": "Después de una ICP primaria, ¿qué hallazgo indica lesión microvascular de alto riesgo?",
+      "options": [
+        "Flujo TIMI 3 con blush grado 3",
+        "Resolución del ST de 80 % a los 60 min",
+        "Reserva de flujo coronario de 3.2",
+        "IMR mayor de 40 U con obstrucción microvascular en la resonancia"
+      ],
+      "correct": 3,
+      "why": "IMR > 40 U (o MRR ≤ 1.25) junto con obstrucción microvascular en la resonancia señala el mayor riesgo a corto y largo plazo."
+    }
+  ]
+}

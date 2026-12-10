@@ -1,0 +1,491 @@
+{
+  "id": "neumonia-eosinofilica-01",
+  "v": 1,
+  "title": "Mujer de 59 años con «neumonía» que no mejora después de tres antibióticos",
+  "specialty": "Neumología · Enfermedades intersticiales",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Awada H et al. Beyond Pneumonia: A Case of Steroid-Responsive Pulmonary Eosinophilia With Atypical p-ANCA Positivity. Cureus 2026",
+  "setting": "Hospitalización de medicina interna, día 5 de estancia, 08:00 h",
+  "patient": {
+    "name": "Rosa E.",
+    "age": 59,
+    "sex": "F",
+    "weight": 62,
+    "cc": "Tos seca, falta de aire y febrícula desde hace 4 semanas a pesar de antibióticos"
+  },
+  "intro": "En el pase de visita la enfermera reporta que sigue con oxígeno a 3 L/min. Lleva 5 días con ceftriaxona y azitromicina y antes recibió amoxicilina con clavulanato y levofloxacino como externa, sin mejoría. «¿Cuándo me van a quitar el oxígeno?», pregunta.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Infiltrados que no resuelven",
+      "v": {
+        "hr": 98,
+        "sbp": 124,
+        "dbp": 76,
+        "rr": 24,
+        "spo2": 91,
+        "t": 37.6
+      },
+      "d": "Disnea al hablar frases largas, tos seca. SpO₂ 91 % con oxígeno a 3 L/min. Sin datos de choque.",
+      "worse": {
+        "after": 120,
+        "to": "hipoxemia"
+      }
+    },
+    "hipoxemia": {
+      "label": "Hipoxemia progresiva",
+      "v": {
+        "hr": 112,
+        "sbp": 128,
+        "dbp": 78,
+        "rr": 30,
+        "spo2": 86,
+        "t": 37.8
+      },
+      "d": "Necesita mascarilla con reservorio; usa músculos accesorios. Los infiltrados aumentaron en la radiografía.",
+      "worse": {
+        "after": 60,
+        "to": "falla"
+      }
+    },
+    "falla": {
+      "label": "Insuficiencia respiratoria en UCI",
+      "v": {
+        "hr": 124,
+        "sbp": 108,
+        "dbp": 64,
+        "rr": 34,
+        "spo2": 82,
+        "t": 37.9
+      },
+      "d": "Insuficiencia respiratoria hipoxémica: se traslada a terapia intensiva para cánula de alto flujo y probable intubación. La estancia se prolonga semanas."
+    },
+    "respuesta": {
+      "label": "Respuesta al esteroide",
+      "goal": true,
+      "v": {
+        "hr": 82,
+        "sbp": 122,
+        "dbp": 74,
+        "rr": 17,
+        "spo2": 96,
+        "t": 36.7
+      },
+      "d": "A las 48 h ya no necesita oxígeno (SpO₂ 96 % al aire ambiente). Los eosinófilos en sangre bajaron a 0 y la tos disminuyó."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Cómo empezó todo y cómo ha evolucionado?",
+      "a": "Hace un mes empecé con tos seca, cansancio y calentura de 38 °C. Me dieron dos antibióticos en la farmacia y con el médico, y nada. Cada semana me falta más el aire."
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué medicamentos usa? ¿Empezó alguno nuevo antes de enfermar?",
+      "a": "Para la dermatitis atópica me inyectan dupilumab cada 2 semanas desde hace 4 meses. También tomo losartán. No uso inhaladores."
+    },
+    {
+      "id": "h3",
+      "q": "¿Tiene asma, sibilancias, pólipos nasales o sinusitis?",
+      "a": "Nunca he tenido asma ni chiflidos en el pecho. La nariz bien, sin sinusitis ni pólipos."
+    },
+    {
+      "id": "h4",
+      "q": "¿Ha tenido sangre en la flema, hormigueos o debilidad en manos o pies, o cambios en la orina?",
+      "a": "No he escupido sangre. Nada de hormigueos ni debilidad. La orina normal."
+    },
+    {
+      "id": "h5",
+      "q": "¿De dónde es? ¿Ha vivido en el campo o viajado?",
+      "a": "Crecí en un rancho en la Huasteca veracruzana, andaba descalza de niña. Vivo en la Ciudad de México desde hace 30 años."
+    },
+    {
+      "id": "h6",
+      "q": "¿Fuma, toma alcohol o usa drogas? ¿Exposición a aves, humo o químicos?",
+      "a": "Nunca he fumado ni vapeado. No tomo alcohol. No tengo pájaros ni trabajo con químicos; soy contadora."
+    },
+    {
+      "id": "h7",
+      "q": "¿Es alérgica a algún medicamento?",
+      "a": "No que yo sepa."
+    },
+    {
+      "id": "h8",
+      "q": "¿Tiene enfermedades del corazón? ¿Se le hinchan las piernas o se ahoga acostada?",
+      "a": "Solo presión alta controlada. No se me hinchan los pies y duermo con una almohada."
+    },
+    {
+      "id": "h9",
+      "q": "¿Ha bajado de peso o suda en las noches?",
+      "a": "He bajado como 3 kg este mes y a veces sudo de noche."
+    },
+    {
+      "id": "h10",
+      "q": "¿Antecedentes familiares?",
+      "a": "Mi mamá tenía artritis reumatoide. Nadie con enfermedades del pulmón."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto y trabajo respiratorio",
+      "f": "Despierta, orientada, taquipneica. Habla en frases completas con pausas. Sin cianosis."
+    },
+    {
+      "id": "e2",
+      "n": "Auscultación pulmonar",
+      "f": "Estertores finos bilaterales de predominio en campos medios y superiores. Sin sibilancias."
+    },
+    {
+      "id": "e3",
+      "n": "Cardiovascular y volumen",
+      "f": "Ruidos rítmicos sin soplos ni tercer ruido. Sin ingurgitación yugular ni edema de miembros inferiores."
+    },
+    {
+      "id": "e4",
+      "n": "Piel",
+      "f": "Placas eccematosas liquenificadas en pliegues de codos. Sin púrpura palpable, nódulos ni livedo."
+    },
+    {
+      "id": "e5",
+      "n": "Nariz y senos paranasales",
+      "f": "Mucosa nasal sin pólipos. Senos paranasales no dolorosos."
+    },
+    {
+      "id": "e6",
+      "n": "Neurológico periférico",
+      "f": "Fuerza y sensibilidad normales. Reflejos simétricos. Sin datos de mononeuritis."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_bh",
+      "n": "Biometría hemática con diferencial",
+      "min": 20,
+      "r": {
+        "respuesta": "Leucocitos 9 800 /µL · Eosinófilos 0 /µL · Hb 12.8 g/dL · Plaquetas 300 000 /µL",
+        "*": "Leucocitos 11 400 /µL · Eosinófilos 1 850 /µL (16 %) · Neutrófilos 62 % · Hb 12.9 g/dL · Plaquetas 310 000 /µL"
+      }
+    },
+    {
+      "id": "t_pct",
+      "n": "Procalcitonina y proteína C reactiva",
+      "min": 30,
+      "r": "Procalcitonina 0.05 ng/mL · PCR 4.8 mg/dL"
+    },
+    {
+      "id": "t_hemo",
+      "n": "Hemocultivos y antígenos urinarios",
+      "min": 60,
+      "r": "Hemocultivos sin desarrollo a 72 h · Antígeno urinario de neumococo y Legionella negativos · Panel viral respiratorio negativo."
+    },
+    {
+      "id": "t_tc",
+      "n": "Tomografía de tórax de alta resolución",
+      "min": 30,
+      "r": "Consolidaciones y opacidades en vidrio deslustrado bilaterales de predominio periférico y en lóbulos superiores. Sin derrame pleural, adenopatías ni cavitaciones. Silueta cardiaca normal."
+    },
+    {
+      "id": "t_eco",
+      "n": "Ecocardiograma transtorácico",
+      "min": 30,
+      "r": "FEVI 62 %, sin disfunción diastólica significativa ni derrame pericárdico. No explica los infiltrados."
+    },
+    {
+      "id": "t_lba",
+      "n": "Broncoscopia con lavado broncoalveolar",
+      "min": 60,
+      "r": "Eosinófilos 42 % · Linfocitos 18 % · Neutrófilos 12 % · Macrófagos 28 %. Citología: inflamación con abundantes eosinófilos, sin células malignas. Líquido sin sangre progresiva. Cultivo: escaso desarrollo de SARM y E. coli; PCR de VHS-1 positiva. Pneumocystis, BAAR y hongos negativos."
+    },
+    {
+      "id": "t_strongy",
+      "n": "Serología de Strongyloides y VIH",
+      "min": 60,
+      "r": "IgG anti-Strongyloides negativa · VIH negativo"
+    },
+    {
+      "id": "t_anca",
+      "n": "ANCA por inmunofluorescencia, anti-MPO y anti-PR3",
+      "min": 90,
+      "r": "p-ANCA atípico positivo 1:80 · Anti-MPO < 1.0 AI · Anti-PR3 < 1.0 AI"
+    },
+    {
+      "id": "t_renal",
+      "n": "Creatinina, IgE total y examen general de orina",
+      "min": 30,
+      "r": "Creatinina 0.7 mg/dL · IgE total 690 kU/L · Orina sin hematuria ni proteinuria"
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_o2",
+      "n": "Oxígeno suplementario por puntas nasales",
+      "min": 2,
+      "delay": 15,
+      "note": "Se ajusta el flujo para mantener la saturación."
+    },
+    {
+      "id": "r_suspender_abx",
+      "n": "Suspender los antibióticos tras descartar infección bacteriana activa",
+      "min": 3,
+      "needs": [
+        "t_pct"
+      ],
+      "note": "Se suspenden ceftriaxona y azitromicina: sin fiebre persistente, procalcitonina baja, cultivos negativos y sin respuesta a 3 esquemas."
+    },
+    {
+      "id": "r_suspender_dupi",
+      "n": "Suspender dupilumab",
+      "min": 2,
+      "note": "Se suspende: se han descrito eosinofilia, neumonía eosinofílica y EGPA durante su uso, aunque la causalidad es difícil de demostrar."
+    },
+    {
+      "id": "r_pred",
+      "n": "Prednisona 60 mg VO al día (≈ 1 mg/kg/día)",
+      "min": 3,
+      "needs": [
+        "t_lba",
+        "t_strongy"
+      ],
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "hipoxemia"
+          ],
+          "goto": "respuesta"
+        },
+        {
+          "when": [
+            "falla"
+          ],
+          "note": "Mejora lentamente en la UCI; la respuesta llega tarde."
+        }
+      ],
+      "note": "Se inicia por vía oral; se planea un mes a 60 mg y luego reducción gradual de 5 mg por semana."
+    },
+    {
+      "id": "r_tmp",
+      "n": "Profilaxis contra Pneumocystis con trimetoprim-sulfametoxazol mientras dure el esteroide a dosis alta",
+      "min": 2,
+      "note": "Se indica junto con el esteroide."
+    },
+    {
+      "id": "r_esteroide_ciego",
+      "n": "Esteroide sistémico empírico hoy, antes del lavado y sin serología de Strongyloides",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "hipoxemia"
+          ],
+          "goto": "respuesta",
+          "note": "Mejora, pero ya no podrás saber qué había en el lavado ni descartaste hiperinfestación por Strongyloides."
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "hipoxemia"
+        ],
+        "msg": "Antes de inmunosuprimir hay que descartar infección (lavado broncoalveolar) y Strongyloides, sobre todo en una paciente que vivió en zona endémica: el esteroide puede desencadenar hiperinfestación grave."
+      },
+      "note": "Se administra."
+    },
+    {
+      "id": "r_escalar",
+      "n": "Escalar a vancomicina + meropenem por SARM y E. coli en el cultivo del lavado",
+      "min": 5,
+      "needs": [
+        "t_lba"
+      ],
+      "harm": {
+        "msg": "Con escaso desarrollo, sin fiebre persistente, procalcitonina baja y sin respuesta a antibióticos, esos aislamientos son colonización o contaminación. Escalar antibióticos es anclarse en la neumonía y retrasa el diagnóstico."
+      },
+      "note": "Se inician."
+    },
+    {
+      "id": "r_aciclovir",
+      "n": "Aciclovir IV por PCR de VHS-1 positiva en el lavado",
+      "min": 3,
+      "needs": [
+        "t_lba"
+      ],
+      "harm": {
+        "msg": "Sin un síndrome clínico de neumonitis herpética, una PCR positiva en el lavado suele ser contaminación o reactivación viral, no infección invasora."
+      },
+      "note": "Se inicia."
+    },
+    {
+      "id": "r_ciclofos",
+      "n": "Ciclofosfamida IV como vasculitis ANCA por el p-ANCA positivo",
+      "min": 5,
+      "harm": {
+        "msg": "Un p-ANCA atípico con anti-MPO y anti-PR3 negativos no establece vasculitis ANCA: no hay asma, pólipos, neuropatía, afección renal ni biopsia. Las pruebas específicas de antígeno pesan más que el patrón de inmunofluorescencia."
+      },
+      "note": "Se suspende la orden por indicación de reumatología."
+    },
+    {
+      "id": "r_furosemida",
+      "n": "Furosemida IV por posible edema pulmonar",
+      "min": 3,
+      "note": "No hay ingurgitación, edema ni disfunción en el ecocardiograma: la diuresis no cambia la oxigenación."
+    },
+    {
+      "id": "r_altoflujo",
+      "n": "Cánula nasal de alto flujo",
+      "min": 5,
+      "delay": 30,
+      "note": "Mejora la saturación mientras se corrige la causa."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Neumonía por SARM que no responde al tratamiento",
+      "Granulomatosis eosinofílica con poliangeítis",
+      "Neumonía eosinofílica crónica, posible relación con dupilumab",
+      "Hemorragia alveolar por poliangeítis microscópica",
+      "Edema pulmonar cardiogénico por insuficiencia cardiaca",
+      "Neumonitis por hipersensibilidad a antígenos de aves"
+    ],
+    "correct": 2
+  },
+  "disposition": {
+    "options": [
+      "Alta hoy con levofloxacino oral",
+      "UCI para pulsos de ciclofosfamida",
+      "Alta sin seguimiento al dejar el oxígeno",
+      "Hospitalizada hasta retirar O₂; luego alta con seguimiento",
+      "Infectología para antibiótico de amplio espectro"
+    ],
+    "correct": 3,
+    "why": "Debe seguir hospitalizada hasta que no requiera oxígeno. Al egreso: prednisona con reducción gradual, profilaxis contra Pneumocystis, dupilumab suspendido y seguimiento con tomografía y ANCA en neumología y reumatología, con biopsia si no resuelve o aparecen datos sistémicos."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Preguntar por medicamentos nuevos (dupilumab)",
+        "a": [
+          "h2"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Biometría con diferencial: detectar la eosinofilia",
+        "a": [
+          "t_bh"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Ampliar el diferencial con tomografía y ecocardiograma",
+        "a": [
+          "t_tc",
+          "t_eco"
+        ],
+        "by": 40
+      },
+      {
+        "label": "Broncoscopia con lavado broncoalveolar",
+        "a": [
+          "t_lba"
+        ],
+        "by": 45
+      },
+      {
+        "label": "Descartar Strongyloides antes del esteroide",
+        "a": [
+          "t_strongy"
+        ],
+        "before": "r_pred"
+      },
+      {
+        "label": "Prednisona ≈ 1 mg/kg/día",
+        "a": [
+          "r_pred"
+        ],
+        "by": 100
+      },
+      {
+        "label": "Suspender dupilumab y antibióticos innecesarios",
+        "a": [
+          "r_suspender_dupi",
+          "r_suspender_abx"
+        ]
+      },
+      {
+        "label": "Profilaxis contra Pneumocystis con esteroide a dosis alta",
+        "a": [
+          "r_tmp"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "hipoxemia",
+        "label": "Evitó la hipoxemia progresiva"
+      },
+      {
+        "state": "falla",
+        "label": "Evitó la insuficiencia respiratoria"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Infiltrados bilaterales que no responden a tres esquemas de antibiótico, con eosinofilia periférica (1 850/µL), IgE alta y 42 % de eosinófilos en el lavado broncoalveolar en una paciente que recibe dupilumab: neumonía eosinofílica crónica. El p-ANCA atípico con anti-MPO y anti-PR3 negativos y los aislamientos del lavado eran distractores. Tras descartar infección y Strongyloides, responde a prednisona en 48 h.",
+    "points": [
+      "Si una «neumonía» no mejora con antibióticos adecuados, replantea el diagnóstico: infección mal tratada, neumonía organizada, neumonía eosinofílica, edema pulmonar, hemorragia alveolar, neumonitis por hipersensibilidad, fármacos, cáncer o enfermedad autoinmune.",
+      "Sin fiebre persistente ni leucocitosis, con procalcitonina baja, cultivos negativos y sin respuesta a antibióticos, la neumonía bacteriana se vuelve poco probable.",
+      "Eosinófilos en el lavado: normal < 1 %; la neumonía eosinofílica aguda suele tener ≥ 25 % y la crónica ≥ 40 %. Cifras menores indican inflamación eosinofílica sin un síndrome específico.",
+      "La eosinofilia periférica y la IgE alta apoyan, pero son inespecíficas: parásitos, alergias, fármacos, EGPA y síndromes hipereosinofílicos dan el mismo perfil.",
+      "Antes del esteroide descarta Strongyloides, sobre todo en quien vivió en zona endémica.",
+      "Bacterias, Candida o VHS-1 en el lavado sin cuadro clínico compatible suelen ser colonización, contaminación o reactivación: no escales antibióticos por reflejo.",
+      "Un p-ANCA atípico con anti-MPO y anti-PR3 negativos no diagnostica vasculitis ANCA; los criterios ACR/EULAR de EGPA son de clasificación, no de diagnóstico.",
+      "El dupilumab se ha asociado con eosinofilia, neumonía eosinofílica y EGPA: suspéndelo si hay sospecha.",
+      "Prednisona ≈ 1 mg/kg/día con reducción gradual y profilaxis contra Pneumocystis; la respuesta al esteroide es compatible con inflamación, pero no es específica."
+    ],
+    "refs": [
+      "Awada H, Tincher S, Thangaratnam SM, Arabian S. Beyond Pneumonia: A Case of Steroid-Responsive Pulmonary Eosinophilia With Atypical p-ANCA Positivity. Cureus. 2026;18(9):e116432. DOI 10.7759/cureus.116432",
+      "Cottin V, Cordier JF: Eosinophilic lung diseases. Immunol Allergy Clin North Am. 2012, 32:557-86. 10.1016/j.iac.2012.08.007",
+      "Bossuyt X, Cohen Tervaert JW, Arimura Y, et al.: Position paper: revised 2017 international consensus on testing of ANCAs in granulomatosis with polyangiitis and microscopic polyangiitis. Nat Rev Rheumatol. 2017, 13:683-92. 10.1038/nrrheum.2017.140",
+      "Zhou X, Yang G, Zeng X, et al.: Dupilumab and the potential risk of eosinophilic pneumonia: case report, literature review, and FAERS database analysis. Front Immunol. 2023, 14:1277734. 10.3389/fimmu.2023.1277734"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "¿Qué porcentaje de eosinófilos en el lavado broncoalveolar suele encontrarse en la neumonía eosinofílica crónica?",
+      "options": [
+        "Más de 1 %",
+        "Entre 5 y 10 %",
+        "Entre 10 y 20 %",
+        "40 % o más"
+      ],
+      "correct": 3,
+      "why": "Lo normal es < 1 %. La neumonía eosinofílica aguda suele tener ≥ 25 % y la crónica ≥ 40 %; cifras de 10–20 % indican inflamación eosinofílica sin un síndrome específico."
+    },
+    {
+      "q": "Antes de iniciar esteroides en una paciente con eosinofilia que vivió en una zona rural tropical, ¿qué estudio es prioritario?",
+      "options": [
+        "Anticuerpos antinucleares",
+        "Serología de Strongyloides",
+        "Prueba cutánea de tuberculina",
+        "Nivel de vitamina D"
+      ],
+      "correct": 1,
+      "why": "La eosinofilia puede deberse a Strongyloides, y el esteroide puede desencadenar hiperinfestación grave. La serología negativa es especialmente relevante antes de inmunosuprimir."
+    },
+    {
+      "q": "Paciente con infiltrados y eosinofilia: p-ANCA atípico 1:80 por inmunofluorescencia con anti-MPO y anti-PR3 negativos. ¿Cómo se interpreta?",
+      "options": [
+        "Confirma poliangeítis microscópica",
+        "Confirma granulomatosis eosinofílica con poliangeítis",
+        "No basta para diagnosticar vasculitis ANCA",
+        "Indica iniciar ciclofosfamida de inmediato"
+      ],
+      "correct": 2,
+      "why": "Las recomendaciones dan más peso a las pruebas específicas de antígeno (MPO y PR3) que al patrón de inmunofluorescencia. Un p-ANCA atípico aislado es inespecífico y no diagnostica vasculitis sin un cuadro compatible o biopsia."
+    }
+  ]
+}

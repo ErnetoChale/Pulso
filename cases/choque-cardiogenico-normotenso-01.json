@@ -1,0 +1,562 @@
+{
+  "id": "choque-cardiogenico-normotenso-01",
+  "v": 1,
+  "title": "Hombre de 66 años con falta de aire, piernas hinchadas y mucho cansancio",
+  "specialty": "Urgencias · Cardiología",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Choudhary MJ, Kramer JA, Greenwood JC. The Non-invasive Hemodynamic Profile. Emerg Med Clin N Am 2026",
+  "setting": "Urgencias de hospital general, 11:20 h",
+  "patient": {
+    "name": "Arturo V.",
+    "age": 66,
+    "sex": "M",
+    "weight": 78,
+    "cc": "Falta de aire, hinchazón de piernas y mucho cansancio desde hace 5 días"
+  },
+  "intro": "Lo trae su esposa porque «lo ve ido» y casi no ha orinado. En triage la presión es de 96/78 mmHg y no se clasificó como choque.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Hipoperfusión con presión conservada",
+      "rhythm": "st",
+      "v": {
+        "hr": 112,
+        "sbp": 96,
+        "dbp": 78,
+        "rr": 26,
+        "spo2": 91,
+        "t": 36.1
+      },
+      "d": "Pálido, somnoliento pero responde. Extremidades frías y marmóreas, presión de pulso estrecha, ingurgitación yugular y estertores basales.",
+      "worse": {
+        "after": 40,
+        "to": "grave"
+      }
+    },
+    "grave": {
+      "label": "Choque cardiogénico con hipotensión",
+      "rhythm": "st",
+      "v": {
+        "hr": 124,
+        "sbp": 78,
+        "dbp": 60,
+        "rr": 32,
+        "spo2": 86,
+        "t": 35.9
+      },
+      "d": "Estuporoso, frío hasta los muslos, estertores hasta los vértices. Anuria.",
+      "worse": {
+        "after": 20,
+        "to": "muerte"
+      }
+    },
+    "dobuta": {
+      "label": "Mejor gasto, aún congestionado",
+      "rhythm": "st",
+      "v": {
+        "hr": 108,
+        "sbp": 100,
+        "dbp": 70,
+        "rr": 24,
+        "spo2": 92,
+        "t": 36.4
+      },
+      "d": "Manos menos frías, más despierto. Persisten estertores, edema e ingurgitación yugular.",
+      "worse": {
+        "after": 60,
+        "to": "inicial"
+      }
+    },
+    "estable": {
+      "label": "Perfusión y congestión mejoran",
+      "goal": true,
+      "rhythm": "sinus",
+      "v": {
+        "hr": 98,
+        "sbp": 102,
+        "dbp": 68,
+        "rr": 20,
+        "spo2": 95,
+        "t": 36.6
+      },
+      "d": "Manos tibias, despierto y orientado. Orina 150 mL/h. Menos estertores."
+    },
+    "muerte": {
+      "label": "Paro cardiaco",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 35.8
+      },
+      "d": "Bajo gasto progresivo que termina en paro cardiaco sin respuesta a la reanimación."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasó y cómo empezó?",
+      "a": "Desde hace 5 días me falta el aire al caminar y ya no puedo dormir acostado. Se me hincharon las piernas y estoy muy cansado. Hoy casi no he orinado."
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué enfermedades tiene?",
+      "a": "Me dio un infarto hace 4 años. Me dijeron que el corazón me quedó débil, que bombea al 25 %."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué medicamentos toma?",
+      "a": "Furosemida 40 mg en la mañana, carvedilol, sacubitril con valsartán y espironolactona. Y desde hace 10 días naproxeno para el dolor de la rodilla."
+    },
+    {
+      "id": "h4",
+      "q": "¿Es alérgico a algún medicamento?",
+      "a": "No."
+    },
+    {
+      "id": "h5",
+      "q": "¿Fuma, toma alcohol o usa drogas?",
+      "a": "Dejé de fumar después del infarto. Alcohol no."
+    },
+    {
+      "id": "h6",
+      "q": "¿Ha comido con mucha sal o tomado muchos líquidos?",
+      "a": "La semana pasada fuimos a una fiesta y comí carnitas y tortas dos días seguidos."
+    },
+    {
+      "id": "h7",
+      "q": "¿Ha tenido dolor de pecho?",
+      "a": "No, nada de dolor. Solo la falta de aire."
+    },
+    {
+      "id": "h8",
+      "q": "¿Ha tenido fiebre, tos con flemas o ardor al orinar?",
+      "a": "No."
+    },
+    {
+      "id": "h9",
+      "q": "¿Alguien en su familia tiene problemas del corazón?",
+      "a": "Mi papá murió de un infarto a los 70."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto y estado de alerta",
+      "f": "Somnoliento, responde con lentitud pero está orientado en persona. Habla en frases cortas."
+    },
+    {
+      "id": "e2",
+      "n": "Perfusión periférica",
+      "f": "Manos y pies fríos, piel marmórea en rodillas, llenado capilar de 4.5 s. Pulso débil."
+    },
+    {
+      "id": "e3",
+      "n": "Cuello y cardiovascular",
+      "f": "Ingurgitación yugular a 10 cm, tercer ruido, taquicardia rítmica. Presión de pulso de 18 mmHg."
+    },
+    {
+      "id": "e4",
+      "n": "Auscultación pulmonar",
+      "f": "Estertores crepitantes bilaterales hasta el tercio medio."
+    },
+    {
+      "id": "e5",
+      "n": "Abdomen",
+      "f": "Hepatomegalia dolorosa a 3 cm del reborde costal, reflujo hepatoyugular positivo."
+    },
+    {
+      "id": "e6",
+      "n": "Extremidades",
+      "f": "Edema con fóvea ++ hasta las rodillas."
+    },
+    {
+      "id": "e7",
+      "n": "Diuresis",
+      "f": "Orinó 120 mL en las últimas 6 horas."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_vti",
+      "n": "POCUS: VTI del tracto de salida del VI y gasto cardiaco",
+      "min": 8,
+      "r": {
+        "inicial": "Diámetro TSVI 2.0 cm · Área TSVI 3.1 cm² · VTI 8 cm · Volumen latido 25 mL · Gasto cardiaco 2.8 L/min · Índice cardiaco 1.5 L/min/m². VTI menor de 15 cm: volumen latido muy bajo.",
+        "grave": "VTI 6 cm · Volumen latido 19 mL · Gasto cardiaco 2.3 L/min · Índice cardiaco 1.2 L/min/m²",
+        "dobuta": "VTI 13 cm · Volumen latido 41 mL · Gasto cardiaco 4.4 L/min · Índice cardiaco 2.3 L/min/m²",
+        "estable": "VTI 14 cm · Volumen latido 44 mL · Gasto cardiaco 4.3 L/min · Índice cardiaco 2.2 L/min/m²",
+        "*": "VTI 8 cm · Índice cardiaco 1.5 L/min/m²"
+      }
+    },
+    {
+      "id": "t_vci",
+      "n": "POCUS: vena cava inferior",
+      "min": 3,
+      "r": {
+        "estable": "VCI de 20 mm con colapso de 40 %: presión de aurícula derecha estimada en 8 mmHg.",
+        "*": "VCI de 24 mm con colapso menor de 50 % al inspirar: presión de aurícula derecha estimada en 15 mmHg."
+      }
+    },
+    {
+      "id": "t_eco",
+      "n": "POCUS: función del VI, ventrículo derecho y pericardio",
+      "min": 5,
+      "r": "VI dilatado con hipocinesia global, FEVI visual de 20 %, sin alteraciones segmentarias nuevas. VD:VI menor de 1, TAPSE 18 mm, sin signo de D. Sin derrame pericárdico."
+    },
+    {
+      "id": "t_rvs",
+      "n": "Calcular la resistencia vascular sistémica indexada",
+      "min": 2,
+      "r": {
+        "inicial": "PAM 84 mmHg, PAD 15 mmHg, IC 1.5: RVSI = 80 × (84 − 15) / 1.5 ≈ 3700 dyn·s·cm⁻⁵·m². Alta (mayor de 2200).",
+        "grave": "PAM 66, PAD 15, IC 1.2: RVSI ≈ 3400. Alta.",
+        "dobuta": "PAM 80, PAD 12, IC 2.3: RVSI ≈ 2400.",
+        "estable": "PAM 79, PAD 8, IC 2.2: RVSI ≈ 2600.",
+        "*": "Se necesita el índice cardiaco y la PAD estimada."
+      }
+    },
+    {
+      "id": "t_lab",
+      "n": "Lactato, química y pruebas de función hepática",
+      "min": 20,
+      "r": {
+        "grave": "Lactato 6.1 mmol/L · Creatinina 2.8 mg/dL · ALT 410 U/L · Sodio 129 mEq/L · Potasio 5.3 mEq/L",
+        "dobuta": "Lactato 2.6 mmol/L · Creatinina 2.2 mg/dL · ALT 230 U/L · Sodio 131 mEq/L · Potasio 4.8 mEq/L",
+        "estable": "Lactato 1.9 mmol/L · Creatinina 2.0 mg/dL · ALT 200 U/L · Sodio 132 mEq/L · Potasio 4.5 mEq/L",
+        "*": "Lactato 3.8 mmol/L · Creatinina 2.3 mg/dL · ALT 240 U/L · Sodio 131 mEq/L · Potasio 4.9 mEq/L. Creatinina basal de hace 3 meses: 1.1 mg/dL."
+      }
+    },
+    {
+      "id": "t_bnp",
+      "n": "NT-proBNP y troponina",
+      "min": 30,
+      "r": "NT-proBNP 14 800 pg/mL · Troponina I de alta sensibilidad 48 ng/L. Sin curva ascendente en la segunda toma (52 ng/L)."
+    },
+    {
+      "id": "t_ecg",
+      "n": "Electrocardiograma",
+      "min": 5,
+      "r": "Taquicardia sinusal de 112 lpm, ondas Q inferiores antiguas. Sin elevación del ST ni cambios nuevos frente al trazo previo."
+    },
+    {
+      "id": "t_rx",
+      "n": "Radiografía de tórax",
+      "min": 20,
+      "r": "Cardiomegalia, redistribución vascular, líneas B de Kerley y derrame pleural bilateral pequeño."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_o2",
+      "n": "Oxígeno por puntas nasales para SpO₂ ≥ 90 %",
+      "min": 2,
+      "note": "La SpO₂ sube a 93 %."
+    },
+    {
+      "id": "r_dobuta",
+      "n": "Dobutamina 2.5 µg/kg/min IV y titular según VTI y perfusión",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "ifDone": [
+            "r_furo"
+          ],
+          "goto": "estable",
+          "note": "Con mejor gasto, el diurético por fin funciona."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "dobuta"
+        },
+        {
+          "when": [
+            "grave"
+          ],
+          "ifDone": [
+            "r_nore"
+          ],
+          "goto": "dobuta"
+        },
+        {
+          "when": [
+            "grave"
+          ],
+          "note": "La PAS cae a 72 mmHg: con hipotensión, el inodilador necesita apoyo de vasopresor."
+        }
+      ],
+      "note": "Se inicia en bomba de infusión."
+    },
+    {
+      "id": "r_furo",
+      "n": "Furosemida IV en bolo al doble de su dosis oral (80 mg)",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "dobuta"
+          ],
+          "goto": "estable"
+        },
+        {
+          "when": [
+            "inicial",
+            "grave"
+          ],
+          "note": "Diuresis escasa: con gasto tan bajo el riñón responde poco al diurético."
+        }
+      ],
+      "delay": 5,
+      "note": "Se administra y se mide la diuresis."
+    },
+    {
+      "id": "r_nore",
+      "n": "Norepinefrina 0.05 µg/kg/min IV para PAS ≥ 90 mmHg",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "grave"
+          ],
+          "goto": "inicial",
+          "note": "Recupera la PAS, pero el gasto sigue bajo."
+        },
+        {
+          "when": [
+            "inicial",
+            "dobuta"
+          ],
+          "note": "La PA sube a 114/90 mmHg, pero el VTI baja de 8 a 7 cm y las manos siguen frías."
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "dobuta",
+          "estable"
+        ],
+        "msg": "En el perfil frío y húmedo con RVS alta y presión conservada, el vasopresor solo aumenta la poscarga y baja más el gasto. Se reserva para hipotensión o choque mixto."
+      },
+      "note": "Se inicia en infusión."
+    },
+    {
+      "id": "r_bolo",
+      "n": "Bolo de cristaloide 30 mL/kg por el lactato elevado",
+      "min": 20,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "grave"
+        },
+        {
+          "when": [
+            "dobuta"
+          ],
+          "goto": "inicial"
+        }
+      ],
+      "harm": {
+        "msg": "PAD de 15 mmHg, VCI dilatada sin colapso y edema pulmonar: más volumen empeora la congestión y no sube el gasto."
+      },
+      "note": "Se pasa el líquido; aumentan los estertores."
+    },
+    {
+      "id": "r_nitro",
+      "n": "Nitroglicerina IV en infusión",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "grave"
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "grave",
+          "dobuta"
+        ],
+        "msg": "Los vasodilatadores son para el perfil caliente y húmedo con gasto conservado y PA adecuada; con gasto bajo y PAS cercana a 90 provocan hipotensión."
+      },
+      "note": "Se inicia la infusión."
+    },
+    {
+      "id": "r_suspender",
+      "n": "Suspender naproxeno y, por ahora, carvedilol y sacubitril-valsartán",
+      "min": 3,
+      "delay": 5,
+      "note": "Se retiran los fármacos que retienen sodio, deprimen la contractilidad o bajan la presión."
+    },
+    {
+      "id": "r_cate",
+      "n": "Activar hemodinamia para coronariografía urgente",
+      "min": 5,
+      "note": "El cardiólogo de guardia no la considera urgente: no hay dolor, el ECG no tiene cambios nuevos, no hay alteraciones segmentarias nuevas y la troponina no sube."
+    },
+    {
+      "id": "r_foley",
+      "n": "Sonda Foley para diuresis horaria",
+      "min": 5,
+      "note": "Uresis de 20 mL/h."
+    },
+    {
+      "id": "r_vmni",
+      "n": "Ventilación no invasiva (CPAP) por el edema pulmonar",
+      "min": 5,
+      "note": "Mejora un poco la disnea; vigilar la presión porque la presión positiva puede bajarla."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "IC aguda caliente y húmeda, sin hipoperfusión",
+      "Choque cardiogénico normotenso, perfil frío y húmedo",
+      "Choque mixto cardiogénico y vasopléjico por sepsis",
+      "Falla ventricular derecha por tromboembolia pulmonar",
+      "Lesión renal prerrenal por exceso de diurético",
+      "Infarto agudo con elevación del ST en cara inferior"
+    ],
+    "correct": 1
+  },
+  "disposition": {
+    "options": [
+      "Piso de cardiología con telemetría",
+      "Alta con más furosemida oral",
+      "Observación en urgencias 12 h",
+      "Unidad coronaria o terapia intensiva",
+      "Sala de hemodinamia para angioplastia"
+    ],
+    "correct": 3,
+    "why": "Choque cardiogénico con inotrópico: requiere unidad coronaria o terapia intensiva con monitoreo continuo y mediciones seriadas del VTI."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Buscar hipoperfusión aunque la PA sea normal",
+        "a": [
+          "e2"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Medir VTI y gasto cardiaco con POCUS",
+        "a": [
+          "t_vti"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Estimar la PAD con la vena cava inferior",
+        "a": [
+          "t_vci"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Iniciar dobutamina temprano",
+        "a": [
+          "r_dobuta"
+        ],
+        "by": 45
+      },
+      {
+        "label": "Diurético IV",
+        "a": [
+          "r_furo"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Calcular la RVS para definir el fenotipo",
+        "a": [
+          "t_rvs"
+        ]
+      },
+      {
+        "label": "Revisar los medicamentos (AINE)",
+        "a": [
+          "h3"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Suspender AINE y fármacos que bajan la presión",
+        "a": [
+          "r_suspender"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "grave",
+        "label": "Evitó la hipotensión y el choque franco"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Choque cardiogénico normotenso por insuficiencia cardiaca descompensada (perfil frío y húmedo) en un paciente con FEVI baja, precipitado por AINE y exceso de sal. La PA de 96/78 engañaba: había hipoperfusión (frialdad, lactato, creatinina y ALT altas). El perfil hemodinámico con POCUS mostró gasto bajo (IC 1.5), PAD alta y RVS alta; dobutamina y diurético IV revirtieron el choque.",
+    "points": [
+      "La insuficiencia cardiaca descompensada ya es la causa más frecuente de choque cardiogénico en urgencias (casi dos tercios) y su mortalidad a corto plazo es de 30–50 %.",
+      "Hasta 20 % llega con PA normal: la vasoconstricción compensadora oculta el gasto bajo. Criterios SHARC: PAS ≥ 90 sin vasoactivos más hipoperfusión (lactato > 2, creatinina ≥ 2 veces lo normal u oliguria, ALT > 3 veces lo normal, extremidades frías o alteración del estado mental).",
+      "La exploración física predice mal el gasto bajo: completa con POCUS más allá de la FEVI.",
+      "Gasto: VS = área del TSVI × VTI; VTI normal 17–23 cm, menor de 15 cm sugiere volumen latido bajo. Mide el TSVI con cuidado (se eleva al cuadrado) y promedia 3 latidos.",
+      "PAD por VCI: más de 21 mm con colapso menor de 50 % ≈ 15 mmHg. RVSI = 80 × (PAM − PAD) / IC; más de 2200 con daño orgánico sugiere choque.",
+      "Fenotipos: frío y húmedo → inodilador más diurético; caliente y húmedo → diurético y vasodilatador; mixto (RVS baja) → vasopresor más inotrópico; predominio de VD → bajar la poscarga del VD, inodilador, diurético y vasopresor si hace falta, sin más líquidos.",
+      "Iniciar el inotrópico en las primeras 8 h se asoció a 50 % menos mortalidad hospitalaria.",
+      "Repite el VTI para medir la respuesta: el área del TSVI es constante y los cambios del VTI reflejan cambios del volumen latido."
+    ],
+    "refs": [
+      "Choudhary MJ, Kramer JA, Greenwood JC. The Non-invasive Hemodynamic Profile: A Modern Approach to the Evaluation and Management of Acute Decompensated Heart Failure-Related Cardiogenic Shock with Point-of-Care Ultrasound. Emerg Med Clin N Am 2026;44:759–774. https://doi.org/10.1016/j.emc.2026.04.005",
+      "Waksman R, Pahuja M, van Diepen S, et al. Standardized definitions for cardiogenic shock research and mechanical circulatory support devices: scientific expert panel from the shock academic research consortium (SHARC). Circulation 2023;148(14):1113–26.",
+      "van Diepen S, Katz JN, Albert NM, et al. Contemporary management of cardiogenic shock: a scientific statement from the American heart Association. Circulation 2017;136(16):e232–68.",
+      "Greenwood JC, Ratnayake C, Shabbir M, et al. Timing of inotropic support is associated with mortality in patients with acute decompensated heart failure-associated cardiogenic shock. Intensive Care Med Exp 2025;13(1):111."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Paciente con insuficiencia cardiaca, PAS 98 mmHg, extremidades frías, lactato 3.5 mmol/L y creatinina el doble de su basal. Según SHARC, ¿cómo se clasifica?",
+      "options": [
+        "Insuficiencia cardiaca sin choque porque la PAS es mayor de 90",
+        "Choque mixto vasopléjico",
+        "Choque cardiogénico normotenso",
+        "Choque hipovolémico"
+      ],
+      "correct": 2,
+      "why": "SHARC define el choque cardiogénico normotenso como PAS ≥ 90 mmHg sin vasoactivos con evidencia de hipoperfusión, excluidas otras causas."
+    },
+    {
+      "q": "En el POCUS, ¿qué valor del VTI del tracto de salida del VI sugiere volumen latido bajo?",
+      "options": [
+        "Menor de 15 cm",
+        "Entre 17 y 23 cm",
+        "Mayor de 25 cm",
+        "Ninguno; el VTI no se relaciona con el volumen latido"
+      ],
+      "correct": 0,
+      "why": "El VTI normal es de 17 a 23 cm; menos de 15 cm sugiere volumen latido bajo. VS = área del TSVI × VTI."
+    },
+    {
+      "q": "Perfil con gasto bajo, PAD alta y RVS alta (frío y húmedo). ¿Cuál es el tratamiento recomendado?",
+      "options": [
+        "Norepinefrina sola",
+        "Bolo de cristaloide",
+        "Nitroprusiato sin inotrópico",
+        "Inodilador (dobutamina o milrinona) más diurético"
+      ],
+      "correct": 3,
+      "why": "En el perfil clásico frío y húmedo, el inodilador mejora el gasto y baja la poscarga, y el diurético alivia la congestión."
+    }
+  ]
+}

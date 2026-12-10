@@ -1,0 +1,643 @@
+{
+  "id": "guillain-barre-pdia-01",
+  "v": 1,
+  "title": "Mujer de 34 años que ya no puede subir las escaleras",
+  "specialty": "Neurología · Neuromuscular",
+  "level": "Intermedio",
+  "source": "Caso modelo basado en: Katulski H et al. Guillain-Barré syndrome for the nonneurologist. Cleve Clin J Med 2026",
+  "setting": "Urgencias de hospital general, 18:00 h",
+  "patient": {
+    "name": "Lucía M.",
+    "age": 34,
+    "sex": "F",
+    "weight": 60,
+    "cc": "Debilidad de las piernas que avanza desde hace 5 días"
+  },
+  "intro": "Entra en silla de ruedas, apoyada por su hermano. Dice que hace una semana caminaba normal y hoy no pudo levantarse del excusado sin ayuda. Le duele la espalda baja.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Debilidad ascendente, aún respira bien",
+      "v": {
+        "hr": 104,
+        "sbp": 132,
+        "dbp": 80,
+        "rr": 20,
+        "spo2": 97,
+        "t": 36.9
+      },
+      "rhythm": "st",
+      "d": "Debilidad simétrica de piernas y, en menor grado, de brazos. Habla en frases completas, pero cuenta solo hasta 18 en una espiración.",
+      "worse": {
+        "after": 60,
+        "to": "respiratoria"
+      }
+    },
+    "tratada": {
+      "label": "Inmunoterapia iniciada, sin vigilancia intensiva",
+      "v": {
+        "hr": 106,
+        "sbp": 136,
+        "dbp": 82,
+        "rr": 22,
+        "spo2": 96,
+        "t": 36.9
+      },
+      "rhythm": "st",
+      "d": "Ya recibe inmunoterapia, pero sigue en un cubículo de urgencias sin medición seriada de la capacidad vital. La inmunoterapia no frena la progresión de inmediato.",
+      "worse": {
+        "after": 45,
+        "to": "respiratoria"
+      }
+    },
+    "vigilada": {
+      "label": "En UCI sin inmunoterapia",
+      "v": {
+        "hr": 102,
+        "sbp": 130,
+        "dbp": 80,
+        "rr": 20,
+        "spo2": 97,
+        "t": 36.9
+      },
+      "rhythm": "st",
+      "d": "Está monitorizada en terapia intensiva con capacidad vital cada 4 h y telemetría, pero aún no recibe inmunoterapia.",
+      "worse": {
+        "after": 60,
+        "to": "respiratoria"
+      }
+    },
+    "estable": {
+      "label": "Inmunoterapia en UCI con vigilancia respiratoria",
+      "goal": true,
+      "v": {
+        "hr": 96,
+        "sbp": 128,
+        "dbp": 78,
+        "rr": 18,
+        "spo2": 98,
+        "t": 36.8
+      },
+      "rhythm": "sinus",
+      "d": "Recibe inmunoglobulina en la UCI con capacidad vital cada 4 h, telemetría y valoración de la deglución. La capacidad vital se mantiene estable por arriba de 20 mL/kg."
+    },
+    "respiratoria": {
+      "label": "Debilidad respiratoria y disautonomía",
+      "v": {
+        "hr": 122,
+        "sbp": 168,
+        "dbp": 98,
+        "rr": 28,
+        "spo2": 93,
+        "t": 37.0
+      },
+      "rhythm": "st",
+      "d": "Tos débil, voz entrecortada, cuenta solo hasta 10. Usa músculos accesorios y tiene respiración paradójica. Presión y frecuencia cardiaca fluctuantes.",
+      "worse": {
+        "after": 40,
+        "to": "falla_resp"
+      }
+    },
+    "falla_resp": {
+      "label": "Falla respiratoria neuromuscular",
+      "v": {
+        "hr": 138,
+        "sbp": 86,
+        "dbp": 50,
+        "rr": 34,
+        "spo2": 84,
+        "t": 37.0
+      },
+      "rhythm": "st",
+      "d": "Respiración superficial, somnolienta, no maneja secreciones. Hipotensión por disautonomía.",
+      "worse": {
+        "after": 20,
+        "to": "muerte"
+      }
+    },
+    "intubada": {
+      "label": "Intubada en UCI",
+      "v": {
+        "hr": 108,
+        "sbp": 118,
+        "dbp": 70,
+        "rr": 16,
+        "spo2": 96,
+        "t": 37.1
+      },
+      "rhythm": "st",
+      "d": "Intubada con ventilación mecánica en terapia intensiva. Sobrevive, pero requerirá semanas de ventilación y rehabilitación."
+    },
+    "muerte": {
+      "label": "Paro cardiorrespiratorio",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 36.8
+      },
+      "d": "Paro respiratorio por falla de los músculos respiratorios, seguido de arritmia por disautonomía, sin respuesta a la reanimación."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasó y cómo empezó?",
+      "a": "Hace 5 días sintió hormigueo en los pies y dolor en los muslos. Luego empezó a tropezar, después no podía subir escaleras y desde ayer se le caen las cosas de las manos."
+    },
+    {
+      "id": "h2",
+      "q": "¿Se enfermó de algo en las semanas previas?",
+      "a": "Hace unas dos semanas tuvo diarrea fuerte por 4 días después de comer pollo en una fonda. Se le quitó sola."
+    },
+    {
+      "id": "h3",
+      "q": "¿Le falta el aire o le cuesta tragar?",
+      "a": "Se cansa al hablar y siente que no puede toser con fuerza. Hoy se atragantó un poco con el agua."
+    },
+    {
+      "id": "h4",
+      "q": "¿Ha tenido problemas para orinar o para evacuar?",
+      "a": "No. Orina y evacúa normal."
+    },
+    {
+      "id": "h5",
+      "q": "¿Ha tenido fiebre desde que empezó la debilidad?",
+      "a": "No, la fiebre fue solo cuando tuvo la diarrea."
+    },
+    {
+      "id": "h6",
+      "q": "¿Tiene alguna enfermedad o toma medicamentos?",
+      "a": "Ninguna enfermedad crónica. Solo ha tomado paracetamol para el dolor de espalda."
+    },
+    {
+      "id": "h7",
+      "q": "¿Alergias?",
+      "a": "Ninguna conocida."
+    },
+    {
+      "id": "h8",
+      "q": "¿Cuándo fue su última regla? ¿Puede estar embarazada?",
+      "a": "Su última regla fue hace 2 semanas, es regular. Usa DIU de cobre."
+    },
+    {
+      "id": "h9",
+      "q": "¿Fuma, toma alcohol o usa drogas?",
+      "a": "No fuma. Alcohol ocasional. No usa drogas."
+    },
+    {
+      "id": "h10",
+      "q": "¿Le han puesto vacunas recientemente? ¿Alguien más en su familia está enfermo?",
+      "a": "No le han aplicado vacunas en el último año. Nadie en casa tiene síntomas parecidos."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Fuerza muscular",
+      "f": "Debilidad simétrica: flexores de cadera 3/5, cuádriceps 3/5, dorsiflexores 4−/5, deltoides 4/5, prensión 4/5. Flexión del cuello 4/5."
+    },
+    {
+      "id": "e2",
+      "n": "Reflejos osteotendinosos",
+      "f": "Arreflexia en miembros inferiores; reflejos bicipitales y tricipitales disminuidos (1+). Sin Babinski."
+    },
+    {
+      "id": "e3",
+      "n": "Sensibilidad",
+      "f": "Hipoestesia leve en calcetín. Sin nivel sensitivo en el tronco."
+    },
+    {
+      "id": "e4",
+      "n": "Función respiratoria a la cabecera",
+      "f": "Tos débil. Cuenta hasta 18 en una sola espiración tras inspiración máxima. Sin respiración paradójica por ahora."
+    },
+    {
+      "id": "e5",
+      "n": "Pares craneales y deglución",
+      "f": "Debilidad facial bilateral leve. Movimientos oculares normales. Reflejo nauseoso disminuido; tos al beber agua."
+    },
+    {
+      "id": "e6",
+      "n": "Datos autonómicos",
+      "f": "Taquicardia sinusal; presión ortostática con caída de 20 mm Hg. Vejiga no palpable."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_cvf",
+      "n": "Capacidad vital forzada y presiones respiratorias",
+      "min": 5,
+      "r": {
+        "respiratoria": "CVF 1.1 L (18 mL/kg, 34 % del predicho) · PIM −24 cm H₂O · PEM 30 cm H₂O. Cumple la regla 20/30/40: alto riesgo de falla respiratoria.",
+        "falla_resp": "No logra hacer la maniobra.",
+        "estable": "CVF 1.7 L (28 mL/kg, 52 % del predicho) · PIM −36 cm H₂O · PEM 44 cm H₂O. Sin cambios respecto al ingreso.",
+        "*": "CVF 1.7 L (28 mL/kg, 52 % del predicho) · PIM −34 cm H₂O · PEM 42 cm H₂O. CVF < 60 % del predicho: requiere vigilancia en UCI."
+      }
+    },
+    {
+      "id": "t_gaso",
+      "n": "Gasometría arterial",
+      "min": 10,
+      "r": {
+        "respiratoria": "pH 7.35 · pCO₂ 47 mm Hg · pO₂ 68 mm Hg · HCO₃⁻ 25 mEq/L",
+        "falla_resp": "pH 7.21 · pCO₂ 66 mm Hg · pO₂ 52 mm Hg · HCO₃⁻ 26 mEq/L",
+        "*": "pH 7.43 · pCO₂ 37 mm Hg · pO₂ 86 mm Hg · HCO₃⁻ 24 mEq/L. Una gasometría normal no descarta debilidad respiratoria progresiva."
+      }
+    },
+    {
+      "id": "t_lcr",
+      "n": "Punción lumbar (citoquímico de LCR)",
+      "min": 45,
+      "r": "Proteínas 84 mg/dL · Leucocitos 3 /µL · Glucosa 62 mg/dL. Disociación albuminocitológica."
+    },
+    {
+      "id": "t_emg",
+      "n": "Neuroconducción y electromiografía",
+      "min": 90,
+      "r": "Latencias distales prolongadas, velocidades de conducción disminuidas, ondas F ausentes y bloqueo de conducción: polirradiculoneuropatía desmielinizante."
+    },
+    {
+      "id": "t_lab",
+      "n": "Electrolitos, CK y glucosa",
+      "min": 20,
+      "r": "Na 138 mEq/L · K 4.1 mEq/L · Mg 2.0 mg/dL · CK 92 U/L · Glucosa 96 mg/dL"
+    },
+    {
+      "id": "t_bh",
+      "n": "Biometría hemática",
+      "min": 20,
+      "r": "Hb 13.2 g/dL · Leucocitos 7 800 /µL · Plaquetas 268 000 /µL"
+    },
+    {
+      "id": "t_hcg",
+      "n": "Prueba de embarazo en sangre",
+      "min": 20,
+      "r": "hCG cuantitativa negativa."
+    },
+    {
+      "id": "t_ecg",
+      "n": "Electrocardiograma",
+      "min": 5,
+      "r": {
+        "falla_resp": "Taquicardia sinusal de 138 lpm con extrasístoles ventriculares.",
+        "*": "Taquicardia sinusal de 104 lpm. QT normal."
+      }
+    },
+    {
+      "id": "t_rm",
+      "n": "Resonancia magnética de columna",
+      "min": 60,
+      "r": "Sin compresión medular ni mielitis. Realce leve de raíces de la cola de caballo, inespecífico."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_igiv",
+      "n": "Inmunoglobulina IV 2 g/kg en total (120 g) repartida en 5 días: 0.4 g/kg/día",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "tratada"
+        },
+        {
+          "when": [
+            "vigilada"
+          ],
+          "goto": "estable"
+        },
+        {
+          "when": [
+            "respiratoria",
+            "falla_resp"
+          ],
+          "note": "Se inicia, pero no revierte la debilidad respiratoria en horas."
+        },
+        {
+          "when": [
+            "intubada"
+          ],
+          "note": "Se inicia la inmunoglobulina en la UCI; acelera la recuperación a mediano plazo."
+        }
+      ],
+      "harm": {
+        "when": [
+          "tratada",
+          "estable"
+        ],
+        "msg": "Ya recibe inmunoterapia: un segundo curso o la combinación con plasmaféresis no mejoran el pronóstico y aumentan los efectos adversos."
+      },
+      "note": "Se inicia la infusión."
+    },
+    {
+      "id": "r_plasma",
+      "n": "Plasmaféresis: 200–250 mL de plasma/kg en 5 sesiones a lo largo de 5–10 días",
+      "min": 15,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "tratada"
+        },
+        {
+          "when": [
+            "vigilada"
+          ],
+          "goto": "estable"
+        },
+        {
+          "when": [
+            "respiratoria",
+            "falla_resp"
+          ],
+          "note": "Se programa la primera sesión; no revierte la debilidad respiratoria en horas."
+        }
+      ],
+      "harm": {
+        "when": [
+          "tratada",
+          "estable"
+        ],
+        "msg": "Terapia secuencial (inmunoglobulina más plasmaféresis): no mejora la función y aumenta los efectos adversos. No se recomienda combinar."
+      },
+      "note": "Se coloca catéter y se programa la primera sesión."
+    },
+    {
+      "id": "r_uci",
+      "n": "Ingreso a UCI: CVF cada 4 h, telemetría continua y valoración de deglución",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "vigilada"
+        },
+        {
+          "when": [
+            "tratada"
+          ],
+          "goto": "estable"
+        },
+        {
+          "when": [
+            "respiratoria"
+          ],
+          "note": "Llega a la UCI con debilidad respiratoria franca: hay que decidir la intubación electiva ya."
+        }
+      ],
+      "note": "Se acepta en terapia intensiva."
+    },
+    {
+      "id": "r_intub",
+      "n": "Intubación electiva y ventilación mecánica",
+      "min": 15,
+      "effects": [
+        {
+          "when": [
+            "respiratoria",
+            "falla_resp"
+          ],
+          "goto": "intubada"
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "tratada",
+          "vigilada",
+          "estable"
+        ],
+        "msg": "Sin criterios de falla respiratoria (regla 20/30/40) la intubación no está indicada; se vigila la CVF cada 4 h."
+      },
+      "note": "Secuencia de intubación con precaución por la disautonomía."
+    },
+    {
+      "id": "r_vmni",
+      "n": "Ventilación mecánica no invasiva (BiPAP)",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "respiratoria"
+          ],
+          "goto": "falla_resp"
+        }
+      ],
+      "harm": {
+        "msg": "En el Guillain-Barré la falla respiratoria no se revierte rápido: la ventilación no invasiva no se recomienda y solo retrasa una intubación que terminará siendo de urgencia."
+      },
+      "note": "Se coloca la mascarilla."
+    },
+    {
+      "id": "r_antihta",
+      "n": "Amlodipino 10 mg VO por la presión de 168/98",
+      "min": 3,
+      "harm": {
+        "msg": "La disautonomía produce fluctuaciones de presión; los antihipertensivos deben usarse con mucha cautela y, de preferencia, de acción corta y titulables. Uno de acción prolongada puede causar hipotensión grave."
+      },
+      "effects": [
+        {
+          "when": [
+            "respiratoria"
+          ],
+          "goto": "falla_resp"
+        }
+      ],
+      "note": "Se administra."
+    },
+    {
+      "id": "r_esperar",
+      "n": "Esperar neuroconducción y LCR antes de iniciar inmunoterapia",
+      "min": 30,
+      "harm": {
+        "when": [
+          "inicial",
+          "vigilada",
+          "tratada"
+        ],
+        "msg": "El diagnóstico es clínico. La neuroconducción y el LCR pueden ser normales en la primera semana; no se debe retrasar el tratamiento ni la vigilancia por esperarlos."
+      },
+      "note": "Pasan 30 minutos."
+    },
+    {
+      "id": "r_alta",
+      "n": "Alta con cita a neurología en una semana",
+      "min": 5,
+      "harm": {
+        "msg": "El Guillain-Barré es una urgencia neuromuscular: progresa en días y hasta 30 % requiere ventilación mecánica. Debe hospitalizarse."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "tratada",
+            "vigilada"
+          ],
+          "goto": "respiratoria",
+          "note": "Regresa horas después con dificultad para respirar."
+        }
+      ],
+      "note": "Se egresa."
+    },
+    {
+      "id": "r_ayuno",
+      "n": "Nada por vía oral hasta valorar deglución; sonda de alimentación si es necesario",
+      "min": 3,
+      "delay": 10,
+      "note": "Se evita la broncoaspiración mientras se valora la deglución."
+    },
+    {
+      "id": "r_dolor",
+      "n": "Analgesia para dolor lumbar y neuropático",
+      "min": 3,
+      "note": "Disminuye el dolor; la evidencia para los neuromoduladores es limitada."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Miastenia gravis generalizada con crisis",
+      "Síndrome de Guillain-Barré desmielinizante",
+      "Mielitis transversa aguda idiopática",
+      "Botulismo transmitido por alimentos",
+      "Polineuropatía desmielinizante crónica"
+    ],
+    "correct": 1
+  },
+  "disposition": {
+    "options": [
+      "Piso de neurología con signos vitales cada 8 h",
+      "Unidad de cuidados intensivos",
+      "Alta con cita a neurología",
+      "Observación en urgencias 12 h",
+      "Rehabilitación ambulatoria"
+    ],
+    "correct": 1,
+    "why": "CVF < 60 % del predicho, progresión rápida, disautonomía y debilidad bulbar indican vigilancia en UCI con CVF cada 4 h y telemetría por riesgo de arritmias."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Explorar los reflejos osteotendinosos",
+        "a": [
+          "e2"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Valorar la función respiratoria a la cabecera",
+        "a": [
+          "e4"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Medir CVF y presiones respiratorias",
+        "a": [
+          "t_cvf"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Ingreso a UCI por CVF < 60 % del predicho",
+        "a": [
+          "r_uci"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Inmunoglobulina IV o plasmaféresis",
+        "a": [
+          "r_igiv",
+          "r_plasma"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Preguntar por infección previa",
+        "a": [
+          "h2"
+        ]
+      },
+      {
+        "label": "Valorar la deglución",
+        "a": [
+          "e5",
+          "r_ayuno"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "respiratoria",
+        "label": "Evitó la debilidad respiratoria grave"
+      },
+      {
+        "state": "falla_resp",
+        "label": "Evitó la falla respiratoria"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Síndrome de Guillain-Barré (polirradiculoneuropatía inflamatoria aguda desmielinizante) tras diarrea, con debilidad simétrica proximal y distal, arreflexia, debilidad facial y bulbar, disautonomía y CVF de 52 % del predicho. Es una urgencia neuromuscular: vigilancia respiratoria en UCI e inmunoterapia temprana.",
+    "points": [
+      "Sospecha Guillain-Barré ante debilidad simétrica o inestabilidad de la marcha que progresa en menos de 4 semanas con hiporreflexia.",
+      "El 72 % refiere una infección en las 8 semanas previas; Campylobacter jejuni es la más frecuente y se asocia con mayor gravedad. La diarrea previa empeora el pronóstico.",
+      "La debilidad suele afectar muslos antes que piernas: la afección proximal se debe al daño de raíces.",
+      "La disociación albuminocitológica es típica pero puede faltar al inicio; la neuroconducción puede ser normal la primera semana. No retrases el tratamiento por esperarlas.",
+      "Datos de alarma de otro diagnóstico: fiebre al inicio, disfunción vesical o intestinal marcada, nivel sensitivo, asimetría persistente, pleocitosis > 50 células o progresión > 4 semanas.",
+      "Regla 20/30/40: CVF < 20 mL/kg, PIM menos negativa que −30 cm H₂O o PEM < 40 cm H₂O indican riesgo de falla respiratoria. CVF < 60 % o caída > 30 % → UCI.",
+      "Tratamiento: inmunoglobulina IV 2 g/kg en 2–5 días (dentro de 2 semanas) o plasmaféresis 200–250 mL/kg en 5 sesiones (dentro de 4 semanas). Son equivalentes; no se combinan.",
+      "No uses ventilación no invasiva: intuba de forma electiva antes de que la intubación sea de urgencia.",
+      "Disautonomía: telemetría continua y, si se necesitan, fármacos de acción corta y titulables."
+    ],
+    "refs": [
+      "Katulski H, Economus C, Claytor B, Andrapalliyal N. Guillain-Barré syndrome for the nonneurologist. Cleve Clin J Med. 2026;93(11):679-687. doi:10.3949/ccjm.93a.26049",
+      "van Doorn PA, Van den Bergh PYK, Hadden RDM, et al. European Academy of Neurology/Peripheral Nerve Society guideline on diagnosis and treatment of Guillain-Barré syndrome. Eur J Neurol 2023; 30(12):3646–3674. doi:10.1111/ene.16073",
+      "Doets AY, Lingsma HF, Walgaard C, et al. Predicting outcome in Guillain-Barré syndrome: international validation of the modified Erasmus GBS Outcome Score. Neurology 2022; 98(5):e518–e532. doi:10.1212/WNL.0000000000013139"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "¿Cuál es el hallazgo característico en el LCR de un paciente con síndrome de Guillain-Barré?",
+      "options": [
+        "Pleocitosis linfocítica con glucosa baja",
+        "Bandas oligoclonales con proteínas normales",
+        "Proteínas elevadas con celularidad normal",
+        "Pleocitosis neutrofílica con proteínas altas"
+      ],
+      "correct": 2,
+      "why": "La disociación albuminocitológica (proteínas altas con leucocitos normales) aparece en ~85 % de los casos, aunque solo en ~57 % en los primeros 4 días. Más de 50 células obliga a buscar infección o neoplasia."
+    },
+    {
+      "q": "¿Qué valores de la regla 20/30/40 indican riesgo de falla respiratoria en el Guillain-Barré?",
+      "options": [
+        "CVF < 40 mL/kg, PIM < 20 y PEM < 30 cm H₂O",
+        "SpO₂ < 90 %, FR > 30 y pCO₂ > 40 mm Hg",
+        "CVF < 30 mL/kg, FR > 20 y FC > 40 lpm",
+        "CVF < 20 mL/kg, PIM < 30 y PEM < 40 cm H₂O"
+      ],
+      "correct": 3,
+      "why": "CVF < 20 mL/kg (o < 60 % del predicho), presión inspiratoria máxima < 30 cm H₂O o espiratoria máxima < 40 cm H₂O predicen falla respiratoria. La SpO₂ y la gasometría se alteran tarde."
+    },
+    {
+      "q": "Paciente con Guillain-Barré de 5 días de evolución que ya no camina. ¿Cuál es el tratamiento indicado?",
+      "options": [
+        "Inmunoglobulina IV 2 g/kg repartida en 2–5 días",
+        "Inmunoglobulina IV seguida de plasmaféresis",
+        "Metilprednisolona IV y luego plasmaféresis",
+        "Solo rehabilitación; la inmunoterapia no cambia nada"
+      ],
+      "correct": 0,
+      "why": "La inmunoglobulina IV (2 g/kg en 2–5 días, dentro de 2 semanas) o la plasmaféresis aceleran la recuperación. La terapia secuencial o repetida no mejora el pronóstico y aumenta los efectos adversos."
+    }
+  ]
+}

@@ -1,0 +1,482 @@
+{
+  "id": "gmsi-sjogren-01",
+  "v": 1,
+  "title": "Mujer con ojos y boca secos y una banda rara en sus estudios",
+  "specialty": "Reumatología · Hematología",
+  "level": "Intermedio",
+  "source": "Caso modelo basado en: Műzes G, Sipos F. Monoclonal Gammopathy in Autoimmune Diseases: Marker, Consequence, Pathogenetic Factor—Or Coincidence? Biomedicines 2026",
+  "setting": "Consulta externa de reumatología, 12:30 h",
+  "patient": {
+    "name": "Teresa G.",
+    "age": 63,
+    "sex": "F",
+    "weight": 64,
+    "cc": "Revisión de estudios de control: «salió algo en las proteínas»"
+  },
+  "intro": "Acude a su cita de control. Su médico familiar le pidió una electroforesis de proteínas porque las proteínas totales salieron altas, y ahora viene preocupada porque leyó en internet la palabra «mieloma».",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Hallazgo de proteína monoclonal",
+      "v": {
+        "hr": 76,
+        "sbp": 128,
+        "dbp": 78,
+        "rr": 15,
+        "spo2": 98,
+        "t": 36.6
+      },
+      "d": "Asintomática salvo sequedad de ojos y boca. Hay que caracterizar la proteína M, buscar daño orgánico y decidir la vigilancia.",
+      "worse": {
+        "after": 60,
+        "to": "sin_plan"
+      }
+    },
+    "sin_plan": {
+      "label": "Se va sin estudio ni plan de vigilancia",
+      "v": {
+        "hr": 80,
+        "sbp": 130,
+        "dbp": 80,
+        "rr": 15,
+        "spo2": 98,
+        "t": 36.6
+      },
+      "d": "Termina la consulta sin caracterizar la gammapatía ni acordar seguimiento. Se pierde la oportunidad de detectar a tiempo un cambio de riesgo, un linfoma o daño de órgano."
+    },
+    "infeccion": {
+      "label": "Neumonía tras inmunosupresión innecesaria",
+      "v": {
+        "hr": 108,
+        "sbp": 102,
+        "dbp": 64,
+        "rr": 26,
+        "spo2": 90,
+        "t": 38.6
+      },
+      "d": "Dos semanas después regresa con fiebre, tos y disnea. La GMSI ya altera la inmunidad humoral y la inmunosupresión agregada aumentó el riesgo de infección."
+    },
+    "plan": {
+      "label": "GMSI caracterizada con plan de vigilancia",
+      "goal": true,
+      "v": {
+        "hr": 74,
+        "sbp": 126,
+        "dbp": 76,
+        "rr": 14,
+        "spo2": 98,
+        "t": 36.6
+      },
+      "d": "Proteína M caracterizada, sin daño orgánico. Vigilancia según el riesgo hematológico, seguimiento conjunto con hematología y datos de alarma explicados. Sigue su tratamiento del Sjögren."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasó y por qué vino hoy?",
+      "a": "Se siente igual que siempre. Su médico familiar vio proteínas altas, pidió una electroforesis y le dijeron que salió «una banda». Viene a ver qué significa."
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué enfermedades tiene?",
+      "a": "Síndrome de Sjögren primario desde hace 8 años, con anti-Ro y anti-La positivos. Ojos y boca secos, dolor articular ocasional. Hipertensión controlada."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué medicamentos toma?",
+      "a": "Hidroxicloroquina, pilocarpina, lágrimas artificiales y losartán."
+    },
+    {
+      "id": "h4",
+      "q": "¿Ha notado bolitas en el cuello o crecimiento de las parótidas?",
+      "a": "Las parótidas se le inflamaron una vez hace años y se desinflamaron solas. Ahora no tiene bultos en el cuello ni en las axilas."
+    },
+    {
+      "id": "h5",
+      "q": "¿Ha bajado de peso, sudado de noche o tenido fiebre?",
+      "a": "No. Peso estable, sin sudores nocturnos ni fiebre."
+    },
+    {
+      "id": "h6",
+      "q": "¿Tiene dolor de huesos, infecciones frecuentes o manchas en las piernas?",
+      "a": "No tiene dolor óseo. No le dan infecciones seguido. No le han salido manchas moradas en las piernas."
+    },
+    {
+      "id": "h7",
+      "q": "¿Ha notado hormigueo o adormecimiento en pies o manos?",
+      "a": "No."
+    },
+    {
+      "id": "h8",
+      "q": "¿Alergias?",
+      "a": "Ninguna."
+    },
+    {
+      "id": "h9",
+      "q": "¿Fuma, toma alcohol o usa drogas? ¿Transfusiones o tatuajes?",
+      "a": "Nunca ha fumado ni usado drogas. Alcohol muy ocasional. Le transfundieron en una cesárea en 1988."
+    },
+    {
+      "id": "h10",
+      "q": "¿Algún familiar con mieloma, linfoma u otro cáncer de la sangre?",
+      "a": "No que sepa."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Glándulas salivales",
+      "f": "Parótidas y submandibulares de tamaño normal, no dolorosas. Mucosa oral seca."
+    },
+    {
+      "id": "e2",
+      "n": "Ganglios linfáticos",
+      "f": "Sin adenopatías cervicales, supraclaviculares, axilares ni inguinales."
+    },
+    {
+      "id": "e3",
+      "n": "Abdomen",
+      "f": "Sin hepatomegalia ni esplenomegalia."
+    },
+    {
+      "id": "e4",
+      "n": "Piel",
+      "f": "Sin púrpura palpable, sin úlceras, sin lesiones."
+    },
+    {
+      "id": "e5",
+      "n": "Esqueleto",
+      "f": "Sin dolor a la percusión de columna, costillas ni pelvis."
+    },
+    {
+      "id": "e6",
+      "n": "Neurológico",
+      "f": "Sensibilidad y reflejos conservados. Sin datos de neuropatía."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_eps",
+      "n": "Electroforesis de proteínas séricas (la que trae)",
+      "min": 2,
+      "r": "Proteínas totales 8.6 g/dL · Albúmina 3.9 g/dL · Gammaglobulinas 2.4 g/dL · Pico monoclonal en región gamma 0.9 g/dL sobre un fondo policlonal aumentado"
+    },
+    {
+      "id": "t_ife",
+      "n": "Inmunofijación sérica",
+      "min": 60,
+      "r": "Banda monoclonal IgG kappa."
+    },
+    {
+      "id": "t_clc",
+      "n": "Cadenas ligeras libres en suero",
+      "min": 60,
+      "r": "Kappa libre 28 mg/L · Lambda libre 19 mg/L · Cociente kappa/lambda 1.47 (normal 0.26–1.65)"
+    },
+    {
+      "id": "t_crab",
+      "n": "BH, calcio, creatinina y albúmina",
+      "min": 20,
+      "r": "Hb 13.1 g/dL · Leucocitos 4.6 10³/µL · Plaquetas 210 10³/µL · Calcio 9.3 mg/dL · Creatinina 0.8 mg/dL · Albúmina 3.9 g/dL"
+    },
+    {
+      "id": "t_igs",
+      "n": "Inmunoglobulinas cuantificadas (IgG, IgA, IgM)",
+      "min": 30,
+      "r": "IgG 2350 mg/dL · IgA 260 mg/dL · IgM 110 mg/dL (sin descenso de las inmunoglobulinas no involucradas)"
+    },
+    {
+      "id": "t_ego",
+      "n": "Examen general de orina y proteínas en orina",
+      "min": 20,
+      "r": "Sin proteinuria · Cociente proteína/creatinina 0.06 g/g · Sedimento normal"
+    },
+    {
+      "id": "t_vhc",
+      "n": "Anticuerpos contra hepatitis C",
+      "min": 60,
+      "r": "Anti-VHC negativo"
+    },
+    {
+      "id": "t_crio",
+      "n": "Crioglobulinas y complemento",
+      "min": 60,
+      "r": "Crioglobulinas negativas · C3 104 mg/dL · C4 22 mg/dL"
+    },
+    {
+      "id": "t_rx",
+      "n": "TAC de cuerpo entero de baja dosis",
+      "min": 60,
+      "r": "Sin lesiones líticas ni plasmocitomas."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_plan",
+      "n": "Vigilancia de GMSI según estratificación de riesgo: control en 6 meses y reevaluación periódica",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "ifDone": [
+            "t_ife",
+            "t_clc",
+            "t_crab"
+          ],
+          "goto": "plan"
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "note": "Aún no hay datos para estratificar el riesgo: faltan inmunofijación, cadenas ligeras o búsqueda de daño orgánico."
+        }
+      ],
+      "note": "Se acuerda repetir proteína M, cadenas ligeras y búsqueda de daño orgánico; el riesgo se reevalúa en cada control."
+    },
+    {
+      "id": "r_hema",
+      "n": "Interconsulta a hematología para seguimiento conjunto",
+      "min": 3,
+      "delay": 15,
+      "note": "Se envía la interconsulta con los estudios."
+    },
+    {
+      "id": "r_alarma",
+      "n": "Explicar datos de alarma (dolor óseo, baja de peso, parótidas que crecen, púrpura, infecciones)",
+      "min": 3,
+      "delay": 10,
+      "note": "La paciente entiende cuándo adelantar su cita."
+    },
+    {
+      "id": "r_sigue",
+      "n": "Continuar hidroxicloroquina y el manejo habitual del Sjögren",
+      "min": 2,
+      "note": "La GMSI por sí sola no contraindica los tratamientos inmunomoduladores."
+    },
+    {
+      "id": "r_susp",
+      "n": "Suspender la hidroxicloroquina por la gammapatía",
+      "min": 2,
+      "harm": {
+        "msg": "La GMSI no contraindica el tratamiento de la enfermedad autoinmune: la decisión depende de la actividad de la enfermedad."
+      },
+      "note": "Se suspende."
+    },
+    {
+      "id": "r_rtx",
+      "n": "Rituximab para eliminar la clona",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "plan",
+            "sin_plan"
+          ],
+          "goto": "infeccion"
+        }
+      ],
+      "harm": {
+        "msg": "No hay evidencia de que tratar la GMSI evite su progresión. La inmunosupresión innecesaria suma riesgo de infección a una inmunidad humoral ya alterada."
+      },
+      "note": "Se programa la infusión."
+    },
+    {
+      "id": "r_pred",
+      "n": "Prednisona 1 mg/kg/día para frenar la gammapatía",
+      "min": 2,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "plan",
+            "sin_plan"
+          ],
+          "goto": "infeccion"
+        }
+      ],
+      "harm": {
+        "msg": "Ni esteroides ni FARME previenen la GMSI ni su progresión a mieloma; solo agregan inmunosupresión acumulada."
+      },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_qt",
+      "n": "Iniciar bortezomib, lenalidomida y dexametasona",
+      "min": 5,
+      "harm": {
+        "msg": "Sin criterios de mieloma (sin anemia, hipercalcemia, falla renal ni lesiones óseas) no se da quimioterapia. La GMSI se vigila."
+      },
+      "note": "Se solicita el esquema."
+    },
+    {
+      "id": "r_cart",
+      "n": "Referir a terapia CAR-T o anticuerpo biespecífico",
+      "min": 5,
+      "harm": {
+        "msg": "Las terapias dirigidas a células B o plasmáticas no son tratamiento de una GMSI asintomática y pueden causar hipogammaglobulinemia e infecciones."
+      },
+      "note": "Se envía la referencia."
+    },
+    {
+      "id": "r_mensual",
+      "n": "Electroforesis mensual de por vida por tener enfermedad autoinmune",
+      "min": 2,
+      "harm": {
+        "msg": "La vigilancia sigue los criterios hematológicos de riesgo; no se intensifica solo por tener una enfermedad autoinmune."
+      },
+      "note": "Se programa."
+    },
+    {
+      "id": "r_mo",
+      "n": "Aspirado y biopsia de médula ósea hoy",
+      "min": 10,
+      "harm": {
+        "msg": "En una GMSI de bajo riesgo (IgG, < 1.5 g/dL, cociente de cadenas ligeras normal) sin datos de daño orgánico la médula no es de rutina; se reserva para riesgo alto o cambios en el seguimiento."
+      },
+      "note": "Se programa el procedimiento."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Mieloma múltiple latente (asintomático)",
+      "Linfoma MALT de glándula parótida",
+      "Hipergammaglobulinemia policlonal del Sjögren",
+      "Crioglobulinemia mixta tipo II por hepatitis C",
+      "GMSI IgG kappa de bajo riesgo con Sjögren primario",
+      "Mieloma múltiple con daño de órgano"
+    ],
+    "correct": 4
+  },
+  "disposition": {
+    "options": [
+      "Hospitalización para estudio de mieloma",
+      "Seguimiento ambulatorio conjunto con hematología",
+      "Alta de reumatología: ya no necesita control",
+      "Envío urgente a oncología para quimioterapia"
+    ],
+    "correct": 1,
+    "why": "GMSI de bajo riesgo sin daño orgánico: vigilancia ambulatoria según el riesgo hematológico, con coordinación entre reumatología y hematología."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Preguntar por síntomas B y datos de linfoma",
+        "a": [
+          "h4",
+          "h5"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Explorar parótidas y ganglios",
+        "a": [
+          "e1",
+          "e2"
+        ],
+        "by": 25
+      },
+      {
+        "label": "Inmunofijación para tipificar la proteína M",
+        "a": [
+          "t_ife"
+        ],
+        "by": 40
+      },
+      {
+        "label": "Cadenas ligeras libres en suero",
+        "a": [
+          "t_clc"
+        ],
+        "by": 40
+      },
+      {
+        "label": "Buscar daño orgánico (BH, calcio, creatinina)",
+        "a": [
+          "t_crab"
+        ],
+        "by": 40
+      },
+      {
+        "label": "Descartar hepatitis C",
+        "a": [
+          "t_vhc"
+        ]
+      },
+      {
+        "label": "Acordar vigilancia según riesgo",
+        "a": [
+          "r_plan"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "sin_plan",
+        "label": "Evitó que se fuera sin plan"
+      },
+      {
+        "state": "infeccion",
+        "label": "Evitó la inmunosupresión innecesaria"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Mujer de 63 años con síndrome de Sjögren primario y una proteína monoclonal IgG kappa de 0.9 g/dL, cociente de cadenas ligeras normal, sin daño orgánico y sin datos de linfoma: GMSI de bajo riesgo. Se caracteriza, se vigila según criterios hematológicos y se mantiene el tratamiento del Sjögren.",
+    "points": [
+      "La GMSI aumenta con la edad (3.2 % en ≥ 50 años y 5.3 % en ≥ 70 años); en enfermedades autoinmunes puede ser marcador, consecuencia, factor patogénico o coincidencia.",
+      "El Sjögren primario tiene la asociación más fuerte con gammapatía monoclonal; en él, la proteína M se asocia a mayor actividad y a riesgo de linfoma y mieloma.",
+      "En el estudio poblacional iStopMM, tras ajustar por edad y sexo, la enfermedad autoinmune no se asoció a GMSI: parte de la asociación es sesgo de detección.",
+      "No hay evidencia para tamizar a todos los pacientes autoinmunes; se estudia según la enfermedad y si hay hipergammaglobulinemia, citopenias, daño renal o síntomas inusuales.",
+      "Estudio mínimo: inmunofijación, cadenas ligeras libres, BH, calcio, creatinina y orina. La hepatitis C activa excluye el diagnóstico de Sjögren primario.",
+      "La vigilancia sigue los criterios hematológicos habituales (proteína M, isotipo, cociente de cadenas ligeras, daño orgánico) y se reevalúa en cada control; no se intensifica solo por la enfermedad autoinmune.",
+      "Proteína M alta, baja de peso y descenso de las inmunoglobulinas no involucradas predicen transformación y justifican vigilancia más estrecha.",
+      "La GMSI no contraindica inmunomoduladores ni biológicos; ningún FARME, esteroide o biológico previene su progresión. Evita inmunosupresión innecesaria: la GMSI ya aumenta el riesgo de infección.",
+      "Si la proteína M causa daño de órgano sin ser mieloma se habla de gammapatía de significado clínico (renal, neurológico, reumatológico)."
+    ],
+    "refs": [
+      "Műzes G, Sipos F. Monoclonal Gammopathy in Autoimmune Diseases: Marker, Consequence, Pathogenetic Factor—Or Coincidence? Biomedicines. 2026;14:2288. https://doi.org/10.3390/biomedicines14102288",
+      "Kyle RA, Durie BG, Rajkumar SV, Landgren O, Blade J, Merlini G, et al. Monoclonal gammopathy of undetermined significance (MGUS) and smoldering (asymptomatic) multiple myeloma: IMWG consensus perspectives risk factors for progression and guidelines for monitoring and management. Leukemia. 2010;24:1121–1127.",
+      "Rajkumar SV, Kyle RA, Therneau TM, et al. Serum free light chain ratio is an independent risk factor for progression in monoclonal gammopathy of undetermined significance. Blood. 2005;106:812–817.",
+      "Liu Y, Parks AL. Diagnosis and Management of Monoclonal Gammopathy of Undetermined Significance: A Review. JAMA Intern Med. 2025;185:450–456."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "¿Cuál de estas enfermedades autoinmunes tiene la asociación más fuerte con gammapatía monoclonal y linfoma?",
+      "options": [
+        "Artritis reumatoide",
+        "Psoriasis en placas",
+        "Síndrome de Sjögren primario",
+        "Hepatitis autoinmune"
+      ],
+      "correct": 2,
+      "why": "En el metaanálisis citado, el Sjögren primario tuvo el mayor riesgo relativo de gammapatía monoclonal, y la proteína M en Sjögren se asocia a linfoma y mieloma."
+    },
+    {
+      "q": "Paciente con lupus y GMSI de bajo riesgo recién diagnosticada. ¿Cómo se vigila?",
+      "options": [
+        "Electroforesis mensual por su enfermedad autoinmune",
+        "Con los criterios hematológicos habituales y reevaluación periódica",
+        "Biopsia de médula ósea anual obligatoria",
+        "No requiere vigilancia porque es autoinmune"
+      ],
+      "correct": 1,
+      "why": "Las guías no distinguen la GMSI asociada a autoinmunidad de la esporádica: se vigila según proteína M, isotipo, cociente de cadenas ligeras y daño orgánico, con reevaluación periódica."
+    },
+    {
+      "q": "En el Sjögren, ¿qué criterio de exclusión obliga a pedir serología específica antes de atribuir la gammapatía?",
+      "options": [
+        "Infección activa por hepatitis C",
+        "Anti-Ro positivo",
+        "Hipergammaglobulinemia policlonal",
+        "Edad mayor de 60 años"
+      ],
+      "correct": 0,
+      "why": "Según los criterios ACR/EULAR 2016, la hepatitis C activa (PCR positiva) excluye el Sjögren primario y se asocia a crioglobulinemia mixta con IgM monoclonal."
+    }
+  ]
+}

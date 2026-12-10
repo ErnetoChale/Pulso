@@ -1,0 +1,527 @@
+{
+  "id": "hemorragia-variceal-cirrosis-01",
+  "v": 1,
+  "title": "Hombre de 52 años que vomita sangre en casa",
+  "specialty": "Gastroenterología · Hepatología",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Baveno VIII Faculty. Baveno VIII – Advancing consensus in portal hypertension. J Hepatol 2026",
+  "setting": "Urgencias de hospital general de zona, 23:40 h",
+  "patient": {
+    "name": "Rogelio M.",
+    "age": 52,
+    "sex": "M",
+    "weight": 74,
+    "cc": "Vómito con sangre roja y evacuaciones negras desde hace 3 horas"
+  },
+  "intro": "Llega en silla de ruedas acompañado de su esposa, pálido y sudoroso, con una bolsa manchada de sangre. Tiene el abdomen distendido y la piel amarillenta.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Sangrado digestivo alto con hipotensión",
+      "v": {
+        "hr": 114,
+        "sbp": 94,
+        "dbp": 56,
+        "rr": 22,
+        "spo2": 95,
+        "t": 36.6
+      },
+      "d": "Pálido, diaforético, alerta y orientado. Vomitó otra vez sangre fresca hace 20 minutos. Extremidades frías.",
+      "worse": {
+        "after": 25,
+        "to": "choque"
+      }
+    },
+    "choque": {
+      "label": "Choque hemorrágico",
+      "v": {
+        "hr": 136,
+        "sbp": 74,
+        "dbp": 40,
+        "rr": 28,
+        "spo2": 92,
+        "t": 36.1
+      },
+      "d": "Hematemesis abundante otra vez. Somnoliento, llenado capilar de 5 segundos, oliguria.",
+      "worse": {
+        "after": 20,
+        "to": "muerte"
+      }
+    },
+    "estabilizado": {
+      "label": "Hemodinámicamente estabilizado",
+      "v": {
+        "hr": 98,
+        "sbp": 108,
+        "dbp": 64,
+        "rr": 18,
+        "spo2": 96,
+        "t": 36.7
+      },
+      "d": "Ya no ha vomitado. Mejor coloración y pulsos llenos. Sin endoscopia, el riesgo de resangrado sigue alto.",
+      "worse": {
+        "after": 60,
+        "to": "inicial"
+      }
+    },
+    "hemostasia": {
+      "label": "Hemostasia endoscópica lograda",
+      "goal": true,
+      "v": {
+        "hr": 90,
+        "sbp": 112,
+        "dbp": 68,
+        "rr": 16,
+        "spo2": 97,
+        "t": 36.8
+      },
+      "d": "Ligadura exitosa de las várices esofágicas. Sin sangrado activo, despierto y con signos estables en la unidad de cuidados intermedios."
+    },
+    "muerte": {
+      "label": "Paro por choque hemorrágico",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 35.8
+      },
+      "d": "Hemorragia masiva no controlada que termina en paro cardiaco pese a la reanimación."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasó y cómo empezó?",
+      "a": "Hace 3 horas vomité sangre roja, como dos tazas. Luego hice popó negra y pegajosa. Me mareo al pararme."
+    },
+    {
+      "id": "h2",
+      "q": "¿Tiene alguna enfermedad del hígado?",
+      "a": "Hace un año me dijeron que tengo cirrosis por el alcohol. Me sacaron líquido de la panza una vez. Nunca me hicieron endoscopia."
+    },
+    {
+      "id": "h3",
+      "q": "¿Toma alcohol? ¿Cuánto?",
+      "a": "Tomaba diario, unas 8 cervezas. Bajé a los fines de semana, pero el sábado tomé bastante."
+    },
+    {
+      "id": "h4",
+      "q": "¿Qué medicamentos toma?",
+      "a": "Espironolactona y furosemida. No tomo nada para la presión del hígado, ni aspirina, ni anticoagulantes."
+    },
+    {
+      "id": "h5",
+      "q": "¿Ha tomado antiinflamatorios para el dolor?",
+      "a": "No, ninguno."
+    },
+    {
+      "id": "h6",
+      "q": "¿Está confundido o somnoliento estos días?",
+      "a": "Su esposa dice que no: duerme bien y está platicador como siempre."
+    },
+    {
+      "id": "h7",
+      "q": "¿Es alérgico a algún medicamento?",
+      "a": "No que yo sepa."
+    },
+    {
+      "id": "h8",
+      "q": "¿Tiene enfermedades del corazón o arritmias?",
+      "a": "No. Nunca me han dicho nada del corazón."
+    },
+    {
+      "id": "h9",
+      "q": "¿Fuma o usa drogas?",
+      "a": "Fumo 5 cigarros al día. Drogas no."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto y estado de alerta",
+      "f": "Alerta, orientado, sin asterixis. Pálido y diaforético."
+    },
+    {
+      "id": "e2",
+      "n": "Piel y mucosas",
+      "f": "Ictericia conjuntival, telangiectasias en tórax, eritema palmar. Mucosas pálidas y secas."
+    },
+    {
+      "id": "e3",
+      "n": "Abdomen",
+      "f": "Ascitis moderada con matidez cambiante, red venosa colateral. No doloroso, sin datos de irritación peritoneal."
+    },
+    {
+      "id": "e4",
+      "n": "Cardiovascular y perfusión",
+      "f": "Taquicardia rítmica, pulsos débiles, llenado capilar de 3 segundos."
+    },
+    {
+      "id": "e5",
+      "n": "Tacto rectal",
+      "f": "Melena en el guante."
+    },
+    {
+      "id": "e6",
+      "n": "Vía aérea",
+      "f": "Restos de sangre en la boca, protege la vía aérea y habla con claridad."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_bh",
+      "n": "Biometría hemática",
+      "min": 15,
+      "r": {
+        "inicial": "Hb 7.1 g/dL · Leucocitos 7800 /µL · Plaquetas 72 000 /µL",
+        "choque": "Hb 5.9 g/dL · Leucocitos 9100 /µL · Plaquetas 65 000 /µL",
+        "hemostasia": "Hb 7.8 g/dL · Leucocitos 8200 /µL · Plaquetas 70 000 /µL",
+        "*": "Hb 7.4 g/dL · Leucocitos 8000 /µL · Plaquetas 70 000 /µL"
+      }
+    },
+    {
+      "id": "t_quim",
+      "n": "Química y pruebas de función hepática",
+      "min": 20,
+      "r": "Creatinina 1.1 mg/dL · BUN 42 mg/dL · Na 132 mEq/L · K 4.1 mEq/L · Bilirrubina total 3.4 mg/dL · Albúmina 2.6 g/dL. Child-Pugh C (11 puntos)."
+    },
+    {
+      "id": "t_coag",
+      "n": "Tiempos de coagulación",
+      "min": 15,
+      "r": "INR 1.9 · TP 21 s · TTPa 38 s. El INR no mide bien el riesgo de sangrado en la cirrosis."
+    },
+    {
+      "id": "t_gaso",
+      "n": "Gasometría venosa con lactato",
+      "min": 5,
+      "r": {
+        "choque": "pH 7.26 · pCO₂ 30 mmHg · HCO₃⁻ 15 mEq/L · Lactato 6.2 mmol/L",
+        "inicial": "pH 7.34 · pCO₂ 33 mmHg · HCO₃⁻ 19 mEq/L · Lactato 3.4 mmol/L",
+        "*": "pH 7.39 · pCO₂ 36 mmHg · HCO₃⁻ 22 mEq/L · Lactato 1.8 mmol/L"
+      }
+    },
+    {
+      "id": "t_ecg",
+      "n": "Electrocardiograma",
+      "min": 5,
+      "r": "Taquicardia sinusal, QTc 440 ms, sin datos de isquemia."
+    },
+    {
+      "id": "t_grupo",
+      "n": "Grupo sanguíneo y pruebas cruzadas",
+      "min": 30,
+      "r": "O Rh positivo. Hay 4 concentrados eritrocitarios compatibles disponibles."
+    },
+    {
+      "id": "t_tac",
+      "n": "Tomografía de abdomen con contraste (después de la endoscopia)",
+      "min": 60,
+      "r": "Hígado nodular, esplenomegalia, ascitis moderada y colaterales portosistémicas. Vena porta permeable. Sin lesiones sugestivas de hepatocarcinoma."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_vol",
+      "n": "Dos accesos venosos gruesos y reanimación con cristaloides en bolos pequeños, con meta de estabilidad hemodinámica",
+      "min": 5,
+      "delay": 10,
+      "effects": [
+        {
+          "when": [
+            "choque"
+          ],
+          "goto": "inicial",
+          "note": "Sube un poco la presión; sigue con sangrado activo."
+        }
+      ],
+      "note": "Se canalizan dos venas periféricas y se pasa un bolo de 500 mL; se vigila respuesta."
+    },
+    {
+      "id": "r_ct",
+      "n": "Transfundir concentrado eritrocitario con estrategia restrictiva (meta de Hb 7–8 g/dL)",
+      "min": 5,
+      "delay": 10,
+      "effects": [
+        {
+          "when": [
+            "choque"
+          ],
+          "goto": "inicial",
+          "note": "Mejora la perfusión, pero todavía sangra."
+        }
+      ],
+      "note": "Se transfunde un concentrado y se revalora la Hb."
+    },
+    {
+      "id": "r_vaso",
+      "n": "Vasoactivo esplácnico de inmediato: octreótido 50 µg IV en bolo y luego 50 µg/h en infusión (mantener 2–5 días)",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "estabilizado",
+          "note": "Disminuye el flujo portal y se detiene el vómito con sangre."
+        },
+        {
+          "when": [
+            "choque"
+          ],
+          "note": "Iniciado, pero sigue en choque: hay que reanimar al mismo tiempo."
+        }
+      ],
+      "note": "Se inicia la infusión."
+    },
+    {
+      "id": "r_ceftri",
+      "n": "Profilaxis antibiótica: ceftriaxona 1 g IV cada 24 h",
+      "min": 3,
+      "delay": 5,
+      "note": "La hemorragia variceal en cirrosis se acompaña de infecciones bacterianas; la profilaxis reduce infección, resangrado y muerte."
+    },
+    {
+      "id": "r_eritro",
+      "n": "Eritromicina 250 mg IV en dosis única, 30–90 min antes de la endoscopia",
+      "min": 3,
+      "note": "QTc normal, sin contraindicación. Vacía el estómago de sangre y mejora la visión endoscópica."
+    },
+    {
+      "id": "r_lactu",
+      "n": "Lactulosa VO (o en enema) para prevenir encefalopatía",
+      "min": 3,
+      "note": "Acelera la salida de la sangre del intestino."
+    },
+    {
+      "id": "r_evl",
+      "n": "Endoscopia alta urgente con ligadura de várices (EVL)",
+      "min": 30,
+      "effects": [
+        {
+          "when": [
+            "estabilizado"
+          ],
+          "ifDone": [
+            "r_vaso"
+          ],
+          "goto": "hemostasia",
+          "note": "Várices esofágicas grandes con un punto de sangrado activo en chorro. Se colocan 6 ligas y cede el sangrado."
+        },
+        {
+          "when": [
+            "estabilizado",
+            "inicial"
+          ],
+          "note": "Se ligan las várices, pero sin vasoactivo la presión portal sigue alta y el sangrado no cede del todo."
+        },
+        {
+          "when": [
+            "choque"
+          ],
+          "note": "El paciente está inestable: hay que reanimar y proteger la vía aérea antes de seguir con la endoscopia."
+        }
+      ],
+      "note": "Se realiza en la sala de endoscopia con anestesia."
+    },
+    {
+      "id": "r_ptips",
+      "n": "Solicitar TIPS preventivo (pTIPS) en las primeras 72 h, idealmente < 24 h",
+      "min": 5,
+      "needs": [
+        "r_evl"
+      ],
+      "note": "Cumple criterios de alto riesgo: Child-Pugh C 11, menor de 75 años, creatinina < 3 mg/dL y sin insuficiencia cardiaca. Se comenta con el centro de referencia con radiología intervencionista."
+    },
+    {
+      "id": "r_pfc",
+      "n": "Plasma fresco congelado 15 mL/kg y plaquetas para corregir INR y plaquetopenia",
+      "min": 10,
+      "harm": {
+        "msg": "En la cirrosis el plasma no corrige la coagulopatía real, sobrecarga volumen y aumenta la presión portal. No se recomienda de rutina; plaquetas o fibrinógeno solo si falla el control del sangrado."
+      },
+      "note": "Se transfunde."
+    },
+    {
+      "id": "r_atx",
+      "n": "Ácido tranexámico IV",
+      "min": 3,
+      "harm": {
+        "msg": "El ácido tranexámico y el factor VII recombinante no se recomiendan en la hemorragia variceal: no reducen la mortalidad."
+      },
+      "note": "Se administra."
+    },
+    {
+      "id": "r_liberal",
+      "n": "Transfundir hasta llevar la Hb a más de 10 g/dL",
+      "min": 15,
+      "harm": {
+        "msg": "La transfusión liberal expande la volemia, sube la presión portal y favorece el resangrado y la muerte. La meta es Hb 7–8 g/dL, individualizada."
+      },
+      "effects": [
+        {
+          "when": [
+            "estabilizado",
+            "hemostasia"
+          ],
+          "goto": "inicial",
+          "note": "Tras el tercer concentrado vuelve a vomitar sangre."
+        }
+      ],
+      "note": "Se transfunden 3 concentrados."
+    },
+    {
+      "id": "r_balon",
+      "n": "Colocar sonda de balón (Sengstaken-Blakemore) como primera medida",
+      "min": 10,
+      "harm": {
+        "msg": "El taponamiento con balón no es tratamiento de primera línea y conlleva riesgo de broncoaspiración y perforación. En el sangrado refractario se prefiere una prótesis metálica esofágica como puente a TIPS o trasplante."
+      },
+      "note": "Se coloca con dificultad; el paciente tiene náusea intensa."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Úlcera duodenal sangrante por consumo de antiinflamatorios",
+      "Síndrome de Mallory-Weiss por vómito después de beber",
+      "Hemorragia aguda por várices esofágicas en cirrosis descompensada",
+      "Gastropatía hipertensiva portal con sangrado crónico",
+      "Várices gástricas aisladas (IGV1) con sangrado activo",
+      "Hepatocarcinoma roto con hemoperitoneo"
+    ],
+    "correct": 2
+  },
+  "disposition": {
+    "options": [
+      "Alta con propranolol y cita en 2 semanas",
+      "Observación en urgencias 12 horas y alta si no resangra",
+      "Hospitalización en piso de medicina interna general",
+      "Unidad de cuidados intermedios o intensivos y traslado para pTIPS en < 72 h",
+      "Cirugía de derivación portosistémica urgente"
+    ],
+    "correct": 3,
+    "why": "La hemorragia variceal se maneja en terapia intermedia o intensiva. Con Child-Pugh C 10–13 cumple criterios de TIPS preventivo en las primeras 72 h, que mejora la supervivencia."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Iniciar vasoactivo en cuanto se sospecha sangrado variceal",
+        "a": [
+          "r_vaso"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Profilaxis antibiótica al ingreso",
+        "a": [
+          "r_ceftri"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Reanimar para restaurar la estabilidad hemodinámica",
+        "a": [
+          "r_vol",
+          "r_ct"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Endoscopia con ligadura en las primeras 12 h tras la reanimación",
+        "a": [
+          "r_evl"
+        ],
+        "by": 720
+      },
+      {
+        "label": "Eritromicina antes de la endoscopia",
+        "a": [
+          "r_eritro"
+        ],
+        "before": "r_evl"
+      },
+      {
+        "label": "Lactulosa para prevenir encefalopatía",
+        "a": [
+          "r_lactu"
+        ]
+      },
+      {
+        "label": "Solicitar TIPS preventivo en paciente de alto riesgo",
+        "a": [
+          "r_ptips"
+        ]
+      },
+      {
+        "label": "Preguntar por cirrosis y consumo de alcohol",
+        "a": [
+          "h2",
+          "h3"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "choque",
+        "label": "Evitó que evolucionara a choque hemorrágico"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Hombre con cirrosis alcohólica Child-Pugh C 11 y hemorragia aguda por várices esofágicas. Lo que salva la vida es iniciar el vasoactivo y el antibiótico desde la sospecha, transfundir de forma restrictiva, ligar las várices en las primeras 12 h y, por ser de alto riesgo, colocar un TIPS preventivo en menos de 72 h.",
+    "points": [
+      "Ante sangrado digestivo alto en un paciente con cirrosis, inicia terlipresina, somatostatina u octreótido de inmediato y mantenlo 2–5 días o hasta el TIPS.",
+      "Transfusión restrictiva con meta de Hb 7–8 g/dL; transfundir de más sube la presión portal y aumenta el resangrado.",
+      "Antibiótico profiláctico desde el ingreso; las cefalosporinas de tercera generación son de elección según la resistencia local.",
+      "No uses de rutina plasma, plaquetas, factor VII recombinante ni ácido tranexámico.",
+      "Endoscopia en las primeras 12 h tras reanimar; la ligadura es el tratamiento endoscópico de elección en várices esofágicas y GOV1. Eritromicina 250 mg IV 30–90 min antes mejora la visión si el QTc es normal.",
+      "Intuba antes de la endoscopia si hay hematemesis activa o alteración del estado de alerta.",
+      "TIPS preventivo en < 72 h (ideal < 24 h) si Child-Pugh C 10–13, o Child-Pugh B > 7 con sangrado activo en la endoscopia, o GPVH ≥ 20 mmHg.",
+      "Lactulosa para prevenir encefalopatía; suspende el IBP si se confirma origen por hipertensión portal, salvo otra indicación.",
+      "Si falla el tratamiento combinado: TIPS de rescate; como puente, prótesis metálica esofágica mejor que balón."
+    ],
+    "refs": [
+      "Baveno VIII Faculty. Baveno VIII – Advancing consensus in portal hypertension. J Hepatol. 2026;85:993–1018. doi:10.1016/j.jhep.2026.07.030",
+      "de Franchis R, Bosch J, Garcia-Tsao G, et al. Baveno VII - renewing consensus in portal hypertension. J Hepatol 2022;76(4):959–974."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "En un paciente con cirrosis y hemorragia variceal aguda, ¿cuál es la meta de hemoglobina para transfundir?",
+      "options": [
+        "Mayor de 10 g/dL",
+        "Entre 7 y 8 g/dL",
+        "Mayor de 12 g/dL",
+        "No transfundir aunque esté por debajo de 6 g/dL"
+      ],
+      "correct": 1,
+      "why": "Baveno VIII recomienda transfusión restrictiva con meta de 7–8 g/dL, individualizada; una meta más alta aumenta la presión portal y el resangrado."
+    },
+    {
+      "q": "¿Cuál de los siguientes pacientes con sangrado por várices esofágicas cumple criterio de TIPS preventivo?",
+      "options": [
+        "Child-Pugh A 6 sin sangrado activo",
+        "Child-Pugh B 7 sin sangrado activo en la endoscopia",
+        "Child-Pugh B 8 con sangrado en chorro en la endoscopia",
+        "Child-Pugh C 15 con creatinina de 4 mg/dL"
+      ],
+      "correct": 2,
+      "why": "Criterios: Child-Pugh C 10–13, o Child-Pugh B > 7 con sangrado activo en la endoscopia, o GPVH ≥ 20 mmHg; además, menor de 75 años, creatinina < 3 mg/dL y sin insuficiencia cardiaca."
+    },
+    {
+      "q": "¿Cuál de estas medidas NO se recomienda en la hemorragia variceal aguda?",
+      "options": [
+        "Octreótido en infusión desde la sospecha",
+        "Ceftriaxona profiláctica",
+        "Lactulosa para prevenir encefalopatía",
+        "Ácido tranexámico IV"
+      ],
+      "correct": 3,
+      "why": "El ácido tranexámico y el factor VII recombinante no se recomiendan; vasoactivo, antibiótico profiláctico y lactulosa sí."
+    }
+  ]
+}

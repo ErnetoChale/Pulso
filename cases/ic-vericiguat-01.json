@@ -1,0 +1,511 @@
+{
+  "id": "ic-vericiguat-01",
+  "v": 1,
+  "title": "Hombre de 64 años que regresa a consulta 5 semanas después de salir del hospital",
+  "specialty": "Cardiología · Insuficiencia cardiaca",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Yuan W, Zhou B, Yu C. Soluble guanylate cyclase modulation in heart failure and chronic kidney disease. Front Pharmacol 2026",
+  "setting": "Consulta externa de la clínica de insuficiencia cardiaca, 10:00 h",
+  "patient": {
+    "name": "Javier T.",
+    "age": 64,
+    "sex": "M",
+    "weight": 78,
+    "cc": "Revisión 5 semanas después de una hospitalización por insuficiencia cardiaca"
+  },
+  "intro": "Viene con su esposa a revisión. Estuvo internado 6 días por insuficiencia cardiaca descompensada y necesitó furosemida IV. Hoy dice sentirse «mejor, pero no como antes». Su esposa pregunta si hay «algo más» que pueda tomar para no volver al hospital.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Estable tras un evento reciente",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 64,
+        "sbp": 108,
+        "dbp": 68,
+        "rr": 16,
+        "spo2": 96,
+        "t": 36.5
+      },
+      "d": "Euvolémico, clase funcional NYHA II–III. Riesgo alto de reingreso por el evento reciente.",
+      "worse": {
+        "after": 60,
+        "to": "reingreso"
+      }
+    },
+    "reingreso": {
+      "label": "Nueva descompensación (semanas después)",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 98,
+        "sbp": 114,
+        "dbp": 72,
+        "rr": 26,
+        "spo2": 90,
+        "t": 36.6
+      },
+      "d": "Sin cambios en el plan, a las 4 semanas llega a urgencias con ortopnea, edema y 4 kg más. Es su tercera hospitalización del año."
+    },
+    "hipotension": {
+      "label": "Hipotensión sintomática",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 92,
+        "sbp": 82,
+        "dbp": 50,
+        "rr": 18,
+        "spo2": 96,
+        "t": 36.5
+      },
+      "d": "Dos días después llama: casi se desmaya al ponerse de pie, con mareo intenso y visión borrosa.",
+      "worse": {
+        "after": 30,
+        "to": "reingreso"
+      }
+    },
+    "plan": {
+      "label": "Plan óptimo",
+      "goal": true,
+      "rhythm": "sinus",
+      "v": {
+        "hr": 64,
+        "sbp": 104,
+        "dbp": 66,
+        "rr": 16,
+        "spo2": 96,
+        "t": 36.5
+      },
+      "d": "Vericiguat agregado a dosis baja con titulación, sildenafil suspendido y tratamiento de base completo sin cambios. Cita en 2 semanas para revisar PA, hemoglobina y función renal."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Cómo se ha sentido desde que salió del hospital?",
+      "a": "Mejor. Camina una cuadra antes de cansarse (antes eran dos) y duerme con dos almohadas. No se ha vuelto a hinchar."
+    },
+    {
+      "id": "h2",
+      "q": "¿Por qué estuvo hospitalizado?",
+      "a": "Hace 5 semanas por falta de aire e hinchazón; le pusieron furosemida en la vena. Es su segunda hospitalización por lo mismo este año."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué enfermedades tiene?",
+      "a": "Infarto anterior hace 6 años con «corazón débil» (FEVI 30 %), diabetes tipo 2 y enfermedad renal crónica."
+    },
+    {
+      "id": "h4",
+      "q": "¿Qué medicamentos toma?",
+      "a": "Sacubitril/valsartán 97/103 mg cada 12 h, bisoprolol 10 mg, espironolactona 25 mg, dapagliflozina 10 mg, furosemida 40 mg, atorvastatina 80 mg y metformina. Dice que no se salta ninguna dosis."
+    },
+    {
+      "id": "h5",
+      "q": "¿Toma algo más, aunque no se lo haya recetado un médico?",
+      "a": "Un poco apenado, dice que toma sildenafil 50 mg que le consigue un amigo, unas dos veces por semana."
+    },
+    {
+      "id": "h6",
+      "q": "¿Se marea al ponerse de pie?",
+      "a": "A veces un poco cuando se levanta rápido, sin desmayarse."
+    },
+    {
+      "id": "h7",
+      "q": "¿Es alérgico a algún medicamento?",
+      "a": "No."
+    },
+    {
+      "id": "h8",
+      "q": "¿Fuma o toma alcohol?",
+      "a": "Dejó de fumar después del infarto. No toma alcohol."
+    },
+    {
+      "id": "h9",
+      "q": "¿Alguien en su familia tiene problemas del corazón?",
+      "a": "Su hermano tiene insuficiencia cardiaca."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto general",
+      "f": "Sin disnea en reposo, habla con normalidad."
+    },
+    {
+      "id": "e2",
+      "n": "Presión arterial sentado y de pie",
+      "f": "Sentado 108/68 mmHg, FC 64. De pie, a los 3 min: 100/64 mmHg, sin síntomas."
+    },
+    {
+      "id": "e3",
+      "n": "Cuello",
+      "f": "Presión venosa yugular normal, sin reflujo hepatoyugular."
+    },
+    {
+      "id": "e4",
+      "n": "Pulmones",
+      "f": "Campos pulmonares limpios."
+    },
+    {
+      "id": "e5",
+      "n": "Corazón",
+      "f": "Ruidos rítmicos, sin S3. Soplo holosistólico apical leve."
+    },
+    {
+      "id": "e6",
+      "n": "Extremidades y peso",
+      "f": "Sin edema. Pesa 78 kg, lo mismo que al egreso."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_lab",
+      "n": "Química sanguínea, electrolitos y biometría",
+      "min": 30,
+      "r": "Creatinina 1.7 mg/dL · TFGe 41 mL/min/1.73 m² · Potasio 4.9 mmol/L · Sodio 137 mmol/L · Hemoglobina 12.4 g/dL"
+    },
+    {
+      "id": "t_bnp",
+      "n": "NT-proBNP",
+      "min": 30,
+      "r": "NT-proBNP 2 650 pg/mL (al egreso: 3 900 pg/mL)."
+    },
+    {
+      "id": "t_uacr",
+      "n": "Cociente albúmina/creatinina en orina",
+      "min": 30,
+      "r": "Cociente albúmina/creatinina 180 mg/g (categoría A2)."
+    },
+    {
+      "id": "t_eco",
+      "n": "Ecocardiograma (del egreso)",
+      "min": 5,
+      "r": "FEVI de 30 %, ventrículo izquierdo dilatado, insuficiencia mitral leve, PSAP de 38 mmHg."
+    },
+    {
+      "id": "t_ecg",
+      "n": "ECG de 12 derivaciones",
+      "min": 3,
+      "r": "Ritmo sinusal 64 lpm, QRS de 108 ms, ondas Q en V1–V4."
+    },
+    {
+      "id": "t_hierro",
+      "n": "Perfil de hierro",
+      "min": 30,
+      "r": "Ferritina 210 ng/mL · Saturación de transferrina 26 %"
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_sild",
+      "n": "Suspender el sildenafil y explicarle por qué",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "hipotension"
+          ],
+          "ifDone": [
+            "r_veri10"
+          ],
+          "goto": "inicial",
+          "note": "Se recupera al acostarse y suspender todo vasodilatador; hay que reiniciar el vericiguat con dosis baja."
+        },
+        {
+          "when": [
+            "hipotension"
+          ],
+          "ifDone": [
+            "r_furo"
+          ],
+          "goto": "inicial",
+          "note": "Mejora un poco, pero la causa también fue el exceso de diurético: regresa la furosemida a 40 mg."
+        },
+        {
+          "when": [
+            "hipotension"
+          ],
+          "ifDone": [
+            "r_veri"
+          ],
+          "goto": "plan",
+          "note": "Al suspender el sildenafil se recupera y sigue con vericiguat a dosis baja."
+        }
+      ],
+      "note": "Entiende que combinarlo con su tratamiento puede bajarle demasiado la presión."
+    },
+    {
+      "id": "r_veri",
+      "n": "Vericiguat 2.5 mg VO al día con alimentos; duplicar cada 2 semanas hasta 10 mg según tolerancia",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "ifDone": [
+            "r_sild"
+          ],
+          "goto": "plan"
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "hipotension",
+          "note": "Nadie le dijo que dejara el sildenafil: lo toma esa noche."
+        }
+      ],
+      "note": "Se le explica que no sustituye a ninguno de sus otros medicamentos."
+    },
+    {
+      "id": "r_veri10",
+      "n": "Vericiguat 10 mg VO al día desde el primer día",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "hipotension"
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial"
+        ],
+        "msg": "Vericiguat se inicia con 5 mg, o con 2.5 mg si hay riesgo de hipotensión (PAS de 108 y mareo ortostático), y se duplica cada 2 semanas hasta 10 mg."
+      },
+      "note": "Se receta la dosis máxima."
+    },
+    {
+      "id": "r_cambio",
+      "n": "Suspender sacubitril/valsartán y espironolactona y dejar vericiguat en su lugar",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "reingreso"
+        }
+      ],
+      "harm": {
+        "msg": "Vericiguat es un complemento del tratamiento de base (ARNI, betabloqueador, ARM e iSGLT2), no un sustituto."
+      },
+      "note": "Se cambia el esquema."
+    },
+    {
+      "id": "r_espiro",
+      "n": "Suspender la espironolactona por el potasio de 4.9",
+      "min": 2,
+      "harm": {
+        "msg": "Con potasio menor de 5.5 mmol/L y TFGe de 41 no hay motivo para retirar el ARM; quitar un fármaco del tratamiento de base aumenta el riesgo."
+      },
+      "note": "Se retira la espironolactona."
+    },
+    {
+      "id": "r_igual",
+      "n": "Dejar el tratamiento igual y citar en 3 meses",
+      "min": 2,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "reingreso"
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial"
+        ],
+        "msg": "Con un evento de empeoramiento reciente y FEVI menor de 45 %, el riesgo de reingreso es máximo en las primeras semanas; es justo la población que se benefició en VICTORIA."
+      },
+      "note": "Se va con la misma receta."
+    },
+    {
+      "id": "r_furo",
+      "n": "Subir la furosemida a 80 mg al día «para prevenir»",
+      "min": 2,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "hipotension",
+          "note": "Se deshidrata, le baja la presión y sube la creatinina."
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "plan"
+        ],
+        "msg": "Está euvolémico: el exceso de diurético causa depleción de volumen, hipotensión y deterioro de la función renal."
+      },
+      "note": "Se ajusta la receta."
+    },
+    {
+      "id": "r_educ",
+      "n": "Educación: pesarse diario, plan de acción si sube 2 kg, dieta con poca sal y señales de alarma",
+      "min": 5,
+      "delay": 15,
+      "note": "Su esposa anota el plan."
+    },
+    {
+      "id": "r_hosp",
+      "n": "Hospitalizar para furosemida IV",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "reingreso"
+          ],
+          "goto": "inicial",
+          "note": "Se descongestiona en 5 días y regresa a consulta."
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "plan"
+        ],
+        "msg": "Está euvolémico y estable: no necesita hospitalización ni diurético IV."
+      },
+      "note": "Se tramita el ingreso."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "IC con FEVE preservada y ERC G3a",
+      "IC aguda descompensada que requiere ingreso",
+      "IC con FEVE reducida estable sin eventos recientes",
+      "IC con FEVE reducida y empeoramiento reciente",
+      "Miocardiopatía hipertrófica obstructiva",
+      "Hipertensión arterial pulmonar del grupo 1"
+    ],
+    "correct": 3
+  },
+  "disposition": {
+    "options": [
+      "Contrarreferencia a primer nivel",
+      "Hospitalización para diurético IV",
+      "Clínica de IC en 2 semanas para titular",
+      "Evaluación urgente para trasplante",
+      "Revisión en 6 meses"
+    ],
+    "correct": 2,
+    "why": "Al iniciar vericiguat se revisa a las 2 semanas la PA, los síntomas ortostáticos, la hemoglobina y la función renal antes de duplicar la dosis."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Preguntar por medicamentos no recetados (inhibidores de PDE5)",
+        "a": [
+          "h5"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Medir la PA sentado y de pie antes de agregar un vasodilatador",
+        "a": [
+          "e2"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Revisar la TFGe y la hemoglobina antes de iniciar",
+        "a": [
+          "t_lab"
+        ],
+        "before": "r_veri"
+      },
+      {
+        "label": "Suspender el sildenafil antes del vericiguat",
+        "a": [
+          "r_sild"
+        ],
+        "before": "r_veri"
+      },
+      {
+        "label": "Agregar vericiguat a dosis baja en esta consulta",
+        "a": [
+          "r_veri"
+        ],
+        "by": 45
+      },
+      {
+        "label": "Confirmar que recibe el tratamiento de base completo",
+        "a": [
+          "h4"
+        ],
+        "by": 20
+      }
+    ],
+    "avoid": [
+      {
+        "state": "hipotension",
+        "label": "Evitó la hipotensión sintomática"
+      },
+      {
+        "state": "reingreso",
+        "label": "Evitó una nueva descompensación"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Insuficiencia cardiaca con FEVE reducida (30 %) y evento reciente de empeoramiento (hospitalización con diurético IV hace 5 semanas), ya estabilizada, con ERC G3b A2 y tratamiento de base completo. Es el perfil estudiado en VICTORIA, donde el vericiguat redujo el desenlace compuesto de muerte cardiovascular u hospitalización por IC, sobre todo por menos hospitalizaciones. Antes de iniciarlo hay que suspender el inhibidor de PDE5, empezar con dosis baja por el riesgo de hipotensión y no retirar el tratamiento de base.",
+    "points": [
+      "La vía óxido nítrico → guanilato ciclasa soluble (GCs) → GMPc → proteína cinasa G está alterada en la IC y en la ERC por estrés oxidativo y menor biodisponibilidad de NO.",
+      "Los estimuladores de la GCs (vericiguat, riociguat) actúan sobre la enzima con hemo reducido; los activadores (runcaciguat, avenciguat), sobre la forma oxidada o sin hemo. No son intercambiables.",
+      "VICTORIA (n = 5 050): FEVI < 45 % y evento reciente (hospitalización por IC en los últimos 6 meses o diurético IV ambulatorio en los últimos 3). Vericiguat redujo la muerte CV o la primera hospitalización por IC (HR 0.90), sobre todo por menos hospitalizaciones; la muerte CV sola no bajó de forma significativa.",
+      "VICTOR, en IC con FEVE reducida estable sin evento reciente, fue neutral en su desenlace primario: no se extiende la indicación a todos los pacientes estables.",
+      "En IC con FEVE preservada, los estudios con vericiguat o praliciguat no mejoraron sus desenlaces.",
+      "Dosis según la etiqueta de EUA: 5 mg al día con alimentos, o 2.5 mg si hay riesgo de hipotensión; se duplica cada 2 semanas hasta 10 mg según tolerancia.",
+      "Seguridad: hipotensión y anemia son los efectos adversos más comunes. Está contraindicado con otro estimulador de la GCs y en el embarazo; no se recomienda combinarlo con inhibidores de PDE5.",
+      "Riñón: no requiere ajuste con TFGe ≥ 15; no se ha estudiado con TFGe < 15 ni en diálisis. En VICTORIA la TFGe evolucionó igual que con placebo, pero eso no demuestra renoprotección.",
+      "En la ERC, la reducción de albuminuria con activadores de la GCs es un resultado subrogado y no prueba protección renal duradera."
+    ],
+    "refs": [
+      "Yuan W, Zhou B, Yu C. Soluble guanylate cyclase modulation in heart failure and chronic kidney disease: mechanisms, clinical evidence, and translational boundaries. Front Pharmacol. 2026;17:1954549. doi:10.3389/fphar.2026.1954549",
+      "Armstrong PW, Pieske B, Anstrom KJ, Ezekowitz J, Hernandez AF, Butler J, et al. (2020a). Vericiguat in patients with heart failure and reduced ejection fraction. N Engl J Med 382, 1883–1893. doi: 10.1056/NEJMoa1915928",
+      "Butler J, McMullan CJ, Anstrom KJ, Barash I, Bonaca MP, Borentain M, et al. (2025). Vericiguat in patients with chronic heart failure and reduced ejection fraction (VICTOR): a double-blind, placebo-controlled, randomised, phase 3 trial. Lancet 406, 1341–1350. doi: 10.1016/S0140-6736(25)01665-4"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "¿En qué paciente demostró beneficio el vericiguat en el ensayo VICTORIA?",
+      "options": [
+        "IC con FEVE preservada y fibrilación auricular",
+        "IC con FEVE < 45 % y hospitalización por IC o diurético IV reciente",
+        "IC con FEVE reducida estable, sin eventos en 2 años",
+        "IC aguda en choque cardiogénico"
+      ],
+      "correct": 1,
+      "why": "VICTORIA incluyó pacientes con FEVI < 45 % y un evento reciente de empeoramiento, ya estabilizados; el beneficio vino sobre todo de menos hospitalizaciones por IC."
+    },
+    {
+      "q": "Un paciente que va a iniciar vericiguat usa sildenafil. ¿Qué haces?",
+      "options": [
+        "Nada, no interactúan",
+        "Bajar el vericiguat a la mitad",
+        "Suspender el bisoprolol",
+        "Suspender el sildenafil por riesgo de hipotensión"
+      ],
+      "correct": 3,
+      "why": "No se recomienda combinar vericiguat con inhibidores de PDE5 por el riesgo de hipotensión; además está contraindicado con otro estimulador de la GCs."
+    },
+    {
+      "q": "¿Cuál es la dosis inicial de vericiguat en un paciente con riesgo de hipotensión sintomática?",
+      "options": [
+        "2.5 mg una vez al día con alimentos",
+        "10 mg una vez al día en ayuno",
+        "5 mg cada 12 h",
+        "1.25 mg cada 8 h"
+      ],
+      "correct": 0,
+      "why": "La etiqueta de EUA recomienda 5 mg al día con alimentos, o 2.5 mg si hay riesgo de hipotensión, y duplicar cada 2 semanas hasta 10 mg."
+    }
+  ]
+}
