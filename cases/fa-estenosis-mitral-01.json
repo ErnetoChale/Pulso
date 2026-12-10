@@ -1,0 +1,520 @@
+{
+  "id": "fa-estenosis-mitral-01",
+  "v": 1,
+  "title": "Mujer de 41 años con palpitaciones y falta de aire desde ayer",
+  "specialty": "Cardiología · Valvulopatías y anticoagulación",
+  "level": "Intermedio",
+  "source": "Caso modelo basado en: Leite WF, et al. Warfarin After Seven Decades: Persistent Value and the Contemporary Role of Vitamin K Antagonism. Cardiol Res 2026",
+  "setting": "Urgencias de hospital general, 22:30 h",
+  "patient": {
+    "name": "Rosa E.",
+    "age": 41,
+    "sex": "F",
+    "weight": 58,
+    "cc": "Palpitaciones rápidas y falta de aire desde hace 30 horas"
+  },
+  "intro": "Llega con su hermano. Respira rápido y dice que «el corazón se le quiere salir». Trae una receta de un médico particular con rivaroxabán, que todavía no ha comprado.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "FA rápida con congestión",
+      "rhythm": "ectopia",
+      "v": {
+        "hr": 150,
+        "sbp": 112,
+        "dbp": 70,
+        "rr": 26,
+        "spo2": 92,
+        "t": 36.8
+      },
+      "d": "Taquicardia irregular, ortopnea y estertores basales. Alerta y hemodinámicamente estable.",
+      "worse": {
+        "after": 35,
+        "to": "edema"
+      }
+    },
+    "edema": {
+      "label": "Edema agudo pulmonar",
+      "rhythm": "ectopia",
+      "v": {
+        "hr": 168,
+        "sbp": 104,
+        "dbp": 66,
+        "rr": 34,
+        "spo2": 84,
+        "t": 36.8
+      },
+      "d": "Con la frecuencia tan alta, la aurícula no alcanza a vaciarse por la válvula estrecha: estertores hasta los vértices y esputo rosado.",
+      "worse": {
+        "after": 20,
+        "to": "paro"
+      }
+    },
+    "controlada": {
+      "label": "Frecuencia controlada",
+      "rhythm": "ectopia",
+      "v": {
+        "hr": 92,
+        "sbp": 110,
+        "dbp": 68,
+        "rr": 20,
+        "spo2": 95,
+        "t": 36.8
+      },
+      "d": "Respira mejor y tolera estar recostada a 30°. Sigue en fibrilación auricular y aún no está anticoagulada."
+    },
+    "embolia": {
+      "label": "Embolia cerebral",
+      "rhythm": "ectopia",
+      "v": {
+        "hr": 96,
+        "sbp": 154,
+        "dbp": 88,
+        "rr": 20,
+        "spo2": 95,
+        "t": 36.8
+      },
+      "d": "Minutos después presenta hemiparesia derecha y afasia: embolia de un trombo de la aurícula izquierda."
+    },
+    "anticoagulada": {
+      "label": "Estable y anticoagulada",
+      "goal": true,
+      "rhythm": "ectopia",
+      "v": {
+        "hr": 88,
+        "sbp": 110,
+        "dbp": 68,
+        "rr": 18,
+        "spo2": 96,
+        "t": 36.7
+      },
+      "d": "FC controlada y sin congestión. Recibe heparina y empezó warfarina con meta de INR 2.0–3.0. Se programa valoración para valvuloplastia mitral percutánea."
+    },
+    "paro": {
+      "label": "Paro cardiorrespiratorio",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 36.6
+      },
+      "d": "Paro por hipoxemia grave que no responde a la reanimación."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasó y cómo empezó?",
+      "a": "Ayer en la tarde empezó con palpitaciones rápidas y desordenadas. Desde hoy le falta el aire al caminar y no puede acostarse plana."
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué enfermedades ha tenido?",
+      "a": "De niña tuvo fiebre reumática con dolor en las rodillas, y le dijeron que le dejó «una válvula cerrada». Dejó de ir al cardiólogo hace 4 años."
+    },
+    {
+      "id": "h3",
+      "q": "¿Toma algún medicamento?",
+      "a": "Ahora ninguno. Antes le ponían penicilina benzatínica cada 3 semanas, pero la dejó."
+    },
+    {
+      "id": "h4",
+      "q": "¿Es alérgica a algún medicamento?",
+      "a": "No."
+    },
+    {
+      "id": "h5",
+      "q": "¿Cuándo fue su última regla? ¿Podría estar embarazada?",
+      "a": "Su regla fue hace 2 semanas y usa preservativo. No cree estar embarazada y no planea embarazarse por ahora."
+    },
+    {
+      "id": "h6",
+      "q": "¿Fuma, toma alcohol o usa drogas?",
+      "a": "No."
+    },
+    {
+      "id": "h7",
+      "q": "¿Ha tenido debilidad, problemas para hablar o pérdida de la vista?",
+      "a": "No."
+    },
+    {
+      "id": "h8",
+      "q": "¿Ha tenido sangrados?",
+      "a": "No. Sus reglas son normales y no le sangran las encías."
+    },
+    {
+      "id": "h9",
+      "q": "¿Hay enfermedades del corazón en su familia?",
+      "a": "Su mamá es hipertensa. Nadie más con problemas del corazón."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto general",
+      "f": "Ansiosa y taquipneica, habla en frases completas. Chapetas malares violáceas. Sin cianosis."
+    },
+    {
+      "id": "e2",
+      "n": "Corazón",
+      "f": "Ritmo irregularmente irregular de unos 150 lpm. Primer ruido intenso, chasquido de apertura y retumbo diastólico en el ápex con la campana."
+    },
+    {
+      "id": "e3",
+      "n": "Pulmones",
+      "f": "Estertores crepitantes en ambas bases."
+    },
+    {
+      "id": "e4",
+      "n": "Cuello",
+      "f": "Ingurgitación yugular a 7 cm, sin bocio."
+    },
+    {
+      "id": "e5",
+      "n": "Exploración neurológica",
+      "f": "Sin déficit focal; NIHSS 0."
+    },
+    {
+      "id": "e6",
+      "n": "Extremidades",
+      "f": "Pulsos presentes y simétricos, sin datos de isquemia ni edema."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_ecg",
+      "n": "ECG de 12 derivaciones",
+      "min": 3,
+      "r": {
+        "inicial": "Fibrilación auricular con respuesta ventricular rápida de unos 150 lpm, eje a la derecha, sin cambios agudos del ST.",
+        "edema": "Fibrilación auricular de 168 lpm.",
+        "controlada": "Fibrilación auricular con respuesta ventricular de 92 lpm.",
+        "anticoagulada": "Fibrilación auricular de 88 lpm.",
+        "*": "Fibrilación auricular."
+      }
+    },
+    {
+      "id": "t_eco",
+      "n": "Ecocardiograma transtorácico",
+      "min": 20,
+      "r": "Estenosis mitral reumática: área valvular de 1.1 cm² por planimetría y gradiente medio de 12 mmHg con FC de 140. Aurícula izquierda de 52 mm con contraste espontáneo, PSAP de 55 mmHg y FEVI de 60 %. No se ve trombo, aunque el transtorácico no descarta trombo en la orejuela."
+    },
+    {
+      "id": "t_lab",
+      "n": "Biometría, química y TSH",
+      "min": 30,
+      "r": "Hemoglobina 12.8 g/dL · Plaquetas 260 000 /µL · Creatinina 0.7 mg/dL · Potasio 4.0 mmol/L · TSH 2.1 mUI/L"
+    },
+    {
+      "id": "t_coag",
+      "n": "Tiempos de coagulación",
+      "min": 30,
+      "r": "TP 12 s · INR 1.0 · TTPa 30 s"
+    },
+    {
+      "id": "t_bhcg",
+      "n": "Prueba de embarazo en sangre (β-hCG)",
+      "min": 30,
+      "r": "Negativa (menos de 5 mUI/mL)."
+    },
+    {
+      "id": "t_rx",
+      "n": "Radiografía de tórax",
+      "min": 15,
+      "r": "Crecimiento de la aurícula izquierda (doble contorno), congestión venosa pulmonar y líneas B de Kerley."
+    },
+    {
+      "id": "t_ete",
+      "n": "Ecocardiograma transesofágico",
+      "min": 60,
+      "r": "Sin trombo en la orejuela izquierda; contraste espontáneo denso. La anatomía valvular parece favorable para valvuloplastia percutánea."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_o2",
+      "n": "Oxígeno por puntas nasales (meta de SpO₂ 94–98 %)",
+      "min": 2,
+      "note": "La SpO₂ sube a 95 %."
+    },
+    {
+      "id": "r_meto",
+      "n": "Metoprolol 5 mg IV lento, repetible cada 5 min (máximo 15 mg)",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "ifDone": [
+            "r_hep",
+            "r_warf"
+          ],
+          "goto": "anticoagulada"
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "controlada"
+        },
+        {
+          "when": [
+            "edema"
+          ],
+          "goto": "inicial",
+          "note": "La FC baja a 125 lpm y la congestión disminuye un poco. Al controlar la frecuencia se alarga la diástole y la aurícula se vacía mejor."
+        }
+      ],
+      "note": "Se titula vigilando la PA."
+    },
+    {
+      "id": "r_furo",
+      "n": "Furosemida 40 mg IV",
+      "min": 3,
+      "delay": 10,
+      "effects": [
+        {
+          "when": [
+            "edema"
+          ],
+          "note": "Empieza a orinar; la SpO₂ sube un poco, pero la FC sigue en 165."
+        }
+      ],
+      "note": "Se administra."
+    },
+    {
+      "id": "r_vni",
+      "n": "Ventilación no invasiva (CPAP)",
+      "min": 5,
+      "delay": 10,
+      "effects": [
+        {
+          "when": [
+            "edema"
+          ],
+          "note": "Mejora la oxigenación mientras se controla la frecuencia."
+        }
+      ],
+      "note": "Se coloca la mascarilla."
+    },
+    {
+      "id": "r_hep",
+      "n": "Enoxaparina 1 mg/kg SC cada 12 h (60 mg)",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "controlada"
+          ],
+          "ifDone": [
+            "r_warf"
+          ],
+          "goto": "anticoagulada"
+        }
+      ],
+      "note": "Anticoagulación inmediata mientras la warfarina llega a INR terapéutico."
+    },
+    {
+      "id": "r_warf",
+      "n": "Warfarina 5 mg VO al día con meta de INR 2.0–3.0, traslapada con heparina hasta llegar a la meta",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "controlada"
+          ],
+          "ifDone": [
+            "r_hep"
+          ],
+          "goto": "anticoagulada"
+        }
+      ],
+      "note": "Se explica la vigilancia del INR, las interacciones con alimentos y medicamentos, y la necesidad de anticoncepción eficaz, porque la warfarina atraviesa la placenta."
+    },
+    {
+      "id": "r_riva",
+      "n": "Rivaroxabán 20 mg VO al día (la receta que trae)",
+      "min": 2,
+      "harm": {
+        "msg": "En la FA asociada a cardiopatía reumática con estenosis mitral significativa, el ensayo INVICTUS favoreció a los antagonistas de vitamina K sobre el rivaroxabán. La evidencia de los ACOD en FA convencional no se extrapola aquí."
+      },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_asa",
+      "n": "Ácido acetilsalicílico 100 mg al día como única protección antitrombótica",
+      "min": 2,
+      "harm": {
+        "msg": "La aspirina no previene de forma adecuada la embolia en la FA con estenosis mitral; esta paciente necesita anticoagulación con AVK."
+      },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_cve",
+      "n": "Cardioversión eléctrica sincronizada inmediata, sin anticoagular",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "controlada"
+          ],
+          "goto": "embolia"
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "controlada"
+        ],
+        "msg": "Está hemodinámicamente estable y su riesgo embólico es muy alto (estenosis mitral, aurícula grande con contraste espontáneo): no se cardiovierte sin anticoagulación y sin descartar trombo con ecocardiograma transesofágico."
+      },
+      "note": "Se aplica la descarga."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "FA de reciente inicio con corazón sano",
+      "Tromboembolia pulmonar con taquicardia",
+      "FA con estenosis mitral reumática significativa",
+      "Miocardiopatía periparto con FA",
+      "Tirotoxicosis con FA de respuesta rápida",
+      "Insuficiencia mitral aguda por rotura de cuerdas"
+    ],
+    "correct": 2
+  },
+  "disposition": {
+    "options": [
+      "Alta con rivaroxabán y cita a cardiología",
+      "Alta con metoprolol oral sin anticoagulante",
+      "Cirugía de cambio valvular esta misma noche",
+      "Terapia intensiva para intubación",
+      "Hospitalización en cardiología: heparina→warfarina y valorar valvuloplastia"
+    ],
+    "correct": 4,
+    "why": "Necesita control de la frecuencia y anticoagulación con heparina traslapada con warfarina hasta INR 2.0–3.0, reiniciar la profilaxis de fiebre reumática y valorar valvuloplastia mitral percutánea."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "ECG en los primeros 10 min",
+        "a": [
+          "t_ecg"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Auscultar e identificar la estenosis mitral",
+        "a": [
+          "e2"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Controlar la frecuencia en los primeros 30 min",
+        "a": [
+          "r_meto"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Anticoagular con heparina",
+        "a": [
+          "r_hep"
+        ],
+        "by": 45
+      },
+      {
+        "label": "Iniciar antagonista de vitamina K (warfarina)",
+        "a": [
+          "r_warf"
+        ],
+        "by": 50
+      },
+      {
+        "label": "Descartar embarazo antes de la warfarina",
+        "a": [
+          "h5",
+          "t_bhcg"
+        ],
+        "before": "r_warf"
+      },
+      {
+        "label": "Ecocardiograma para confirmar y cuantificar la estenosis mitral",
+        "a": [
+          "t_eco"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "edema",
+        "label": "Evitó el edema agudo pulmonar"
+      },
+      {
+        "state": "embolia",
+        "label": "Evitó la embolia cerebral"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Fibrilación auricular de reciente inicio con respuesta rápida en una mujer con estenosis mitral reumática significativa (área de 1.1 cm²). La taquicardia acorta la diástole y causa congestión pulmonar; controlar la frecuencia es urgente. Para prevenir embolias, esta es una de las situaciones en que los antagonistas de vitamina K siguen siendo preferidos: el ensayo INVICTUS favoreció al AVK sobre el rivaroxabán. La anticoagulación se elige según el sustrato trombótico, no solo por la presencia de FA.",
+    "points": [
+      "Jerarquía actual de los AVK: necesarios en válvulas mecánicas; preferidos en FA con estenosis mitral reumática significativa y en síndrome antifosfolípido de alto riesgo (triple positivo); establecidos, con alternativas emergentes, en el trombo ventricular izquierdo.",
+      "En la FA elegible para ACOD (la antes llamada «no valvular»), los ACOD son de elección y la warfarina quedó desplazada.",
+      "INVICTUS: en FA asociada a cardiopatía reumática, el AVK dio mejores desenlaces cardiovasculares que el rivaroxabán, sin menos sangrado mayor con este. Apoya a la clase AVK, no solo a la warfarina (también acenocumarina).",
+      "En válvulas mecánicas, el dabigatrán (RE-ALIGN) y el apixabán (PROACT Xa) fallaron: los estudios se detuvieron antes de tiempo.",
+      "TRAPS: en el SAF triple positivo de alto riesgo, el rivaroxabán tuvo más eventos que la warfarina.",
+      "La ERC avanzada o la diálisis no son por sí mismas indicación de warfarina: primero se decide si anticoagular y después con qué.",
+      "El tiempo en rango terapéutico es una medida de calidad: un INR mal controlado aumenta tanto las trombosis como los sangrados.",
+      "Reversión de un sangrado mayor por AVK: vitamina K más concentrado de complejo protrombínico de 4 factores; plasma si no hay concentrado.",
+      "La warfarina atraviesa la placenta. En una mujer en edad fértil, descarta el embarazo, asegura una anticoncepción eficaz y planea cualquier embarazo con cardiología."
+    ],
+    "refs": [
+      "Leite WF, Ribeiro WN, Povoa RMS, de Almeida DR, Hemerly DFA, Luna Filho B, Moises VA, Ramires JAF. Warfarin After Seven Decades: Persistent Value and the Contemporary Role of Vitamin K Antagonism. Cardiol Res. 2026;17(6):577-586. doi:10.14740/cr2322",
+      "Connolly SJ, Karthikeyan G, Ntsekhe M, Haileamlak A, El Sayed A, El Ghamrawy A, Damasceno A, et al. Rivaroxaban in rheumatic heart disease-associated atrial fibrillation. N Engl J Med. 2022;387(11):978-988.",
+      "Van Gelder IC, Rienstra M, Bunting KV, Casado-Arroyo R, Caso V, Crijns H, De Potter TJR, et al. 2024 ESC Guidelines for the management of atrial fibrillation developed in collaboration with the European Association for Cardio-Thoracic Surgery (EACTS). Eur Heart J. 2024;45(36):3314-3414.",
+      "Praz F, Borger MA, Lanz J, Marin-Cuartas M, Abreu A, Adamo M, Ajmone Marsan N, et al. 2025 ESC/EACTS Guidelines for the management of valvular heart disease. Eur Heart J. 2025;46(44):4635-4736."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Mujer con FA y estenosis mitral reumática con área valvular de 1.1 cm². ¿Qué anticoagulante oral es el preferido?",
+      "options": [
+        "Rivaroxabán",
+        "Apixabán",
+        "Ácido acetilsalicílico con clopidogrel",
+        "Antagonista de vitamina K (warfarina o acenocumarina)"
+      ],
+      "correct": 3,
+      "why": "En la FA con estenosis mitral reumática significativa, INVICTUS favoreció a los AVK sobre el rivaroxabán."
+    },
+    {
+      "q": "¿En cuál de estas situaciones un ACOD es generalmente preferible a la warfarina?",
+      "options": [
+        "Válvula mecánica aórtica On-X",
+        "FA en un paciente con bioprótesis o lesión valvular no estenótica",
+        "Síndrome antifosfolípido triple positivo con trombosis arterial",
+        "FA con estenosis mitral reumática grave"
+      ],
+      "correct": 1,
+      "why": "La FA elegible para ACOD incluye a pacientes con bioprótesis o con valvulopatías que no son estenosis mitral significativa; las otras tres son situaciones donde se prefiere o se requiere un AVK."
+    },
+    {
+      "q": "Paciente con warfarina, INR de 8 y hemorragia digestiva grave. ¿Qué reversión es la adecuada?",
+      "options": [
+        "Vitamina K IV más concentrado de complejo protrombínico de 4 factores",
+        "Idarucizumab",
+        "Andexanet alfa",
+        "Solo suspender la warfarina y esperar"
+      ],
+      "correct": 0,
+      "why": "Para el sangrado mayor por AVK se usa vitamina K más CCP de 4 factores, o plasma si no hay CCP. El idarucizumab revierte el dabigatrán y el andexanet, los anti-Xa."
+    }
+  ]
+}

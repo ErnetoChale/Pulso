@@ -1,0 +1,590 @@
+{
+  "id": "epi-autoinmune-exacerbacion-01",
+  "v": 1,
+  "title": "Mujer con miositis conocida que cada día respira peor",
+  "specialty": "Medicina crítica · Neumología",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Tonelli R, Orlandi M, et al. Acute exacerbation of SARD-ILD: integrated pathophysiology and respiratory care. Crit Care 2026",
+  "setting": "Urgencias de adultos, hospital de tercer nivel, 11:40 h",
+  "patient": {
+    "name": "Rosa M.",
+    "age": 54,
+    "sex": "F",
+    "weight": 62,
+    "cc": "Falta de aire que empeora desde hace 5 días"
+  },
+  "intro": "Llega en silla de ruedas con puntas nasales a 5 L/min. Habla en frases cortas, tiene las manos agrietadas y usa los músculos del cuello para respirar.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Insuficiencia respiratoria hipoxémica",
+      "v": {
+        "hr": 112,
+        "sbp": 128,
+        "dbp": 76,
+        "rr": 32,
+        "spo2": 86,
+        "t": 37.8
+      },
+      "d": "Taquipnea con uso de músculos accesorios. Estertores finos bibasales. SpO₂ 86 % con puntas nasales a 5 L/min.",
+      "worse": {
+        "after": 35,
+        "to": "grave"
+      }
+    },
+    "grave": {
+      "label": "Falla respiratoria progresiva",
+      "v": {
+        "hr": 128,
+        "sbp": 118,
+        "dbp": 70,
+        "rr": 40,
+        "spo2": 80,
+        "t": 37.9
+      },
+      "d": "Esfuerzo inspiratorio vigoroso, tiraje y respiración paradójica incipiente. Ya no completa frases.",
+      "worse": {
+        "after": 25,
+        "to": "critico"
+      }
+    },
+    "critico": {
+      "label": "Hipoxemia refractaria",
+      "v": {
+        "hr": 138,
+        "sbp": 92,
+        "dbp": 56,
+        "rr": 44,
+        "spo2": 72,
+        "t": 38.0
+      },
+      "d": "Somnolienta, diaforética, cianosis central. Gasto cardiaco que empieza a caer.",
+      "worse": {
+        "after": 15,
+        "to": "muerte"
+      }
+    },
+    "soporte": {
+      "label": "Estable con alto flujo nasal",
+      "v": {
+        "hr": 102,
+        "sbp": 124,
+        "dbp": 74,
+        "rr": 25,
+        "spo2": 92,
+        "t": 37.7
+      },
+      "d": "Con cánula nasal de alto flujo (FiO₂ 0.6, 50 L/min) baja la frecuencia respiratoria y respira con menos esfuerzo. Requiere reevaluación en 1–2 h.",
+      "worse": {
+        "after": 45,
+        "to": "grave"
+      }
+    },
+    "vmi": {
+      "label": "Intubada con ventilación protectora",
+      "v": {
+        "hr": 110,
+        "sbp": 104,
+        "dbp": 62,
+        "rr": 24,
+        "spo2": 90,
+        "t": 37.8
+      },
+      "d": "Ventilación mecánica con volumen corriente bajo y PEEP moderada. Presión meseta 27 cmH₂O, presión de distensión 14 cmH₂O.",
+      "worse": {
+        "after": 60,
+        "to": "critico"
+      }
+    },
+    "respuesta": {
+      "label": "Respuesta al tratamiento a las 48–72 h",
+      "goal": true,
+      "v": {
+        "hr": 92,
+        "sbp": 122,
+        "dbp": 72,
+        "rr": 21,
+        "spo2": 94,
+        "t": 37.0
+      },
+      "d": "Menor requerimiento de FiO₂ y de flujo, menos esfuerzo inspiratorio. Cultivos negativos; se ajustan antibióticos y se continúa el esteroide."
+    },
+    "muerte": {
+      "label": "Paro cardiorrespiratorio",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 37.5
+      },
+      "d": "Hipoxemia refractaria que evoluciona a bradicardia extrema y asistolia pese a la reanimación."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasó y cómo empezó?",
+      "a": "Hace 5 días empezó con tos seca y cansancio. Cada día le falta más el aire; desde anoche no puede ni caminar al baño."
+    },
+    {
+      "id": "h2",
+      "q": "¿Tiene alguna enfermedad previa?",
+      "a": "Hace 3 años le diagnosticaron síndrome antisintetasa (anticuerpos anti-Jo-1) con debilidad muscular y una enfermedad intersticial pulmonar que estaba estable."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué medicamentos toma?",
+      "a": "Micofenolato de mofetilo todos los días y prednisona 5 mg al día. No toma profilaxis contra Pneumocystis."
+    },
+    {
+      "id": "h4",
+      "q": "¿Ha tenido fiebre o contacto con enfermos?",
+      "a": "Febrícula de 37.8 °C desde ayer. Su nieto tuvo gripa la semana pasada."
+    },
+    {
+      "id": "h5",
+      "q": "¿Ha notado más debilidad, ronchas o grietas en las manos?",
+      "a": "Sí: le cuesta subir escaleras desde hace 2 semanas y las manos se le volvieron a agrietar."
+    },
+    {
+      "id": "h6",
+      "q": "¿Tose sangre o ha notado sangrado?",
+      "a": "No ha tosido sangre."
+    },
+    {
+      "id": "h7",
+      "q": "¿Le duele el pecho o se le hinchan las piernas?",
+      "a": "No tiene dolor en el pecho ni hinchazón de piernas. No ha estado inmovilizada ni ha viajado."
+    },
+    {
+      "id": "h8",
+      "q": "¿Alergias a medicamentos?",
+      "a": "Ninguna conocida."
+    },
+    {
+      "id": "h9",
+      "q": "¿Fuma, toma alcohol o usa drogas?",
+      "a": "Nunca ha fumado. No toma alcohol ni usa drogas."
+    },
+    {
+      "id": "h10",
+      "q": "¿Cómo estaba antes de esto y qué desea si se pone grave?",
+      "a": "Era independiente, trabajaba en una tienda. Dice que quiere todo el tratamiento que sirva, pero no «estar conectada sin esperanza»."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto y trabajo respiratorio",
+      "f": "Ansiosa, taquipneica, uso de esternocleidomastoideos y tiraje intercostal. Habla en frases cortas."
+    },
+    {
+      "id": "e2",
+      "n": "Auscultación pulmonar",
+      "f": "Estertores finos tipo «velcro» en ambas bases y campos medios. Sin sibilancias ni soplo tubárico."
+    },
+    {
+      "id": "e3",
+      "n": "Cardiovascular",
+      "f": "Taquicardia rítmica, sin galope ni soplos. Sin ingurgitación yugular. Pulsos simétricos."
+    },
+    {
+      "id": "e4",
+      "n": "Manos y piel",
+      "f": "Hiperqueratosis y fisuras en caras laterales de los dedos («manos de mecánico»). Sin púrpura ni úlceras digitales."
+    },
+    {
+      "id": "e5",
+      "n": "Fuerza muscular",
+      "f": "Debilidad proximal 4/5 en cinturas escapular y pélvica."
+    },
+    {
+      "id": "e6",
+      "n": "Extremidades",
+      "f": "Sin edema, sin datos de trombosis venosa profunda."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_gaso",
+      "n": "Gasometría arterial",
+      "min": 5,
+      "r": {
+        "inicial": "pH 7.47 · pCO₂ 31 mmHg · pO₂ 54 mmHg con FiO₂ estimada 0.40 · PaO₂/FiO₂ 135",
+        "soporte": "pH 7.44 · pCO₂ 35 mmHg · pO₂ 70 mmHg con FiO₂ 0.6 · PaO₂/FiO₂ 117. Índice ROX 6.1",
+        "grave": "pH 7.36 · pCO₂ 44 mmHg · pO₂ 46 mmHg · PaO₂/FiO₂ 77. Una pCO₂ que sube en una paciente taquipneica indica fatiga.",
+        "critico": "pH 7.21 · pCO₂ 58 mmHg · pO₂ 40 mmHg · lactato 4.1 mmol/L",
+        "vmi": "pH 7.33 · pCO₂ 49 mmHg · pO₂ 66 mmHg con FiO₂ 0.7",
+        "respuesta": "pH 7.42 · pCO₂ 37 mmHg · pO₂ 78 mmHg con FiO₂ 0.4 · PaO₂/FiO₂ 195",
+        "*": "pH 7.47 · pCO₂ 31 mmHg · pO₂ 54 mmHg"
+      }
+    },
+    {
+      "id": "t_lab",
+      "n": "Laboratorios: BH, química, inflamación y músculo",
+      "min": 20,
+      "r": "Leucocitos 11.8 10³/µL · Hb 12.9 g/dL · Plaquetas 268 10³/µL · Creatinina 0.8 mg/dL · PCR 9.4 mg/dL · Procalcitonina 0.2 ng/mL · DHL 512 U/L · CK 1250 U/L"
+    },
+    {
+      "id": "t_card",
+      "n": "ECG, troponina y NT-proBNP",
+      "min": 15,
+      "r": "ECG: taquicardia sinusal, sin datos de sobrecarga derecha · Troponina I 9 ng/L · NT-proBNP 180 pg/mL"
+    },
+    {
+      "id": "t_eco",
+      "n": "Ecocardiograma a la cabecera",
+      "min": 10,
+      "r": "FEVI 60 %. Ventrículo derecho de tamaño normal, sin aplanamiento septal. PSAP estimada 34 mmHg. Sin derrame pericárdico."
+    },
+    {
+      "id": "t_tacar",
+      "n": "TAC de tórax de alta resolución con angiotomografía",
+      "min": 30,
+      "r": "Vidrio despulido bilateral nuevo con consolidaciones periféricas y peribronquiales sobre un patrón previo de NINE/neumonía organizada. Sin panal de abejas. Sin defectos de llenado arterial. Sin cavitaciones ni árbol en gemación."
+    },
+    {
+      "id": "t_micro",
+      "n": "Hemocultivos, cultivo de expectoración, PCR viral y PCR de Pneumocystis",
+      "min": 90,
+      "r": "Hemocultivos sin desarrollo a las 48 h · Expectoración: flora habitual · PCR viral respiratoria negativa · PCR de Pneumocystis jirovecii negativa · Galactomanano sérico negativo"
+    },
+    {
+      "id": "t_rx",
+      "n": "Radiografía de tórax portátil",
+      "min": 10,
+      "r": "Opacidades reticulares basales conocidas con nuevas opacidades alveolares bilaterales. Silueta cardiaca normal. Sin derrame."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_hfnc",
+      "n": "Cánula nasal de alto flujo (FiO₂ 0.6, 50 L/min) con reevaluación en 1–2 h",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "soporte"
+        },
+        {
+          "when": [
+            "grave"
+          ],
+          "goto": "inicial",
+          "note": "Mejoría parcial: sigue con mucho esfuerzo inspiratorio."
+        }
+      ],
+      "note": "Se coloca alto flujo humidificado; se vigilan FR, esfuerzo, gasometría e índice ROX."
+    },
+    {
+      "id": "r_abx",
+      "n": "Antibiótico empírico de amplio espectro tras tomar cultivos",
+      "min": 5,
+      "delay": 15,
+      "note": "Se inicia cobertura empírica; se desescalará según cultivos y evolución."
+    },
+    {
+      "id": "r_mp",
+      "n": "Metilprednisolona IV 500–1000 mg/día por 3 días, luego prednisona 0.5–1 mg/kg/día",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "soporte",
+            "vmi"
+          ],
+          "ifDone": [
+            "t_micro",
+            "r_abx"
+          ],
+          "goto": "respuesta"
+        },
+        {
+          "when": [
+            "soporte",
+            "inicial"
+          ],
+          "note": "Se aplica el pulso, pero aún no se buscó ni se cubrió una infección: mejora poco y el riesgo es alto."
+        }
+      ],
+      "delay": 10,
+      "note": "Pulso de esteroide por sospecha de lesión inflamatoria de mecanismo inmune."
+    },
+    {
+      "id": "r_prono",
+      "n": "Prono vigil con alto flujo",
+      "min": 5,
+      "delay": 15,
+      "harm": {
+        "when": [
+          "grave",
+          "critico"
+        ],
+        "msg": "En falla respiratoria franca, el prono vigil no sustituye la escalada del soporte: retrasa la intubación."
+      },
+      "note": "Puede considerarse en el fenotipo inflamatorio; se reevalúa la oxigenación y el esfuerzo en poco tiempo."
+    },
+    {
+      "id": "r_vni",
+      "n": "VNI con presión soporte alta y PEEP 12 para subir la saturación",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "soporte"
+          ],
+          "goto": "grave",
+          "note": "Volumen corriente de 11 mL/kg y esfuerzo persistente: lesión pulmonar autoinfligida."
+        }
+      ],
+      "harm": {
+        "msg": "La VNI que busca solo oxigenación genera volúmenes corrientes altos (> 9.5 mL/kg) y lesión pulmonar autoinfligida. Si se usa, el objetivo es descargar el esfuerzo con presiones bajas y escalar si no lo logra."
+      },
+      "note": "Se coloca mascarilla oronasal."
+    },
+    {
+      "id": "r_imv",
+      "n": "Intubación y ventilación protectora (VT 6 mL/kg PCI, meseta ≤ 30, distensión ≤ 15)",
+      "min": 15,
+      "effects": [
+        {
+          "when": [
+            "grave",
+            "critico"
+          ],
+          "goto": "vmi"
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "soporte",
+          "respuesta"
+        ],
+        "msg": "Sin falla del soporte no invasivo: en estos pacientes la ventilación invasiva tiene mortalidad hospitalaria cercana a dos tercios. Primero alto flujo con reevaluación estrecha."
+      },
+      "note": "Secuencia rápida; se ajusta el ventilador según mecánica y hemodinamia."
+    },
+    {
+      "id": "r_reclut",
+      "n": "Maniobras de reclutamiento y PEEP alta (16 cmH₂O)",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "vmi"
+          ],
+          "goto": "critico",
+          "note": "Sube la presión de distensión y cae la presión arterial."
+        }
+      ],
+      "harm": {
+        "msg": "Sin reclutabilidad demostrada, la PEEP alta sobredistiende el pulmón aireado y compromete al ventrículo derecho. La PEEP se titula según mecánica, gases y hemodinamia."
+      },
+      "note": "Se aplica la maniobra."
+    },
+    {
+      "id": "r_lba",
+      "n": "Broncoscopia con lavado broncoalveolar inmediato",
+      "min": 20,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "soporte"
+          ],
+          "goto": "grave"
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "soporte",
+          "grave",
+          "critico"
+        ],
+        "msg": "El LBA puede aclarar infección o hemorragia alveolar, pero en una paciente inestable con alto requerimiento de oxígeno puede precipitar el deterioro. Hay que sopesar rendimiento y riesgo."
+      },
+      "note": "Se realiza el procedimiento."
+    },
+    {
+      "id": "r_nint",
+      "n": "Iniciar nintedanib (antifibrótico) como rescate",
+      "min": 3,
+      "harm": {
+        "msg": "Los antifibróticos frenan la fibrosis crónica; no son tratamiento de rescate de una exacerbación aguda. Su inicio se valora tras estabilizar."
+      },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_ciclo",
+      "n": "Ciclofosfamida IV y recambio plasmático",
+      "min": 10,
+      "harm": {
+        "msg": "Reservados para indicaciones específicas (vasculitis ANCA, hemorragia alveolar grave). No son rescate rutinario de una exacerbación sin ese mecanismo y suman toxicidad e infección."
+      },
+      "note": "Se programa."
+    },
+    {
+      "id": "r_ecmo",
+      "n": "ECMO venovenosa inmediata",
+      "min": 20,
+      "harm": {
+        "when": [
+          "inicial",
+          "soporte",
+          "respuesta"
+        ],
+        "msg": "La ECMO se reserva para centros expertos, como puente con estrategia de salida (recuperación o trasplante), no como soporte inicial."
+      },
+      "note": "Se solicita valoración del equipo de ECMO."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Neumonía por Pneumocystis jirovecii en paciente inmunosuprimida",
+      "Hemorragia alveolar difusa por capilaritis pulmonar autoinmune",
+      "Edema agudo pulmonar cardiogénico por disfunción ventricular",
+      "Exacerbación aguda de EPI asociada a síndrome antisintetasa",
+      "Tromboembolia pulmonar aguda de riesgo intermedio-alto"
+    ],
+    "correct": 3
+  },
+  "disposition": {
+    "options": [
+      "Alta a domicilio con oxígeno y cita en reumatología",
+      "Hospitalización en piso de medicina interna",
+      "Observación 6 h en urgencias y reevaluar",
+      "Unidad de cuidados intensivos con plan y metas a 48–72 h",
+      "Cuidados paliativos exclusivos desde el ingreso"
+    ],
+    "correct": 3,
+    "why": "Requiere soporte respiratorio avanzado y vigilancia continua. Se recomienda una prueba de tratamiento intensivo con tiempo y metas definidas (48–72 h), acordada con la paciente, con cuidados paliativos integrados desde el inicio."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Iniciar alto flujo nasal en los primeros 20 min",
+        "a": [
+          "r_hfnc"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Gasometría arterial temprana",
+        "a": [
+          "t_gaso"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Tomar cultivos y PCR antes del antibiótico",
+        "a": [
+          "t_micro"
+        ],
+        "before": "r_abx"
+      },
+      {
+        "label": "Antibiótico empírico en la primera hora",
+        "a": [
+          "r_abx"
+        ],
+        "by": 60
+      },
+      {
+        "label": "TACAR para confirmar lesión aguda y descartar alternativas",
+        "a": [
+          "t_tacar"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Valorar corazón derecho (eco o biomarcadores)",
+        "a": [
+          "t_eco",
+          "t_card"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Pulso de metilprednisolona",
+        "a": [
+          "r_mp"
+        ],
+        "by": 75
+      }
+    ],
+    "avoid": [
+      {
+        "state": "grave",
+        "label": "Evitó la falla respiratoria progresiva"
+      },
+      {
+        "state": "critico",
+        "label": "Evitó la hipoxemia refractaria"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Exacerbación aguda de enfermedad pulmonar intersticial asociada a síndrome antisintetasa, con fenotipo inflamatorio/tipo SDRA: vidrio despulido nuevo sobre NINE/neumonía organizada, sin panal, corazón derecho normal y sin infección demostrada. Se manejó con alto flujo, búsqueda activa de infección, antibiótico empírico tras cultivos y pulsos de esteroide.",
+    "points": [
+      "Ninguna prueba aislada confirma la exacerbación: hay que confirmar lesión aguda (TACAR) y, en paralelo, buscar causas tratables (infección, TEP, cardiopatía, fármacos, hemorragia alveolar).",
+      "La infección puede imitar, coexistir o desencadenar la exacerbación: cultivos, PCR viral y búsqueda de oportunistas (Pneumocystis, Aspergillus) antes del antibiótico empírico.",
+      "No es lo mismo que la fibrosis pulmonar idiopática: aquí el sustrato puede ser inflamatorio y responder a inmunomodulación.",
+      "Cuatro fenotipos fisiológicos: fibrótico/UIP, inflamatorio/SDRA, dominado por hipertensión pulmonar y dominado por hemorragia alveolar. Primero se trata la amenaza más inmediata.",
+      "El alto flujo nasal es el soporte inicial preferido en falla leve a moderada, como prueba vigilada con reevaluación en 1–2 h; el índice ROX complementa, no sustituye, la valoración.",
+      "La VNI tiene una ventana estrecha: volúmenes corrientes altos causan lesión autoinfligida; si no descarga el esfuerzo, se escala en lugar de subir presiones.",
+      "En ventilación invasiva: VT 4–6 mL/kg PCI, meseta ≤ 30 y distensión lo más baja posible. En el fenotipo fibrótico, PEEP baja (4–8), sin reclutamientos y SpO₂ 88–92 %.",
+      "Esteroide: metilprednisolona 500–1000 mg/día por 3 días y luego 0.5–1 mg/kg/día (evidencia retrospectiva). En esclerosis sistémica, dosis altas arriesgan crisis renal.",
+      "Antifibróticos, ciclofosfamida, recambio plasmático y ECMO no son rescate rutinario. Pronóstico dinámico: prueba en UCI de 48–72 h con metas y paliativos tempranos."
+    ],
+    "refs": [
+      "Tonelli R, Orlandi M, Cuculo A, Lodeserto A, Michelacci S, Keller Sarmiento L, Moretti A, Samarelli AV, Raineri G, Cerri S, Giuggioli D, Marchioni A, Clini E. Acute exacerbation of systemic autoimmune rheumatic disease-associated interstitial lung disease: integrated pathophysiology and respiratory care. Critical Care. 2026 (Article in Press). https://doi.org/10.1186/s13054-026-06395-x",
+      "Luppi F, Manfredi A, Faverio P, et al. Treatment of acute exacerbation in interstitial lung disease secondary to autoimmune rheumatic diseases: More questions than answers. Autoimmun Rev. 2024;23(12):103668.",
+      "Johnson SR, Bernstein EJ, Bolster MB, et al. 2023 American College of Rheumatology (ACR)/American College of Chest Physicians (CHEST) Guideline for the Treatment of Interstitial Lung Disease in People with Systemic Autoimmune Rheumatic Diseases. Arthritis Rheumatol. 2024;76(8):1182–200.",
+      "Khor YH, Luppi F, Adegunsoye A, et al. Acute exacerbation in fibrotic interstitial lung disease: an International Working Group report. Am J Respir Crit Care Med. 2026."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Paciente con EPI asociada a enfermedad autoinmune y exacerbación aguda con falla respiratoria hipoxémica leve a moderada. ¿Cuál es el soporte inicial preferido?",
+      "options": [
+        "Intubación temprana para proteger el pulmón",
+        "Cánula nasal de alto flujo con reevaluación estrecha",
+        "VNI con PEEP alta hasta normalizar la saturación",
+        "ECMO venovenosa como primera medida"
+      ],
+      "correct": 1,
+      "why": "El alto flujo es el soporte inicial preferido en falla leve a moderada, usado como prueba fisiológica vigilada con reevaluación temprana."
+    },
+    {
+      "q": "En el fenotipo fibrótico/tipo UIP que requiere ventilación invasiva, ¿qué estrategia es la más adecuada?",
+      "options": [
+        "PEEP alta y maniobras de reclutamiento diarias",
+        "VT 8–10 mL/kg para evitar hipercapnia",
+        "Meta de SpO₂ de 98–100 % a cualquier costo",
+        "PEEP baja, VT 4–6 mL/kg y aceptar SpO₂ 88–92 %"
+      ],
+      "correct": 3,
+      "why": "El pulmón fibrótico casi no se recluta: la PEEP alta sobredistiende el pulmón aireado. Se usa una estrategia ultraprotectora de «reposo pulmonar»."
+    },
+    {
+      "q": "¿Qué riesgo específico tienen las dosis altas de glucocorticoide en la EPI asociada a esclerosis sistémica?",
+      "options": [
+        "Crisis renal esclerodérmica",
+        "Hemorragia alveolar difusa",
+        "Hipertensión pulmonar aguda",
+        "Fibrosis pulmonar acelerada"
+      ],
+      "correct": 0,
+      "why": "En esclerosis sistémica, los glucocorticoides en dosis altas se asocian a crisis renal; se usa la menor dosis eficaz."
+    }
+  ]
+}

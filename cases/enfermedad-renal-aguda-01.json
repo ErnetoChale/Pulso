@@ -1,0 +1,578 @@
+{
+  "id": "enfermedad-renal-aguda-01",
+  "v": 1,
+  "title": "Hombre de 67 años que acude a su cita tres semanas después de una hospitalización",
+  "specialty": "Medicina interna · Nefrología",
+  "level": "Intermedio",
+  "source": "Caso modelo basado en: Hu S, et al. Acute kidney disease after acute kidney injury: incidence, risk factors, and association with de novo chronic kidney disease. Ren Fail. 2026",
+  "setting": "Consulta externa de nefrología, 10:30 h",
+  "patient": {
+    "name": "Rogelio M.",
+    "age": 67,
+    "sex": "M",
+    "weight": 74,
+    "cc": "Cita de control tras hospitalización por insuficiencia cardiaca con lesión renal aguda"
+  },
+  "intro": "Llega caminando con su hija, que trae la hoja de egreso. Dice que se siente «cansado y mareado al pararse», pero que ya no le falta el aire.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Consulta: función renal sin recuperarse",
+      "v": {
+        "hr": 96,
+        "sbp": 104,
+        "dbp": 62,
+        "rr": 16,
+        "spo2": 96,
+        "t": 36.5
+      },
+      "d": "Mucosas algo secas, sin edema. Se marea al ponerse de pie. Sigue tomando todo lo que le recetaron al alta y algo más para la rodilla.",
+      "worse": {
+        "after": 45,
+        "to": "recaida"
+      }
+    },
+    "parcial": {
+      "label": "Plan incompleto",
+      "v": {
+        "hr": 90,
+        "sbp": 108,
+        "dbp": 64,
+        "rr": 16,
+        "spo2": 96,
+        "t": 36.5
+      },
+      "d": "Se corrigió un factor que mantiene el daño renal, pero persiste otro. Sin un plan completo el riesgo de una nueva lesión sigue alto.",
+      "worse": {
+        "after": 40,
+        "to": "recaida"
+      }
+    },
+    "objetivo": {
+      "label": "Plan de recuperación renal",
+      "goal": true,
+      "v": {
+        "hr": 82,
+        "sbp": 116,
+        "dbp": 70,
+        "rr": 15,
+        "spo2": 97,
+        "t": 36.5
+      },
+      "d": "Sin AINE, diurético ajustado al peso y al volumen, fármacos revisados y vigilancia programada de creatinina hasta el día 90 con evaluación de ERC a los 3 meses."
+    },
+    "recaida": {
+      "label": "Nueva lesión renal aguda (10 días después)",
+      "v": {
+        "hr": 108,
+        "sbp": 94,
+        "dbp": 56,
+        "rr": 20,
+        "spo2": 95,
+        "t": 36.6
+      },
+      "d": "Regresa por urgencias con orina escasa, náusea y debilidad. Se suma una nueva lesión renal sobre la enfermedad renal aguda que no se atendió.",
+      "worse": {
+        "after": 40,
+        "to": "hiperk"
+      }
+    },
+    "hiperk": {
+      "label": "Hiperkalemia grave y oliguria",
+      "v": {
+        "hr": 52,
+        "sbp": 90,
+        "dbp": 52,
+        "rr": 22,
+        "spo2": 94,
+        "t": 36.5
+      },
+      "d": "Bradicardia con ondas T picudas en el monitor. Requiere manejo urgente y probablemente terapia de reemplazo renal."
+    },
+    "hospital": {
+      "label": "Hospitalizado para manejo de la nueva LRA",
+      "v": {
+        "hr": 98,
+        "sbp": 100,
+        "dbp": 60,
+        "rr": 18,
+        "spo2": 96,
+        "t": 36.5
+      },
+      "d": "Ingresa a medicina interna para manejo de volumen y potasio. La recuperación renal ahora es más incierta."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Cómo se ha sentido desde que salió del hospital?",
+      "a": "Ya no me ahogo, pero estoy muy cansado, me mareo al pararme y orino menos que antes. He bajado como 4 kilos desde el alta."
+    },
+    {
+      "id": "h2",
+      "q": "¿Por qué estuvo hospitalizado?",
+      "a": "Por la insuficiencia del corazón: estaba hinchado y no podía respirar. Me pusieron mucho diurético en la vena y me dijeron que los riñones «se habían cansado»."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué medicamentos está tomando ahora?",
+      "a": "Furosemida 40 mg dos veces al día, losartán 50 mg, metformina 850 mg dos veces al día, atorvastatina y, desde hace dos semanas, ibuprofeno 400 mg tres veces al día por la rodilla."
+    },
+    {
+      "id": "h4",
+      "q": "¿Qué enfermedades tiene?",
+      "a": "Hipertensión desde hace 15 años, insuficiencia cardiaca desde hace 3 y diabetes tipo 2. Nunca me habían dicho que tuviera problemas del riñón."
+    },
+    {
+      "id": "h5",
+      "q": "¿Le dijeron que necesitó diálisis?",
+      "a": "No, me dijeron que estuvieron a punto, pero mejoré con el tratamiento."
+    },
+    {
+      "id": "h6",
+      "q": "¿Se pesa todos los días?",
+      "a": "No, nadie me dijo. Hoy en la farmacia pesé 74 kilos; al salir del hospital pesaba 78."
+    },
+    {
+      "id": "h7",
+      "q": "¿Alergias a medicamentos?",
+      "a": "Ninguna conocida."
+    },
+    {
+      "id": "h8",
+      "q": "¿Fuma, toma alcohol o usa drogas?",
+      "a": "Dejé de fumar hace 10 años. No tomo alcohol ni uso drogas."
+    },
+    {
+      "id": "h9",
+      "q": "¿Alguien en su familia tiene enfermedad de los riñones?",
+      "a": "No que yo sepa. Mi papá era diabético."
+    },
+    {
+      "id": "h10",
+      "q": "¿Tiene dificultad para orinar o chorro débil?",
+      "a": "No, orino bien, solo que poco y oscuro."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto general",
+      "f": "Consciente, orientado, cooperador. Se ve cansado."
+    },
+    {
+      "id": "e2",
+      "n": "Volumen: signos vitales ortostáticos y mucosas",
+      "f": "Acostado TA 112/66 y FC 88; de pie TA 96/58 y FC 106 con mareo. Mucosas secas, llenado capilar 3 s."
+    },
+    {
+      "id": "e3",
+      "n": "Cuello y tórax",
+      "f": "Sin ingurgitación yugular. Murmullo vesicular sin estertores."
+    },
+    {
+      "id": "e4",
+      "n": "Cardiovascular",
+      "f": "Ruidos rítmicos, taquicárdicos, sin galope ni soplos."
+    },
+    {
+      "id": "e5",
+      "n": "Extremidades",
+      "f": "Sin edema. Rodilla derecha con crepitación, sin derrame ni calor."
+    },
+    {
+      "id": "e6",
+      "n": "Abdomen y vejiga",
+      "f": "Blando, sin globo vesical, sin dolor a la percusión lumbar."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_hist",
+      "n": "Creatininas previas del expediente",
+      "min": 2,
+      "r": "Basal hace 6 meses: creatinina 0.9 mg/dL (TFGe 94). Pico al 3er día de hospitalización: 3.1 mg/dL (3.4 veces la basal, LRA estadio 3). Al egreso (día 10): 2.0 mg/dL."
+    },
+    {
+      "id": "t_qs",
+      "n": "Química sanguínea",
+      "min": 10,
+      "r": {
+        "recaida": "Creatinina 3.4 mg/dL · BUN 68 mg/dL · K 6.0 mmol/L · Na 133 mmol/L · HCO3 18 mmol/L · Glucosa 132 mg/dL",
+        "hiperk": "Creatinina 3.9 mg/dL · BUN 80 mg/dL · K 6.9 mmol/L · Na 132 mmol/L · HCO3 16 mmol/L",
+        "objetivo": "Creatinina 1.8 mg/dL · BUN 44 mg/dL · K 5.2 mmol/L · Na 137 mmol/L · HCO3 21 mmol/L · Glucosa 128 mg/dL. Control en 1 semana ya solicitado.",
+        "*": "Creatinina 1.8 mg/dL · BUN 44 mg/dL · K 5.2 mmol/L · Na 137 mmol/L · HCO3 21 mmol/L · Glucosa 128 mg/dL"
+      }
+    },
+    {
+      "id": "t_tfge",
+      "n": "TFGe (CKD-EPI 2021)",
+      "min": 2,
+      "r": {
+        "recaida": "TFGe 18 mL/min/1.73 m².",
+        "hiperk": "TFGe 15 mL/min/1.73 m².",
+        "*": "TFGe 41 mL/min/1.73 m² (basal 94). Creatinina 2.0 veces la basal al día 21: enfermedad renal aguda estadio 2."
+      }
+    },
+    {
+      "id": "t_ego",
+      "n": "Examen general de orina",
+      "min": 15,
+      "r": "Densidad 1.020 · pH 5.5 · Proteínas trazas · Sin hematuria ni leucocituria · Escasos cilindros granulosos. Sin cilindros eritrocitarios ni leucocitarios."
+    },
+    {
+      "id": "t_acr",
+      "n": "Cociente albúmina/creatinina en orina",
+      "min": 15,
+      "r": "45 mg/g (A2). Repetir a los 3 meses para definir si hay daño renal persistente."
+    },
+    {
+      "id": "t_us",
+      "n": "Ultrasonido renal y vesical",
+      "min": 30,
+      "r": "Riñones de 10.8 y 11.0 cm, ecogenicidad conservada, sin hidronefrosis. Vejiga sin residuo significativo."
+    },
+    {
+      "id": "t_bh",
+      "n": "Biometría hemática",
+      "min": 15,
+      "r": "Hb 12.4 g/dL · Leucocitos 7 800/µL · Plaquetas 230 000/µL"
+    },
+    {
+      "id": "t_ecg",
+      "n": "Electrocardiograma",
+      "min": 3,
+      "r": {
+        "hiperk": "Bradicardia sinusal 52 lpm, ondas T picudas y QRS de 120 ms.",
+        "*": "Taquicardia sinusal 96 lpm, sin datos de isquemia ni de hiperkalemia."
+      }
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_aine",
+      "n": "Suspender ibuprofeno y evitar AINE; paracetamol para el dolor de rodilla",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "parcial"
+          ],
+          "ifDone": [
+            "r_diur"
+          ],
+          "goto": "objetivo",
+          "note": "Con el AINE suspendido y el diurético ajustado, se retiran los dos factores que impiden la recuperación."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "parcial",
+          "note": "Se retira un nefrotóxico. Falta corregir la depleción de volumen."
+        },
+        {
+          "when": [
+            "recaida",
+            "hiperk"
+          ],
+          "note": "Necesario, pero ya no basta: hay una nueva LRA."
+        }
+      ],
+      "note": "Se explica por escrito qué analgésicos evitar."
+    },
+    {
+      "id": "r_diur",
+      "n": "Reducir furosemida según volumen y peso diario, con meta de peso seco",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "parcial"
+          ],
+          "ifDone": [
+            "r_aine"
+          ],
+          "goto": "objetivo",
+          "note": "El volumen se corrige y la perfusión renal mejora."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "parcial",
+          "note": "Se corrige la sobrediuresis. Aún toma un AINE."
+        },
+        {
+          "when": [
+            "recaida",
+            "hiperk"
+          ],
+          "note": "Ya no basta: hay una nueva LRA."
+        }
+      ],
+      "note": "Se le enseña a pesarse diario y a avisar si sube o baja más de 2 kg."
+    },
+    {
+      "id": "r_ara",
+      "n": "Suspender temporalmente losartán y reiniciarlo con control de creatinina y potasio",
+      "min": 3,
+      "delay": 10,
+      "note": "Con hipotensión ortostática y K 5.2, se pausa mientras se recupera el volumen. Se deja por escrito cuándo reiniciarlo, porque protege corazón y riñón a largo plazo."
+    },
+    {
+      "id": "r_metf",
+      "n": "Ajustar metformina a la TFGe (reducir dosis; suspender si baja de 30)",
+      "min": 2,
+      "note": "Con TFGe de 41 se reduce la dosis y se revisa en cada control de creatinina."
+    },
+    {
+      "id": "r_seg",
+      "n": "Programar creatinina seriada, consulta de nefrología hasta el día 90 y evaluación de ERC a los 3 meses",
+      "min": 3,
+      "note": "Plan: creatinina y potasio en 1 semana, luego cada 2–4 semanas; a los 3 meses TFGe y albuminuria para descartar ERC de novo."
+    },
+    {
+      "id": "r_furo_up",
+      "n": "Aumentar furosemida a 80 mg cada 12 h «para que orine más»",
+      "min": 3,
+      "harm": {
+        "when": [
+          "inicial",
+          "parcial"
+        ],
+        "msg": "Está depletado de volumen. Más diurético reduce la perfusión renal y precipita una nueva LRA. En el estudio, el uso reciente de diuréticos fue un factor de riesgo independiente de enfermedad renal aguda."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "parcial"
+          ],
+          "goto": "recaida"
+        }
+      ],
+      "note": "Se indica."
+    },
+    {
+      "id": "r_espiro",
+      "n": "Agregar espironolactona 25 mg al día por la insuficiencia cardiaca",
+      "min": 3,
+      "harm": {
+        "when": [
+          "inicial",
+          "parcial",
+          "recaida"
+        ],
+        "msg": "Con K 5.2, TFGe 41 y un riñón que aún no se recupera, iniciar un antagonista mineralocorticoide expone a hiperkalemia grave. Se reconsidera cuando la función renal y el potasio estén estables."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "parcial",
+            "recaida"
+          ],
+          "goto": "hiperk"
+        }
+      ],
+      "note": "Se indica."
+    },
+    {
+      "id": "r_alta",
+      "n": "Alta de nefrología: «la creatinina ya bajó respecto al hospital»",
+      "min": 2,
+      "harm": {
+        "when": [
+          "inicial",
+          "parcial"
+        ],
+        "msg": "Una creatinina 2 veces la basal al día 21 es enfermedad renal aguda, no recuperación. Casi la mitad de los sobrevivientes de LRA la presentan y duplica el riesgo de ERC de novo; necesita vigilancia después del alta."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "parcial"
+          ],
+          "goto": "recaida"
+        }
+      ],
+      "note": "Se da de alta."
+    },
+    {
+      "id": "r_tc",
+      "n": "Tomografía abdominal con contraste para estudiar la falla renal",
+      "min": 30,
+      "harm": {
+        "when": [
+          "inicial",
+          "parcial",
+          "recaida"
+        ],
+        "msg": "No aporta: la causa es clara (sobrediuresis y AINE tras una LRA por síndrome cardiorrenal) y el ultrasonido basta para descartar obstrucción. Suma un riesgo potencial sin beneficio."
+      },
+      "note": "Se realiza: sin hallazgos relevantes."
+    },
+    {
+      "id": "r_urg",
+      "n": "Enviar a urgencias para manejo de la LRA y del potasio",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "recaida",
+            "hiperk"
+          ],
+          "goto": "hospital"
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "parcial",
+          "objetivo"
+        ],
+        "msg": "Hoy no tiene criterios de urgencia: el manejo es ambulatorio con ajustes de fármacos y vigilancia estrecha."
+      },
+      "note": "Se envía con nota de referencia."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Enfermedad renal crónica G3b ya establecida",
+      "Nefritis intersticial aguda por ibuprofeno",
+      "Uropatía obstructiva por crecimiento prostático",
+      "Enfermedad renal aguda estadio 2 tras LRA estadio 3",
+      "Recuperación completa de la LRA (estadio 0)",
+      "Síndrome cardiorrenal crónico por congestión"
+    ],
+    "correct": 3
+  },
+  "disposition": {
+    "options": [
+      "Alta de nefrología y control anual con su médico familiar",
+      "Hospitalización para hidratación intravenosa",
+      "Seguimiento ambulatorio estrecho con creatinina seriada y nefrología hasta 3 meses",
+      "Ingreso a programa de hemodiálisis crónica",
+      "Envío a urgencias para estudio tomográfico"
+    ],
+    "correct": 2,
+    "why": "La enfermedad renal aguda es la ventana de 7 a 90 días para intervenir. Hoy no hay criterios de urgencia: se corrigen los factores que la mantienen y se vigila la creatinina hasta los 3 meses para detectar ERC de novo."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Revisar todos los medicamentos actuales",
+        "a": [
+          "h3"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Valorar el volumen con signos ortostáticos",
+        "a": [
+          "e2"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Comparar la creatinina actual con la basal para estadificar",
+        "a": [
+          "t_hist",
+          "t_tfge"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Suspender el AINE",
+        "a": [
+          "r_aine"
+        ],
+        "by": 35
+      },
+      {
+        "label": "Ajustar el diurético al volumen",
+        "a": [
+          "r_diur"
+        ],
+        "by": 40
+      },
+      {
+        "label": "Programar vigilancia renal hasta los 90 días y evaluar ERC a los 3 meses",
+        "a": [
+          "r_seg"
+        ]
+      },
+      {
+        "label": "Medir albuminuria",
+        "a": [
+          "t_acr"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "recaida",
+        "label": "Evitó una nueva lesión renal aguda"
+      },
+      {
+        "state": "hiperk",
+        "label": "Evitó la hiperkalemia grave"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Hombre con insuficiencia cardiaca, hipertensión y diabetes que tuvo LRA estadio 3 durante una hospitalización. Al día 21 su creatinina sigue en 2 veces la basal: enfermedad renal aguda (ERA) estadio 2. La mantienen la sobrediuresis y un AINE. Corregirlos y vigilarlo hasta los 90 días cambia su pronóstico renal.",
+    "points": [
+      "La enfermedad renal aguda (ERA, o AKD por sus siglas en inglés) es la persistencia de lesión renal de al menos estadio 1 entre los días 7 y 90 después de una LRA. Es una ventana para intervenir.",
+      "Se estadifica igual que la LRA, con la creatinina más alta entre el día 7 y el 90 respecto a la basal: estadio 1 de 1.5 a 1.9 veces, estadio 2 de 2.0 a 2.9 veces y estadio 3 de 3.0 veces o más. El estadio 0C (1.0 a 1.4 veces) también conlleva riesgo.",
+      "En una cohorte de 23 868 sobrevivientes de LRA, el 45.6 % evolucionó a ERA.",
+      "Factores de riesgo independientes: edad, hipertensión, insuficiencia cardiaca, cirrosis, síndrome hepatorrenal, uso reciente de diuréticos, TFGe basal más alta, LRA de mayor estadio y LRA que requirió diálisis.",
+      "La ERA casi duplica el riesgo de ERC de novo (HR 1.92). El riesgo crece con el estadio, del 0C (HR 1.74) al 3 (HR 4.57).",
+      "Una creatinina «más baja que en el hospital» no significa recuperación: hay que compararla con la basal.",
+      "Después del alta: revisa volumen y fármacos, suspende nefrotóxicos como los AINE, ajusta las dosis a la TFGe y pausa temporalmente los fármacos que elevan el potasio si hace falta.",
+      "Vigila creatinina y potasio de forma seriada y, a los 3 meses, TFGe y albuminuria para detectar ERC."
+    ],
+    "refs": [
+      "Hu S, Zhao X, Cheng Y, Ge S. Acute kidney disease after acute kidney injury: incidence, risk factors, and association with de novo chronic kidney disease. Renal Failure. 2026;48(1):2745291. doi: 10.1080/0886022X.2026.2745291",
+      "Chawla LS, Bellomo R, Bihorac A, et al. Acute kidney disease and renal recovery: consensus report of the acute disease quality initiative 16 workgroup. Nat Rev Nephrol. 2017;13(4):241–257. doi: 10.1038/nrneph.2017.2.",
+      "Kidney Disease: Improving Global Outcomes Acute Kidney Injury Work Group. KDIGO clinical practice guideline for acute kidney injury. Kidney Int Suppl. 2012;2:1–138."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Según el consenso ADQI 16, ¿cómo se define la enfermedad renal aguda después de una LRA?",
+      "options": [
+        "Lesión renal de al menos estadio 1 que persiste del día 7 al 90",
+        "Cualquier elevación de creatinina en las primeras 48 horas",
+        "TFGe menor de 60 mL/min/1.73 m² por más de 3 meses",
+        "Necesidad de diálisis durante más de 7 días seguidos"
+      ],
+      "correct": 0,
+      "why": "La ERA es la lesión renal que persiste entre los días 7 y 90 tras la LRA. Antes del día 7 es LRA; después de 3 meses se evalúa como ERC."
+    },
+    {
+      "q": "Un paciente con creatinina basal de 1.0 mg/dL tiene 1.3 mg/dL al día 30 después de una LRA. ¿En qué estadio ADQI está y qué implica?",
+      "options": [
+        "Estadio 1: requiere iniciar diálisis",
+        "Recuperación completa: no requiere seguimiento",
+        "Estadio 2: debe hospitalizarse",
+        "Estadio 0C: recuperación incompleta con más riesgo de ERC"
+      ],
+      "correct": 3,
+      "why": "De 1.0 a 1.4 veces la basal es estadio 0C. En el estudio, aun este grupo tuvo más riesgo de ERC de novo (HR 1.74) que quienes se recuperaron por completo."
+    },
+    {
+      "q": "En la cohorte de Hu y colaboradores, ¿cuál de estos factores se asoció de forma independiente con evolucionar de LRA a ERA?",
+      "options": [
+        "Uso de antibióticos",
+        "Síndrome hepatorrenal",
+        "Ingreso a terapia intensiva",
+        "Cirugía previa a la LRA"
+      ],
+      "correct": 1,
+      "why": "El síndrome hepatorrenal casi duplicó el riesgo (OR 1.95). Los antibióticos, la UCI y la cirugía se asociaron con menos riesgo, probablemente por sesgos de vigilancia y confusión residual."
+    }
+  ]
+}

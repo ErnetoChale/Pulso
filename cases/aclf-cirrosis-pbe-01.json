@@ -1,0 +1,615 @@
+{
+  "id": "aclf-cirrosis-pbe-01",
+  "v": 1,
+  "title": "Mujer de 59 años con cirrosis, fiebre y confusión",
+  "specialty": "Medicina interna · Hepatología",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Hähner JM, et al. Recent recommendations for the diagnosis and management of liver cirrhosis and its complications. Expert Rev Gastroenterol Hepatol 2026",
+  "setting": "Urgencias de hospital general sin programa de trasplante, 08:15 h",
+  "patient": {
+    "name": "Gloria P.",
+    "age": 59,
+    "sex": "F",
+    "weight": 68,
+    "cc": "Fiebre, dolor abdominal y confusión desde hace 2 días"
+  },
+  "intro": "La trae su hija porque desde ayer «dice cosas sin sentido» y está más amarilla. Tiene cirrosis con ascitis desde hace seis meses. Está somnolienta pero responde cuando le hablan.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Descompensación aguda con falla hepática y renal",
+      "v": {
+        "hr": 108,
+        "sbp": 100,
+        "dbp": 58,
+        "rr": 22,
+        "spo2": 95,
+        "t": 38.4
+      },
+      "d": "Somnolienta, desorientada en tiempo, con asterixis (encefalopatía grado II). Ictérica, con ascitis dolorosa. Orina poco.",
+      "worse": {
+        "after": 40,
+        "to": "aclf3"
+      }
+    },
+    "aclf3": {
+      "label": "ACLF grado 3",
+      "v": {
+        "hr": 124,
+        "sbp": 80,
+        "dbp": 42,
+        "rr": 26,
+        "spo2": 92,
+        "t": 38.9
+      },
+      "d": "Estuporosa, solo responde al dolor (encefalopatía grado III), presión arterial media de 55 mmHg pese a líquidos, anúrica.",
+      "worse": {
+        "after": 30,
+        "to": "muerte"
+      }
+    },
+    "tratada": {
+      "label": "Desencadenante en tratamiento",
+      "v": {
+        "hr": 98,
+        "sbp": 106,
+        "dbp": 62,
+        "rr": 20,
+        "spo2": 96,
+        "t": 37.9
+      },
+      "d": "Recibe antibiótico y albúmina. Sigue somnolienta pero más despierta, presión estable. La falla hepática y renal persisten: el riesgo de deterioro en las próximas 48–72 h es alto.",
+      "worse": {
+        "after": 90,
+        "to": "inicial"
+      }
+    },
+    "uci": {
+      "label": "Soporte orgánico en UCI",
+      "v": {
+        "hr": 106,
+        "sbp": 98,
+        "dbp": 56,
+        "rr": 16,
+        "spo2": 97,
+        "t": 38.2
+      },
+      "d": "Intubada para proteger la vía aérea y con noradrenalina. Presión arterial media de 68 mmHg. Sigue en ACLF grado 3."
+    },
+    "aceptada": {
+      "label": "Aceptada por centro de trasplante",
+      "goal": true,
+      "v": {
+        "hr": 96,
+        "sbp": 108,
+        "dbp": 64,
+        "rr": 18,
+        "spo2": 96,
+        "t": 37.6
+      },
+      "d": "El hepatólogo del centro de trasplante acepta el traslado para evaluación urgente. Viaja con el tratamiento del desencadenante en curso y con el expediente completo."
+    },
+    "muerte": {
+      "label": "Falla orgánica múltiple",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 38.0
+      },
+      "d": "Choque refractario con falla hepática, renal, cerebral y circulatoria que termina en paro cardiaco."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasó y cómo empezó?",
+      "a": "La hija responde: hace dos días empezó con fiebre y dolor en toda la panza. Ayer ya estaba confundida, no sabía qué día era y se dormía a cada rato."
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué enfermedades tiene?",
+      "a": "Cirrosis por hígado graso desde hace 3 años, diabetes tipo 2 desde hace 12 años y obesidad. Hace 6 meses se le llenó la panza de líquido por primera vez."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué medicamentos toma?",
+      "a": "Espironolactona 100 mg, furosemida 40 mg, carvedilol 6.25 mg e insulina glargina."
+    },
+    {
+      "id": "h4",
+      "q": "¿Ha tomado pastillas para dormir, calmantes o algo nuevo?",
+      "a": "No. Nada nuevo ni para dormir."
+    },
+    {
+      "id": "h5",
+      "q": "¿Ha estado estreñida o con diarrea?",
+      "a": "Evacua una vez al día, normal."
+    },
+    {
+      "id": "h6",
+      "q": "¿Ha vomitado sangre o tenido popó negra?",
+      "a": "No."
+    },
+    {
+      "id": "h7",
+      "q": "¿Toma alcohol, fuma o usa drogas?",
+      "a": "Nunca ha tomado ni fumado."
+    },
+    {
+      "id": "h8",
+      "q": "¿Se cayó o se golpeó la cabeza?",
+      "a": "No se ha caído."
+    },
+    {
+      "id": "h9",
+      "q": "¿Es alérgica a algún medicamento?",
+      "a": "No tiene alergias conocidas."
+    },
+    {
+      "id": "h10",
+      "q": "¿Cuál era su creatinina en estudios previos?",
+      "a": "En la consulta de hace un mes: creatinina 0.7 mg/dL."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Estado mental (West Haven)",
+      "f": "Somnolienta, despierta al hablarle, desorientada en tiempo, respuestas lentas. Encefalopatía grado II."
+    },
+    {
+      "id": "e2",
+      "n": "Asterixis y neurológico",
+      "f": "Asterixis presente. Pupilas iguales y reactivas, sin focalización ni rigidez de nuca."
+    },
+    {
+      "id": "e3",
+      "n": "Abdomen",
+      "f": "Ascitis moderada, dolor difuso a la palpación sin rebote franco."
+    },
+    {
+      "id": "e4",
+      "n": "Piel y mucosas",
+      "f": "Ictericia intensa, telangiectasias, eritema palmar. Mucosas secas."
+    },
+    {
+      "id": "e5",
+      "n": "Pulmones",
+      "f": "Murmullo vesicular disminuido en bases, sin estertores."
+    },
+    {
+      "id": "e6",
+      "n": "Vía aérea",
+      "f": "Protege la vía aérea, reflejo nauseoso presente, sin secreciones."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_glu",
+      "n": "Glucosa capilar",
+      "min": 2,
+      "r": "Glucosa 146 mg/dL"
+    },
+    {
+      "id": "t_quim",
+      "n": "Química sanguínea y función hepática",
+      "min": 20,
+      "r": {
+        "inicial": "Creatinina 1.7 mg/dL · BUN 44 mg/dL · Na 129 mEq/L · K 4.6 mEq/L · Bilirrubina total 6.8 mg/dL · Albúmina 2.4 g/dL. Creatinina 2.4 veces la basal: lesión renal aguda KDIGO 2.",
+        "aclf3": "Creatinina 2.8 mg/dL · BUN 66 mg/dL · Na 126 mEq/L · K 5.3 mEq/L · Bilirrubina total 9.4 mg/dL",
+        "tratada": "Creatinina 1.6 mg/dL · BUN 42 mg/dL · Na 130 mEq/L · K 4.4 mEq/L · Bilirrubina total 6.5 mg/dL",
+        "*": "Creatinina 1.7 mg/dL · BUN 44 mg/dL · Na 129 mEq/L · Bilirrubina total 6.8 mg/dL"
+      }
+    },
+    {
+      "id": "t_inr",
+      "n": "Tiempos de coagulación",
+      "min": 15,
+      "r": {
+        "aclf3": "INR 2.6 · TP 29 s · TTPa 44 s",
+        "*": "INR 1.9 · TP 22 s · TTPa 39 s"
+      }
+    },
+    {
+      "id": "t_bh",
+      "n": "Biometría hemática",
+      "min": 15,
+      "r": "Hb 10.4 g/dL · Leucocitos 14 600 /µL · Plaquetas 61 000 /µL · Bandas 9 %"
+    },
+    {
+      "id": "t_parac",
+      "n": "Paracentesis diagnóstica (citológico, Gram y cultivo)",
+      "min": 30,
+      "r": "Polimorfonucleares 820/µL. Gradiente albúmina suero-ascitis 1.6 g/dL. Gram sin bacterias. Cultivo pendiente. Diagnóstico de peritonitis bacteriana espontánea (≥ 250 PMN/µL)."
+    },
+    {
+      "id": "t_hemo",
+      "n": "Hemocultivos, urocultivo y radiografía de tórax",
+      "min": 30,
+      "r": "Radiografía sin consolidaciones. Examen de orina sin leucocituria. Cultivos en proceso."
+    },
+    {
+      "id": "t_gaso",
+      "n": "Gasometría venosa con lactato",
+      "min": 5,
+      "r": {
+        "aclf3": "pH 7.24 · pCO₂ 29 mmHg · HCO₃⁻ 13 mEq/L · Lactato 5.1 mmol/L",
+        "*": "pH 7.36 · pCO₂ 31 mmHg · HCO₃⁻ 18 mEq/L · Lactato 2.6 mmol/L"
+      }
+    },
+    {
+      "id": "t_tac",
+      "n": "Tomografía de cráneo simple",
+      "min": 40,
+      "r": "Sin hemorragia, sin lesiones ocupativas ni datos de edema cerebral."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_cef",
+      "n": "Cefalosporina de 3.ª generación IV (ceftriaxona) para peritonitis bacteriana espontánea, tras tomar cultivos",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "ifDone": [
+            "r_alb"
+          ],
+          "goto": "tratada",
+          "note": "Con antibiótico y albúmina la presión se estabiliza."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "note": "Antibiótico iniciado. Falta la albúmina para proteger el riñón."
+        },
+        {
+          "when": [
+            "aclf3"
+          ],
+          "note": "Necesario, pero ya no basta: requiere soporte orgánico."
+        }
+      ],
+      "delay": 15,
+      "note": "Se ajustará con el cultivo y la resistencia local."
+    },
+    {
+      "id": "r_alb",
+      "n": "Albúmina IV 1.5 g/kg el día 1 (100 g) y 1 g/kg el día 3",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "ifDone": [
+            "r_cef"
+          ],
+          "goto": "tratada",
+          "note": "Con antibiótico y albúmina la presión se estabiliza."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "note": "La albúmina sola no controla la infección: falta el antibiótico."
+        }
+      ],
+      "delay": 10,
+      "note": "Reduce la falla renal y la mortalidad en la peritonitis bacteriana espontánea."
+    },
+    {
+      "id": "r_lactu",
+      "n": "Lactulosa VO o por sonda, ajustada para lograr evacuaciones blandas sin deshidratar",
+      "min": 3,
+      "delay": 5,
+      "note": "Primera línea en la encefalopatía, junto con tratar el desencadenante."
+    },
+    {
+      "id": "r_susp",
+      "n": "Suspender diuréticos y carvedilol; evitar nefrotóxicos",
+      "min": 2,
+      "delay": 5,
+      "note": "Hay lesión renal aguda e hipotensión."
+    },
+    {
+      "id": "r_traslado",
+      "n": "Contactar al centro de trasplante para evaluación urgente y traslado",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "tratada"
+          ],
+          "goto": "aceptada"
+        },
+        {
+          "when": [
+            "uci"
+          ],
+          "ifDone": [
+            "r_cef"
+          ],
+          "goto": "aceptada",
+          "note": "Se acepta para traslado en ambulancia de terapia intensiva."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "note": "El centro acepta valorarla y pide iniciar ya antibiótico y albúmina; trasladará cuando el desencadenante esté en tratamiento."
+        },
+        {
+          "when": [
+            "aclf3"
+          ],
+          "note": "Primero hay que estabilizar: proteger la vía aérea e iniciar vasopresor."
+        }
+      ],
+      "note": "Se envían laboratorios, MELD y grado de ACLF."
+    },
+    {
+      "id": "r_iot",
+      "n": "Intubación orotraqueal para proteger la vía aérea",
+      "min": 15,
+      "effects": [
+        {
+          "when": [
+            "aclf3"
+          ],
+          "ifDone": [
+            "r_norepi"
+          ],
+          "goto": "uci"
+        },
+        {
+          "when": [
+            "aclf3"
+          ],
+          "note": "Intubada; sigue hipotensa y necesita vasopresor."
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "tratada"
+        ],
+        "msg": "Con encefalopatía grado II y vía aérea protegida no hay indicación de intubar; se reserva para grado III–IV."
+      },
+      "note": "Secuencia rápida con dosis reducidas."
+    },
+    {
+      "id": "r_norepi",
+      "n": "Noradrenalina con meta de presión arterial media ≥ 65 mmHg",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "aclf3"
+          ],
+          "ifDone": [
+            "r_iot"
+          ],
+          "goto": "uci"
+        },
+        {
+          "when": [
+            "aclf3"
+          ],
+          "note": "Mejora la presión; con encefalopatía grado III hay que proteger la vía aérea."
+        }
+      ],
+      "note": "Se inicia por catéter venoso."
+    },
+    {
+      "id": "r_benzo",
+      "n": "Lorazepam IV para la agitación",
+      "min": 3,
+      "harm": {
+        "msg": "Los sedantes, sobre todo las benzodiacepinas, empeoran la encefalopatía hepática; hay que revisar y evitar psicofármacos."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "tratada"
+          ],
+          "goto": "aclf3"
+        }
+      ],
+      "note": "Se aplica."
+    },
+    {
+      "id": "r_prot",
+      "n": "Dieta sin proteínas hasta que mejore la encefalopatía",
+      "min": 2,
+      "harm": {
+        "msg": "La restricción de proteínas acelera la sarcopenia sin beneficio. Se recomiendan 1.2–1.5 g/kg/día de proteína y 35–40 kcal/kg/día, con colación nocturna."
+      },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_cs",
+      "n": "Prednisolona por sospecha de hepatitis grave",
+      "min": 3,
+      "harm": {
+        "msg": "Los esteroides solo se consideran en hepatitis alcohólica grave sin infección no controlada. Aquí no hay alcohol y hay infección activa."
+      },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_esperar",
+      "n": "Observar 72 horas en piso antes de comentar con el centro de trasplante",
+      "min": 10,
+      "harm": {
+        "msg": "Toda ACLF debe comentarse de inmediato con un centro de trasplante; esperar cierra la ventana terapéutica y tiene su propia mortalidad."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "tratada"
+          ],
+          "goto": "aclf3"
+        }
+      ],
+      "note": "Se deja en observación."
+    },
+    {
+      "id": "r_rifax",
+      "n": "Rifaximina VO",
+      "min": 2,
+      "note": "Se usa como profilaxis secundaria si la encefalopatía recurre pese a lactulosa. No sustituye a la lactulosa ni a tratar el desencadenante."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Encefalopatía hepática aislada por estreñimiento",
+      "Síndrome hepatorrenal aislado sin infección",
+      "Hepatitis alcohólica grave con encefalopatía",
+      "Choque séptico urinario sin falla hepática",
+      "ACLF precipitada por peritonitis bacteriana espontánea",
+      "Hemorragia intracraneal por coagulopatía"
+    ],
+    "correct": 4
+  },
+  "disposition": {
+    "options": [
+      "Hospitalización en piso con revaloración en 7 días",
+      "Alta con antibiótico oral y cita en una semana",
+      "Terapia intermedia o intensiva y contacto inmediato con centro de trasplante",
+      "Cuidados paliativos exclusivos sin evaluar trasplante",
+      "Observación en urgencias 24 horas"
+    ],
+    "correct": 2,
+    "why": "Tiene ACLF (falla hepática más lesión renal aguda KDIGO 2): requiere vigilancia en terapia intermedia o intensiva, revaloración en 48–72 h y contacto inmediato con un centro de trasplante, porque el trasplante es la única terapia que modifica el pronóstico."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Descartar hipoglucemia como causa de la alteración mental",
+        "a": [
+          "t_glu"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Paracentesis diagnóstica temprana",
+        "a": [
+          "t_parac"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Medir bilirrubina, INR y creatinina para estratificar la falla orgánica",
+        "a": [
+          "t_quim",
+          "t_inr"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Antibiótico para la peritonitis bacteriana espontánea",
+        "a": [
+          "r_cef"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Albúmina en la peritonitis bacteriana espontánea con lesión renal",
+        "a": [
+          "r_alb"
+        ],
+        "by": 90
+      },
+      {
+        "label": "Lactulosa para la encefalopatía",
+        "a": [
+          "r_lactu"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Suspender diuréticos y betabloqueador",
+        "a": [
+          "r_susp"
+        ]
+      },
+      {
+        "label": "Contactar de inmediato al centro de trasplante",
+        "a": [
+          "r_traslado"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "aclf3",
+        "label": "Evitó la progresión a ACLF grado 3"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Mujer con cirrosis por hígado graso ya descompensada que presenta peritonitis bacteriana espontánea con bilirrubina de 6.8 mg/dL, INR de 1.9 y lesión renal aguda KDIGO 2: cumple la definición global de ACLF (falla hepática más una falla extrahepática). Hay que tratar el desencadenante de inmediato, dar soporte orgánico y comentarla ya con un centro de trasplante.",
+    "points": [
+      "Tras la primera descompensación, la inflamación sistémica decide el curso: cuanto mayor es al ingreso, más alto el riesgo de ACLF y muerte a corto plazo.",
+      "Definición global 2026: la falla hepática (bilirrubina ≥ 5 mg/dL con INR ≥ 1.5) es obligatoria. Grado 1: más una disfunción extrahepática; grado 2: una falla extrahepática; grado 3: dos o más.",
+      "La falla renal se define de forma dinámica como lesión renal aguda KDIGO ≥ 2, no por una creatinina fija. La encefalopatía grado III–IV cuenta como falla cerebral.",
+      "Las infecciones bacterianas son el desencadenante más frecuente (~35 %). Haz paracentesis diagnóstica en todo paciente hospitalizado o que se deteriora.",
+      "En la encefalopatía: busca y corrige el desencadenante, descarta otras causas de alteración mental, da lactulosa y evita sedantes. Rifaximina como profilaxis secundaria.",
+      "No restrinjas proteínas: 1.2–1.5 g/kg/día y 35–40 kcal/kg/día.",
+      "Protege la vía aérea en encefalopatía grado III–IV. Revalora en 48–72 h y en los días 3–7: es la ventana terapéutica.",
+      "Toda ACLF recién diagnosticada debe comentarse de inmediato con un centro de trasplante; en grado ≥ 2, o con CLIF-C ACLF en aumento, evaluación urgente para trasplante.",
+      "Ningún fármaco específico (G-CSF, esteroides fuera de la hepatitis alcohólica grave) ha mostrado beneficio claro. La terapia de reemplazo renal es puente a trasplante o recuperación."
+    ],
+    "refs": [
+      "Hähner JM, Peiffer KH, Praktiknjo M, Uschner FE, Trebicka J, McCoy MS. Recent recommendations for the diagnosis and management of liver cirrhosis and its complications. Expert Rev Gastroenterol Hepatol. Publicado en línea el 19 de noviembre de 2026. doi:10.1080/17474124.2026.2763519",
+      "Angeli P, Moreno C, Moreau R, et al. Acute-on-chronic liver failure: A global multisociety consensus on definitions. J Hepatol. 2026. doi: 10.1016/j.jhep.2026.09.005",
+      "Moreau R, Jalan R, Ginès P, et al. Acute-on-chronic liver failure is a distinct syndrome that develops in patients with acute decompensation of cirrhosis. Gastroenterology. 2013;144(7):1426–1437. doi: 10.1053/j.gastro.2013.02.042",
+      "European association for the study of the liver. EASL clinical practice guidelines for the management of patients with decompensated cirrhosis. J Hepatol. 2018;69(2):406–460."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Según la definición global de ACLF de 2026, ¿cuál es el criterio obligatorio?",
+      "options": [
+        "Creatinina ≥ 2 mg/dL",
+        "Encefalopatía grado III–IV",
+        "Necesidad de vasopresor",
+        "Bilirrubina ≥ 5 mg/dL con INR ≥ 1.5"
+      ],
+      "correct": 3,
+      "why": "El consenso global coloca la falla hepática como criterio central; la gravedad se gradúa por el número de fallas extrahepáticas."
+    },
+    {
+      "q": "En un paciente con cirrosis y encefalopatía hepática, ¿qué aporte de proteínas se recomienda?",
+      "options": [
+        "1.2–1.5 g/kg/día, sin restricción",
+        "0.5 g/kg/día",
+        "Suspender las proteínas hasta que despierte",
+        "Solo aminoácidos de cadena ramificada IV"
+      ],
+      "correct": 0,
+      "why": "La restricción proteica acelera la sarcopenia sin beneficio. EASL recomienda 1.2–1.5 g/kg de peso seco al día y 35–40 kcal/kg/día."
+    },
+    {
+      "q": "¿Cuál de estas situaciones obliga a contactar de inmediato a un centro con trasplante o TIPS?",
+      "options": [
+        "Ascitis grado 1 controlada con diuréticos",
+        "Várices pequeñas en una endoscopia de tamizaje",
+        "Una ACLF recién diagnosticada",
+        "Elastografía hepática de 12 kPa"
+      ],
+      "correct": 2,
+      "why": "Las tres situaciones de traslado urgente son: hemorragia variceal de alto riesgo, cualquier ACLF y el síndrome hepatorrenal sin respuesta a 48 h de vasoconstrictor."
+    }
+  ]
+}

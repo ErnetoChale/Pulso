@@ -1,0 +1,581 @@
+{
+  "id": "cardiorrenal-congestion-01",
+  "v": 1,
+  "title": "Hombre de 72 años muy hinchado al que le dijeron que «tiene los riñones mal»",
+  "specialty": "Medicina interna · Cardiología y Nefrología",
+  "level": "Intermedio",
+  "source": "Caso modelo basado en: Mauriello A, et al. Cardiorenal Syndrome: From Hemodynamic and Humoral Pathophysiology to New Frontiers in Modulation and Enabling Therapy—Part 1. Biomedicines 2026",
+  "setting": "Urgencias de hospital general, 11:20 h",
+  "patient": {
+    "name": "Alberto S.",
+    "age": 72,
+    "sex": "M",
+    "weight": 92,
+    "cc": "Hinchazón de piernas y abdomen desde hace 10 días; orina poco"
+  },
+  "intro": "Lo trae su hija en silla de ruedas, con las piernas muy hinchadas y el abdomen distendido. Hace 5 días, en su centro de salud, le dijeron que «tiene los riñones mal» porque le subió la creatinina y le suspendieron la furosemida.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Congestión con creatinina alta",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 96,
+        "sbp": 118,
+        "dbp": 72,
+        "rr": 24,
+        "spo2": 91,
+        "t": 36.4
+      },
+      "d": "Ingurgitación yugular, edema hasta los muslos, ascitis y estertores basales. Orina unos 20 mL/h.",
+      "worse": {
+        "after": 60,
+        "to": "oliguria"
+      }
+    },
+    "oliguria": {
+      "label": "Congestión grave con oliguria",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 108,
+        "sbp": 110,
+        "dbp": 68,
+        "rr": 30,
+        "spo2": 86,
+        "t": 36.4
+      },
+      "d": "Disnea en reposo, estertores hasta los campos medios y orina de 5 mL/h. El potasio subió.",
+      "worse": {
+        "after": 40,
+        "to": "paro"
+      }
+    },
+    "edema_pulm": {
+      "label": "Edema agudo pulmonar",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 118,
+        "sbp": 132,
+        "dbp": 80,
+        "rr": 34,
+        "spo2": 82,
+        "t": 36.4
+      },
+      "d": "Después de la carga de líquidos está sentado, angustiado, con espuma rosada y estertores en todo el tórax.",
+      "worse": {
+        "after": 20,
+        "to": "paro"
+      }
+    },
+    "respuesta": {
+      "label": "Respuesta al diurético",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 88,
+        "sbp": 112,
+        "dbp": 70,
+        "rr": 20,
+        "spo2": 94,
+        "t": 36.4
+      },
+      "d": "Orina 250 mL/h y respira mejor. Persisten el edema y la ingurgitación yugular. La creatinina de control subió un poco.",
+      "worse": {
+        "after": 90,
+        "to": "inicial"
+      }
+    },
+    "descongestion": {
+      "label": "Descongestión en curso",
+      "goal": true,
+      "rhythm": "sinus",
+      "v": {
+        "hr": 82,
+        "sbp": 110,
+        "dbp": 68,
+        "rr": 18,
+        "spo2": 95,
+        "t": 36.4
+      },
+      "d": "Balance negativo sostenido con buena natriuresis. Menos edema y ortopnea. La creatinina se estabiliza aunque no regresa de inmediato a la basal."
+    },
+    "paro": {
+      "label": "Paro cardiorrespiratorio",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 36.2
+      },
+      "d": "Paro por hipoxemia e hiperpotasemia que no responde a la reanimación."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasó y cómo empezó?",
+      "a": "Hace 10 días se le empezaron a hinchar los pies; ahora tiene hinchadas las piernas y la panza. Desde hace 3 noches duerme sentado porque se ahoga acostado. Orina muy poco."
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué enfermedades tiene?",
+      "a": "Infarto hace 7 años con «corazón débil» (insuficiencia cardiaca), una válvula que no cierra bien, diabetes tipo 2 y riñones «un poco cansados»."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué medicamentos toma?",
+      "a": "Sacubitril/valsartán, bisoprolol, espironolactona y dapagliflozina. Tomaba furosemida 40 mg cada 12 h, pero se la suspendieron hace 5 días."
+    },
+    {
+      "id": "h4",
+      "q": "¿Por qué le quitaron la furosemida?",
+      "a": "Le salió la creatinina en 1.7 (antes era 1.3) y le dijeron que la furosemida «le estaba dañando el riñón»."
+    },
+    {
+      "id": "h5",
+      "q": "¿Cuánto pesa normalmente?",
+      "a": "En su cartilla de insuficiencia cardiaca su peso seco es de 84 kg."
+    },
+    {
+      "id": "h6",
+      "q": "¿Ha tenido vómito, diarrea o ha comido y tomado poco?",
+      "a": "No. Come normal y toma agua como siempre, aunque le dijeron que no se pasara de litro y medio."
+    },
+    {
+      "id": "h7",
+      "q": "¿Es alérgico a algún medicamento?",
+      "a": "No."
+    },
+    {
+      "id": "h8",
+      "q": "¿Fuma o toma alcohol?",
+      "a": "Dejó de fumar hace 7 años. No toma alcohol."
+    },
+    {
+      "id": "h9",
+      "q": "¿Le cuesta trabajo orinar o tiene chorro débil?",
+      "a": "No. Orina poco, pero sin dificultad ni dolor."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto general",
+      "f": "Sentado, con disnea al hablar frases largas. Alerta y orientado."
+    },
+    {
+      "id": "e2",
+      "n": "Cuello (presión venosa yugular)",
+      "f": "Ingurgitación yugular a 12 cm a 45°, con reflujo hepatoyugular positivo y onda v prominente."
+    },
+    {
+      "id": "e3",
+      "n": "Pulmones",
+      "f": "Estertores en ambas bases y matidez basal derecha."
+    },
+    {
+      "id": "e4",
+      "n": "Corazón",
+      "f": "S3 y soplo holosistólico en el foco tricuspídeo que aumenta con la inspiración."
+    },
+    {
+      "id": "e5",
+      "n": "Abdomen",
+      "f": "Ascitis moderada, hígado doloroso a 4 cm del reborde costal."
+    },
+    {
+      "id": "e6",
+      "n": "Extremidades y perfusión",
+      "f": "Edema con fóvea ++++ hasta los muslos. Pies calientes, llenado capilar de 2 s: la perfusión está conservada."
+    },
+    {
+      "id": "e7",
+      "n": "Peso",
+      "f": "92 kg: 8 kg arriba de su peso seco."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_qs",
+      "n": "Química sanguínea y electrolitos",
+      "min": 30,
+      "r": {
+        "inicial": "Creatinina 2.1 mg/dL · BUN 58 mg/dL · Sodio 132 mmol/L · Potasio 5.4 mmol/L · Bicarbonato 21 mmol/L",
+        "oliguria": "Creatinina 2.9 mg/dL · BUN 74 mg/dL · Sodio 130 mmol/L · Potasio 6.2 mmol/L · Bicarbonato 17 mmol/L",
+        "respuesta": "Creatinina 2.4 mg/dL · BUN 62 mg/dL · Sodio 134 mmol/L · Potasio 4.8 mmol/L · Hemoglobina 13.9 g/dL. La creatinina sube por la descongestión (hemoconcentración), no por lesión tubular.",
+        "descongestion": "Creatinina 2.3 mg/dL · BUN 60 mg/dL · Sodio 135 mmol/L · Potasio 4.4 mmol/L",
+        "edema_pulm": "Creatinina 2.2 mg/dL · Potasio 5.5 mmol/L · Sodio 131 mmol/L",
+        "*": "Creatinina 2.1 mg/dL · BUN 58 mg/dL · Sodio 132 mmol/L · Potasio 5.4 mmol/L"
+      }
+    },
+    {
+      "id": "t_bnp",
+      "n": "NT-proBNP",
+      "min": 30,
+      "r": "NT-proBNP 9 850 pg/mL. Con TFG baja el valor tiende a subir, pero conserva su valor pronóstico."
+    },
+    {
+      "id": "t_nau",
+      "n": "Sodio urinario en muestra aislada (2 h después del diurético IV)",
+      "min": 10,
+      "r": {
+        "respuesta": "Sodio urinario 96 mmol/L: buena respuesta natriurética (más de 50–70 mmol/L).",
+        "descongestion": "Sodio urinario 88 mmol/L: buena respuesta natriurética.",
+        "*": "Sodio urinario 28 mmol/L sin diurético reciente: indica avidez de sodio, pero solo sirve para evaluar la respuesta si se toma 2 h después del diurético IV."
+      }
+    },
+    {
+      "id": "t_pocus",
+      "n": "Ultrasonido a pie de cama: vena cava inferior y VExUS",
+      "min": 8,
+      "r": {
+        "inicial": "VCI de 2.6 cm sin colapso inspiratorio; onda S invertida en la vena hepática; porta con pulsatilidad mayor de 50 %; Doppler venoso intrarrenal monofásico. VExUS grado 3: congestión venosa grave.",
+        "oliguria": "VCI de 2.8 cm sin colapso; VExUS grado 3.",
+        "respuesta": "VCI de 2.3 cm con colapso menor de 50 %; Doppler intrarrenal bifásico. VExUS grado 2.",
+        "descongestion": "VCI de 1.9 cm con colapso cercano a 50 %. VExUS grado 1.",
+        "*": "VCI dilatada sin colapso; VExUS grado 3."
+      }
+    },
+    {
+      "id": "t_eco",
+      "n": "Ecocardiograma transtorácico",
+      "min": 20,
+      "r": "FEVI de 33 %, ventrículo derecho dilatado con TAPSE de 13 mm, insuficiencia tricuspídea grave y PSAP estimada de 52 mmHg."
+    },
+    {
+      "id": "t_gaso",
+      "n": "Gasometría venosa con lactato",
+      "min": 5,
+      "r": {
+        "oliguria": "pH 7.29 · Lactato 1.9 mmol/L · Bicarbonato 17 mmol/L",
+        "*": "pH 7.36 · Lactato 1.4 mmol/L · Bicarbonato 21 mmol/L"
+      }
+    },
+    {
+      "id": "t_ego",
+      "n": "Examen general de orina",
+      "min": 15,
+      "r": "Densidad 1.015 · Proteínas 30 mg/dL · Sin cilindros granulosos ni eritrocitos dismórficos."
+    },
+    {
+      "id": "t_usrenal",
+      "n": "Ultrasonido renal y vesical",
+      "min": 20,
+      "r": "Riñones de 10.5 cm con buena diferenciación corticomedular, sin hidronefrosis. Orina residual de 60 mL."
+    },
+    {
+      "id": "t_rx",
+      "n": "Radiografía de tórax",
+      "min": 15,
+      "r": "Cardiomegalia, redistribución vascular y derrame pleural bilateral pequeño, mayor del lado derecho."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_o2",
+      "n": "Oxígeno por puntas nasales para SpO₂ ≥ 92 %",
+      "min": 2,
+      "note": "La SpO₂ sube a 94 %."
+    },
+    {
+      "id": "r_furo",
+      "n": "Furosemida IV en bolo: 2 veces su dosis oral diaria (160 mg IV)",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "respuesta"
+        },
+        {
+          "when": [
+            "oliguria",
+            "edema_pulm"
+          ],
+          "goto": "inicial",
+          "note": "Empieza a orinar; mejora parcial."
+        },
+        {
+          "when": [
+            "respuesta"
+          ],
+          "note": "Se programa el siguiente bolo; mantiene la diuresis."
+        }
+      ],
+      "note": "Se aplica el bolo y se coloca sonda para cuantificar la diuresis."
+    },
+    {
+      "id": "r_furo_baja",
+      "n": "Furosemida 20 mg IV",
+      "min": 3,
+      "delay": 10,
+      "note": "Dosis insuficiente para alguien que tomaba 80 mg al día por vía oral: orina 40 mL/h y el sodio urinario a las 2 h es de 35 mmol/L."
+    },
+    {
+      "id": "r_continuar",
+      "n": "Seguir descongestionando aunque suba la creatinina (guiarse por natriuresis, diuresis, peso y PA)",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "respuesta"
+          ],
+          "ifDone": [
+            "t_nau"
+          ],
+          "goto": "descongestion"
+        },
+        {
+          "when": [
+            "respuesta"
+          ],
+          "note": "Sin medir el sodio urinario no sabes si la respuesta es suficiente. Mídelo 2 h después del bolo."
+        }
+      ],
+      "note": "Se mantiene el esquema IV."
+    },
+    {
+      "id": "r_suspender",
+      "n": "Suspender la furosemida porque subió la creatinina",
+      "min": 2,
+      "effects": [
+        {
+          "when": [
+            "respuesta",
+            "descongestion"
+          ],
+          "goto": "inicial",
+          "note": "Vuelve a retener líquido y deja de orinar."
+        }
+      ],
+      "harm": {
+        "msg": "Durante una descongestión eficaz, una subida moderada de la creatinina suele ser funcional (hemoconcentración, menor presión intraglomerular) y de buen pronóstico. Suspender el diurético deja al riñón congestionado."
+      },
+      "note": "Se suspende el diurético."
+    },
+    {
+      "id": "r_liquidos",
+      "n": "Carga de solución salina 0.9 % 1 000 mL por «lesión renal prerrenal»",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "respuesta",
+            "oliguria",
+            "descongestion"
+          ],
+          "goto": "edema_pulm"
+        }
+      ],
+      "harm": {
+        "msg": "El riñón no está hipoperfundido sino congestionado: la presión venosa alta reduce el gradiente de perfusión renal. Dar líquidos empeora la congestión y provoca edema pulmonar."
+      },
+      "note": "Se pasa la carga."
+    },
+    {
+      "id": "r_dobuta",
+      "n": "Dobutamina IV en infusión",
+      "min": 5,
+      "harm": {
+        "when": [
+          "inicial",
+          "respuesta",
+          "descongestion",
+          "edema_pulm"
+        ],
+        "msg": "No hay datos de bajo gasto: PA conservada, extremidades calientes y lactato normal. El problema es la congestión venosa, no la falta de flujo anterógrado; el inotrópico agrega riesgo de arritmias."
+      },
+      "note": "Aparecen extrasístoles ventriculares frecuentes; la diuresis no cambia."
+    },
+    {
+      "id": "r_vni",
+      "n": "Ventilación no invasiva (CPAP/BiPAP)",
+      "min": 5,
+      "delay": 15,
+      "effects": [
+        {
+          "when": [
+            "edema_pulm"
+          ],
+          "note": "Mejora la SpO₂ a 90 %; falta tratar la congestión."
+        }
+      ],
+      "note": "Se coloca la mascarilla."
+    },
+    {
+      "id": "r_k",
+      "n": "Tratar la hiperpotasemia: gluconato de calcio 10 % 10 mL IV + insulina rápida 10 U con 25 g de glucosa IV",
+      "min": 5,
+      "delay": 15,
+      "harm": {
+        "when": [
+          "respuesta",
+          "descongestion"
+        ],
+        "msg": "Con potasio normal no está indicado y expone a hipoglucemia."
+      },
+      "note": "Se administra con monitoreo ECG y glucemias capilares."
+    },
+    {
+      "id": "r_hd",
+      "n": "Hemodiálisis o ultrafiltración urgente",
+      "min": 30,
+      "effects": [
+        {
+          "when": [
+            "oliguria"
+          ],
+          "goto": "respuesta",
+          "note": "Rescate ante resistencia diurética e hiperpotasemia."
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "respuesta",
+          "descongestion"
+        ],
+        "msg": "Primero se da un diurético de asa IV a dosis adecuada. La terapia de reemplazo se reserva para la resistencia diurética refractaria o para la hiperpotasemia y la acidosis que no responden."
+      },
+      "note": "Nefrología coloca un catéter y empieza la sesión."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Lesión renal aguda prerrenal por hipovolemia",
+      "Síndrome cardiorrenal tipo 1 por congestión venosa",
+      "Necrosis tubular aguda por nefrotóxicos",
+      "Síndrome hepatorrenal por cirrosis con ascitis",
+      "Uropatía obstructiva por crecimiento prostático",
+      "Glomerulonefritis rápidamente progresiva"
+    ],
+    "correct": 1
+  },
+  "disposition": {
+    "options": [
+      "Alta con furosemida oral reiniciada y cita en 1 semana",
+      "Observación de 6 h en urgencias",
+      "Terapia intensiva para hemodiálisis inmediata",
+      "Hospitalización con descongestión IV y vigilancia de función renal",
+      "Hospitalización en nefrología para biopsia renal"
+    ],
+    "correct": 3,
+    "why": "Necesita descongestión IV hospitalaria con medición de diuresis, natriuresis, peso, electrolitos y creatinina, y ajustar su tratamiento de base al egreso."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Evaluar la congestión (presión yugular o VExUS) en los primeros 20 min",
+        "a": [
+          "e2",
+          "t_pocus"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Evaluar la perfusión (extremidades, PA, lactato) para distinguir congestión de bajo gasto",
+        "a": [
+          "e6",
+          "t_gaso"
+        ],
+        "by": 25
+      },
+      {
+        "label": "Furosemida IV a dosis adecuada en los primeros 40 min",
+        "a": [
+          "r_furo"
+        ],
+        "by": 40
+      },
+      {
+        "label": "Pedir química y electrolitos",
+        "a": [
+          "t_qs"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Medir el sodio urinario para evaluar la respuesta al diurético",
+        "a": [
+          "t_nau"
+        ]
+      },
+      {
+        "label": "Continuar la descongestión pese a la subida de la creatinina",
+        "a": [
+          "r_continuar"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "edema_pulm",
+        "label": "No provocó edema pulmonar con líquidos"
+      },
+      {
+        "state": "oliguria",
+        "label": "Evitó la oliguria grave"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Síndrome cardiorrenal tipo 1: insuficiencia cardiaca descompensada con congestión sistémica grave (insuficiencia tricuspídea, VD dilatado, VExUS 3) y creatinina elevada. El riñón falla por presión venosa alta y edema intersticial, no por falta de volumen. El error que lo trajo fue suspender el diurético por la creatinina. El tratamiento es descongestionar con diurético de asa IV a dosis adecuada y valorar la respuesta con natriuresis y diuresis, sin asustarse por una subida moderada de la creatinina.",
+    "points": [
+      "El síndrome cardiorrenal tiene 5 tipos; el tipo 1 (IC aguda que daña el riñón) es el más frecuente.",
+      "La presión venosa central alta se transmite a las venas renales: baja el gradiente de perfusión, aumenta la presión intersticial en una cápsula poco distensible y reduce la filtración.",
+      "El modelo de «falla anterógrada» (bajo gasto) aplica a la hipotensión o el choque. Con PA conservada y extremidades calientes, la causa dominante es la congestión.",
+      "En estudios, la PVC alta al ingreso y su persistencia tras el tratamiento se asociaron con empeoramiento de la función renal.",
+      "VExUS (VCI, vena hepática, porta y Doppler intrarrenal) y el índice de estasis venosa renal caracterizan la congestión; el patrón intrarrenal monofásico se asocia con resistencia diurética. Aún no hay pruebas de que guiar el tratamiento con ellos mejore los desenlaces.",
+      "Hay dos tipos de empeoramiento renal: funcional durante una descongestión eficaz (hemoconcentración, sin lesión tubular y de buen pronóstico) y estructural cuando la congestión persiste.",
+      "La creatinina se interpreta junto con el grado de descongestión, la diuresis, la natriuresis y la PA. Sola es un marcador tardío e incompleto.",
+      "Cistatina C, NGAL, KIM-1, proencefalina, galectina 3 y sST2 aportan información pronóstica complementaria, pero no sustituyen a la creatinina ni se recomiendan de rutina.",
+      "El NT-proBNP sube cuando baja la TFG, pero conserva su valor pronóstico en cualquier nivel de función renal."
+    ],
+    "refs": [
+      "Mauriello A, Cetoretta V, Del Giudice C, Correra A, Maratea AC, Gioia R, Liccardo B, Esposito G, Russo V, D'Andrea A. Cardiorenal Syndrome: From Hemodynamic and Humoral Pathophysiology to New Frontiers in Modulation and Enabling Therapy—Part 1. Biomedicines. 2026;14:2327. doi:10.3390/biomedicines14102327",
+      "Rangaswami J, Bhalla V, Blair JEA, Chang TI, Costa S, Lentine KL, Lerma EV, Mezue K, Molitch M, Mullens W, et al. Cardiorenal Syndrome: Classification, Pathophysiology, Diagnosis, and Treatment Strategies: A Scientific Statement From the American Heart Association. Circulation 2019;139:e840–e878.",
+      "Mullens W, Abrahams Z, Francis GS, Sokos G, Taylor DO, Starling RC, Young JB, Tang WHW. Importance of Venous Congestion for Worsening of Renal Function in Advanced Decompensated Heart Failure. J Am Coll Cardiol 2009;53:589–596.",
+      "Damman K, Testani JM. The Kidney in Heart Failure: An Update. Eur Heart J 2015;36:1437–1444."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "En un paciente con IC descompensada, PA de 118/72 y extremidades calientes, ¿cuál es el principal mecanismo del deterioro renal?",
+      "options": [
+        "Hipovolemia por exceso de diurético",
+        "Bajo gasto cardiaco con hipoperfusión arterial",
+        "Glomerulonefritis por complejos inmunes",
+        "Congestión venosa renal por presión venosa central alta"
+      ],
+      "correct": 3,
+      "why": "Con perfusión conservada, la presión venosa elevada reduce el gradiente de perfusión renal y aumenta la presión intersticial: ese es el motor del síndrome cardiorrenal tipo 1."
+    },
+    {
+      "q": "Durante la descongestión IV, la creatinina sube de 2.1 a 2.4 mg/dL; el paciente orina bien, el sodio urinario es alto y está menos congestionado. ¿Qué haces?",
+      "options": [
+        "Continuar la descongestión y vigilar",
+        "Suspender el diurético y dar solución salina",
+        "Iniciar hemodiálisis",
+        "Cambiar a dobutamina"
+      ],
+      "correct": 0,
+      "why": "Una subida moderada de creatinina durante una descongestión eficaz suele ser funcional y de buen pronóstico; se interpreta con la diuresis, la natriuresis y el estado de congestión."
+    },
+    {
+      "q": "¿Qué hallazgo del ultrasonido Doppler intrarrenal se asocia más con resistencia diurética y empeoramiento renal?",
+      "options": [
+        "Flujo venoso continuo",
+        "Flujo venoso monofásico",
+        "Índice de resistencia arterial de 0.6",
+        "Riñones de tamaño normal"
+      ],
+      "correct": 1,
+      "why": "El patrón venoso intrarrenal monofásico refleja congestión grave y se asoció con empeoramiento renal y resistencia diurética, sobre todo con VExUS grado 3."
+    }
+  ]
+}

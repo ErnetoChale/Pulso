@@ -1,0 +1,690 @@
+{
+  "id": "choque-septico-llenado-capilar-01",
+  "v": 1,
+  "title": "Mujer de 68 años con fiebre, escalofríos y piel amarilla",
+  "specialty": "Medicina crítica · Reanimación",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Hernandez G, Carmona P, Ait-Oufella H. Monitoring capillary refill time in septic shock. Intensive Care Med 2024",
+  "setting": "Urgencias de hospital general, 16:40 h",
+  "patient": {
+    "name": "Rosa M.",
+    "age": 68,
+    "sex": "F",
+    "weight": 70,
+    "cc": "Fiebre, escalofríos y dolor en la parte alta derecha del abdomen desde ayer"
+  },
+  "intro": "La trae su hija en silla de ruedas. Está amarilla, tiembla de frío y tiene las manos heladas. En triage la presión fue de 84/48 mmHg.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Ingreso",
+      "rhythm": "st",
+      "v": {
+        "hr": 118,
+        "sbp": 84,
+        "dbp": 48,
+        "rr": 24,
+        "spo2": 94,
+        "t": 38.9
+      },
+      "d": "Ictérica, alerta pero ansiosa. Manos frías, livideces en ambas rodillas y llenado capilar lento.",
+      "worse": {
+        "after": 25,
+        "to": "grave"
+      }
+    },
+    "grave": {
+      "label": "Hipoperfusión que avanza",
+      "rhythm": "st",
+      "v": {
+        "hr": 136,
+        "sbp": 72,
+        "dbp": 40,
+        "rr": 30,
+        "spo2": 91,
+        "t": 39.2
+      },
+      "d": "Confusa y somnolienta. Las livideces suben a los muslos y el llenado capilar es de más de 7 s.",
+      "worse": {
+        "after": 20,
+        "to": "muerte"
+      }
+    },
+    "respondedor": {
+      "label": "Responde a volumen",
+      "rhythm": "st",
+      "v": {
+        "hr": 108,
+        "sbp": 92,
+        "dbp": 52,
+        "rr": 22,
+        "spo2": 94,
+        "t": 38.7
+      },
+      "d": "Más despierta. El llenado capilar bajó, pero todavía es mayor de 3 s.",
+      "worse": {
+        "after": 35,
+        "to": "inicial"
+      }
+    },
+    "meseta": {
+      "label": "Ya no responde a volumen",
+      "rhythm": "st",
+      "v": {
+        "hr": 106,
+        "sbp": 90,
+        "dbp": 50,
+        "rr": 22,
+        "spo2": 94,
+        "t": 38.6
+      },
+      "d": "Tras el segundo bolo casi no cambió el llenado capilar. Sigue con manos frías y PAM limítrofe.",
+      "worse": {
+        "after": 30,
+        "to": "inicial"
+      }
+    },
+    "pam65": {
+      "label": "PAM en meta, perfusión aún anormal",
+      "rhythm": "st",
+      "v": {
+        "hr": 102,
+        "sbp": 104,
+        "dbp": 54,
+        "rr": 21,
+        "spo2": 95,
+        "t": 38.4
+      },
+      "d": "Con norepinefrina la PAM es de 70 mmHg, pero el llenado capilar sigue en 3.6 s y persisten livideces leves.",
+      "worse": {
+        "after": 60,
+        "to": "inicial"
+      }
+    },
+    "perfundido": {
+      "label": "Perfusión mejor, sin antibiótico",
+      "rhythm": "st",
+      "v": {
+        "hr": 98,
+        "sbp": 124,
+        "dbp": 66,
+        "rr": 20,
+        "spo2": 95,
+        "t": 38.6
+      },
+      "d": "Con PAM de 85 mmHg el llenado capilar baja a 2.6 s. Pero la infección sigue sin antibiótico.",
+      "worse": {
+        "after": 30,
+        "to": "inicial"
+      }
+    },
+    "sobrecarga": {
+      "label": "Sobrecarga de líquidos",
+      "rhythm": "st",
+      "v": {
+        "hr": 112,
+        "sbp": 90,
+        "dbp": 48,
+        "rr": 28,
+        "spo2": 89,
+        "t": 38.6
+      },
+      "d": "Más disnea, estertores en ambas bases y edema palpebral. El llenado capilar no mejoró.",
+      "worse": {
+        "after": 30,
+        "to": "grave"
+      }
+    },
+    "estable": {
+      "label": "Perfusión periférica normalizada",
+      "goal": true,
+      "rhythm": "sinus",
+      "v": {
+        "hr": 94,
+        "sbp": 122,
+        "dbp": 64,
+        "rr": 19,
+        "spo2": 96,
+        "t": 38.1
+      },
+      "d": "Manos tibias, sin livideces, llenado capilar de 2.4 s. Orina 45 mL/h. El lactato todavía está algo alto."
+    },
+    "muerte": {
+      "label": "Paro cardiaco",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 38.5
+      },
+      "d": "Choque refractario con falla orgánica múltiple y paro cardiaco que no responde a la reanimación."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasó y cómo empezó?",
+      "a": "Ayer en la noche me dio dolor en la boca del estómago que se fue a la derecha. Luego escalofríos muy fuertes y fiebre. Hoy mi hija me vio amarilla."
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué enfermedades tiene?",
+      "a": "Presión alta desde hace 15 años. Hace 2 años me dijeron que tenía piedras en la vesícula, pero no me operaron."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué medicamentos toma?",
+      "a": "Losartán 50 mg cada 12 horas. En casa mi presión anda en 150/90."
+    },
+    {
+      "id": "h4",
+      "q": "¿Es alérgica a algún medicamento?",
+      "a": "No, a ninguno."
+    },
+    {
+      "id": "h5",
+      "q": "¿Fuma, toma alcohol o usa alguna droga?",
+      "a": "No."
+    },
+    {
+      "id": "h6",
+      "q": "¿Cómo ha estado la orina y el excremento?",
+      "a": "Orino poco y muy oscuro, como refresco de cola. El excremento salió blanquizco esta mañana."
+    },
+    {
+      "id": "h7",
+      "q": "¿Le había dado un dolor así antes?",
+      "a": "Sí, cólicos después de comer grasa, pero se me quitaban solos. Nunca con fiebre."
+    },
+    {
+      "id": "h8",
+      "q": "¿Alguna enfermedad en su familia?",
+      "a": "Mi mamá era diabética."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto y estado de alerta",
+      "f": "Alerta, orientada, ansiosa. Ictericia evidente en escleras y piel."
+    },
+    {
+      "id": "e2",
+      "n": "Perfusión periférica y llenado capilar",
+      "f": "Manos frías hasta las muñecas, livideces en ambas rodillas. A simple vista el llenado capilar es lento; para usarlo como meta hay que medirlo con técnica estandarizada."
+    },
+    {
+      "id": "e3",
+      "n": "Abdomen",
+      "f": "Dolor a la palpación en hipocondrio derecho, sin rebote ni rigidez. Peristalsis presente."
+    },
+    {
+      "id": "e4",
+      "n": "Cardiovascular",
+      "f": "Taquicardia rítmica, pulsos periféricos débiles, sin soplos."
+    },
+    {
+      "id": "e5",
+      "n": "Auscultación pulmonar",
+      "f": "Murmullo vesicular presente en ambos campos, sin estertores al ingreso."
+    },
+    {
+      "id": "e6",
+      "n": "Piel y condiciones de la medición",
+      "f": "Piel morena clara, sin hipotermia, sin datos de enfermedad arterial periférica. Buena iluminación en el cubículo."
+    },
+    {
+      "id": "e7",
+      "n": "Estado neurológico",
+      "f": "Glasgow 15, sin focalización."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_crt",
+      "n": "Llenado capilar estandarizado (portaobjetos en el pulpejo del índice 10 s y cronómetro)",
+      "min": 2,
+      "r": {
+        "inicial": "5.2 s (anormal si es mayor de 3 s).",
+        "grave": "7.5 s.",
+        "respondedor": "3.9 s a los 8 min del bolo: bajó 1.3 s, responde a volumen pero aún es anormal.",
+        "meseta": "3.7 s: cambio de solo 0.2 s tras el segundo bolo. Ya no responde a volumen.",
+        "pam65": "3.6 s con PAM de 70 mmHg. Hipoperfusión periférica persistente.",
+        "perfundido": "2.6 s.",
+        "sobrecarga": "3.7 s: el líquido extra no mejoró la perfusión.",
+        "estable": "2.4 s: normal.",
+        "*": "4.5 s."
+      }
+    },
+    {
+      "id": "t_elr",
+      "n": "Elevación pasiva de piernas con medición del llenado capilar",
+      "min": 3,
+      "r": {
+        "inicial": "El llenado capilar baja de 5.2 a 4.3 s en 1 min: probable respuesta a volumen.",
+        "respondedor": "Baja de 3.9 a 3.3 s: todavía responde a volumen.",
+        "meseta": "Sin cambio (3.7 a 3.6 s): ya no responde a volumen.",
+        "pam65": "Sin cambio significativo.",
+        "sobrecarga": "Sin cambio. Aumenta la disnea al elevar las piernas.",
+        "estable": "No indicada: la perfusión ya es normal.",
+        "*": "Sin cambio significativo del llenado capilar."
+      }
+    },
+    {
+      "id": "t_lactato",
+      "n": "Lactato venoso",
+      "min": 10,
+      "r": {
+        "inicial": "Lactato 4.6 mmol/L",
+        "grave": "Lactato 7.2 mmol/L",
+        "respondedor": "Lactato 4.2 mmol/L",
+        "meseta": "Lactato 4.0 mmol/L",
+        "pam65": "Lactato 3.8 mmol/L",
+        "perfundido": "Lactato 3.6 mmol/L",
+        "sobrecarga": "Lactato 4.1 mmol/L",
+        "estable": "Lactato 3.2 mmol/L. Baja lento: con llenado capilar normal no es motivo para dar más líquido.",
+        "*": "Lactato 4.3 mmol/L"
+      }
+    },
+    {
+      "id": "t_lab",
+      "n": "Biometría hemática, química y pruebas de función hepática",
+      "min": 20,
+      "r": "Leucocitos 19 800/µL · Bandas 16 % · Hemoglobina 12.8 g/dL · Plaquetas 132 000/µL · Creatinina 1.7 mg/dL · Bilirrubina total 5.1 mg/dL · Fosfatasa alcalina 410 U/L · Glucosa 168 mg/dL"
+    },
+    {
+      "id": "t_hemo",
+      "n": "Hemocultivos (2 juegos)",
+      "min": 5,
+      "r": "Tomados antes del antibiótico. Resultado preliminar en 24 a 48 h."
+    },
+    {
+      "id": "t_usg",
+      "n": "Ultrasonido hepatobiliar en cama",
+      "min": 10,
+      "r": "Colédoco de 12 mm con lito en su porción distal. Vesícula con litos, pared delgada. Compatible con colangitis por coledocolitiasis."
+    },
+    {
+      "id": "t_gaso",
+      "n": "Gasometría venosa",
+      "min": 10,
+      "r": {
+        "grave": "pH 7.22 · pCO₂ 30 mmHg · HCO₃⁻ 12 mEq/L",
+        "estable": "pH 7.36 · pCO₂ 35 mmHg · HCO₃⁻ 20 mEq/L",
+        "*": "pH 7.31 · pCO₂ 32 mmHg · HCO₃⁻ 16 mEq/L"
+      }
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_o2",
+      "n": "Oxígeno por puntas nasales para SpO₂ 92–96 %",
+      "min": 2,
+      "note": "Puntas nasales a 2 L/min."
+    },
+    {
+      "id": "r_bolo",
+      "n": "Bolo de 500 mL de solución Hartmann en 15 min y medir el llenado capilar a los 10 min",
+      "min": 15,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "respondedor",
+          "note": "El llenado capilar baja más de 0.5 s: responde a volumen."
+        },
+        {
+          "when": [
+            "respondedor"
+          ],
+          "goto": "meseta",
+          "note": "Esta vez el llenado capilar casi no cambia."
+        },
+        {
+          "when": [
+            "grave"
+          ],
+          "goto": "inicial",
+          "note": "Mejora parcial."
+        },
+        {
+          "when": [
+            "meseta",
+            "pam65",
+            "perfundido",
+            "estable"
+          ],
+          "goto": "sobrecarga"
+        }
+      ],
+      "harm": {
+        "when": [
+          "meseta",
+          "pam65",
+          "perfundido",
+          "estable",
+          "sobrecarga"
+        ],
+        "msg": "Más líquido sin respuesta del llenado capilar, o con llenado capilar ya normal, solo produce sobrecarga: la respuesta a un bolo se ve en 6 a 8 min."
+      },
+      "note": "Se pasa el bolo."
+    },
+    {
+      "id": "r_lactato",
+      "n": "Bolos de 1 L de cristaloide hasta que el lactato sea menor de 2 mmol/L",
+      "min": 30,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "respondedor"
+        },
+        {
+          "when": [
+            "grave"
+          ],
+          "goto": "inicial"
+        },
+        {
+          "when": [
+            "respondedor",
+            "meseta",
+            "pam65",
+            "perfundido",
+            "estable"
+          ],
+          "goto": "sobrecarga"
+        }
+      ],
+      "harm": {
+        "when": [
+          "respondedor",
+          "meseta",
+          "pam65",
+          "perfundido",
+          "estable",
+          "sobrecarga"
+        ],
+        "msg": "Perseguir el lactato con líquidos lleva a sobrerreanimación: el lactato baja lento y en ANDROMEDA-SHOCK la reanimación guiada por lactato usó más líquidos y vasopresores sin beneficio."
+      },
+      "note": "Se inicia el protocolo."
+    },
+    {
+      "id": "r_abx",
+      "n": "Piperacilina-tazobactam 4.5 g IV (después de los hemocultivos)",
+      "min": 5,
+      "delay": 15,
+      "effects": [
+        {
+          "when": [
+            "perfundido"
+          ],
+          "goto": "estable",
+          "note": "Con antibiótico y perfusión restablecida, se mantiene estable."
+        }
+      ],
+      "note": "Antibiótico de amplio espectro en la primera hora."
+    },
+    {
+      "id": "r_nore",
+      "n": "Norepinefrina 0.1 µg/kg/min IV, titular a PAM ≥ 65 mmHg",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "grave"
+          ],
+          "ifDone": [
+            "r_bolo"
+          ],
+          "goto": "pam65"
+        },
+        {
+          "when": [
+            "grave"
+          ],
+          "goto": "inicial",
+          "note": "Sube algo la presión, pero sigue hipoperfundida."
+        },
+        {
+          "when": [
+            "inicial",
+            "respondedor",
+            "meseta",
+            "sobrecarga"
+          ],
+          "goto": "pam65"
+        }
+      ],
+      "note": "Se inicia en infusión."
+    },
+    {
+      "id": "r_prueba",
+      "n": "Prueba de vasopresor: subir la norepinefrina a PAM 80–85 mmHg por 1 h y volver a medir el llenado capilar",
+      "min": 15,
+      "needs": [
+        "r_nore"
+      ],
+      "effects": [
+        {
+          "when": [
+            "pam65"
+          ],
+          "ifDone": [
+            "r_abx"
+          ],
+          "goto": "estable",
+          "note": "El llenado capilar baja a 2.4 s: en esta paciente hipertensa crónica necesitaba más presión de perfusión."
+        },
+        {
+          "when": [
+            "pam65"
+          ],
+          "goto": "perfundido"
+        }
+      ],
+      "note": "Se ajusta la dosis y se observa la respuesta."
+    },
+    {
+      "id": "r_cpre",
+      "n": "Solicitar drenaje biliar urgente (CPRE)",
+      "min": 5,
+      "delay": 10,
+      "note": "Endoscopia acepta realizarla en las próximas horas. El control del foco es parte del tratamiento."
+    },
+    {
+      "id": "r_esperar",
+      "n": "Mantener el mismo manejo y decidir con el lactato de control en 2 h",
+      "min": 30,
+      "harm": {
+        "when": [
+          "inicial",
+          "grave",
+          "respondedor",
+          "meseta",
+          "pam65",
+          "sobrecarga",
+          "perfundido"
+        ],
+        "msg": "El lactato tarda horas en normalizarse; el llenado capilar cambia en minutos y permite reevaluar cada 30 min."
+      },
+      "note": "Se deja igual."
+    },
+    {
+      "id": "r_foley",
+      "n": "Sonda Foley para diuresis horaria",
+      "min": 5,
+      "note": "Uresis inicial de 15 mL/h, orina colúrica."
+    },
+    {
+      "id": "r_dopa",
+      "n": "Dopamina 10 µg/kg/min como vasopresor inicial",
+      "min": 10,
+      "harm": {
+        "msg": "La norepinefrina es el vasopresor de primera línea; la dopamina causa más arritmias."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "respondedor",
+            "meseta"
+          ],
+          "goto": "pam65",
+          "note": "Sube la presión, con más taquicardia y extrasístoles."
+        }
+      ],
+      "note": "Se inicia."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Colecistitis aguda no complicada con deshidratación",
+      "Pancreatitis aguda biliar con choque hipovolémico",
+      "Choque séptico por colangitis aguda con hipoperfusión",
+      "Hepatitis aguda viral con falla hepática incipiente",
+      "Pielonefritis derecha con sepsis, todavía sin choque"
+    ],
+    "correct": 2
+  },
+  "disposition": {
+    "options": [
+      "Piso de cirugía para colecistectomía electiva",
+      "Terapia intensiva con drenaje biliar urgente",
+      "Observación 6 h y alta con antibiótico oral",
+      "Medicina interna sin monitoreo continuo",
+      "Traslado a otra unidad sin drenaje programado"
+    ],
+    "correct": 1,
+    "why": "Choque séptico con vasopresor y foco biliar obstruido: necesita terapia intensiva, monitoreo de la perfusión y drenaje de la vía biliar."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Medir el llenado capilar con técnica estandarizada al ingreso",
+        "a": [
+          "t_crt"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Primer bolo de cristaloide en los primeros 40 min",
+        "a": [
+          "r_bolo",
+          "r_lactato"
+        ],
+        "by": 40
+      },
+      {
+        "label": "Hemocultivos antes del antibiótico",
+        "a": [
+          "t_hemo"
+        ],
+        "before": "r_abx"
+      },
+      {
+        "label": "Antibiótico en la primera hora",
+        "a": [
+          "r_abx"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Predecir la respuesta a volumen con elevación pasiva de piernas",
+        "a": [
+          "t_elr"
+        ]
+      },
+      {
+        "label": "Norepinefrina cuando ya no responde a volumen",
+        "a": [
+          "r_nore"
+        ],
+        "by": 90
+      },
+      {
+        "label": "Prueba de PAM 80–85 en hipertensa crónica con hipoperfusión persistente",
+        "a": [
+          "r_prueba"
+        ]
+      },
+      {
+        "label": "Solicitar el control del foco biliar",
+        "a": [
+          "r_cpre"
+        ],
+        "by": 120
+      }
+    ],
+    "avoid": [
+      {
+        "state": "grave",
+        "label": "Evitó que la hipoperfusión avanzara"
+      },
+      {
+        "state": "sobrecarga",
+        "label": "Evitó la sobrecarga de líquidos"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Choque séptico por colangitis aguda. La reanimación se guió con el llenado capilar medido de forma estandarizada: se dio líquido mientras el llenado capilar respondía, se pasó a norepinefrina cuando dejó de responder y, como persistía la hipoperfusión en una paciente hipertensa crónica, una prueba de PAM 80–85 mmHg lo normalizó. El lactato aún alto no justificaba más líquidos.",
+    "points": [
+      "El llenado capilar es gratuito, está siempre disponible y cambia en minutos con las intervenciones, por eso sirve para guiar la reanimación del choque séptico.",
+      "Mídelo igual siempre: presiona el pulpejo del índice con un portaobjetos hasta blanquearlo, sostén 10 s, suelta y cuenta con cronómetro. Más de 3 s es anormal. Repite la medición.",
+      "Factores que lo alteran: piel oscura, hipotermia, enfermedad vascular periférica, temperatura y luz del cuarto y falta de entrenamiento. El lóbulo de la oreja es una alternativa si no hay acceso al dedo.",
+      "Normalizar rápido el llenado capilar tras la reanimación inicial se asocia a la mitad de mortalidad; si sigue prolongado, hay más falla orgánica.",
+      "En respondedores el llenado capilar baja a los 6–8 min de un bolo; una disminución mayor de 0.5 s probablemente es relevante. La elevación pasiva de piernas predice esa respuesta.",
+      "Si ya no responde a volumen y persiste la hipoperfusión en un hipertenso crónico, una prueba de PAM 80–85 mmHg mejora el llenado capilar en más del 40 % de los casos.",
+      "En ANDROMEDA-SHOCK la reanimación guiada por llenado capilar tuvo menos disfunción orgánica a 72 h que la guiada por lactato, y el grupo de lactato recibió más líquidos y vasopresores.",
+      "Con llenado capilar normal, un lactato que baja lento no es indicación de más líquidos: evita la sobrerreanimación. El control del foco y el antibiótico temprano siguen siendo indispensables."
+    ],
+    "refs": [
+      "Hernandez G, Carmona P, Ait-Oufella H. Monitoring capillary refill time in septic shock. Intensive Care Med. 2024;50:580–582. https://doi.org/10.1007/s00134-024-07361-3",
+      "Hernandez G, Ospina-Tascon G, Damiani LP et al (2019) Effect of a resuscitation strategy targeting peripheral perfusion status vs serum lactate levels on 28-day mortality among patients with septic shock. Andromeda-Shock Randomiz Clin Trial JAMA 321:654–664",
+      "Raia L, Gabarre P, Bonny V et al (2022) Kinetics of capillary refill time after fluid challenge. Ann Intensive Care 12:74. https://doi.org/10.1186/s13613-022-01049-x",
+      "Kattan E, Hernández G, Tascón GO et al (2020) A lactate - targeted resuscitation strategy may be associated with higher mortality in patients with septic shock and normal capillary refill time : a post hoc analysis of the ANDROMEDA - SHOCK study. Ann Intensive Care 10:114. https://doi.org/10.1186/s13613-020-00732-1"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "¿Cómo se midió de forma estandarizada el llenado capilar en el ensayo ANDROMEDA-SHOCK?",
+      "options": [
+        "Presión con el dedo del explorador sobre la uña durante 2 s",
+        "Portaobjetos sobre el pulpejo del índice hasta blanquear, 10 s de presión y cronómetro",
+        "Presión sobre la rodilla por 5 s, con punto de corte de 5 s",
+        "Oximetría de pulso con índice de perfusión en el lóbulo de la oreja"
+      ],
+      "correct": 1,
+      "why": "Se comprime la cara ventral del pulpejo del índice con un portaobjetos hasta blanquear, se mantiene 10 s y se mide la recoloración con cronómetro. El punto de corte usado en ensayos es 3 s."
+    },
+    {
+      "q": "Tras un bolo de 500 mL en choque séptico, ¿cuándo y cuánto debe cambiar el llenado capilar para considerar que hubo respuesta?",
+      "options": [
+        "A las 2 h, una disminución de al menos 2 s",
+        "A las 24 h, la normalización completa",
+        "A los 6–8 min, una disminución mayor de 0.5 s",
+        "Inmediatamente, cualquier cambio mínimo"
+      ],
+      "correct": 2,
+      "why": "En respondedores el llenado capilar disminuye a los 6–8 min y se mantiene a los 30 min; una disminución mayor de 0.5 s probablemente es clínicamente relevante."
+    },
+    {
+      "q": "Paciente con choque séptico, llenado capilar normalizado (2.3 s) y lactato de 3.4 mmol/L que desciende lento. ¿Qué es lo más adecuado?",
+      "options": [
+        "Bolos de 1 L hasta que el lactato sea normal",
+        "Agregar dobutamina para aumentar la entrega de oxígeno",
+        "Iniciar bicarbonato para corregir la acidosis",
+        "No dar más líquidos y vigilar la perfusión y el lactato"
+      ],
+      "correct": 3,
+      "why": "Con perfusión periférica normal, perseguir el lactato con más líquidos expone a sobrerreanimación; en el análisis post hoc de ANDROMEDA-SHOCK la estrategia por lactato recibió más intervenciones y tuvo mayor mortalidad."
+    }
+  ]
+}

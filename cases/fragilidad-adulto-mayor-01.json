@@ -1,0 +1,268 @@
+{
+  "id": "fragilidad-adulto-mayor-01",
+  "v": 1,
+  "title": "Mujer de 78 años que «ya no es la misma» desde hace unos meses",
+  "specialty": "Geriatría · Medicina familiar",
+  "level": "Básico",
+  "source": "Caso modelo basado en: Martin-Lesende I et al. Frailty in older adults: detection and management in primary care. Fisterra clinical practice guideline. Eur Geriatr Med 2026",
+  "setting": "Consulta de medicina familiar, 09:30 h",
+  "patient": {
+    "name": "Carmen R.",
+    "age": 78,
+    "sex": "F",
+    "weight": 52,
+    "cc": "Viene por su receta de la presión; su hija dice que camina más lento y bajó de peso"
+  },
+  "intro": "Entra despacio, apoyándose en el brazo de su hija. Viene a renovar sus recetas. La hija comenta en voz baja: «Desde hace meses ya no sale sola al mercado y se cansa de todo».",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Fragilidad no detectada",
+      "v": { "hr": 76, "sbp": 108, "dbp": 62, "rr": 16, "spo2": 96, "t": 36.4 },
+      "d": "Independiente para bañarse, vestirse y comer, pero lenta y cansada. Sin enfermedad aguda.",
+      "worse": { "after": 60, "to": "caida" }
+    },
+    "valorada": {
+      "label": "Fragilidad confirmada con valoración integral",
+      "v": { "hr": 74, "sbp": 110, "dbp": 64, "rr": 16, "spo2": 96, "t": 36.4 },
+      "d": "La valoración geriátrica integral confirma fragilidad e identifica causas tratables: inactividad, ingesta baja de proteína, deficiencia de vitamina D, benzodiacepina, sulfonilurea con HbA1c muy baja y aislamiento social.",
+      "worse": { "after": 90, "to": "caida" }
+    },
+    "plan": {
+      "label": "Plan multicomponente en marcha",
+      "goal": true,
+      "v": { "hr": 72, "sbp": 118, "dbp": 70, "rr": 15, "spo2": 97, "t": 36.4 },
+      "d": "Sale con un plan escrito: ejercicio multicomponente, ajuste de la dieta, retiro gradual de fármacos inapropiados y actividades en el centro comunitario. A los 3 meses el SPPB sube de 6 a 9 y recuperó 1.5 kg."
+    },
+    "caida": {
+      "label": "Caída con fractura de cadera",
+      "v": { "hr": 108, "sbp": 96, "dbp": 58, "rr": 22, "spo2": 94, "t": 36.6 },
+      "d": "Tres meses después se cae de madrugada al ir al baño. Fractura de cadera derecha: cirugía, delirium posoperatorio y semanas de hospitalización.",
+      "worse": { "after": 60, "to": "dependencia" }
+    },
+    "dependencia": {
+      "label": "Discapacidad y dependencia",
+      "v": { "hr": 88, "sbp": 104, "dbp": 60, "rr": 18, "spo2": 95, "t": 36.5 },
+      "d": "Seis meses después usa silla de ruedas, Barthel 40/100 y depende de su hija para todo. La familia evalúa ingresarla a una residencia."
+    }
+  },
+  "history": [
+    { "id": "h1", "q": "¿Qué ha notado y desde cuándo empezó?", "a": "Hija: «Desde hace unos 6 meses camina más despacio, se cansa al tender la ropa, ya no va sola al mercado y la ropa le queda grande»." },
+    { "id": "h2", "q": "¿Cuánto peso ha perdido?", "a": "Pesaba 56 kg en su consulta de hace 6 meses; hoy 52 kg, sin hacer dieta." },
+    { "id": "h3", "q": "¿Qué medicamentos toma?", "a": "Amlodipino 10 mg, losartán 100 mg, glibenclamida 5 mg dos veces al día, omeprazol desde hace años y clonazepam 2 mg en la noche para dormir." },
+    { "id": "h4", "q": "¿Se ha caído o siente que se va a caer?", "a": "Se tropezó dos veces este año, sin fracturas. Le da miedo bajar escaleras y ya casi no sale." },
+    { "id": "h5", "q": "¿Qué enfermedades tiene?", "a": "Hipertensión desde hace 20 años y diabetes tipo 2 desde hace 12. Le operaron la vesícula hace años." },
+    { "id": "h6", "q": "¿Cómo come? ¿Qué comió ayer?", "a": "Come poco: café con pan en la mañana, sopa y tortillas a mediodía. Casi no come carne, huevo ni leche porque «no le da hambre»." },
+    { "id": "h7", "q": "¿Vive sola? ¿Con quién convive?", "a": "Es viuda, vive sola. Su hija la visita dos veces por semana. Dejó de ir a misa y a su grupo de tejido." },
+    { "id": "h8", "q": "¿Cómo está su ánimo y su memoria?", "a": "Dice que se siente «sin fuerzas», pero no triste. Disfruta a sus nietos. Se acuerda bien de sus pendientes." },
+    { "id": "h9", "q": "¿Puede bañarse, vestirse, comer y usar el baño sola?", "a": "Sí, todo eso lo hace sola, aunque se tarda más. Las compras y el pago de servicios ya los hace la hija." },
+    { "id": "h10", "q": "¿Fuma o toma alcohol? ¿Alergias?", "a": "Nunca fumó. No toma alcohol. Sin alergias conocidas." }
+  ],
+  "exam": [
+    { "id": "e1", "n": "Aspecto general y antropometría", "f": "Delgada, IMC 21 kg/m², pérdida de 7 % del peso en 6 meses. Pantorrilla de 30 cm." },
+    { "id": "e2", "n": "Presión ortostática", "f": "Acostada 118/68; de pie a los 3 min 98/58 con mareo leve." },
+    { "id": "e3", "n": "Marcha y equilibrio", "f": "Marcha lenta, base amplia, pasos cortos. Se levanta de la silla apoyándose con los brazos." },
+    { "id": "e4", "n": "Cardiopulmonar", "f": "Ruidos rítmicos sin soplos; pulmones limpios. Sin edema." },
+    { "id": "e5", "n": "Vista, oído y boca", "f": "Usa lentes con graduación vieja. Escucha bien la voz normal. Prótesis dental floja que le lastima al masticar." },
+    { "id": "e6", "n": "Pies", "f": "Uñas engrosadas, sin úlceras. Sensibilidad con monofilamento conservada." }
+  ],
+  "tests": [
+    { "id": "t_marcha", "n": "Velocidad de marcha en 4 m", "min": 3, "r": "4 m en 6.2 s = 0.65 m/s. Positiva (punto de corte < 0.8 m/s)." },
+    { "id": "t_sppb", "n": "Batería corta de desempeño físico (SPPB)", "min": 5, "r": "Equilibrio 2/4 · Velocidad de marcha 2/4 · Levantarse 5 veces de la silla 2/4 · Total 6/12. Positiva (< 10 puntos)." },
+    { "id": "t_tug", "n": "Prueba Timed Up and Go", "min": 3, "r": "16 segundos. Positiva (> 12 s)." },
+    { "id": "t_frail", "n": "Escala FRAIL", "min": 3, "r": "3/5: fatiga, dificultad para subir un piso de escaleras y pérdida de peso > 5 %. Positiva." },
+    { "id": "t_barthel", "n": "Índice de Barthel y Lawton-Brody", "min": 3, "r": "Barthel 95/100 (independiente en actividades básicas). Lawton-Brody 5/8: ya no hace compras, ni maneja su dinero ni transporte sola." },
+    { "id": "t_cog", "n": "Tamizaje cognitivo y afectivo (Mini-Cog y PHQ-2)", "min": 5, "r": "Mini-Cog 4/5 · PHQ-2 1/6. Sin datos de deterioro cognitivo ni depresión." },
+    { "id": "t_lab", "n": "Laboratorios básicos", "min": 30, "r": "Hb 12.1 g/dL · Albúmina 3.4 g/dL · Creatinina 0.9 mg/dL · Glucosa 74 mg/dL · HbA1c 5.8 % · TSH 2.1 mUI/L · 25-OH vitamina D 14 ng/mL · Vitamina B12 380 pg/mL" }
+  ],
+  "treatments": [
+    {
+      "id": "r_vgi",
+      "n": "Valoración geriátrica integral: física, funcional, cognitiva, nutricional, social y de fármacos",
+      "min": 15,
+      "effects": [
+        { "when": ["inicial"], "goto": "valorada" }
+      ],
+      "note": "Se hace con enfermería en la misma consulta y se registra en el expediente."
+    },
+    {
+      "id": "r_ejercicio",
+      "n": "Ejercicio multicomponente (programa VIVIFRAIL) con fuerza progresiva, 2–4 sesiones/semana de 30–60 min",
+      "min": 5,
+      "effects": [
+        { "when": ["valorada"], "ifDone": ["r_nutricion", "r_desprescribir"], "goto": "plan" },
+        { "when": ["valorada"], "note": "Se entrega el programa según su nivel de SPPB. Falta completar el resto del plan." },
+        { "when": ["inicial"], "note": "Se recomienda, pero sin valoración integral no sabes qué otras causas tratar." }
+      ],
+      "delay": 15,
+      "note": "Se explica con la hija cómo hacerlo en casa."
+    },
+    {
+      "id": "r_nutricion",
+      "n": "Dieta mediterránea adaptada con proteína 1.2–1.5 g/kg/día (≈ 62–78 g) y ajuste de prótesis dental",
+      "min": 5,
+      "effects": [
+        { "when": ["valorada"], "ifDone": ["r_ejercicio", "r_desprescribir"], "goto": "plan" },
+        { "when": ["valorada"], "note": "Se acuerdan cambios concretos en sus comidas. Falta completar el resto del plan." },
+        { "when": ["inicial"], "note": "Se recomienda, pero sin valoración integral el plan queda incompleto." }
+      ],
+      "delay": 10,
+      "note": "Se agrega huevo, leguminosas y lácteos en cada comida; suplemento proteico si no alcanza."
+    },
+    {
+      "id": "r_desprescribir",
+      "n": "Revisión con criterios STOPP/START: retirar gradualmente clonazepam, suspender glibenclamida y reducir antihipertensivos",
+      "min": 5,
+      "effects": [
+        { "when": ["valorada"], "ifDone": ["r_ejercicio", "r_nutricion"], "goto": "plan" },
+        { "when": ["valorada"], "note": "Se acuerda el retiro gradual de la benzodiacepina y se ajustan los fármacos. Falta completar el resto del plan." },
+        { "when": ["inicial"], "note": "Se ajustan fármacos, pero aún no valoras las demás causas de la fragilidad." }
+      ],
+      "delay": 20,
+      "note": "Se entrega calendario de reducción y se avisa del posible insomnio de rebote."
+    },
+    {
+      "id": "r_vitd",
+      "n": "Tratar la deficiencia de vitamina D según la guía vigente",
+      "min": 3,
+      "needs": ["t_lab"],
+      "note": "Se corrige la deficiencia. Por sí sola la vitamina D no mejora la movilidad: no sustituye al ejercicio."
+    },
+    {
+      "id": "r_social",
+      "n": "Prescripción social: reincorporarla a su grupo de tejido y al centro comunitario",
+      "min": 3,
+      "note": "La hija se compromete a llevarla los martes. El apoyo social protege contra la fragilidad."
+    },
+    {
+      "id": "r_benzo",
+      "n": "Aumentar clonazepam a 4 mg para que duerma mejor",
+      "min": 2,
+      "effects": [
+        { "when": ["inicial", "valorada"], "goto": "caida" }
+      ],
+      "harm": { "msg": "Las benzodiacepinas en adultos mayores frágiles aumentan caídas, fracturas y delirium. Lo indicado es la revisión de fármacos y el retiro gradual." },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_glucosa",
+      "n": "Aumentar glibenclamida para meta de HbA1c < 6.5 %",
+      "min": 2,
+      "effects": [
+        { "when": ["inicial", "valorada"], "goto": "caida" }
+      ],
+      "harm": { "msg": "Aplicar sin crítica la meta de una sola enfermedad a una paciente frágil es un error: la HbA1c ya es de 5.8 % y la sulfonilurea causa hipoglucemias y caídas. Las metas se ajustan al grado de fragilidad y a sus prioridades." },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_reposo",
+      "n": "Recomendar reposo y que evite esfuerzos para no cansarse",
+      "min": 2,
+      "harm": { "msg": "La inactividad acelera la pérdida de masa y fuerza muscular. El ejercicio, sobre todo de resistencia, es la intervención con mayor impacto para revertir la fragilidad." },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_hormonal",
+      "n": "Terapia hormonal para recuperar fuerza muscular",
+      "min": 2,
+      "note": "No se indica: el efecto de las hormonas sexuales o de crecimiento sobre la fragilidad es incierto y ningún fármaco ha demostrado tratarla."
+    },
+    {
+      "id": "r_geriatria",
+      "n": "Referencia a geriatría",
+      "min": 3,
+      "note": "Se reserva para fragilidad grave o de progresión rápida, multimorbilidad compleja, duda diagnóstica o falta de respuesta. En ella, el plan inicial puede hacerse en atención primaria."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Síndrome de fragilidad física sin dependencia",
+      "Depresión mayor de inicio tardío",
+      "Demencia tipo Alzheimer en fase leve",
+      "Cáncer oculto con síndrome consuntivo",
+      "Hipotiroidismo clínico no diagnosticado"
+    ],
+    "correct": 0
+  },
+  "disposition": {
+    "options": [
+      "Hospitalización para estudio de pérdida de peso",
+      "Seguimiento en primer nivel con plan y SPPB en 3 meses",
+      "Referencia urgente a geriatría hospitalaria",
+      "Ingreso a una residencia de adultos mayores",
+      "Alta sin seguimiento: «son cosas de la edad»"
+    ],
+    "correct": 1,
+    "why": "La fragilidad sin dependencia se maneja en atención primaria con un plan multicomponente, decisiones compartidas y revaloración periódica con pruebas de desempeño. Geriatría se reserva para casos complejos o sin respuesta."
+  },
+  "scoring": {
+    "critical": [
+      { "label": "Prueba de desempeño físico (SPPB o velocidad de marcha)", "a": ["t_sppb", "t_marcha"], "by": 20 },
+      { "label": "Confirmar independencia en actividades básicas (Barthel ≥ 90)", "a": ["t_barthel", "h9"], "by": 20 },
+      { "label": "Revisar los medicamentos", "a": ["h3"], "by": 15 },
+      { "label": "Valoración geriátrica integral", "a": ["r_vgi"], "by": 45 },
+      { "label": "Ejercicio multicomponente con fuerza", "a": ["r_ejercicio"], "by": 60 },
+      { "label": "Optimizar la nutrición y la ingesta de proteína", "a": ["r_nutricion"] },
+      { "label": "Desprescribir benzodiacepina y sulfonilurea", "a": ["r_desprescribir"] },
+      { "label": "Intervención social contra el aislamiento", "a": ["r_social"] }
+    ],
+    "avoid": [
+      { "state": "caida", "label": "Evitó la caída con fractura" },
+      { "state": "dependencia", "label": "Evitó la progresión a dependencia" }
+    ]
+  },
+  "debrief": {
+    "summary": "Mujer de 78 años, independiente en actividades básicas, con pérdida de peso, cansancio, marcha lenta (0.65 m/s), SPPB 6/12 y FRAIL 3/5: síndrome de fragilidad. La valoración integral encontró causas tratables: inactividad, poca proteína, benzodiacepina, sulfonilurea con sobretratamiento, deficiencia de vitamina D y aislamiento. El manejo es un plan multicomponente en atención primaria.",
+    "points": [
+      "La fragilidad es un estado intermedio entre la robustez y la discapacidad: aumenta caídas, hospitalización, dependencia, institucionalización y mortalidad, y es potencialmente reversible.",
+      "Se recomienda la detección oportunista activa desde los 70 años en personas con Barthel ≥ 90.",
+      "Pruebas preferidas: SPPB (< 10 puntos) o velocidad de marcha en 4 m (< 0.8 m/s). Alternativas: Timed Up and Go (> 12 s) o FRAIL (≥ 1 punto según el consenso español).",
+      "Un tamizaje positivo se confirma con una valoración geriátrica integral, que identifica causas y orienta un plan individual.",
+      "El ejercicio multicomponente con resistencia progresiva es la intervención con mayor impacto (2–4 sesiones por semana de 30–60 min).",
+      "Proteína 1.0–1.2 g/kg/día en sanos y 1.2–1.5 g/kg/día con enfermedad o riesgo de desnutrición; la dieta mediterránea se asocia con menos fragilidad.",
+      "Revisa fármacos con STOPP/START o Beers: benzodiacepinas y sulfonilureas son causas frecuentes de caídas.",
+      "Ningún fármaco trata la fragilidad; corrige deficiencias (como la vitamina D) y ajusta metas de cada enfermedad al grado de fragilidad.",
+      "Las intervenciones multicomponente superan a las aisladas; el apoyo social y la decisión compartida forman parte del plan."
+    ],
+    "refs": [
+      "Martin-Lesende I, Gorroñogoitia-Iturbe A, Goñi-Ruiz N, Abizanda-Soler P. Frailty in older adults: detection and management in primary care. Fisterra clinical practice guideline. Eur Geriatr Med. 2026;17:2485–2497. https://doi.org/10.1007/s41999-026-01541-8",
+      "Kim DH, Rockwood K (2024) Frailty in older adults. N Engl J Med 391(6):538–548. https://doi.org/10.1056/NEJMra2301292",
+      "Dent E, Morley JE, Cruz-Jentoft AJ et al (2019) Physical frailty: ICFSR international clinical practice guidelines for identification and management. J Nutr Health Aging 23(9):771–787. https://doi.org/10.1007/s12603-019-1273-z"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "¿Qué prueba y punto de corte se recomiendan de preferencia para detectar fragilidad en atención primaria?",
+      "options": [
+        "Mini-Mental < 24 puntos",
+        "Índice de Barthel < 60 puntos",
+        "SPPB < 10 puntos o marcha < 0.8 m/s",
+        "Fuerza de prensión con dinamómetro"
+      ],
+      "correct": 2,
+      "why": "Se priorizan las pruebas de desempeño: SPPB < 10 o velocidad de marcha en 4 m < 0.8 m/s. El Barthel sirve para seleccionar a quién tamizar (≥ 90), no para detectar fragilidad."
+    },
+    {
+      "q": "¿Qué intervención tiene mayor impacto para prevenir o revertir la fragilidad?",
+      "options": [
+        "Suplemento de vitamina D en todos",
+        "Ejercicio multicomponente con resistencia",
+        "Gestión de caso telefónica aislada",
+        "Testosterona o hormona de crecimiento"
+      ],
+      "correct": 1,
+      "why": "El ejercicio multicomponente, sobre todo el entrenamiento de resistencia progresivo, mejora fuerza, marcha, equilibrio y función. La vitamina D no mejora la movilidad, el efecto hormonal es incierto y la gestión de caso aislada aporta poco."
+    },
+    {
+      "q": "Según la estrategia del consenso español, ¿a quién se debe buscar fragilidad de forma oportunista?",
+      "options": [
+        "A todos los mayores de 50 años",
+        "Solo a quienes viven en residencias",
+        "A mayores de 65 años con Barthel < 60",
+        "A mayores de 70 años con Barthel ≥ 90"
+      ],
+      "correct": 3,
+      "why": "La detección oportunista activa se recomienda desde los 70 años en personas sin limitación importante en actividades básicas (Barthel ≥ 90) que acuden a consulta."
+    }
+  ]
+}

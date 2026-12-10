@@ -1,0 +1,539 @@
+{
+  "id": "les-artritis-01",
+  "v": 1,
+  "title": "Joven con dolor en manos y muñecas que casi no se ven hinchadas",
+  "specialty": "Reumatología · Lupus",
+  "level": "Intermedio",
+  "source": "Caso modelo basado en: Ong M, Tariq F, Mahto A, Wincup C. Joint disease in systemic lupus erythematosus. Front Immunol 2026",
+  "setting": "Consulta externa de medicina interna, 10:00 h",
+  "patient": {
+    "name": "Daniela R.",
+    "age": 27,
+    "sex": "F",
+    "weight": 58,
+    "cc": "Dolor y rigidez en manos y muñecas desde hace 4 meses"
+  },
+  "intro": "Llega por dolor articular que no la deja trabajar en la computadora. Trae una nota de otro médico que dice «probable fibromialgia». Se nota cansada y tiene un enrojecimiento en mejillas y nariz.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Artritis activa con poca inflamación visible",
+      "v": {
+        "hr": 84,
+        "sbp": 112,
+        "dbp": 70,
+        "rr": 16,
+        "spo2": 98,
+        "t": 37.2
+      },
+      "d": "Dolor a la palpación de MCF y muñecas con aumento de volumen mínimo. Rigidez matutina de 45 min.",
+      "worse": {
+        "after": 60,
+        "to": "brote"
+      }
+    },
+    "brote": {
+      "label": "Brote articular sin control",
+      "v": {
+        "hr": 92,
+        "sbp": 114,
+        "dbp": 72,
+        "rr": 16,
+        "spo2": 98,
+        "t": 37.7
+      },
+      "d": "Más articulaciones dolorosas, tenosinovitis de flexores y rigidez de 2 h. Faltas al trabajo y fatiga intensa. Con cada brote aumenta el riesgo de laxitud capsular y deformidad.",
+      "worse": {
+        "after": 90,
+        "to": "deformidad"
+      }
+    },
+    "deformidad": {
+      "label": "Tenosinovitis recurrente con deformidad incipiente",
+      "v": {
+        "hr": 90,
+        "sbp": 116,
+        "dbp": 72,
+        "rr": 16,
+        "spo2": 98,
+        "t": 37.4
+      },
+      "d": "Desviación cubital reductible de los dedos y limitación funcional: evolución hacia artropatía de Jaccoud por brotes repetidos de tenosinovitis sin tratamiento de fondo."
+    },
+    "puente": {
+      "label": "Alivio con esteroide puente, sin tratamiento de fondo",
+      "v": {
+        "hr": 80,
+        "sbp": 110,
+        "dbp": 70,
+        "rr": 16,
+        "spo2": 98,
+        "t": 36.9
+      },
+      "d": "Menos dolor y rigidez. Sin un fármaco de fondo, la artritis volverá al bajar el esteroide.",
+      "worse": {
+        "after": 60,
+        "to": "brote"
+      }
+    },
+    "hcq": {
+      "label": "Hidroxicloroquina iniciada, aún con sinovitis",
+      "v": {
+        "hr": 82,
+        "sbp": 112,
+        "dbp": 70,
+        "rr": 16,
+        "spo2": 98,
+        "t": 37.1
+      },
+      "d": "La hidroxicloroquina tarda semanas en actuar; mientras tanto persisten dolor y rigidez.",
+      "worse": {
+        "after": 75,
+        "to": "brote"
+      }
+    },
+    "control": {
+      "label": "Plan de control articular",
+      "goal": true,
+      "v": {
+        "hr": 76,
+        "sbp": 110,
+        "dbp": 68,
+        "rr": 15,
+        "spo2": 99,
+        "t": 36.8
+      },
+      "d": "Hidroxicloroquina como base y esteroide puente breve con meta de dejarlo o bajar a ≤ 5 mg/día. Seguimiento en reumatología con ecografía articular."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Cómo empezó el dolor?",
+      "a": "Hace 4 meses empezó en ambas muñecas y nudillos; a veces se pasa a las rodillas y luego regresa a las manos. Por la mañana tarda unos 45 minutos en poder cerrar los puños."
+    },
+    {
+      "id": "h2",
+      "q": "¿Ha tenido ronchas en la cara, úlceras en la boca o caída de cabello?",
+      "a": "Se le pone roja la cara cuando sale al sol, ha tenido llagas en el paladar que no duelen y se le cae más el cabello."
+    },
+    {
+      "id": "h3",
+      "q": "¿Ha tenido fiebre, cansancio o baja de peso?",
+      "a": "Mucho cansancio y febrícula por las tardes. Bajó 2 kg."
+    },
+    {
+      "id": "h4",
+      "q": "¿Le duele todo el cuerpo o duerme mal?",
+      "a": "Le duelen sobre todo las manos y muñecas; duerme bien. No tiene dolor difuso en todo el cuerpo."
+    },
+    {
+      "id": "h5",
+      "q": "¿Ha notado espuma en la orina, hinchazón o dolor al respirar?",
+      "a": "No ha notado espuma en la orina ni hinchazón de piernas. No tiene dolor al respirar."
+    },
+    {
+      "id": "h6",
+      "q": "¿Qué medicamentos ha tomado?",
+      "a": "Naproxeno cuando le duele, con alivio parcial. Le dieron pregabalina, pero no le ayudó."
+    },
+    {
+      "id": "h7",
+      "q": "¿Tiene alergias?",
+      "a": "Ninguna."
+    },
+    {
+      "id": "h8",
+      "q": "¿Fuma, toma alcohol o usa drogas?",
+      "a": "No fuma. Alcohol ocasional. No usa drogas."
+    },
+    {
+      "id": "h9",
+      "q": "¿Antecedentes familiares de enfermedades reumáticas?",
+      "a": "Una tía con hipotiroidismo. Nadie con artritis ni lupus que sepa."
+    },
+    {
+      "id": "h10",
+      "q": "¿Cuándo fue su última regla y usa anticonceptivo?",
+      "a": "Hace 2 semanas, ciclos regulares. Usa condón; no planea embarazo por ahora."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Articulaciones de manos y muñecas",
+      "f": "Dolor a la palpación en 2.ª–3.ª MCF bilaterales y ambas muñecas. Solo la muñeca derecha con aumento de volumen leve. Sin deformidades; desviación cubital ausente."
+    },
+    {
+      "id": "e2",
+      "n": "Tendones flexores",
+      "f": "Dolor y engrosamiento a lo largo de los tendones flexores del 2.º y 3.º dedo derechos."
+    },
+    {
+      "id": "e3",
+      "n": "Piel y mucosas",
+      "f": "Eritema malar que respeta pliegues nasolabiales. Úlcera indolora en paladar duro. Alopecia difusa no cicatricial."
+    },
+    {
+      "id": "e4",
+      "n": "Puntos dolorosos de fibromialgia",
+      "f": "Sin dolor generalizado a la presión en sitios no articulares."
+    },
+    {
+      "id": "e5",
+      "n": "Tórax y corazón",
+      "f": "Ruidos cardiacos normales, sin frote. Pulmones limpios."
+    },
+    {
+      "id": "e6",
+      "n": "Extremidades inferiores",
+      "f": "Sin edema. Rodillas sin derrame."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_bh",
+      "n": "Biometría hemática y VSG/PCR",
+      "min": 20,
+      "r": "Leucocitos 3.2 10³/µL · Linfocitos 0.8 10³/µL · Hb 11.8 g/dL · Plaquetas 168 10³/µL · VSG 42 mm/h · PCR 0.6 mg/dL"
+    },
+    {
+      "id": "t_auto",
+      "n": "ANA, anti-DNAdc, complemento",
+      "min": 60,
+      "r": "ANA 1:640 patrón homogéneo · anti-DNAdc positivo 180 UI/mL · C3 68 mg/dL · C4 8 mg/dL · anti-Sm positivo"
+    },
+    {
+      "id": "t_fr",
+      "n": "Factor reumatoide y anti-CCP",
+      "min": 60,
+      "r": "Factor reumatoide negativo · anti-CCP negativo"
+    },
+    {
+      "id": "t_ego",
+      "n": "Examen general de orina y cociente proteína/creatinina",
+      "min": 20,
+      "r": "Sin hematuria ni cilindros · Cociente proteína/creatinina 0.08 g/g · Creatinina 0.7 mg/dL"
+    },
+    {
+      "id": "t_rx",
+      "n": "Radiografía de manos",
+      "min": 20,
+      "r": "Sin erosiones, sin disminución del espacio articular, sin deformidades. Aumento leve de partes blandas en carpo derecho."
+    },
+    {
+      "id": "t_us",
+      "n": "Ecografía musculoesquelética con Doppler de poder",
+      "min": 30,
+      "r": "Sinovitis grado 2 con Doppler de poder grado 1 en ambas muñecas y 2.ª MCF; tenosinovitis de flexores del 2.º y 3.º dedo derechos. Sin erosiones. Hallazgos inflamatorios también en la muñeca izquierda, que no se veía hinchada."
+    },
+    {
+      "id": "t_parvo",
+      "n": "Serología de parvovirus B19 y hepatitis B/C",
+      "min": 60,
+      "r": "IgM parvovirus B19 negativa · HBsAg negativo · anti-VHC negativo"
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_hcq",
+      "n": "Hidroxicloroquina 5 mg/kg/día de peso real (≈ 290 mg/día) de forma continua",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "puente"
+          ],
+          "goto": "control"
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "hcq"
+        },
+        {
+          "when": [
+            "brote"
+          ],
+          "goto": "hcq",
+          "note": "Inicia el tratamiento de fondo, pero el brote necesita además un puente."
+        }
+      ],
+      "note": "Base del tratamiento para todo paciente con lupus salvo contraindicación; se solicita valoración oftalmológica basal."
+    },
+    {
+      "id": "r_pred",
+      "n": "Prednisona oral en curso corto y descendente como puente",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "hcq"
+          ],
+          "goto": "control"
+        },
+        {
+          "when": [
+            "inicial",
+            "brote"
+          ],
+          "goto": "puente"
+        }
+      ],
+      "note": "Puente mientras actúa el tratamiento de fondo; meta de suspender o mantener ≤ 5 mg/día."
+    },
+    {
+      "id": "r_mpim",
+      "n": "Metilprednisolona IM dosis única como puente",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "hcq"
+          ],
+          "goto": "control"
+        },
+        {
+          "when": [
+            "inicial",
+            "brote"
+          ],
+          "goto": "puente"
+        }
+      ],
+      "note": "Alternativa de puente; la mejoría es mayor cuando la ecografía muestra sinovitis."
+    },
+    {
+      "id": "r_aine",
+      "n": "AINE a la menor dosis eficaz por pocos días",
+      "min": 2,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "hcq"
+          ],
+          "ifDone": [
+            "t_ego"
+          ],
+          "note": "Orina y creatinina normales: uso breve aceptable como alivio sintomático."
+        }
+      ],
+      "delay": 10,
+      "note": "Alivio parcial del dolor. Sin función renal documentada no conviene prolongarlo."
+    },
+    {
+      "id": "r_aine_largo",
+      "n": "Naproxeno a dosis plenas diario por 3 meses",
+      "min": 2,
+      "harm": {
+        "msg": "Los AINE se usan a la menor dosis y por periodos cortos, y se evitan por completo si hay nefritis lúpica. No tratan la enfermedad de fondo."
+      },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_pred_larga",
+      "n": "Prednisona 30 mg/día sin plan de reducción",
+      "min": 2,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "brote",
+            "hcq"
+          ],
+          "goto": "puente"
+        }
+      ],
+      "harm": {
+        "msg": "El esteroide oral prolongado causa daño acumulado. Se usa solo como puente, con meta de mantenimiento ≤ 5 mg/día o suspenderlo."
+      },
+      "note": "Mejora el dolor en días."
+    },
+    {
+      "id": "r_fibro",
+      "n": "Diagnosticar fibromialgia y aumentar pregabalina",
+      "min": 2,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "hcq"
+          ],
+          "goto": "brote"
+        }
+      ],
+      "harm": {
+        "msg": "La fibromialgia es frecuente en lupus y confunde las escalas, pero aquí hay sinovitis objetiva (eco) y actividad serológica. Etiquetarla así deja la artritis sin tratar."
+      },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_bio",
+      "n": "Iniciar belimumab o anifrolumab de entrada",
+      "min": 5,
+      "harm": {
+        "msg": "Las guías prefieren hidroxicloroquina y, si la artritis persiste, metotrexato u otro inmunosupresor convencional antes de un biológico; el biológico se agrega si la respuesta es insuficiente."
+      },
+      "note": "Se solicita autorización del biológico."
+    },
+    {
+      "id": "r_mtx",
+      "n": "Metotrexato semanal con ácido fólico",
+      "min": 3,
+      "note": "Es el siguiente paso si la artritis persiste o recurre pese a hidroxicloroquina; hoy se deja como plan si no hay respuesta."
+    },
+    {
+      "id": "r_ferula",
+      "n": "Férulas y terapia ocupacional como tratamiento principal",
+      "min": 3,
+      "note": "Útil en la artropatía de Jaccoud establecida, pero no controla una sinovitis activa."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Artritis reumatoide temprana seronegativa",
+      "Fibromialgia con poliartralgias inespecíficas",
+      "Lupus eritematoso sistémico con artritis no deformante",
+      "Rhupus (sobreposición de lupus y artritis reumatoide)",
+      "Artritis viral aguda por parvovirus B19",
+      "Artropatía de Jaccoud ya establecida"
+    ],
+    "correct": 2
+  },
+  "disposition": {
+    "options": [
+      "Ambulatorio con cita en reumatología en 4–6 semanas",
+      "Hospitalización para pulsos de metilprednisolona",
+      "Envío a urgencias para descartar nefritis",
+      "Alta sin seguimiento con analgésico",
+      "Envío a clínica del dolor por fibromialgia"
+    ],
+    "correct": 0,
+    "why": "Sin daño de órgano mayor (orina y función renal normales), el lupus con afección articular se maneja de forma ambulatoria con hidroxicloroquina, puente breve y seguimiento cercano en reumatología."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Buscar datos sistémicos de lupus en el interrogatorio",
+        "a": [
+          "h2"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Explorar articulaciones y tendones flexores",
+        "a": [
+          "e1",
+          "e2"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Pedir ANA, anti-DNAdc y complemento",
+        "a": [
+          "t_auto"
+        ],
+        "by": 40
+      },
+      {
+        "label": "Revisar orina y función renal (descartar nefritis)",
+        "a": [
+          "t_ego"
+        ],
+        "by": 40
+      },
+      {
+        "label": "Pedir FR y anti-CCP para descartar rhupus",
+        "a": [
+          "t_fr"
+        ]
+      },
+      {
+        "label": "Confirmar sinovitis con ecografía",
+        "a": [
+          "t_us"
+        ]
+      },
+      {
+        "label": "Iniciar hidroxicloroquina",
+        "a": [
+          "r_hcq"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Usar esteroide solo como puente breve",
+        "a": [
+          "r_pred",
+          "r_mpim"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "brote",
+        "label": "Evitó el brote articular"
+      },
+      {
+        "state": "deformidad",
+        "label": "Evitó la progresión a deformidad"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Mujer joven con poliartritis simétrica de manos y muñecas, rigidez matutina, eritema malar, úlceras orales, alopecia, leucopenia, ANA y anti-DNAdc positivos con complemento bajo: lupus eritematoso sistémico con artritis no deformante. La exploración subestimaba la inflamación que la ecografía demostró.",
+    "points": [
+      "La afección articular es de las manifestaciones más frecuentes del lupus y de las que más afectan la calidad de vida; a menudo es el síntoma inicial.",
+      "Tres fenotipos: artritis no deformante (el más común), artropatía de Jaccoud (deformidades reductibles sin erosiones en radiografía) y artritis con deformidad irreductible, que incluye el rhupus.",
+      "«No erosiva» se refiere a la radiografía: la eco y la RM detectan erosiones e inflamación aun en pacientes anti-CCP negativos.",
+      "Ecografía y RM con contraste muestran inflamación en cerca de la mitad de los pacientes con exploración normal; contar solo articulaciones hinchadas infravalora la enfermedad.",
+      "La fibromialgia acompaña a cerca del 16 % de los pacientes con lupus e infla los índices basados en dolor; no debe ocultar una sinovitis objetiva.",
+      "FR marca deformidad en general; anti-CCP marca el subgrupo erosivo tipo rhupus.",
+      "Hidroxicloroquina para todos salvo contraindicación, meta 5 mg/kg/día de peso real.",
+      "Esteroide (oral, IM o intraarticular) solo como puente; mantenimiento ≤ 5 mg/día de prednisolona o suspender. AINE breves y a la menor dosis; evitarlos si hay nefritis.",
+      "Si la artritis persiste con hidroxicloroquina: metotrexato (u otro inmunosupresor) y, si la respuesta es insuficiente, belimumab o anifrolumab."
+    ],
+    "refs": [
+      "Ong M, Tariq F, Mahto A, Wincup C. Joint disease in systemic lupus erythematosus: clinical manifestations, immunopathology, and treatment. Front Immunol. 2026;17:1959167. doi: 10.3389/fimmu.2026.1959167",
+      "Sammaritano LR, Askanase A, Bermas BL, Dall'Era M, Duarte-García A, Hiraki LT, et al. 2025 American College of Rheumatology (ACR) guideline for the treatment of systemic lupus erythematosus. Arthritis Rheumatol. (2026) 78:1361–86.",
+      "Fanouriakis A, Kostopoulou M, Andersen J, Aringer M, Arnaud L, Bae SC, et al. EULAR recommendations for the management of systemic lupus erythematosus: 2023 update. Ann Rheum Dis. (2024) 83:15–29. doi: 10.1136/ard-2023-224762"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "¿Qué define a la artropatía de Jaccoud en el lupus?",
+      "options": [
+        "Deformidades irreductibles con erosiones y anti-CCP positivo",
+        "Sinovitis con derrame de rodilla y cristales",
+        "Deformidades reductibles sin erosiones en la radiografía",
+        "Anquilosis de carpos por proliferación sinovial"
+      ],
+      "correct": 2,
+      "why": "Jaccoud produce desviación cubital, cuello de cisne o boutonnière reductibles por laxitud capsular tras tenosinovitis recurrente, sin erosiones en la radiografía simple."
+    },
+    {
+      "q": "¿Cuál es la dosis meta a largo plazo de hidroxicloroquina en lupus?",
+      "options": [
+        "5 mg/kg/día de peso real",
+        "10 mg/kg/día de peso ideal",
+        "400 mg/día fijos en todos",
+        "Solo durante los brotes"
+      ],
+      "correct": 0,
+      "why": "Las guías recomiendan hidroxicloroquina para todos los pacientes salvo contraindicación, con meta de 5 mg/kg/día de peso real."
+    },
+    {
+      "q": "Mujer con lupus y artritis activa. ¿En qué situación deben evitarse por completo los AINE?",
+      "options": [
+        "Rigidez matutina mayor de 30 min",
+        "Anti-DNAdc positivo",
+        "Tenosinovitis de flexores",
+        "Nefritis lúpica"
+      ],
+      "correct": 3,
+      "why": "Los AINE se usan a la menor dosis y por poco tiempo, y se evitan totalmente en presencia de nefritis lúpica."
+    }
+  ]
+}

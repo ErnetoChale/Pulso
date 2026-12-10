@@ -1,0 +1,575 @@
+{
+  "id": "sdra-spo2-fio2-01",
+  "v": 1,
+  "title": "Hombre de 44 años internado por dolor abdominal que ahora no puede respirar",
+  "specialty": "Medicina crítica · Insuficiencia respiratoria",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Nasa P, et al. PaO2/FiO2 and SpO2/FiO2 ratios revisited: Useful, misleading, or both? J Intensive Med 2026",
+  "setting": "Hospital comunitario de 30 camas sin gasómetro funcionando, 03:10 h",
+  "patient": {
+    "name": "Julián R.",
+    "age": 44,
+    "sex": "M",
+    "weight": 82,
+    "cc": "Falta de aire que empeora desde la tarde"
+  },
+  "intro": "Lleva 36 horas internado por pancreatitis aguda. La enfermera te llama porque respira rápido y la saturación bajó a 89 % con puntas nasales a 4 L/min. El gasómetro del hospital está descompuesto desde hace una semana.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Hipoxemia con puntas nasales",
+      "rhythm": "st",
+      "v": {
+        "hr": 116,
+        "sbp": 128,
+        "dbp": 76,
+        "rr": 32,
+        "spo2": 89,
+        "t": 38.1
+      },
+      "d": "Sentado, habla en frases cortas, usa músculos accesorios del cuello. Estertores finos en ambas bases.",
+      "worse": {
+        "after": 25,
+        "to": "grave"
+      }
+    },
+    "grave": {
+      "label": "Insuficiencia respiratoria grave",
+      "rhythm": "st",
+      "v": {
+        "hr": 134,
+        "sbp": 118,
+        "dbp": 70,
+        "rr": 40,
+        "spo2": 82,
+        "t": 38.3
+      },
+      "d": "Diaforético, habla con palabras sueltas, respiración paradójica. Agitado.",
+      "worse": {
+        "after": 20,
+        "to": "muerte"
+      }
+    },
+    "reservorio": {
+      "label": "Saturación «perfecta» con reservorio",
+      "rhythm": "st",
+      "v": {
+        "hr": 112,
+        "sbp": 126,
+        "dbp": 74,
+        "rr": 31,
+        "spo2": 99,
+        "t": 38.1
+      },
+      "d": "El oxímetro marca 99 %, pero sigue taquipneico y con tiraje. La saturación alta oculta cuánto oxígeno necesita.",
+      "worse": {
+        "after": 30,
+        "to": "grave"
+      }
+    },
+    "cnaf": {
+      "label": "Con alto flujo nasal",
+      "rhythm": "st",
+      "v": {
+        "hr": 104,
+        "sbp": 124,
+        "dbp": 74,
+        "rr": 26,
+        "spo2": 94,
+        "t": 38.0
+      },
+      "d": "Cánula nasal de alto flujo a 50 L/min con FiO₂ 0.60. Habla en frases completas y bajó el tiraje.",
+      "worse": {
+        "after": 60,
+        "to": "grave"
+      }
+    },
+    "ventilado": {
+      "label": "Intubado",
+      "rhythm": "st",
+      "v": {
+        "hr": 108,
+        "sbp": 112,
+        "dbp": 66,
+        "rr": 22,
+        "spo2": 93,
+        "t": 38.2
+      },
+      "d": "Intubado y sedado con ventilación mecánica, FiO₂ 0.70 y PEEP 10 cmH₂O.",
+      "worse": {
+        "after": 60,
+        "to": "grave"
+      }
+    },
+    "traslado": {
+      "label": "Estabilizado y trasladado a UCI",
+      "goal": true,
+      "rhythm": "sinus",
+      "v": {
+        "hr": 98,
+        "sbp": 122,
+        "dbp": 72,
+        "rr": 24,
+        "spo2": 94,
+        "t": 37.8
+      },
+      "d": "Sale en ambulancia de terapia intensiva con soporte respiratorio, monitoreo continuo y una nota con la SpO₂/FiO₂ y su tendencia."
+    },
+    "muerte": {
+      "label": "Paro hipóxico",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 38.0
+      },
+      "d": "Bradicardia extrema por hipoxemia que termina en asistolia pese a la reanimación."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasó y cómo empezó?",
+      "a": "Me internaron antier por un dolor muy fuerte en la boca del estómago que se iba a la espalda. Desde la tarde siento que me falta el aire y cada vez es peor."
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué enfermedades tiene?",
+      "a": "Ninguna que yo sepa. Nunca había estado internado."
+    },
+    {
+      "id": "h3",
+      "q": "¿Toma algún medicamento?",
+      "a": "En casa no. Aquí me ponen suero y medicina para el dolor."
+    },
+    {
+      "id": "h4",
+      "q": "¿Es alérgico a algún medicamento?",
+      "a": "No."
+    },
+    {
+      "id": "h5",
+      "q": "¿Fuma, toma alcohol o usa drogas?",
+      "a": "Tomo cerveza casi diario, unas 8 los fines de semana. Fumo 5 cigarros al día. Drogas no."
+    },
+    {
+      "id": "h6",
+      "q": "¿Tiene tos, flemas o dolor de pecho?",
+      "a": "Tos seca desde hoy. No me duele el pecho."
+    },
+    {
+      "id": "h7",
+      "q": "¿Ha vomitado o se ha atragantado?",
+      "a": "Vomité el primer día, pero no sentí que se me fuera a los pulmones."
+    },
+    {
+      "id": "h8",
+      "q": "¿Alguien en su familia tiene problemas del corazón o coágulos?",
+      "a": "No, mi papá es diabético y nada más."
+    },
+    {
+      "id": "h9",
+      "q": "¿Cuánto suero le han pasado?",
+      "a": "(Enfermería) Lleva 6.5 L en 36 horas; el balance es positivo en 3 L. Orina 50 mL/h."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto y estado de alerta",
+      "f": "Alerta, ansioso, sentado al borde de la cama. Habla en frases cortas."
+    },
+    {
+      "id": "e2",
+      "n": "Trabajo respiratorio",
+      "f": "Tiraje intercostal y supraclavicular, aleteo nasal, FR 32. Sin estridor."
+    },
+    {
+      "id": "e3",
+      "n": "Auscultación pulmonar",
+      "f": "Estertores finos en ambos campos pulmonares, de predominio basal. Sin sibilancias."
+    },
+    {
+      "id": "e4",
+      "n": "Cardiovascular",
+      "f": "Taquicardia rítmica, sin galope ni soplos. Yugulares no ingurgitadas. Llenado capilar de 2 s."
+    },
+    {
+      "id": "e5",
+      "n": "Abdomen",
+      "f": "Distendido, doloroso en epigastrio, sin rigidez. Peristalsis disminuida."
+    },
+    {
+      "id": "e6",
+      "n": "Piel y extremidades",
+      "f": "Piel morena, dedos fríos por el aire acondicionado. Sin edema ni datos de trombosis en piernas."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_oxim",
+      "n": "Revisar el oxímetro: curva pletismográfica y sitio del sensor",
+      "min": 2,
+      "r": "En el dedo frío la curva es pobre y la lectura brinca. Se cambia al lóbulo de la oreja con buena curva. En piel oscura la oximetría puede sobrestimar la saturación real."
+    },
+    {
+      "id": "t_sf",
+      "n": "Calcular SpO₂/FiO₂",
+      "min": 2,
+      "r": {
+        "inicial": "SpO₂ 89 % con puntas a 4 L/min (FiO₂ estimada por tabla ≈ 0.36): S/F ≈ 247. Con puntas la FiO₂ real varía con la respiración, así que el cálculo es poco confiable.",
+        "grave": "SpO₂ 82 % con FiO₂ incierta: S/F muy bajo. Urge soporte respiratorio.",
+        "reservorio": "SpO₂ 99 % con mascarilla con reservorio: no interpretable. Por arriba de 97 % la curva de disociación es plana y la FiO₂ real se desconoce.",
+        "cnaf": "SpO₂ 94 % con alto flujo 50 L/min y FiO₂ 0.60: S/F = 157. Cumple el criterio de oxigenación de SDRA (S/F ≤ 315 con SpO₂ ≤ 97 %).",
+        "ventilado": "SpO₂ 93 % con FiO₂ 0.70 y PEEP 10: S/F = 133.",
+        "traslado": "SpO₂ 94 % con FiO₂ 0.50: S/F = 188. Mejoró la tendencia.",
+        "*": "S/F no interpretable sin FiO₂ conocida y SpO₂ ≤ 97 %."
+      }
+    },
+    {
+      "id": "t_rox",
+      "n": "Índice ROX (S/F entre frecuencia respiratoria)",
+      "min": 2,
+      "r": {
+        "cnaf": "157 / 26 = 6.0. Repetir en 1–2 h: lo que importa es la tendencia.",
+        "traslado": "188 / 24 = 7.8: tendencia a mejorar.",
+        "*": "Solo se interpreta con alto flujo nasal."
+      }
+    },
+    {
+      "id": "t_usp",
+      "n": "Ultrasonido pulmonar en cama",
+      "min": 8,
+      "r": "Líneas B confluentes en ambos hemitórax y consolidaciones subpleurales posteriores. Deslizamiento pleural presente. Derrame pleural izquierdo pequeño."
+    },
+    {
+      "id": "t_eco",
+      "n": "Ecocardiograma enfocado (POCUS)",
+      "min": 8,
+      "r": "Ventrículo izquierdo con buena contracción, sin derrame pericárdico, ventrículo derecho de tamaño normal. VCI de 15 mm con colapso mayor de 50 %. No sugiere edema cardiogénico."
+    },
+    {
+      "id": "t_rx",
+      "n": "Radiografía de tórax portátil",
+      "min": 20,
+      "r": "Opacidades bilaterales en parches de predominio basal. Silueta cardiaca normal. Derrame pleural izquierdo pequeño."
+    },
+    {
+      "id": "t_lab",
+      "n": "Laboratorios",
+      "min": 30,
+      "r": "Leucocitos 17 200/µL · Hemoglobina 13.1 g/dL · Plaquetas 168 000/µL · Lipasa 1840 U/L · Creatinina 1.3 mg/dL · Glucosa 162 mg/dL · Procalcitonina 0.9 ng/mL"
+    },
+    {
+      "id": "t_gaso",
+      "n": "Gasometría arterial",
+      "min": 120,
+      "r": "La muestra se envió en hielo al hospital de referencia. Llega 2 h después: PaO₂ 64 mmHg con FiO₂ 0.60 (PaO₂/FiO₂ 107). El retraso en el transporte puede alterar la PaO₂."
+    },
+    {
+      "id": "t_ecg",
+      "n": "Electrocardiograma",
+      "min": 5,
+      "r": "Taquicardia sinusal de 116 lpm, sin cambios isquémicos ni patrón de sobrecarga derecha."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_cnaf",
+      "n": "Cánula nasal de alto flujo 50 L/min, FiO₂ 0.60, titular a SpO₂ 92–96 %",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "reservorio"
+          ],
+          "goto": "cnaf"
+        },
+        {
+          "when": [
+            "grave"
+          ],
+          "goto": "inicial",
+          "note": "Mejora parcial: sigue con mucho trabajo respiratorio."
+        }
+      ],
+      "note": "Se coloca y se ajusta para mantener la boca cerrada."
+    },
+    {
+      "id": "r_reservorio",
+      "n": "Mascarilla con reservorio a 15 L/min hasta que la SpO₂ llegue a 100 %",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "reservorio"
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "cnaf",
+          "traslado"
+        ],
+        "msg": "Buscar SpO₂ de 99–100 % no trata el trabajo respiratorio y vuelve inútil el S/F: arriba de 97 % la curva es plana y con mascarilla la FiO₂ real es incierta."
+      },
+      "note": "La saturación sube a 99 %."
+    },
+    {
+      "id": "r_titular",
+      "n": "Bajar el oxígeno hasta SpO₂ 92–96 % para que la SpO₂/FiO₂ sea interpretable",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "reservorio"
+          ],
+          "goto": "inicial",
+          "note": "La SpO₂ queda en 90 %. Ahora se ve cuánto oxígeno necesita."
+        }
+      ],
+      "note": "Se ajusta el flujo de oxígeno."
+    },
+    {
+      "id": "r_esperar",
+      "n": "Esperar la gasometría del hospital de referencia antes de escalar el soporte",
+      "min": 30,
+      "harm": {
+        "when": [
+          "inicial",
+          "grave",
+          "reservorio"
+        ],
+        "msg": "Donde no hay gasometría, la SpO₂/FiO₂ con SpO₂ ≤ 97 % permite reconocer la hipoxemia y decidir a tiempo; esperar retrasa el soporte."
+      },
+      "note": "Se espera el resultado."
+    },
+    {
+      "id": "r_intubar",
+      "n": "Intubación orotraqueal inmediata",
+      "min": 15,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "grave",
+            "reservorio",
+            "cnaf"
+          ],
+          "goto": "ventilado"
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "reservorio",
+          "cnaf"
+        ],
+        "msg": "Decidir la intubación con un S/F calculado con una FiO₂ estimada por tabla de puntas nasales exagera la gravedad: primero da soporte con FiO₂ conocida y reevalúa la tendencia."
+      },
+      "note": "Secuencia rápida de intubación."
+    },
+    {
+      "id": "r_vpp",
+      "n": "Ventilación protectora: volumen corriente 6 mL/kg de peso predicho, presión meseta ≤ 30 cmH₂O y PEEP ≥ 5",
+      "min": 5,
+      "needs": [
+        "r_intubar"
+      ],
+      "note": "Se ajusta el ventilador."
+    },
+    {
+      "id": "r_traslado",
+      "n": "Coordinar traslado a UCI de referencia con soporte respiratorio y monitoreo",
+      "min": 15,
+      "effects": [
+        {
+          "when": [
+            "cnaf"
+          ],
+          "goto": "traslado"
+        },
+        {
+          "when": [
+            "ventilado"
+          ],
+          "ifDone": [
+            "r_vpp"
+          ],
+          "goto": "traslado"
+        }
+      ],
+      "harm": {
+        "when": [
+          "grave",
+          "inicial",
+          "reservorio"
+        ],
+        "msg": "No se traslada a un paciente inestable sin soporte respiratorio adecuado."
+      },
+      "note": "La UCI de referencia acepta al paciente."
+    },
+    {
+      "id": "r_furo",
+      "n": "Furosemida 40 mg IV por probable edema pulmonar",
+      "min": 3,
+      "harm": {
+        "msg": "El POCUS no muestra falla cardiaca ni congestión: el edema es por lesión pulmonar (SDRA), no cardiogénico."
+      },
+      "note": "Orina más, sin cambio en la oxigenación."
+    },
+    {
+      "id": "r_liquidos",
+      "n": "Ajustar los líquidos IV a mantenimiento con balance estricto",
+      "min": 3,
+      "delay": 5,
+      "note": "Se reduce la infusión y se lleva balance horario."
+    },
+    {
+      "id": "r_analgesia",
+      "n": "Paracetamol 1 g IV para el dolor",
+      "min": 3,
+      "note": "El dolor abdominal baja."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Edema pulmonar cardiogénico por sobrecarga de líquidos",
+      "Neumonía por broncoaspiración sin criterios de SDRA",
+      "Tromboembolia pulmonar por inmovilización",
+      "Derrame pleural bilateral por pancreatitis aguda",
+      "SDRA por pancreatitis, diagnosticado con SpO₂/FiO₂",
+      "Atelectasia basal por dolor e hipoventilación"
+    ],
+    "correct": 4
+  },
+  "disposition": {
+    "options": [
+      "Piso de medicina interna con puntas nasales",
+      "Observación en urgencias hasta tener gasometría",
+      "Traslado a UCI de referencia con soporte y monitoreo",
+      "Alta con oxígeno domiciliario",
+      "Quirófano para necrosectomía urgente"
+    ],
+    "correct": 2,
+    "why": "SDRA con alto flujo y FiO₂ 0.60: requiere terapia intensiva, vigilancia de la tendencia del S/F y del ROX y posibilidad de intubar."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Revisar la señal y el sitio del oxímetro",
+        "a": [
+          "t_oxim"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Alto flujo nasal con FiO₂ conocida en los primeros 20 min",
+        "a": [
+          "r_cnaf"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Calcular SpO₂/FiO₂ con FiO₂ conocida y SpO₂ ≤ 97 %",
+        "a": [
+          "t_sf"
+        ],
+        "by": 40
+      },
+      {
+        "label": "Ultrasonido pulmonar para buscar afección bilateral",
+        "a": [
+          "t_usp",
+          "t_rx"
+        ],
+        "by": 45
+      },
+      {
+        "label": "Descartar origen cardiogénico con POCUS",
+        "a": [
+          "t_eco"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Coordinar traslado a terapia intensiva",
+        "a": [
+          "r_traslado"
+        ],
+        "by": 90
+      }
+    ],
+    "avoid": [
+      {
+        "state": "grave",
+        "label": "Evitó la insuficiencia respiratoria grave"
+      },
+      {
+        "state": "reservorio",
+        "label": "Evitó la hiperoxia que oculta la gravedad"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "SDRA por pancreatitis aguda en un hospital sin gasometría. Con alto flujo y FiO₂ conocida (0.60), una SpO₂ de 94 % da un S/F de 157: cumple el criterio de oxigenación. El ultrasonido mostró afección bilateral y el POCUS descartó edema cardiogénico. El S/F sirve para reconocer y vigilar, pero con límites que hay que conocer.",
+    "points": [
+      "El PaO₂/FiO₂ sigue siendo el estándar para clasificar el SDRA (leve 201–300, moderado 101–200, grave ≤ 100 mmHg), pero predice mal la mortalidad por sí solo.",
+      "Donde no hay gasometría, la definición global de 2023 acepta la SpO₂/FiO₂ siempre que la SpO₂ sea ≤ 97 %.",
+      "Equivalencias de Rice: S/F 235 ≈ P/F 200 y S/F 315 ≈ P/F 300 (S/F = 64 + 0.84 × P/F). Aun así, hasta un tercio de los pacientes se clasifica mal.",
+      "Arriba de 96–97 % la curva de la hemoglobina es plana: titula el oxígeno a SpO₂ ≤ 97 % antes de calcular.",
+      "Con puntas nasales o mascarilla la FiO₂ se estima por tablas y varía con el patrón respiratorio; con alto flujo es más estable y con VMNI las fugas la bajan. Los puntos de corte de pacientes intubados no se trasladan directo.",
+      "El oxímetro falla con mala perfusión, movimiento, anemia, monóxido de carbono, metahemoglobina, barniz de uñas y piel oscura (hipoxemia oculta).",
+      "Con alto flujo, el índice ROX (S/F entre FR) y la tendencia del S/F ayudan a anticipar la falla.",
+      "Interpreta los índices de oxigenación junto con la clínica, la imagen (ultrasonido o radiografía) y la mecánica pulmonar; su trayectoria en 24–48 h pronostica mejor que un valor aislado."
+    ],
+    "refs": [
+      "Nasa P, Battaglini D, Juneja D, Schultz MJ, Kesecioglu J. PaO2/FiO2 and SpO2/FiO2 ratios revisited: Useful, misleading, or both? Journal of Intensive Medicine 2026;6:417–426. https://doi.org/10.1016/j.jointm.2026.04.001",
+      "Matthay MA, Arabi Y, Arroliga AC, Bernard G, Bersten AD, Brochard LJ, et al. A new global definition of acute respiratory distress syndrome. Am J Respir Crit Care Med 2024;209(1):37–47. doi:10.1164/rccm.202303-0558WS.",
+      "Rice TW, Wheeler AP, Bernard GR, Hayden DL, Schoenfeld DA, Ware LB, et al. Comparison of the SpO2/FIO2 ratio and the PaO2/FIO2 ratio in patients with acute lung injury or ARDS. Chest 2007;132(2):410–17. doi:10.1378/chest.07-0617.",
+      "Riviello ED, Kiviri W, Twagirumugabe T, Mueller A, Banner-Goodspeed VM, Officer L, et al. Hospital incidence and outcomes of the acute respiratory distress syndrome using the modification of the Berlin definition. Am J Respir Crit Care Med 2016;193(1):52–9. doi:10.1164/rccm.201503-0584OC."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Según el estudio de Rice et al., ¿qué SpO₂/FiO₂ corresponde aproximadamente a una PaO₂/FiO₂ de 200 mmHg?",
+      "options": [
+        "150",
+        "235",
+        "315",
+        "400"
+      ],
+      "correct": 1,
+      "why": "S/F de 235 corresponde a P/F de 200 y S/F de 315 a P/F de 300, según la ecuación S/F = 64 + 0.84 × P/F."
+    },
+    {
+      "q": "¿Qué condición debe cumplirse para usar la SpO₂/FiO₂ en lugar de la PaO₂/FiO₂ según la definición global de SDRA?",
+      "options": [
+        "Que la FiO₂ sea menor de 0.4",
+        "Que el paciente esté intubado",
+        "Que la SpO₂ sea igual o menor de 97 %",
+        "Que la frecuencia respiratoria sea mayor de 30"
+      ],
+      "correct": 2,
+      "why": "Por arriba de 97 % la curva de disociación es plana y la SpO₂ ya no refleja los cambios de PaO₂."
+    },
+    {
+      "q": "¿Cuál de los siguientes factores tiende a sobrestimar la SpO₂ y ocultar hipoxemia?",
+      "options": [
+        "Pigmentación oscura de la piel",
+        "Fiebre",
+        "Hipercapnia leve",
+        "Taquicardia sinusal"
+      ],
+      "correct": 0,
+      "why": "La oximetría de pulso se asocia a más hipoxemia oculta en pacientes de piel oscura, lo que infla falsamente el S/F."
+    }
+  ]
+}

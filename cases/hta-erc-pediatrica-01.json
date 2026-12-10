@@ -1,0 +1,537 @@
+{
+  "id": "hta-erc-pediatrica-01",
+  "v": 1,
+  "title": "Niña de 12 años con enfermedad renal que llega a su control con presión «normal»",
+  "specialty": "Pediatría · Nefrología pediátrica",
+  "level": "Intermedio",
+  "source": "Caso modelo basado en: O’ Sullivan D, Haseler E, Sinha MD. Hypertension in Children With Chronic Kidney Disease and Dialysis: State of the Art. Adv Kidney Dis Health. 2026",
+  "setting": "Consulta de nefrología pediátrica, 09:15 h",
+  "patient": {
+    "name": "Valeria C.",
+    "age": 12,
+    "sex": "F",
+    "weight": 38,
+    "cc": "Control semestral de enfermedad renal crónica; dolor de cabeza matutino ocasional"
+  },
+  "intro": "Viene con su mamá. Mide 148 cm. En la escuela le tomaron la presión con un aparato automático y le dijeron que estaba bien. La mamá comenta que últimamente amanece con dolor de cabeza y que ronca un poco.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Consulta: hipertensión no detectada",
+      "v": {
+        "hr": 86,
+        "sbp": 112,
+        "dbp": 70,
+        "rr": 18,
+        "spo2": 99,
+        "t": 36.6
+      },
+      "d": "Buen estado general. La presión del consultorio parece aceptable, pero tiene ERC con proteinuria y nunca se le ha hecho un monitoreo ambulatorio de presión.",
+      "worse": {
+        "after": 50,
+        "to": "progresion"
+      }
+    },
+    "parcial": {
+      "label": "Tratamiento incompleto",
+      "v": {
+        "hr": 84,
+        "sbp": 108,
+        "dbp": 68,
+        "rr": 18,
+        "spo2": 99,
+        "t": 36.6
+      },
+      "d": "Ya se atiende una parte del problema, pero falta otro pilar del tratamiento o la vigilancia de seguridad.",
+      "worse": {
+        "after": 50,
+        "to": "progresion"
+      }
+    },
+    "objetivo": {
+      "label": "Plan de control de presión y renoprotección",
+      "goal": true,
+      "v": {
+        "hr": 82,
+        "sbp": 104,
+        "dbp": 64,
+        "rr": 18,
+        "spo2": 99,
+        "t": 36.6
+      },
+      "d": "IECA como primera línea, restricción de sodio y estilo de vida saludable. Meta cercana al percentil 50, control de potasio y creatinina, y nuevo MAPA para confirmar el control."
+    },
+    "progresion": {
+      "label": "Un año después sin tratamiento",
+      "v": {
+        "hr": 88,
+        "sbp": 122,
+        "dbp": 78,
+        "rr": 18,
+        "spo2": 99,
+        "t": 36.6
+      },
+      "d": "En el control anual la TFGe bajó de 47 a 38, la proteinuria aumentó y el ecocardiograma ya muestra hipertrofia ventricular izquierda."
+    },
+    "hiperk": {
+      "label": "Hiperkalemia por doble bloqueo",
+      "v": {
+        "hr": 68,
+        "sbp": 96,
+        "dbp": 58,
+        "rr": 20,
+        "spo2": 98,
+        "t": 36.6
+      },
+      "d": "A la semana llega con debilidad y náusea. Potasio de 6.5 mmol/L, ondas T picudas y creatinina más alta.",
+      "worse": {
+        "after": 30,
+        "to": "arritmia"
+      }
+    },
+    "arritmia": {
+      "label": "Hiperkalemia grave con arritmia",
+      "v": {
+        "hr": 44,
+        "sbp": 80,
+        "dbp": 46,
+        "rr": 22,
+        "spo2": 95,
+        "t": 36.6
+      },
+      "d": "Bradicardia con QRS ancho. Requiere manejo en urgencias pediátricas y terapia intensiva."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Cómo ha estado y qué le ha pasado desde el último control?",
+      "a": "(Mamá) Bien en la escuela, pero 2 o 3 veces por semana amanece con dolor de cabeza que se le quita en la mañana. Ronca un poco y se cansa al subir escaleras."
+    },
+    {
+      "id": "h2",
+      "q": "¿Cuál es la causa de su enfermedad renal?",
+      "a": "(Mamá) Nació con reflujo de orina a los riñones y tuvo muchas infecciones de bebé. Le dijeron que los riñones quedaron con cicatrices."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué medicamentos toma?",
+      "a": "(Mamá) Solo bicarbonato de sodio en tabletas y calcitriol. Nunca le han dado nada para la presión."
+    },
+    {
+      "id": "h4",
+      "q": "¿Cómo come? ¿Cuánta sal y comida procesada?",
+      "a": "(Valeria) Como papitas, sopas instantáneas y refresco casi diario en la escuela."
+    },
+    {
+      "id": "h5",
+      "q": "¿Hace ejercicio? ¿Cuántas horas de pantalla?",
+      "a": "(Valeria) Casi no hago ejercicio; veo el celular como 5 horas al día."
+    },
+    {
+      "id": "h6",
+      "q": "¿Alergias a medicamentos?",
+      "a": "(Mamá) Ninguna."
+    },
+    {
+      "id": "h7",
+      "q": "¿Antecedentes familiares de hipertensión o enfermedad renal?",
+      "a": "(Mamá) Su papá y su abuelo son hipertensos. Nadie en diálisis."
+    },
+    {
+      "id": "h8",
+      "q": "¿Ya empezó a reglar? ¿Toma algo hormonal?",
+      "a": "(Valeria) Me bajó hace 6 meses, todavía irregular. No tomo nada hormonal."
+    },
+    {
+      "id": "h9",
+      "q": "¿Fuma, vapea o ha probado alcohol o drogas?",
+      "a": "(Valeria, a solas) No, nada."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Presión arterial auscultatoria estandarizada (3 tomas, brazalete adecuado)",
+      "f": "112/70, 114/72 y 110/70 mmHg: alrededor del percentil 75 para su edad, sexo y talla. No cumple criterios de hipertensión en consultorio."
+    },
+    {
+      "id": "e2",
+      "n": "Somatometría",
+      "f": "Peso 38 kg, talla 148 cm, IMC 17.3 kg/m² (normal para su edad)."
+    },
+    {
+      "id": "e3",
+      "n": "Cardiovascular y pulsos",
+      "f": "Ruidos rítmicos sin soplos. Pulsos femorales presentes y simétricos con los radiales, sin retraso."
+    },
+    {
+      "id": "e4",
+      "n": "Fondo de ojo",
+      "f": "Sin retinopatía hipertensiva."
+    },
+    {
+      "id": "e5",
+      "n": "Abdomen",
+      "f": "Sin soplos abdominales, sin masas palpables."
+    },
+    {
+      "id": "e6",
+      "n": "Piel",
+      "f": "Sin manchas café con leche ni neurofibromas."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_mapa",
+      "n": "Monitoreo ambulatorio de presión arterial (MAPA) de 24 h",
+      "min": 20,
+      "r": "Promedio de 24 h y presión nocturna por arriba del percentil 95, con descenso nocturno de solo 3 % (no dipper). La presión de consultorio es normal: hipertensión enmascarada de predominio nocturno."
+    },
+    {
+      "id": "t_qs",
+      "n": "Química sanguínea",
+      "min": 15,
+      "r": {
+        "hiperk": "Creatinina 1.6 mg/dL · K 6.5 mmol/L · HCO3 18 mmol/L · Na 137 mmol/L",
+        "arritmia": "Creatinina 1.8 mg/dL · K 7.3 mmol/L · HCO3 16 mmol/L",
+        "progresion": "Creatinina 1.6 mg/dL · K 4.8 mmol/L · HCO3 20 mmol/L · Hb 10.9 g/dL",
+        "*": "Creatinina 1.3 mg/dL · K 4.6 mmol/L · HCO3 21 mmol/L · Na 139 mmol/L · Hb 11.4 g/dL"
+      }
+    },
+    {
+      "id": "t_tfge",
+      "n": "TFGe (Schwartz a la cabecera)",
+      "min": 2,
+      "r": {
+        "progresion": "TFGe ≈ 38 mL/min/1.73 m².",
+        "*": "TFGe ≈ 0.413 × 148 / 1.3 ≈ 47 mL/min/1.73 m² (G3a)."
+      }
+    },
+    {
+      "id": "t_upcr",
+      "n": "Cociente proteína/creatinina en orina",
+      "min": 15,
+      "r": {
+        "progresion": "1.6 mg/mg.",
+        "*": "0.9 mg/mg: proteinuria significativa."
+      }
+    },
+    {
+      "id": "t_eco",
+      "n": "Ecocardiograma",
+      "min": 30,
+      "r": {
+        "progresion": "Hipertrofia ventricular izquierda.",
+        "*": "Masa ventricular izquierda en el límite alto, sin hipertrofia franca. Grosor relativo de pared aumentado (remodelado concéntrico temprano). Arco aórtico sin coartación."
+      }
+    },
+    {
+      "id": "t_us",
+      "n": "Ultrasonido renal",
+      "min": 30,
+      "r": "Riñones pequeños para la edad (8.1 y 8.4 cm) con cicatrices corticales bilaterales. Sin hidronefrosis."
+    },
+    {
+      "id": "t_ego",
+      "n": "Examen general de orina",
+      "min": 15,
+      "r": "Densidad 1.010 · Proteínas 2+ · Sin hematuria · Sin leucocituria."
+    },
+    {
+      "id": "t_osc",
+      "n": "Presión con aparato automático (oscilométrico)",
+      "min": 2,
+      "r": "118/74 mmHg. Una sola toma automática no basta para decidir: en niños con ERC hay que confirmar con auscultación y MAPA."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_ieca",
+      "n": "Iniciar IECA (p. ej., ramipril) a dosis por superficie corporal; potasio y creatinina en 1–2 semanas",
+      "min": 3,
+      "needs": [
+        "t_mapa"
+      ],
+      "effects": [
+        {
+          "when": [
+            "parcial"
+          ],
+          "ifDone": [
+            "r_sodio"
+          ],
+          "goto": "objetivo",
+          "note": "Con IECA y medidas no farmacológicas se atacan la presión y la proteinuria."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "parcial",
+          "note": "Primera línea en ERC con proteinuria. Faltan las medidas de sodio y estilo de vida."
+        }
+      ],
+      "note": "Por la hipertensión nocturna se puede administrar por la noche. Se titula hacia la meta."
+    },
+    {
+      "id": "r_sodio",
+      "n": "Restricción de sodio, dieta tipo DASH, actividad física diaria y menos tiempo de pantalla",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "parcial"
+          ],
+          "ifDone": [
+            "r_ieca"
+          ],
+          "goto": "objetivo",
+          "note": "Se completa el manejo: estilo de vida más bloqueo del SRAA."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "parcial",
+          "note": "Es la base del tratamiento, pero con hipertensión confirmada por MAPA, proteinuria y remodelado cardiaco no basta."
+        }
+      ],
+      "note": "Con apoyo de nutrición pediátrica renal."
+    },
+    {
+      "id": "r_meta",
+      "n": "Definir la meta: presión cercana al percentil 50 y MAPA de control",
+      "min": 2,
+      "note": "KDIGO 2024: presión sistólica de consultorio estandarizada entre los percentiles 50 y 75. En ESCAPE, la PAM por MAPA menor del percentil 50 frenó la progresión, sobre todo con proteinuria."
+    },
+    {
+      "id": "r_alta",
+      "n": "Tranquilizar: «la presión salió normal», control en un año",
+      "min": 2,
+      "harm": {
+        "when": [
+          "inicial",
+          "parcial"
+        ],
+        "msg": "La hipertensión enmascarada es más frecuente en niños con ERC y se asocia con hipertrofia ventricular izquierda. Una presión normal en consultorio no la descarta: se necesita MAPA."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "parcial"
+          ],
+          "goto": "progresion"
+        }
+      ],
+      "note": "Se da cita en un año."
+    },
+    {
+      "id": "r_dual",
+      "n": "Iniciar IECA más ARA2 juntos «para proteger más el riñón»",
+      "min": 3,
+      "harm": {
+        "msg": "No se recomienda combinar IECA y ARA2 por el riesgo de hiperkalemia, sobre todo con TFGe de 47 y K de 4.6."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "parcial",
+            "objetivo"
+          ],
+          "goto": "hiperk"
+        }
+      ],
+      "note": "Se indica."
+    },
+    {
+      "id": "r_bcc",
+      "n": "Amlodipino como primera línea",
+      "min": 3,
+      "harm": {
+        "when": [
+          "inicial",
+          "parcial"
+        ],
+        "msg": "En ERC con proteinuria la primera línea es el bloqueo del SRAA. Comparados con los BCC, los IECA o ARA2 se asociaron con menor riesgo de llegar a terapia de reemplazo renal y mejor control de la presión."
+      },
+      "note": "Baja algo la presión, pero no la proteinuria."
+    },
+    {
+      "id": "r_casa",
+      "n": "Diagnosticar y decidir solo con tomas en casa",
+      "min": 2,
+      "note": "Las tomas en casa ayudan en el seguimiento, pero no se recomiendan solas para el diagnóstico. El MAPA identifica la hipertensión enmascarada y la nocturna."
+    },
+    {
+      "id": "r_tx_hk",
+      "n": "Suspender ARA2 e IECA y tratar la hiperkalemia en urgencias pediátricas",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "hiperk"
+          ],
+          "goto": "inicial",
+          "note": "Se corrige el potasio. Se reinicia después solo un bloqueador del SRAA, con vigilancia."
+        },
+        {
+          "when": [
+            "arritmia"
+          ],
+          "goto": "hiperk",
+          "note": "Mejora la conducción, sigue en riesgo."
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "parcial",
+          "objetivo",
+          "progresion"
+        ],
+        "msg": "No tiene hiperkalemia: sin indicación."
+      },
+      "note": "Con monitoreo cardiaco."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Normotensión: presión de consultorio en meta",
+      "Hipertensión de bata blanca con ERC estable",
+      "Coartación de aorta no diagnosticada",
+      "Hipertensión enmascarada nocturna asociada a ERC",
+      "Hipertensión renovascular por estenosis de arteria renal"
+    ],
+    "correct": 3
+  },
+  "disposition": {
+    "options": [
+      "Alta de nefrología y control con pediatría general",
+      "Hospitalización para antihipertensivo intravenoso",
+      "Seguimiento en nefrología pediátrica con control de laboratorio en 1–2 semanas y MAPA",
+      "Referencia a cirugía para nefrectomía",
+      "Inicio de diálisis peritoneal"
+    ],
+    "correct": 2,
+    "why": "No hay urgencia hipertensiva. Requiere seguimiento estrecho en nefrología pediátrica: potasio y creatinina tras iniciar el IECA, titulación hacia la meta y MAPA para confirmar el control. La nefrectomía se reserva para casos muy seleccionados."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Medir la presión por auscultación con técnica estandarizada",
+        "a": [
+          "e1"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Solicitar MAPA en ERC aunque la presión de consultorio sea normal",
+        "a": [
+          "t_mapa"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Cuantificar la proteinuria y la TFGe",
+        "a": [
+          "t_upcr",
+          "t_tfge"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Iniciar IECA o ARA2 como primera línea",
+        "a": [
+          "r_ieca"
+        ],
+        "by": 45
+      },
+      {
+        "label": "Indicar restricción de sodio y estilo de vida",
+        "a": [
+          "r_sodio"
+        ]
+      },
+      {
+        "label": "Definir la meta de presión",
+        "a": [
+          "r_meta"
+        ]
+      },
+      {
+        "label": "Buscar daño a órgano blanco (ecocardiograma)",
+        "a": [
+          "t_eco"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "progresion",
+        "label": "Evitó la progresión renal y cardiaca"
+      },
+      {
+        "state": "hiperk",
+        "label": "Evitó la hiperkalemia por doble bloqueo"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Niña de 12 años con ERC G3a por nefropatía por reflujo y proteinuria. Su presión de consultorio está en el percentil 75, pero el MAPA muestra hipertensión enmascarada de predominio nocturno y el ecocardiograma, remodelado concéntrico temprano. Requiere bloqueo del SRAA como primera línea, medidas de sodio y estilo de vida, y una meta cercana al percentil 50.",
+    "points": [
+      "La hipertensión afecta hasta 50 % de los niños con ERC antes de diálisis y hasta 80 % de los que están en diálisis. Acelera la caída de la TFG y causa daño cardiaco, vascular y neurocognitivo.",
+      "Se define como presión igual o mayor al percentil 95 para edad, sexo y talla. Los aparatos oscilométricos sobreestiman la presión: confirma con auscultación estandarizada.",
+      "La hipertensión enmascarada (MAPA anormal con presión de consultorio normal) es más frecuente en ERC (RR 2.44) y predice hipertrofia ventricular izquierda. Las guías de ESH y AAP recomiendan MAPA para confirmar y vigilar.",
+      "Metas: en ESCAPE, una PAM por MAPA menor del percentil 50 redujo la progresión (HR 0.65), con más beneficio en proteinuria. Tras HOT-KID, KDIGO 2024 recomienda presión sistólica de consultorio entre los percentiles 50 y 75.",
+      "La base es el estilo de vida: menos sodio, dieta tipo DASH, actividad física, peso saludable y menos pantallas.",
+      "Primera línea farmacológica: IECA o ARA2, sobre todo con proteinuria. Ramipril redujo la PAM y la proteinuria a la mitad, con aumento medio de potasio de solo 0.3 mmol/L.",
+      "No combines IECA con ARA2 por el riesgo de hiperkalemia. Si hace falta un segundo fármaco, usa otra clase: BCC, betabloqueador, tiazida o alfabloqueador.",
+      "En diálisis la hipertensión depende sobre todo del sodio y del volumen: primero se ajustan el peso seco, la ingesta de sodio y la prescripción de diálisis, y después los fármacos.",
+      "La hipertensión nocturna se asocia con más progresión a terapia de reemplazo renal y puede beneficiarse de dar el antihipertensivo por la noche."
+    ],
+    "refs": [
+      "O’ Sullivan D, Haseler E, Sinha MD. Hypertension in Children With Chronic Kidney Disease and Dialysis: State of the Art. Adv Kidney Dis Health. 2026;33(4):302-316. https://doi.org/10.1053/j.akdh.2026.08.007",
+      "ESCAPE Trial Group. Strict blood-pressure control and progression of renal failure in children. N Engl J Med. 2009;361(17):1639-1650.",
+      "Sinha MD, Gu H, Douiri A, et al. Intensive compared with less intensive blood pressure control to prevent adverse cardiac remodelling in children with chronic kidney disease (HOT-KID): a parallel-group, open-label, multicentre, randomised, controlled trial. Lancet Child Adolesc Health. 2023;7(1):26-36.",
+      "Flynn JT, Kaelber DC, Baker-Smith CM. Clinical Practice Guideline for screening and management of high blood pressure in children and adolescents. Pediatrics. 2017;140(3):e20171904."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Tras el estudio HOT-KID, ¿qué meta de presión sistólica de consultorio recomienda KDIGO 2024 para niños con ERC?",
+      "options": [
+        "Menor del percentil 95",
+        "Entre los percentiles 50 y 75",
+        "Menor del percentil 90",
+        "Menor del percentil 10"
+      ],
+      "correct": 1,
+      "why": "KDIGO 2024 recomienda una presión de consultorio estandarizada entre los percentiles 50 y 75, en lugar del 90. La presión óptima parece estar cerca del percentil 50."
+    },
+    {
+      "q": "Niño de 10 años con ERC G3 y proteinuria, presión de consultorio en el percentil 70 y MAPA con promedio de 24 h mayor del percentil 95. ¿Qué tiene?",
+      "options": [
+        "Hipertensión de bata blanca",
+        "Normotensión",
+        "Hipertensión enmascarada",
+        "Hipertensión aislada de consultorio"
+      ],
+      "correct": 2,
+      "why": "MAPA anormal con presión de consultorio normal es hipertensión enmascarada. En niños con ERC es frecuente y predice hipertrofia ventricular izquierda."
+    },
+    {
+      "q": "Adolescente en hemodiálisis con presión predialítica alta y gran ganancia de peso entre sesiones. ¿Qué medida va primero?",
+      "options": [
+        "Agregar un vasodilatador de acción prolongada",
+        "Combinar IECA con ARA2",
+        "Nefrectomía bilateral",
+        "Ajustar el peso seco, restringir sodio y líquidos y optimizar la diálisis"
+      ],
+      "correct": 3,
+      "why": "En diálisis la hipertensión depende sobre todo del sodio y del volumen. Primero se normaliza el volumen extracelular. Los vasodilatadores de acción prolongada pueden dificultar la ultrafiltración."
+    }
+  ]
+}

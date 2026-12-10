@@ -1,0 +1,636 @@
+{
+  "id": "sindrome-hepatorrenal-lra-01",
+  "v": 1,
+  "title": "Hombre de 61 años con cirrosis que casi no orina",
+  "specialty": "Medicina interna · Hepatología y nefrología",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Marchak K, et al. Hepatorenal Syndrome: Updates on Definition, Classification, Pathophysiology and Treatment Options. Tech Vasc Interventional Rad 2025",
+  "setting": "Urgencias de adultos, hospital de segundo nivel, 16:20 h",
+  "patient": {
+    "name": "Javier R.",
+    "age": 61,
+    "sex": "M",
+    "weight": 72,
+    "cc": "Orina poca y oscura desde hace 3 días, con cansancio"
+  },
+  "intro": "Lo trae su hija. Tiene cirrosis conocida y el abdomen grande. Dice que desde hace tres días orina «un chorrito» dos veces al día y que se siente sin fuerzas.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Lesión renal aguda en cirrosis con ascitis",
+      "v": {
+        "hr": 92,
+        "sbp": 98,
+        "dbp": 58,
+        "rr": 18,
+        "spo2": 96,
+        "t": 36.8
+      },
+      "d": "Consciente, ictérico leve, ascitis moderada. Presión arterial baja para él (su habitual es 110/70). Diuresis de unos 450 mL en 24 h.",
+      "worse": {
+        "after": 45,
+        "to": "progresion"
+      }
+    },
+    "progresion": {
+      "label": "Lesión renal que progresa",
+      "v": {
+        "hr": 100,
+        "sbp": 92,
+        "dbp": 52,
+        "rr": 20,
+        "spo2": 95,
+        "t": 36.9
+      },
+      "d": "Diuresis de 200 mL en 24 h. Más somnoliento. La creatinina sigue subiendo y el potasio también.",
+      "worse": {
+        "after": 40,
+        "to": "falla"
+      }
+    },
+    "falla": {
+      "label": "Falla renal con sobrecarga e hiperpotasemia",
+      "v": {
+        "hr": 112,
+        "sbp": 86,
+        "dbp": 48,
+        "rr": 28,
+        "spo2": 89,
+        "t": 36.9
+      },
+      "d": "Anúrico, estertores bibasales, encefalopatía grado II–III. Potasio de 6.9 y acidosis metabólica grave.",
+      "worse": {
+        "after": 30,
+        "to": "muerte"
+      }
+    },
+    "reto": {
+      "label": "48 h de reto con albúmina: sin respuesta",
+      "v": {
+        "hr": 88,
+        "sbp": 100,
+        "dbp": 60,
+        "rr": 17,
+        "spo2": 96,
+        "t": 36.7
+      },
+      "d": "Ya sin diuréticos y tras dos días de albúmina, la creatinina no baja (2.5 mg/dL). No hay choque, ni nefrotóxicos, ni datos de daño estructural: cumple criterios de síndrome hepatorrenal.",
+      "worse": {
+        "after": 45,
+        "to": "progresion"
+      }
+    },
+    "parcial": {
+      "label": "Respuesta parcial",
+      "v": {
+        "hr": 86,
+        "sbp": 104,
+        "dbp": 62,
+        "rr": 17,
+        "spo2": 96,
+        "t": 36.7
+      },
+      "d": "La creatinina bajó poco (2.2 mg/dL) y la diuresis aumentó algo. Necesita un vasoconstrictor más eficaz o ajustar la dosis.",
+      "worse": {
+        "after": 60,
+        "to": "progresion"
+      }
+    },
+    "respuesta": {
+      "label": "Reversión del síndrome hepatorrenal",
+      "goal": true,
+      "v": {
+        "hr": 82,
+        "sbp": 112,
+        "dbp": 66,
+        "rr": 16,
+        "spo2": 96,
+        "t": 36.7
+      },
+      "d": "Al cuarto día de terlipresina con albúmina: creatinina 1.3 mg/dL y diuresis de 1.4 L en 24 h. Sin datos de sobrecarga ni isquemia."
+    },
+    "trrc": {
+      "label": "Terapia de reemplazo renal continua",
+      "v": {
+        "hr": 98,
+        "sbp": 96,
+        "dbp": 56,
+        "rr": 20,
+        "spo2": 94,
+        "t": 36.8
+      },
+      "d": "En la unidad de cuidados intensivos con terapia de reemplazo renal continua como puente a trasplante. El potasio y la sobrecarga mejoran."
+    },
+    "muerte": {
+      "label": "Paro por hiperpotasemia",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 36.5
+      },
+      "d": "Bradicardia con QRS ancho que termina en asistolia por hiperpotasemia grave."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasó y desde cuándo?",
+      "a": "Hace tres días empecé a orinar muy poco y oscuro. Estoy cansado, sin hambre, y me duele un poco la panza por el líquido."
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué enfermedades tiene?",
+      "a": "Cirrosis por alcohol desde hace 4 años. Hace 3 meses mi creatinina estaba en 0.9, según mis estudios de control."
+    },
+    {
+      "id": "h3",
+      "q": "¿Le sacaron líquido del abdomen recientemente?",
+      "a": "Sí, hace 5 días en una clínica particular me sacaron 8 litros. No me pusieron nada por la vena, solo me mandaron a casa."
+    },
+    {
+      "id": "h4",
+      "q": "¿Qué medicamentos toma?",
+      "a": "Furosemida 40 mg y espironolactona 100 mg diario. Propranolol lo suspendieron hace un año."
+    },
+    {
+      "id": "h5",
+      "q": "¿Ha tomado antiinflamatorios, antibióticos o le pusieron medio de contraste?",
+      "a": "No. Nada para el dolor ni estudios con contraste."
+    },
+    {
+      "id": "h6",
+      "q": "¿Ha tenido vómito, diarrea, sangrado o fiebre?",
+      "a": "No he vomitado ni he tenido diarrea. No he visto sangre ni popó negra. No he tenido fiebre."
+    },
+    {
+      "id": "h7",
+      "q": "¿Sigue tomando alcohol?",
+      "a": "Dejé de tomar hace un año. No fumo ni uso drogas."
+    },
+    {
+      "id": "h8",
+      "q": "¿Es alérgico a algún medicamento?",
+      "a": "No."
+    },
+    {
+      "id": "h9",
+      "q": "¿Tiene enfermedades del corazón o del riñón?",
+      "a": "No. Nunca he tenido problemas de los riñones ni de la próstata. Orino sin dolor."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Abdomen",
+      "f": "Ascitis moderada a tensión leve, no dolorosa a la descompresión. Globo vesical ausente."
+    },
+    {
+      "id": "e2",
+      "n": "Estado de volumen y perfusión",
+      "f": "Mucosas semihúmedas, sin ingurgitación yugular, llenado capilar de 2 s. Edema de tobillos +."
+    },
+    {
+      "id": "e3",
+      "n": "Pulmones",
+      "f": "Murmullo vesicular conservado, sin estertores."
+    },
+    {
+      "id": "e4",
+      "n": "Neurológico",
+      "f": "Orientado, sin asterixis."
+    },
+    {
+      "id": "e5",
+      "n": "Piel",
+      "f": "Ictericia leve, telangiectasias en tórax, eritema palmar. Sin exantema ni púrpura."
+    },
+    {
+      "id": "e6",
+      "n": "Sonda vesical y diuresis horaria",
+      "f": "Se coloca sonda: sale orina concentrada, 20 mL por hora, sin residuo vesical aumentado."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_quim",
+      "n": "Química sanguínea y electrolitos",
+      "min": 20,
+      "r": {
+        "inicial": "Creatinina 2.3 mg/dL · BUN 48 mg/dL · Na 128 mEq/L · K 5.1 mEq/L · Cl 98 mEq/L · Bilirrubina total 3.1 mg/dL",
+        "reto": "Creatinina 2.5 mg/dL · BUN 52 mg/dL · Na 127 mEq/L · K 5.2 mEq/L · Bilirrubina total 3.2 mg/dL",
+        "progresion": "Creatinina 3.4 mg/dL · BUN 70 mg/dL · Na 125 mEq/L · K 5.8 mEq/L",
+        "falla": "Creatinina 4.6 mg/dL · BUN 96 mg/dL · Na 123 mEq/L · K 6.9 mEq/L",
+        "parcial": "Creatinina 2.2 mg/dL · BUN 46 mg/dL · Na 129 mEq/L · K 4.9 mEq/L",
+        "respuesta": "Creatinina 1.3 mg/dL · BUN 30 mg/dL · Na 132 mEq/L · K 4.4 mEq/L",
+        "*": "Creatinina 2.3 mg/dL · BUN 48 mg/dL · Na 128 mEq/L · K 5.1 mEq/L"
+      }
+    },
+    {
+      "id": "t_ego",
+      "n": "Examen general de orina con sedimento",
+      "min": 20,
+      "r": "Densidad 1.025, sin proteínas, sin eritrocitos ni leucocitos. Solo cilindros hialinos, sin cilindros granulosos ni eritrocitarios. Orina teñida por bilirrubina."
+    },
+    {
+      "id": "t_nau",
+      "n": "Sodio urinario y fracción excretada de sodio",
+      "min": 20,
+      "r": "Natriuria 8 mEq/L y FENa 0.2 %. Interpretar con cautela: tomaba diuréticos."
+    },
+    {
+      "id": "t_usg",
+      "n": "Ultrasonido renal y vesical",
+      "min": 20,
+      "r": "Riñones de tamaño normal, sin hidronefrosis ni litiasis. Vejiga sin residuo. Ascitis moderada."
+    },
+    {
+      "id": "t_parac",
+      "n": "Paracentesis diagnóstica (citológico, albúmina y cultivo)",
+      "min": 30,
+      "r": "Polimorfonucleares 110/µL. Gradiente albúmina suero-ascitis 1.8 g/dL. Cultivo en frascos de hemocultivo pendiente. No hay peritonitis bacteriana espontánea."
+    },
+    {
+      "id": "t_bh",
+      "n": "Biometría hemática",
+      "min": 15,
+      "r": "Hb 11.2 g/dL · Leucocitos 6900 /µL · Plaquetas 88 000 /µL"
+    },
+    {
+      "id": "t_cistc",
+      "n": "Cistatina C",
+      "min": 60,
+      "r": "Cistatina C 2.4 mg/L (elevada). No depende de la masa muscular, que en él está disminuida."
+    },
+    {
+      "id": "t_gaso",
+      "n": "Gasometría venosa",
+      "min": 5,
+      "r": {
+        "falla": "pH 7.18 · pCO₂ 28 mmHg · HCO₃⁻ 11 mEq/L · K 6.9 mEq/L",
+        "progresion": "pH 7.30 · pCO₂ 31 mmHg · HCO₃⁻ 16 mEq/L",
+        "*": "pH 7.36 · pCO₂ 33 mmHg · HCO₃⁻ 19 mEq/L"
+      }
+    },
+    {
+      "id": "t_ecg",
+      "n": "Electrocardiograma",
+      "min": 5,
+      "r": {
+        "falla": "Ondas T picudas, PR largo y QRS de 130 ms.",
+        "*": "Ritmo sinusal, sin alteraciones de la repolarización."
+      }
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_susp",
+      "n": "Suspender furosemida y espironolactona y evitar todo nefrotóxico",
+      "min": 2,
+      "delay": 10,
+      "note": "Es el primer paso ante una lesión renal aguda en cirrosis."
+    },
+    {
+      "id": "r_alb_reto",
+      "n": "Reto con albúmina IV 1 g/kg/día por 2 días (máx. 100 g/día): 70 g/día",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "ifDone": [
+            "r_susp"
+          ],
+          "goto": "reto",
+          "note": "Expande el volumen circulante efectivo y permite separar la lesión que responde a volumen."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "note": "Con los diuréticos activos el reto no es interpretable: primero suspéndelos."
+        },
+        {
+          "when": [
+            "progresion"
+          ],
+          "note": "Se pasa la albúmina, pero el daño ya avanzó."
+        }
+      ],
+      "delay": 5,
+      "note": "Se administra albúmina al 20 %."
+    },
+    {
+      "id": "r_terli",
+      "n": "Terlipresina 1 mg IV cada 4–6 h (o 2 mg/día en infusión continua) más albúmina 20–40 g/día",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "reto",
+            "parcial"
+          ],
+          "goto": "respuesta",
+          "note": "La creatinina empieza a bajar desde el segundo día."
+        },
+        {
+          "when": [
+            "progresion"
+          ],
+          "ifDone": [
+            "r_alb_reto"
+          ],
+          "goto": "parcial",
+          "note": "Con creatinina más alta la respuesta es menor y más lenta."
+        },
+        {
+          "when": [
+            "inicial",
+            "progresion"
+          ],
+          "note": "Antes de confirmar el síndrome hepatorrenal hay que suspender diuréticos y completar 48 h de reto con albúmina."
+        }
+      ],
+      "note": "Se inicia con oximetría continua y vigilancia de sobrecarga, dolor abdominal y arritmias."
+    },
+    {
+      "id": "r_mido",
+      "n": "Midodrina VO más octreótido SC con albúmina",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "reto"
+          ],
+          "goto": "parcial",
+          "note": "Alternativa menos eficaz que la terlipresina."
+        }
+      ],
+      "note": "Se indica."
+    },
+    {
+      "id": "r_tx",
+      "n": "Referir a valoración en un centro de trasplante hepático",
+      "min": 5,
+      "note": "El trasplante hepático es el tratamiento definitivo del síndrome hepatorrenal. Si no responde a 48 h de vasoconstrictor, el traslado debe ser urgente."
+    },
+    {
+      "id": "r_trrc",
+      "n": "Terapia de reemplazo renal continua (TRRC)",
+      "min": 30,
+      "effects": [
+        {
+          "when": [
+            "falla"
+          ],
+          "goto": "trrc",
+          "note": "Hay indicación: hiperpotasemia, acidosis grave y sobrecarga con presión arterial baja."
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "reto",
+          "parcial",
+          "respuesta",
+          "progresion"
+        ],
+        "msg": "Sin indicaciones clásicas (uremia, acidosis grave, hiperpotasemia o sobrecarga refractaria) la terapia de reemplazo no está indicada; primero va el tratamiento médico."
+      },
+      "note": "Se coloca catéter de hemodiálisis."
+    },
+    {
+      "id": "r_hd",
+      "n": "Hemodiálisis intermitente urgente",
+      "min": 30,
+      "harm": {
+        "msg": "En el síndrome hepatorrenal la presión arterial media suele ser baja y tolera mal la hemodiálisis intermitente; si hay indicación, se prefiere la terapia continua."
+      },
+      "effects": [
+        {
+          "when": [
+            "falla"
+          ],
+          "note": "Hipotensión grave en los primeros 20 minutos; se suspende la sesión."
+        }
+      ],
+      "note": "Se programa."
+    },
+    {
+      "id": "r_aine",
+      "n": "Ketorolaco IV para el dolor abdominal",
+      "min": 3,
+      "harm": {
+        "msg": "Los AINE están contraindicados en cirrosis con ascitis: reducen el flujo renal y precipitan o agravan la lesión renal."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "reto",
+            "parcial"
+          ],
+          "goto": "progresion"
+        }
+      ],
+      "note": "Se aplica."
+    },
+    {
+      "id": "r_lvp",
+      "n": "Paracentesis evacuadora de 6 L sin albúmina para aliviar la distensión",
+      "min": 20,
+      "harm": {
+        "msg": "Una paracentesis de gran volumen sin albúmina (8 g por litro extraído) es precisamente un desencadenante de síndrome hepatorrenal."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "reto",
+            "parcial",
+            "respuesta"
+          ],
+          "goto": "progresion"
+        }
+      ],
+      "note": "Se extraen 6 litros."
+    },
+    {
+      "id": "r_furo",
+      "n": "Furosemida 80 mg IV para «forzar» la diuresis",
+      "min": 3,
+      "harm": {
+        "msg": "Los diuréticos deben suspenderse en la lesión renal aguda de la cirrosis: reducen aún más el volumen circulante efectivo."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "reto",
+            "parcial"
+          ],
+          "goto": "progresion"
+        }
+      ],
+      "note": "Orina 100 mL y luego nada."
+    },
+    {
+      "id": "r_ss",
+      "n": "Solución salina 0.9 % 2 litros en bolo",
+      "min": 10,
+      "harm": {
+        "msg": "En la cirrosis con ascitis la expansión de elección para el reto diagnóstico es la albúmina. Los cristaloides en volumen alto pasan al tercer espacio, aumentan la ascitis y el edema y no corrigen el volumen efectivo."
+      },
+      "note": "Aumenta el perímetro abdominal; la creatinina no cambia."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Necrosis tubular aguda por nefrotóxicos",
+      "Síndrome hepatorrenal con lesión renal aguda (SHR-LRA)",
+      "Lesión renal prerrenal que responde a volumen",
+      "Uropatía obstructiva por crecimiento prostático",
+      "Glomerulonefritis asociada a hepatopatía",
+      "Síndrome hepatorrenal crónico (SHR-ERC)"
+    ],
+    "correct": 1
+  },
+  "disposition": {
+    "options": [
+      "Alta con ajuste de diuréticos y control en una semana",
+      "Hospitalización con hepatología, diuresis y oximetría continuas, y valoración de trasplante",
+      "Unidad de cuidados intensivos para hemodiálisis intermitente inmediata",
+      "Observación en urgencias 6 horas con soluciones",
+      "Referencia a consulta de nefrología"
+    ],
+    "correct": 1,
+    "why": "El síndrome hepatorrenal tiene alta mortalidad: requiere hospitalización para terlipresina con albúmina, vigilancia estrecha de la oxigenación y la diuresis, y referencia temprana a trasplante. Si no responde a 48 h de vasoconstrictor, hay que trasladarlo de inmediato."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Suspender diuréticos y nefrotóxicos",
+        "a": [
+          "r_susp"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Paracentesis diagnóstica para descartar peritonitis bacteriana espontánea",
+        "a": [
+          "t_parac"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Descartar obstrucción y daño estructural (ultrasonido y sedimento urinario)",
+        "a": [
+          "t_usg",
+          "t_ego"
+        ],
+        "by": 40
+      },
+      {
+        "label": "Reto con albúmina por 48 h",
+        "a": [
+          "r_alb_reto"
+        ],
+        "by": 45
+      },
+      {
+        "label": "Terlipresina con albúmina al confirmar el síndrome hepatorrenal",
+        "a": [
+          "r_terli"
+        ]
+      },
+      {
+        "label": "Referir a valoración de trasplante hepático",
+        "a": [
+          "r_tx"
+        ]
+      },
+      {
+        "label": "Identificar el desencadenante: paracentesis grande sin albúmina",
+        "a": [
+          "h3"
+        ]
+      },
+      {
+        "label": "Preguntar por diuréticos y nefrotóxicos",
+        "a": [
+          "h4",
+          "h5"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "progresion",
+        "label": "Evitó la progresión de la lesión renal"
+      },
+      {
+        "state": "falla",
+        "label": "Evitó la falla renal con hiperpotasemia"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Hombre con cirrosis alcohólica y ascitis que, cinco días después de una paracentesis de 8 litros sin albúmina, presenta lesión renal aguda (creatinina de 0.9 a 2.3 mg/dL). Sin choque, sin nefrotóxicos, con orina sin proteínas ni sangre, riñones normales y sin respuesta a 48 h de albúmina: síndrome hepatorrenal con lesión renal aguda. Se trata con terlipresina más albúmina y se refiere a trasplante.",
+    "points": [
+      "La clasificación actual (ICA y KDIGO) divide el síndrome hepatorrenal en SHR-LRA (< 7 días; antes tipo 1), SHR-ERA (7–90 días) y SHR-ERC (> 90 días; antes tipo 2).",
+      "Es un diagnóstico de exclusión: descarta prerrenal que responde a volumen, obstrucción y daño intrínseco (necrosis tubular, glomerulonefritis).",
+      "La creatinina subestima el daño en cirrosis por la poca masa muscular; la cistatina C sube antes y no depende del músculo.",
+      "Primeros pasos: suspender diuréticos y nefrotóxicos, buscar y tratar el desencadenante (infección, sangrado, paracentesis sin albúmina) y expandir con albúmina como maniobra diagnóstica y terapéutica.",
+      "Confirmado el SHR-LRA, la terlipresina con albúmina es la primera línea (mejor que midodrina con octreótido); revierte el cuadro en cerca de la mitad de los pacientes.",
+      "La terlipresina puede causar isquemia intestinal o miocárdica, arritmias y falla respiratoria; evita la sobreexpansión. La infusión continua tiene menos efectos adversos que los bolos.",
+      "Terapia de reemplazo renal solo con indicaciones clásicas y como puente a trasplante o recuperación; por la presión baja se prefiere la continua.",
+      "El trasplante hepático es el tratamiento definitivo. El TIPS puede considerarse en casos seleccionados que no responden al vasoconstrictor, sobre todo en SHR-ERC.",
+      "Paracentesis de gran volumen siempre con albúmina, 8 g por litro extraído."
+    ],
+    "refs": [
+      "Marchak K, Singh D, Puello Barron M, Trivedi P. Hepatorenal Syndrome: Updates on Definition, Classification, Pathophysiology and Treatment Options. Tech Vasc Interventional Rad. 2025;28:101077. doi:10.1016/j.tvir.2025.101077",
+      "Nadim MK, Kellum JA, Forni L, et al: Acute kidney injury in patients with cirrhosis: Acute Disease Quality Initiative (ADQI) and International Club of Ascites (ICA) joint multidisciplinary consensus meeting. J Hepatol 81(1):163-183, 2024",
+      "Cavallin M, Kamath PS, Merli M, et al: Terlipressin plus albumin versus midodrine and octreotide plus albumin in the treatment of hepatorenal syndrome: A randomized trial. Hepatology 62(2):567-574, 2015"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Paciente con cirrosis cuya creatinina basal era 0.9 mg/dL y ahora es 2.3 mg/dL en 4 días. ¿Qué estadio de lesión renal aguda tiene según KDIGO?",
+      "options": [
+        "Estadio 1",
+        "Estadio 2",
+        "Estadio 3",
+        "No cumple criterios de lesión renal aguda"
+      ],
+      "correct": 1,
+      "why": "La creatinina aumentó 2.6 veces respecto a la basal: entre 2.0 y 2.9 veces corresponde al estadio 2."
+    },
+    {
+      "q": "Tras confirmar un síndrome hepatorrenal con lesión renal aguda, ¿cuál es el tratamiento médico de primera línea?",
+      "options": [
+        "Noradrenalina sin albúmina",
+        "Dopamina a dosis «renal»",
+        "Midodrina con octreótido sin albúmina",
+        "Terlipresina con albúmina"
+      ],
+      "correct": 3,
+      "why": "La terlipresina con albúmina es superior a midodrina con octreótido y es la recomendación de primera línea."
+    },
+    {
+      "q": "¿Cuál es el tratamiento definitivo del síndrome hepatorrenal?",
+      "options": [
+        "Trasplante hepático",
+        "Hemodiálisis crónica",
+        "TIPS en todos los pacientes",
+        "Diuréticos a dosis altas"
+      ],
+      "correct": 0,
+      "why": "El trasplante hepático logra recuperación renal completa en cerca de 58 % y parcial en otro 15 %."
+    }
+  ]
+}

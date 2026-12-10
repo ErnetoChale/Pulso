@@ -1,0 +1,597 @@
+{
+  "id": "hepatitis-autoinmune-aguda-01",
+  "v": 1,
+  "title": "Mujer de 44 años con piel amarilla y cansancio desde hace dos semanas",
+  "specialty": "Medicina interna · Hepatología",
+  "level": "Intermedio",
+  "source": "Caso modelo basado en: Abe K, Tanaka A. Autoimmune Hepatitis: 2026 Update. Gut Liver 2026",
+  "setting": "Hospitalización de medicina interna, hospital general regional, 10:00 h",
+  "patient": {
+    "name": "Laura G.",
+    "age": 44,
+    "sex": "F",
+    "weight": 62,
+    "cc": "Ictericia, orina oscura y cansancio de 2 semanas"
+  },
+  "intro": "Ingresó anoche desde urgencias. Está sentada en la cama, con escleras amarillas, y pregunta si es «hepatitis de la que se contagia». Trae laboratorios de un particular con transaminasas muy altas.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Hepatitis aguda grave ictérica",
+      "v": {
+        "hr": 94,
+        "sbp": 118,
+        "dbp": 72,
+        "rr": 18,
+        "spo2": 97,
+        "t": 37.4
+      },
+      "d": "Ictérica, orientada, sin asterixis. INR prolongado sin encefalopatía: hepatitis aguda grave que puede progresar a falla hepática.",
+      "worse": {
+        "after": 90,
+        "to": "falla"
+      }
+    },
+    "falla": {
+      "label": "Insuficiencia hepática aguda",
+      "v": {
+        "hr": 108,
+        "sbp": 102,
+        "dbp": 60,
+        "rr": 20,
+        "spo2": 96,
+        "t": 37.6
+      },
+      "d": "Días después sin inmunosupresión: somnolienta, desorientada en tiempo, con asterixis (encefalopatía grado II). Ictericia más intensa e INR de 2.8.",
+      "worse": {
+        "after": 90,
+        "to": "muerte"
+      }
+    },
+    "esteroide": {
+      "label": "Esteroide iniciado",
+      "v": {
+        "hr": 88,
+        "sbp": 116,
+        "dbp": 70,
+        "rr": 16,
+        "spo2": 98,
+        "t": 37.0
+      },
+      "d": "Recibe prednisona desde hoy. Tolera bien. Falta comprobar la respuesta en los primeros días: la falta de respuesta temprana obliga a cambiar de plan."
+    },
+    "respuesta": {
+      "label": "Día 7: respuesta temprana al esteroide",
+      "goal": true,
+      "v": {
+        "hr": 80,
+        "sbp": 118,
+        "dbp": 72,
+        "rr": 15,
+        "spo2": 98,
+        "t": 36.8
+      },
+      "d": "Menos ictérica y con más energía. Las transaminasas bajaron más de 70 % y el INR se normalizó. Ya puede planearse el agente ahorrador de esteroide y el egreso con seguimiento."
+    },
+    "recaida": {
+      "label": "Recaída tras suspender el tratamiento",
+      "v": {
+        "hr": 92,
+        "sbp": 116,
+        "dbp": 70,
+        "rr": 16,
+        "spo2": 98,
+        "t": 37.2
+      },
+      "d": "Tres meses después de suspender todo, regresa con ictericia y ALT de 890 U/L. Cada recaída empeora el pronóstico a largo plazo."
+    },
+    "listada": {
+      "label": "Evaluada en centro de trasplante",
+      "v": {
+        "hr": 104,
+        "sbp": 104,
+        "dbp": 62,
+        "rr": 18,
+        "spo2": 97,
+        "t": 37.4
+      },
+      "d": "Trasladada a un centro de trasplante hepático, donde la evalúan y la inscriben en lista de espera mientras recibe manejo de soporte."
+    },
+    "muerte": {
+      "label": "Muerte por falla hepática aguda",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 36.5
+      },
+      "d": "Progresa a encefalopatía grado IV, edema cerebral y falla orgánica múltiple sin haber sido evaluada para trasplante."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasó y cómo empezó?",
+      "a": "Hace dos semanas empecé muy cansada y sin hambre. Luego la orina se puso como refresco de cola y mi esposo me vio los ojos amarillos."
+    },
+    {
+      "id": "h2",
+      "q": "¿Tiene alguna enfermedad?",
+      "a": "Hipotiroidismo desde hace 5 años; me dijeron que era por Hashimoto."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué medicamentos, tés o suplementos ha tomado?",
+      "a": "Solo levotiroxina 100 µg diario, igual desde hace años. Nada de antibióticos, tés, hierbas ni suplementos. Paracetamol 500 mg una o dos veces al mes."
+    },
+    {
+      "id": "h4",
+      "q": "¿Toma alcohol, fuma o usa drogas?",
+      "a": "Una copa de vino en fiestas, pocas veces al año. No fumo ni uso drogas."
+    },
+    {
+      "id": "h5",
+      "q": "¿Ha tenido antes problemas del hígado?",
+      "a": "Hace dos años, en un chequeo del trabajo, salió «un poco alta» una prueba del hígado, pero nadie le dio seguimiento."
+    },
+    {
+      "id": "h6",
+      "q": "¿Ha tenido transfusiones, tatuajes, viajes o comido mariscos crudos?",
+      "a": "Nada de eso. No he viajado y en casa tomamos agua de garrafón."
+    },
+    {
+      "id": "h7",
+      "q": "¿Alguien en su familia tiene enfermedades autoinmunes o del hígado?",
+      "a": "Mi mamá tiene artritis reumatoide. Nadie del hígado."
+    },
+    {
+      "id": "h8",
+      "q": "¿Cuándo fue su última regla? ¿Puede estar embarazada?",
+      "a": "Hace 10 días, regular. Uso DIU de cobre desde hace 3 años."
+    },
+    {
+      "id": "h9",
+      "q": "¿Ha notado confusión, mucho sueño o sangrados?",
+      "a": "No. Duermo bien y no me sangran las encías ni me salen moretones."
+    },
+    {
+      "id": "h10",
+      "q": "¿Es alérgica a algún medicamento?",
+      "a": "No."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto y estado mental",
+      "f": "Ictericia generalizada. Orientada en las tres esferas, atención conservada."
+    },
+    {
+      "id": "e2",
+      "n": "Búsqueda de asterixis",
+      "f": "Sin asterixis. No hay datos de encefalopatía."
+    },
+    {
+      "id": "e3",
+      "n": "Abdomen",
+      "f": "Hígado palpable 2 cm bajo el reborde costal, liso y levemente doloroso. Sin esplenomegalia ni ascitis."
+    },
+    {
+      "id": "e4",
+      "n": "Estigmas de hepatopatía crónica",
+      "f": "Sin telangiectasias, sin eritema palmar, sin red venosa colateral."
+    },
+    {
+      "id": "e5",
+      "n": "Piel",
+      "f": "Sin lesiones de rascado, sin exantema, sin equimosis."
+    },
+    {
+      "id": "e6",
+      "n": "Cuello y tiroides",
+      "f": "Tiroides pequeña, sin nódulos."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_pfh",
+      "n": "Pruebas de función hepática",
+      "min": 30,
+      "r": {
+        "inicial": "ALT 1150 U/L · AST 980 U/L · Fosfatasa alcalina 190 U/L · GGT 140 U/L · Bilirrubina total 6.8 mg/dL · Albúmina 3.4 g/dL",
+        "falla": "ALT 1420 U/L · AST 1310 U/L · Fosfatasa alcalina 210 U/L · Bilirrubina total 14.2 mg/dL · Albúmina 2.9 g/dL",
+        "esteroide": "ALT 1080 U/L · AST 900 U/L · Fosfatasa alcalina 185 U/L · Bilirrubina total 6.5 mg/dL · Albúmina 3.4 g/dL. Primer día de esteroide: aún no se espera cambio.",
+        "respuesta": "ALT 290 U/L · AST 210 U/L · Fosfatasa alcalina 150 U/L · Bilirrubina total 2.6 mg/dL · Albúmina 3.6 g/dL",
+        "recaida": "ALT 890 U/L · AST 760 U/L · Bilirrubina total 4.1 mg/dL",
+        "*": "ALT 1150 U/L · AST 980 U/L · Bilirrubina total 6.8 mg/dL"
+      }
+    },
+    {
+      "id": "t_inr",
+      "n": "Tiempos de coagulación",
+      "min": 15,
+      "r": {
+        "inicial": "INR 1.7 · TP 19 s · TTPa 34 s",
+        "esteroide": "INR 1.6 · TP 18 s · TTPa 33 s",
+        "falla": "INR 2.8 · TP 31 s · TTPa 41 s",
+        "respuesta": "INR 1.2 · TP 13.5 s · TTPa 30 s",
+        "*": "INR 1.7 · TP 19 s · TTPa 34 s"
+      }
+    },
+    {
+      "id": "t_inmuno",
+      "n": "IgG sérica y autoanticuerpos (ANA, anti-músculo liso, anti-LKM1, AMA)",
+      "min": 60,
+      "r": "IgG 2650 mg/dL (normal < 1600). ANA positivos 1:320, patrón homogéneo. Anti-músculo liso positivos 1:160. Anti-LKM1 y antimitocondriales negativos."
+    },
+    {
+      "id": "t_viral",
+      "n": "Marcadores virales (VHA, VHB, VHC, VHE, CMV, VEB, VHS)",
+      "min": 60,
+      "r": "IgM anti-VHA, HBsAg, IgM anti-HBc, anti-VHC con ARN de VHC, IgM anti-VHE y PCR de CMV, VEB y VHS: todos negativos."
+    },
+    {
+      "id": "t_usg",
+      "n": "Ultrasonido abdominal con Doppler",
+      "min": 20,
+      "r": "Hígado de tamaño normal con ecotextura discretamente heterogénea, sin esteatosis. Vía biliar no dilatada. Vena porta y venas suprahepáticas permeables. Sin ascitis ni esplenomegalia."
+    },
+    {
+      "id": "t_hcg",
+      "n": "Prueba de embarazo (hCG en sangre)",
+      "min": 20,
+      "r": "Negativa."
+    },
+    {
+      "id": "t_cobre",
+      "n": "Ceruloplasmina y cobre en orina de 24 h",
+      "min": 120,
+      "r": "Ceruloplasmina normal y cobre urinario normal: no apoyan enfermedad de Wilson."
+    },
+    {
+      "id": "t_bx",
+      "n": "Biopsia hepática (vía transyugular por el INR prolongado)",
+      "min": 180,
+      "r": "Hepatitis de interfase con infiltrado linfoplasmocitario abundante y formación de rosetas de hepatocitos. Fibrosis portal moderada. Sin daño de conductos biliares ni esteatosis."
+    },
+    {
+      "id": "t_tpmt",
+      "n": "Genotipo NUDT15 y actividad de TPMT",
+      "min": 120,
+      "r": "Actividad de TPMT normal. NUDT15 sin variantes de riesgo."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_pred",
+      "n": "Prednisona 1 mg/kg/día VO (60 mg/día) desde hoy, sin esperar el reporte de la biopsia",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "esteroide",
+          "note": "En una hepatitis aguda grave en la que no se puede descartar hepatitis autoinmune, el esteroide se inicia sin esperar la histología."
+        },
+        {
+          "when": [
+            "falla"
+          ],
+          "note": "En falla hepática se puede intentar esteroide en dosis alta, pero sin retrasar la evaluación para trasplante."
+        }
+      ],
+      "note": "Se indica con protección gástrica y vigilancia de glucosa y presión arterial."
+    },
+    {
+      "id": "r_mpred",
+      "n": "Metilprednisolona IV en dosis alta",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "esteroide",
+          "note": "Alternativa válida en la presentación aguda grave."
+        },
+        {
+          "when": [
+            "falla"
+          ],
+          "note": "Se inicia, pero en falla hepática la prioridad es comentar con un centro de trasplante: si no hay respuesta en días, hay que suspender y enlistar."
+        }
+      ],
+      "note": "Se administra en infusión."
+    },
+    {
+      "id": "r_reval",
+      "n": "Revalorar respuesta a los días 3 y 7: AST/ALT, bilirrubina, INR y estado mental",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "esteroide"
+          ],
+          "goto": "respuesta",
+          "note": "Día 3: ALT 720 U/L, INR 1.4. Día 7: ALT 290 U/L, INR 1.2. Respuesta temprana adecuada."
+        },
+        {
+          "when": [
+            "inicial",
+            "falla"
+          ],
+          "note": "Todavía no hay tratamiento cuya respuesta evaluar."
+        },
+        {
+          "when": [
+            "respuesta"
+          ],
+          "note": "Mantiene la mejoría."
+        }
+      ],
+      "note": "Se programan los controles."
+    },
+    {
+      "id": "r_aza2",
+      "n": "Agregar azatioprina a las 2 semanas, a dosis baja con escalada lenta y biometría hemática seriada",
+      "min": 3,
+      "needs": [
+        "t_tpmt"
+      ],
+      "note": "Genotipo sin variantes de riesgo. Se usa como ahorrador de esteroide para reducir la prednisona de forma gradual según transaminasas e IgG."
+    },
+    {
+      "id": "r_mmf",
+      "n": "Alternativa de inducción: prednisona más micofenolato de mofetilo desde el inicio",
+      "min": 3,
+      "note": "Es una de las dos opciones de inducción de EASL 2025. Está contraindicado en el embarazo: confirma prueba negativa y anticoncepción eficaz (tiene DIU)."
+    },
+    {
+      "id": "r_tx",
+      "n": "Comentar el caso con un centro de trasplante hepático",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "falla"
+          ],
+          "goto": "listada",
+          "note": "Se acepta para evaluación urgente."
+        },
+        {
+          "when": [
+            "inicial",
+            "esteroide"
+          ],
+          "note": "El centro está de acuerdo con el esteroide y pide avisar si no hay respuesta en los días 3–7 o si aparece encefalopatía."
+        },
+        {
+          "when": [
+            "respuesta"
+          ],
+          "note": "Por ahora no requiere trasplante."
+        }
+      ],
+      "note": "Se llama al hepatólogo de guardia del centro de referencia."
+    },
+    {
+      "id": "r_esperar",
+      "n": "Esperar el reporte definitivo de la biopsia (7–10 días) antes de iniciar tratamiento",
+      "min": 10,
+      "harm": {
+        "when": [
+          "inicial",
+          "falla"
+        ],
+        "msg": "En la presentación aguda o grave el esteroide debe iniciarse sin esperar la histología: el retraso puede llevar a falla hepática."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "falla"
+        }
+      ],
+      "note": "Se difiere el tratamiento."
+    },
+    {
+      "id": "r_aza1",
+      "n": "Azatioprina a dosis completa desde el primer día, sin estudiar TPMT ni NUDT15",
+      "min": 3,
+      "harm": {
+        "msg": "Se recomienda estudiar TPMT o NUDT15 antes de la azatioprina e introducirla de forma gradual: las variantes de NUDT15 causan leucopenia grave y la variante homocigota la contraindica."
+      },
+      "note": "A las tres semanas presenta leucocitos de 1900/µL y se suspende."
+    },
+    {
+      "id": "r_udca",
+      "n": "Ácido ursodesoxicólico como único tratamiento",
+      "min": 3,
+      "harm": {
+        "when": [
+          "inicial",
+          "falla"
+        ],
+        "msg": "El ácido ursodesoxicólico no controla la inflamación de la hepatitis autoinmune; usarlo solo retrasa el esteroide."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "falla"
+        }
+      ],
+      "note": "Se indica."
+    },
+    {
+      "id": "r_susp",
+      "n": "Suspender prednisona y azatioprina en cuanto normalicen las transaminasas",
+      "min": 3,
+      "harm": {
+        "msg": "La recaída tras suspender ocurre en 50–90 %. Solo se considera retirar tras al menos 3 años de tratamiento y 2 años con transaminasas e IgG normales, con remisión."
+      },
+      "effects": [
+        {
+          "when": [
+            "respuesta",
+            "esteroide"
+          ],
+          "goto": "recaida"
+        }
+      ],
+      "note": "Se suspende todo."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Lesión hepática inducida por paracetamol",
+      "Hepatitis aguda por virus de la hepatitis E",
+      "Enfermedad de Wilson de presentación aguda",
+      "Hepatitis autoinmune tipo 1 con presentación aguda grave",
+      "Síndrome de superposición colangitis biliar–hepatitis autoinmune",
+      "Hepatitis alcohólica aguda grave"
+    ],
+    "correct": 3
+  },
+  "disposition": {
+    "options": [
+      "Alta con prednisona y cita a consulta externa en un mes",
+      "Hospitalización con hepatología, vigilancia diaria de INR y estado mental",
+      "Observación en urgencias 6 horas y alta si se siente bien",
+      "Unidad de cuidados intensivos con ventilación mecánica",
+      "Traslado inmediato a trasplante sin iniciar inmunosupresión"
+    ],
+    "correct": 1,
+    "why": "Es una hepatitis aguda grave (INR > 1.5) sin encefalopatía: debe quedarse hospitalizada para iniciar esteroide y vigilar la respuesta en los días 3 y 7. Si aparece encefalopatía o no responde, hay que comentarla con un centro de trasplante."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Medir INR para valorar gravedad",
+        "a": [
+          "t_inr"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Pedir marcadores virales",
+        "a": [
+          "t_viral"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Pedir IgG y autoanticuerpos",
+        "a": [
+          "t_inmuno"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Interrogar fármacos, tés y suplementos (descartar lesión por fármacos)",
+        "a": [
+          "h3"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Iniciar esteroide sin esperar la biopsia",
+        "a": [
+          "r_pred",
+          "r_mpred"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Estudiar TPMT/NUDT15 antes de la azatioprina",
+        "a": [
+          "t_tpmt"
+        ],
+        "before": "r_aza2"
+      },
+      {
+        "label": "Revalorar la respuesta en los días 3 y 7",
+        "a": [
+          "r_reval"
+        ]
+      },
+      {
+        "label": "Preguntar por consumo de alcohol",
+        "a": [
+          "h4"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "falla",
+        "label": "Evitó la progresión a insuficiencia hepática aguda"
+      },
+      {
+        "state": "recaida",
+        "label": "Evitó la recaída por suspensión prematura"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Mujer con hipotiroidismo autoinmune y hepatitis aguda grave: ALT > 1000 U/L, ictericia e INR 1.7, con IgG alta, ANA y anti-músculo liso positivos, virus negativos y sin fármacos sospechosos. Es una hepatitis autoinmune tipo 1 de presentación aguda grave. El esteroide se inicia sin esperar la biopsia y la respuesta se revalora en los días 3 y 7.",
+    "points": [
+      "Piensa en hepatitis autoinmune ante cualquier elevación de transaminasas, aguda o crónica. Ninguna prueba sola la diagnostica: integra clínica, IgG, autoanticuerpos e histología.",
+      "Estudio inicial: alcohol y fármacos, virus (A, B, C, E, CMV, VEB, VHS), ANA, anti-músculo liso, IgG y ultrasonido.",
+      "En la presentación aguda los autoanticuerpos y la IgG pueden ser normales; si los virus son negativos y no hay otra causa, sospecha y biopsia.",
+      "Histología típica: hepatitis de interfase, infiltrado linfoplasmocitario y rosetas de hepatocitos.",
+      "En la forma aguda o grave inicia esteroide sin esperar la biopsia; en la forma crónica estable puede esperarse la histología.",
+      "Prednisolona o prednisona 0.5–1 mg/kg/día con reducción individualizada. Inducción: prednisona más micofenolato desde el inicio, o prednisona sola y azatioprina a las 2 semanas.",
+      "Antes de la azatioprina, estudia TPMT o NUDT15; el micofenolato está contraindicado en el embarazo.",
+      "Sin respuesta en los días 3 o 7 de una forma aguda, valora segunda línea y trasplante. La meta es la respuesta bioquímica completa: transaminasas e IgG normales a los 6–12 meses.",
+      "No suspendas pronto: la recaída tras el retiro ocurre en 50–90 %. Se considera retirar después de al menos 3 años de tratamiento y 2 años con estudios normales."
+    ],
+    "refs": [
+      "Abe K, Tanaka A. Autoimmune Hepatitis: 2026 Update. Gut Liver. Publicado en línea el 12 de octubre de 2026. doi:10.5009/gnl260326",
+      "European Association for the Study of the Liver. EASL clinical practice guidelines on the management of autoimmune hepatitis. J Hepatol 2025;83:453-501.",
+      "Pape S, Snijders RJ, Gevers TJ, et al. Systematic review of response criteria and endpoints in autoimmune hepatitis by the International Autoimmune Hepatitis Group. J Hepatol 2022;76:841-849."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "En hepatitis autoinmune, ¿cómo se define la respuesta bioquímica completa?",
+      "options": [
+        "Descenso de ALT de al menos 50 % a las 4 semanas",
+        "Normalización de ALT aunque la IgG siga alta",
+        "Normalización de transaminasas e IgG a los 6–12 meses de tratamiento",
+        "Negativización de los ANA en el primer año"
+      ],
+      "correct": 2,
+      "why": "La IAIHG la define como transaminasas e IgG en o por debajo del límite superior normal a los 6–12 meses. No lograr un descenso de 50 % a las 4 semanas define la falta de respuesta."
+    },
+    {
+      "q": "Antes de iniciar azatioprina en hepatitis autoinmune se recomienda:",
+      "options": [
+        "Estudiar el genotipo NUDT15 o la actividad de TPMT",
+        "Realizar colangiorresonancia",
+        "Suspender el esteroide durante 2 semanas",
+        "Medir anticuerpos anti-DOK2"
+      ],
+      "correct": 0,
+      "why": "Las variantes de NUDT15 y TPMT predicen leucopenia por tiopurinas; la variante homocigota de NUDT15 contraindica la azatioprina."
+    },
+    {
+      "q": "Mujer de 30 años con hepatitis autoinmune que planea embarazarse. ¿Qué fármaco está contraindicado?",
+      "options": [
+        "Prednisona",
+        "Azatioprina",
+        "Prednisolona",
+        "Micofenolato de mofetilo"
+      ],
+      "correct": 3,
+      "why": "El micofenolato es teratogénico y está contraindicado en el embarazo."
+    }
+  ]
+}

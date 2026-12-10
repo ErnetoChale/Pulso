@@ -1,0 +1,550 @@
+{
+  "id": "deficiencia-tiamina-uci-01",
+  "v": 1,
+  "title": "Paciente en terapia intensiva cuyo lactato se dispara al tercer día",
+  "specialty": "Medicina crítica · Nutrición",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Druml W, Staudinger T, Elke G. Thiamine-deficiency in the ICU-patient - When the plug is out. Crit Care 2026",
+  "setting": "Unidad de cuidados intensivos, tercer día de estancia, 08:00 h",
+  "patient": {
+    "name": "Ramiro T.",
+    "age": 51,
+    "sex": "M",
+    "weight": 54,
+    "cc": "Somnolencia, presión baja y lactato en aumento"
+  },
+  "intro": "Ingresó hace 3 días por sangrado de una úlcera duodenal, ya controlado con endoscopia. Ayer se inició nutrición enteral a meta completa y suero glucosado al 10 %. Hoy en el pase de visita la enfermera reporta que está más dormido y que el lactato subió de 1.8 a 7.8 mmol/L.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Acidosis láctica sin causa aparente",
+      "rhythm": "st",
+      "v": {
+        "hr": 122,
+        "sbp": 92,
+        "dbp": 48,
+        "rr": 26,
+        "spo2": 94,
+        "t": 36.9
+      },
+      "d": "Somnoliento y desorientado. Piel caliente, pulsos saltones, edema en piernas. Orina 15 mL/h.",
+      "worse": {
+        "after": 40,
+        "to": "choque"
+      }
+    },
+    "choque": {
+      "label": "Choque con lactato en ascenso",
+      "rhythm": "st",
+      "v": {
+        "hr": 138,
+        "sbp": 74,
+        "dbp": 36,
+        "rr": 32,
+        "spo2": 90,
+        "t": 36.7
+      },
+      "d": "Estuporoso, hipotenso, respiración rápida y profunda. Anuria.",
+      "worse": {
+        "after": 30,
+        "to": "muerte"
+      }
+    },
+    "respuesta": {
+      "label": "El lactato empieza a bajar",
+      "rhythm": "st",
+      "v": {
+        "hr": 104,
+        "sbp": 104,
+        "dbp": 58,
+        "rr": 22,
+        "spo2": 95,
+        "t": 36.8
+      },
+      "d": "Más despierto, responde preguntas sencillas. Mejor presión, empieza a orinar.",
+      "worse": {
+        "after": 60,
+        "to": "inicial"
+      }
+    },
+    "estable": {
+      "label": "Lactato casi normal y mejor función orgánica",
+      "goal": true,
+      "rhythm": "sinus",
+      "v": {
+        "hr": 94,
+        "sbp": 112,
+        "dbp": 62,
+        "rr": 18,
+        "spo2": 96,
+        "t": 36.8
+      },
+      "d": "Despierto y orientado. Orina 60 mL/h. Nutrición reiniciada de forma progresiva con tiamina diaria."
+    },
+    "muerte": {
+      "label": "Paro cardiaco",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 36.5
+      },
+      "d": "Acidosis láctica grave y choque refractario que terminan en paro cardiaco."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasó y cómo empezó?",
+      "a": "(Enfermería) Llegó hace 3 días vomitando sangre; le controlaron una úlcera por endoscopia. Desde la madrugada está más dormido y confundido, y el lactato subió de 1.8 ayer a 7.8 hoy."
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué enfermedades tiene?",
+      "a": "(Esposa) Le dijeron que tiene cirrosis por el alcohol. No va al médico."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué medicamentos o soluciones está recibiendo?",
+      "a": "(Enfermería) Omeprazol IV, ceftriaxona profiláctica, nutrición enteral a meta completa desde ayer y suero glucosado al 10 %. No hay vitaminas indicadas."
+    },
+    {
+      "id": "h4",
+      "q": "¿Es alérgico a algún medicamento?",
+      "a": "(Esposa) No que sepamos."
+    },
+    {
+      "id": "h5",
+      "q": "¿Cuánto alcohol toma y cómo come?",
+      "a": "(Esposa) Toma casi una botella de destilado al día desde hace años. Come muy poco; bajó como 12 kilos en 6 meses."
+    },
+    {
+      "id": "h6",
+      "q": "¿Cuánto ha orinado?",
+      "a": "(Enfermería) 15 mL por hora en las últimas 4 horas."
+    },
+    {
+      "id": "h7",
+      "q": "¿Ha tenido fiebre o sangrado nuevo?",
+      "a": "(Enfermería) Sin fiebre. Sin sangre por la sonda ni evacuaciones con sangre en 48 horas."
+    },
+    {
+      "id": "h8",
+      "q": "¿Fuma o usa drogas?",
+      "a": "(Esposa) Fuma medio paquete al día. Drogas no."
+    },
+    {
+      "id": "h9",
+      "q": "¿Alguna enfermedad en su familia?",
+      "a": "(Esposa) Su papá también tomaba mucho y murió del hígado."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Estado de conciencia",
+      "f": "Glasgow 13 (O3 V4 M6), desorientado en tiempo y lugar. Asterixis dudosa."
+    },
+    {
+      "id": "e2",
+      "n": "Ojos y neurológico",
+      "f": "Pupilas normales, movimientos oculares completos sin nistagmo. No es posible valorar la marcha. La tríada clásica de Wernicke rara vez está completa."
+    },
+    {
+      "id": "e3",
+      "n": "Cardiovascular y perfusión",
+      "f": "Taquicardia, pulsos amplios y saltones, piel caliente, llenado capilar de 2 s."
+    },
+    {
+      "id": "e4",
+      "n": "Auscultación pulmonar",
+      "f": "Estertores finos en ambas bases."
+    },
+    {
+      "id": "e5",
+      "n": "Abdomen",
+      "f": "Ascitis leve, sin dolor ni rebote. Sonda nasogástrica con nutrición, sin contenido hemático."
+    },
+    {
+      "id": "e6",
+      "n": "Extremidades y piel",
+      "f": "Edema con fóvea ++ en piernas, atrofia muscular, arañas vasculares en el tórax."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_lact",
+      "n": "Gasometría arterial con lactato",
+      "min": 10,
+      "r": {
+        "inicial": "pH 7.26 · pCO₂ 30 mmHg · HCO₃⁻ 13 mEq/L · Lactato 7.8 mmol/L",
+        "choque": "pH 7.14 · pCO₂ 26 mmHg · HCO₃⁻ 9 mEq/L · Lactato 11.2 mmol/L",
+        "respuesta": "pH 7.33 · pCO₂ 33 mmHg · HCO₃⁻ 18 mEq/L · Lactato 4.0 mmol/L. Bajó a la mitad en 2 h tras la tiamina: la cinética del lactato apoya la deficiencia.",
+        "estable": "pH 7.38 · pCO₂ 36 mmHg · HCO₃⁻ 21 mEq/L · Lactato 2.1 mmol/L",
+        "*": "Lactato 7.8 mmol/L"
+      }
+    },
+    {
+      "id": "t_qs",
+      "n": "Química, electrolitos y fósforo",
+      "min": 20,
+      "r": {
+        "estable": "Glucosa 148 mg/dL · Creatinina 1.5 mg/dL · Sodio 137 mEq/L · Potasio 3.9 mEq/L · Fósforo 2.8 mg/dL · Magnesio 1.9 mg/dL",
+        "*": "Glucosa 212 mg/dL · Creatinina 2.1 mg/dL · Sodio 136 mEq/L · Potasio 3.1 mEq/L · Fósforo 1.6 mg/dL · Magnesio 1.4 mg/dL. Creatinina al ingreso: 1.0 mg/dL."
+      }
+    },
+    {
+      "id": "t_bh",
+      "n": "Biometría hemática",
+      "min": 20,
+      "r": "Hemoglobina 9.1 g/dL (ayer 9.3) · Leucocitos 8900/µL · Plaquetas 96 000/µL"
+    },
+    {
+      "id": "t_pct",
+      "n": "Procalcitonina y cultivos",
+      "min": 30,
+      "r": "Procalcitonina 0.3 ng/mL. Hemocultivos de hace 48 h sin crecimiento; radiografía sin infiltrados nuevos."
+    },
+    {
+      "id": "t_eco",
+      "n": "Ecocardiograma en cama",
+      "min": 8,
+      "r": {
+        "respuesta": "VI menos hiperdinámico, VTI de 21 cm.",
+        "estable": "VI con contracción normal, VTI de 20 cm, VCI de 18 mm con variación respiratoria.",
+        "*": "VI hiperdinámico con FEVI de 65 %, VTI de 27 cm (gasto alto), VCI de 23 mm con poca variación y derrame pleural pequeño. Patrón de gasto alto con congestión."
+      }
+    },
+    {
+      "id": "t_tiam",
+      "n": "Tiamina en sangre",
+      "min": 60,
+      "r": "La muestra se envía a un laboratorio externo; el resultado tarda de 5 a 7 días. Además, el nivel en sangre no refleja bien la reserva celular."
+    },
+    {
+      "id": "t_amonio",
+      "n": "Amonio sérico",
+      "min": 20,
+      "r": "Amonio 68 µmol/L"
+    },
+    {
+      "id": "t_sonda",
+      "n": "Revisar sonda nasogástrica y evacuaciones",
+      "min": 3,
+      "r": "Sin sangre por la sonda; sin melena en 48 h. No hay datos de resangrado."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_tiamina",
+      "n": "Tiamina 200 mg IV (dosis moderada: 100–300 mg/día por 3 días y luego 100 mg/día)",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "respuesta"
+        },
+        {
+          "when": [
+            "choque"
+          ],
+          "ifDone": [
+            "r_nore"
+          ],
+          "goto": "respuesta"
+        },
+        {
+          "when": [
+            "choque"
+          ],
+          "goto": "inicial",
+          "note": "El lactato deja de subir, pero sigue hipotenso: necesita apoyo de vasopresor."
+        }
+      ],
+      "note": "Se administra en infusión corta. No requiere esperar niveles."
+    },
+    {
+      "id": "r_nutri",
+      "n": "Reducir el aporte calórico, quitar el glucosado al 10 % y reponer fósforo, potasio y magnesio",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "respuesta"
+          ],
+          "ifDone": [
+            "r_tiamina"
+          ],
+          "goto": "estable"
+        },
+        {
+          "when": [
+            "respuesta"
+          ],
+          "ifDone": [
+            "r_hat"
+          ],
+          "goto": "estable"
+        },
+        {
+          "when": [
+            "inicial",
+            "choque"
+          ],
+          "note": "Ayuda, pero sin tiamina el lactato no baja."
+        }
+      ],
+      "delay": 10,
+      "note": "Se ajusta la nutrición y se reponen electrolitos."
+    },
+    {
+      "id": "r_glucosa",
+      "n": "Subir el suero glucosado al 10 % por la somnolencia y la desnutrición",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "choque"
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "choque"
+        ],
+        "msg": "Dar glucosa a un paciente con deficiencia de tiamina la desenmascara o la agrava y sube más el lactato."
+      },
+      "note": "Se aumenta la infusión."
+    },
+    {
+      "id": "r_esperar",
+      "n": "Enviar tiamina en sangre y esperar el resultado antes de suplementar",
+      "min": 30,
+      "harm": {
+        "when": [
+          "inicial",
+          "choque",
+          "respuesta"
+        ],
+        "msg": "No es necesario medir la tiamina: el nivel no refleja la reserva celular y casi nunca está disponible. En grupos de riesgo se da tiamina de prueba porque es barata y no es tóxica."
+      },
+      "note": "Se espera el resultado."
+    },
+    {
+      "id": "r_hat",
+      "n": "Hidrocortisona 50 mg cada 6 h + vitamina C 1.5 g cada 6 h + tiamina 200 mg cada 12 h (terapia HAT)",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "respuesta",
+          "note": "Mejora por la tiamina que contiene."
+        },
+        {
+          "when": [
+            "choque"
+          ],
+          "ifDone": [
+            "r_nore"
+          ],
+          "goto": "respuesta"
+        }
+      ],
+      "harm": {
+        "msg": "Los ensayos grandes de la terapia HAT no mostraron beneficio y en VICTAS hubo peores resultados cognitivos a 6 meses. Basta con tiamina sola en dosis moderada."
+      },
+      "note": "Se indica el esquema."
+    },
+    {
+      "id": "r_bolo",
+      "n": "Bolo de 1 L de cristaloide para depurar el lactato",
+      "min": 15,
+      "harm": {
+        "when": [
+          "inicial",
+          "respuesta",
+          "estable"
+        ],
+        "msg": "No hay hipovolemia: gasto alto, VCI dilatada y edema. El lactato aquí no es por falta de volumen."
+      },
+      "note": "La SpO₂ baja a 91 % y aumentan los estertores; el lactato no cambia."
+    },
+    {
+      "id": "r_nore",
+      "n": "Norepinefrina para PAM ≥ 65 mmHg",
+      "min": 10,
+      "delay": 15,
+      "effects": [
+        {
+          "when": [
+            "choque"
+          ],
+          "note": "PAM de 66 mmHg, pero el lactato sigue subiendo."
+        }
+      ],
+      "note": "Se inicia en infusión."
+    },
+    {
+      "id": "r_abx",
+      "n": "Escalar el antibiótico a meropenem por posible infección nosocomial",
+      "min": 5,
+      "note": "Se indica, pero no hay foco, la procalcitonina es baja y los cultivos son negativos. No cambia el lactato."
+    },
+    {
+      "id": "r_lactulosa",
+      "n": "Lactulosa por posible encefalopatía hepática",
+      "min": 3,
+      "note": "Razonable en cirrosis, pero no explica el lactato tan alto ni el gasto alto."
+    },
+    {
+      "id": "r_transf",
+      "n": "Transfundir 2 concentrados eritrocitarios",
+      "min": 20,
+      "harm": {
+        "msg": "La hemoglobina está estable y sin datos de sangrado: transfundir no corrige la acidosis láctica y sobrecarga de volumen."
+      },
+      "note": "Se transfunde; aumentan los estertores."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Choque séptico por una nueva infección nosocomial",
+      "Resangrado de la úlcera con choque hemorrágico",
+      "Encefalopatía hepática por cirrosis descompensada",
+      "Síndrome de realimentación solo por hipofosfatemia",
+      "Deficiencia de tiamina desenmascarada por la nutrición",
+      "Insuficiencia suprarrenal relativa del paciente crítico"
+    ],
+    "correct": 4
+  },
+  "disposition": {
+    "options": [
+      "Alta a piso de medicina interna hoy mismo",
+      "Endoscopia urgente por sospecha de resangrado",
+      "Seguir en UCI con tiamina y nutrición progresiva",
+      "Iniciar hemodiálisis de urgencia",
+      "Cuidados paliativos exclusivos"
+    ],
+    "correct": 2,
+    "why": "Mejoró con tiamina, pero aún tiene lesión renal y riesgo de realimentación: debe seguir en terapia intensiva con tiamina diaria, aumento gradual de la nutrición y vigilancia de electrolitos y lactato."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Identificar los factores de riesgo: alcohol, desnutrición y nutrición recién iniciada",
+        "a": [
+          "h5",
+          "h3"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Medir el lactato y seguir su cinética",
+        "a": [
+          "t_lact"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Descartar resangrado",
+        "a": [
+          "t_sonda",
+          "t_bh",
+          "h7"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Dar tiamina IV sin esperar niveles",
+        "a": [
+          "r_tiamina",
+          "r_hat"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Ajustar la nutrición y reponer fósforo, potasio y magnesio",
+        "a": [
+          "r_nutri"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Ecocardiograma para definir el perfil hemodinámico",
+        "a": [
+          "t_eco"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "choque",
+        "label": "Evitó el choque con acidosis láctica grave"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Deficiencia de tiamina en un paciente alcohólico, desnutrido y con cirrosis, desenmascarada al iniciar nutrición y glucosa sin vitamina B1. Sin tiamina «se desconecta» el metabolismo aeróbico: lactato alto, encefalopatía, gasto cardiaco alto con congestión y lesión renal. Una dosis moderada de tiamina IV bajó el lactato en horas, lo que apoya el diagnóstico.",
+    "points": [
+      "La tiamina es cofactor de la piruvato deshidrogenasa: sin ella el piruvato se convierte en lactato. Piensa en deficiencia de tiamina ante toda acidosis láctica sin explicación.",
+      "Grupos de riesgo: desnutrición, inicio de nutrición o realimentación, cirrosis alcohólica, terapia de reemplazo renal, poliuria (como en cetoacidosis), diuréticos crónicos, alteración de la conciencia sin causa, cirugía bariátrica, lactato alto inexplicado y sepsis.",
+      "Iniciar glucosa o nutrición en un paciente deficiente aumenta el consumo de tiamina y desenmascara la deficiencia: el lactato sube tras empezar a alimentar.",
+      "No hace falta medir la tiamina: el nivel en sangre no refleja la reserva celular, casi no está disponible y es caro. La confirmación es la mejoría rápida del lactato y de la función orgánica tras darla.",
+      "Dosis sugerida: 100–300 mg/día por 3 días en la fase aguda y luego 100 mg/día. No tiene toxicidad a estas dosis (anafilaxia extremadamente rara).",
+      "Vigila la cinética del lactato: si no mejora tras la tiamina, busca otra causa.",
+      "La terapia HAT (hidrocortisona, vitamina C y tiamina) no mostró beneficio en los ensayos grandes; las dosis altas no son fisiológicas.",
+      "La tiamina se asocia a mejor función orgánica (menos progresión de lesión renal y mejor depuración de lactato), sobre todo en pacientes con deficiencia demostrada."
+    ],
+    "refs": [
+      "Druml W, Staudinger T, Elke G. Thiamine-deficiency in the ICU-patient - When the plug is out. Critical Care (2026) 30:613. https://doi.org/10.1186/s13054-026-06299-w",
+      "Donnino MW, Andersen LW, Chase M, Berg KM, Tidswell M, Giberson T, Wolfe R, Moskowitz A, Smithline H, Ngo L, et al. Randomized, double-blind, placebo-controlled trial of thiamine as a metabolic resuscitator in septic shock: a pilot study. Crit Care Med. 2016;44(2):360–7.",
+      "Maiorana A, Vergine G, Coletti V, Luciani M, Rizzo C, Emma F, Dionisi-Vici C. Acute thiamine deficiency and refeeding syndrome: Similar findings but different pathogenesis. Nutrition. 2014;30(7–8):948–52.",
+      "Fujii T, Salanti G, Belletti A, Bellomo R, Carr A, Furukawa TA, Luethi N, Luo Y, Putzu A, Sartini C, et al. Effect of adjunctive vitamin C, glucocorticoids, and vitamin B1 on longer-term mortality in adults with sepsis or septic shock: a systematic review and a component network meta-analysis. Intensive Care Med. 2022;48(1):16–24."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "¿Por qué la deficiencia de tiamina produce acidosis láctica?",
+      "options": [
+        "Porque aumenta la producción de cetonas en el hígado",
+        "Porque falla la piruvato deshidrogenasa y el piruvato se convierte en lactato",
+        "Porque bloquea la gluconeogénesis renal",
+        "Porque causa hipoperfusión por hipovolemia"
+      ],
+      "correct": 1,
+      "why": "La tiamina es cofactor de la piruvato deshidrogenasa y de la α-cetoglutarato deshidrogenasa; sin ella se acumula piruvato que se convierte en lactato."
+    },
+    {
+      "q": "Paciente alcohólico desnutrido al que se le inicia nutrición enteral y al día siguiente el lactato sube a 7 mmol/L sin otra causa. ¿Qué es lo más adecuado?",
+      "options": [
+        "Medir tiamina en sangre y esperar el resultado",
+        "Aumentar la glucosa IV",
+        "Administrar tiamina IV de inmediato",
+        "Iniciar la terapia HAT completa"
+      ],
+      "correct": 2,
+      "why": "En grupos de riesgo se da tiamina sin esperar niveles: es barata, no es tóxica y la mejoría del lactato confirma el diagnóstico."
+    },
+    {
+      "q": "¿Qué dosis de tiamina sugieren los autores en la fase aguda del paciente crítico con riesgo de deficiencia?",
+      "options": [
+        "1–1.3 mg/día",
+        "1.5 g cada 6 h",
+        "500 mg cada 8 h por 2 semanas",
+        "100–300 mg/día por 3 días y luego 100 mg/día"
+      ],
+      "correct": 3,
+      "why": "Recomiendan dosis moderadas de 100 a 300 mg/día por 3 días y después 100 mg/día; dosis mayores no parecen justificadas fuera de la encefalopatía de Wernicke."
+    }
+  ]
+}

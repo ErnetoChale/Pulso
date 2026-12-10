@@ -1,0 +1,609 @@
+{
+  "id": "nodulo-pulmonar-subsolido-01",
+  "v": 1,
+  "title": "Exfumadora de 63 años que viene por el resultado de su tomografía de control",
+  "specialty": "Neumología · Oncología torácica",
+  "level": "Intermedio",
+  "source": "Caso modelo basado en: Callister MEJ, Silvestri GA. Pulmonary Nodules. N Engl J Med 2026",
+  "setting": "Consulta externa de neumología, 11:00 h",
+  "patient": {
+    "name": "Graciela V.",
+    "age": 63,
+    "sex": "F",
+    "weight": 64,
+    "cc": "Viene a revisar la tomografía de control de una «manchita» en el pulmón"
+  },
+  "intro": "Llega puntual con un sobre de estudios y su hija. Se siente bien, pero confiesa que no ha dormido desde que leyó en el reporte la palabra «sólido».",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Consulta de resultados",
+      "v": {
+        "hr": 88,
+        "sbp": 132,
+        "dbp": 80,
+        "rr": 16,
+        "spo2": 96,
+        "t": 36.5
+      },
+      "d": "Asintomática y en buena condición física. Muy ansiosa: pregunta varias veces si «es cáncer».",
+      "worse": {
+        "after": 60,
+        "to": "incertidumbre"
+      }
+    },
+    "explicado": {
+      "label": "Riesgo explicado, decisión compartida",
+      "v": {
+        "hr": 80,
+        "sbp": 128,
+        "dbp": 78,
+        "rr": 15,
+        "spo2": 96,
+        "t": 36.5
+      },
+      "d": "Entiende que el nódulo cambió y que el riesgo de cáncer es alto, pero también que suele ser de buen pronóstico si se trata a tiempo. Quiere saber los siguientes pasos.",
+      "worse": {
+        "after": 60,
+        "to": "incertidumbre"
+      }
+    },
+    "incertidumbre": {
+      "label": "Sin plan claro",
+      "v": {
+        "hr": 96,
+        "sbp": 138,
+        "dbp": 84,
+        "rr": 17,
+        "spo2": 96,
+        "t": 36.5
+      },
+      "d": "Sale de la consulta sin entender qué tiene ni qué sigue. Cancela citas por miedo y deja pasar los meses.",
+      "worse": {
+        "after": 60,
+        "to": "progresion"
+      }
+    },
+    "progresion": {
+      "label": "Progresión durante la vigilancia",
+      "v": {
+        "hr": 98,
+        "sbp": 130,
+        "dbp": 80,
+        "rr": 20,
+        "spo2": 94,
+        "t": 36.6
+      },
+      "d": "Catorce meses después: el nódulo mide 27 mm con componente sólido de 20 mm y hay ganglios mediastinales con captación en el PET-CT. El adenocarcinoma ya no está en estadio temprano."
+    },
+    "confirmado": {
+      "label": "Biopsia diagnóstica",
+      "v": {
+        "hr": 84,
+        "sbp": 128,
+        "dbp": 78,
+        "rr": 16,
+        "spo2": 96,
+        "t": 36.5
+      },
+      "d": "La biopsia muestra adenocarcinoma pulmonar. Ella pregunta si la pueden operar.",
+      "worse": {
+        "after": 90,
+        "to": "incertidumbre"
+      }
+    },
+    "neumotorax": {
+      "label": "Neumotórax tras biopsia",
+      "v": {
+        "hr": 112,
+        "sbp": 124,
+        "dbp": 76,
+        "rr": 26,
+        "spo2": 89,
+        "t": 36.6
+      },
+      "d": "Dolor pleurítico y disnea minutos después de la punción. La radiografía muestra un neumotórax derecho del 35 % que requiere sonda pleural e internamiento.",
+      "worse": {
+        "after": 60,
+        "to": "confirmado"
+      }
+    },
+    "plan": {
+      "label": "Plan definitivo acordado",
+      "goal": true,
+      "v": {
+        "hr": 76,
+        "sbp": 126,
+        "dbp": 76,
+        "rr": 15,
+        "spo2": 97,
+        "t": 36.5
+      },
+      "d": "PET-CT de estadificación sin enfermedad ganglionar ni a distancia. Se presenta en comité y se programa segmentectomía con la paciente informada y de acuerdo."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Cómo le encontraron la mancha en el pulmón?",
+      "a": "Hace 14 meses fui a urgencias por un cólico renal; en la tomografía de abdomen se veía la base de un pulmón y luego me hicieron una de tórax. Me dijeron que era un «vidrio despulido» y que había que repetirla."
+    },
+    {
+      "id": "h2",
+      "q": "¿Tiene tos, sangre en la flema, falta de aire o ha bajado de peso?",
+      "a": "Nada de eso. No tengo tos ni flemas, no he bajado de peso y camino sin cansarme."
+    },
+    {
+      "id": "h3",
+      "q": "¿Fuma o fumó? ¿Cuánto?",
+      "a": "Fumé una cajetilla al día desde los 25 hasta los 55 años: unos 30 paquetes-año. Ya no fumo desde hace 8 años."
+    },
+    {
+      "id": "h4",
+      "q": "¿Qué enfermedades tiene?",
+      "a": "Hipertensión controlada. No tengo diabetes ni enfermedades del corazón o del pulmón diagnosticadas."
+    },
+    {
+      "id": "h5",
+      "q": "¿Qué medicamentos toma?",
+      "a": "Losartán 50 mg al día."
+    },
+    {
+      "id": "h6",
+      "q": "¿Es alérgica a algo?",
+      "a": "A la penicilina me dio ronchas de joven."
+    },
+    {
+      "id": "h7",
+      "q": "¿Alguien en su familia ha tenido cáncer?",
+      "a": "Mi hermano mayor tuvo cáncer de pulmón a los 60 años; lo operaron."
+    },
+    {
+      "id": "h8",
+      "q": "¿Ha tenido cáncer antes, tuberculosis o exposición a hongos?",
+      "a": "Nunca he tenido cáncer ni tuberculosis. Siempre he vivido en la ciudad; no trabajo con aves, cuevas ni tierra."
+    },
+    {
+      "id": "h9",
+      "q": "¿Qué tanto puede hacer? ¿Sube escaleras?",
+      "a": "Camino 3 km diarios y subo tres pisos sin detenerme. Sigo dando clases en una secundaria."
+    },
+    {
+      "id": "h10",
+      "q": "¿Qué le preocupa y qué sabe del resultado?",
+      "a": "Me da mucho miedo que sea cáncer como el de mi hermano. Nadie me ha explicado qué significa que ahora tenga una parte sólida."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto general y estado funcional",
+      "f": "Buen estado general, ECOG 0. IMC 25 kg/m². Ansiosa."
+    },
+    {
+      "id": "e2",
+      "n": "Tórax y pulmones",
+      "f": "Murmullo vesicular normal en ambos campos, sin estertores ni sibilancias."
+    },
+    {
+      "id": "e3",
+      "n": "Ganglios linfáticos",
+      "f": "Sin adenopatías cervicales ni supraclaviculares."
+    },
+    {
+      "id": "e4",
+      "n": "Manos y extremidades",
+      "f": "Sin acropaquia ni edema."
+    },
+    {
+      "id": "e5",
+      "n": "Cardiovascular",
+      "f": "Ruidos cardiacos rítmicos, sin soplos."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_tc_previa",
+      "n": "Revisar la tomografía de tórax de hace 14 meses",
+      "min": 5,
+      "r": "Nódulo en vidrio deslustrado puro de 16 mm en el segmento apical del lóbulo superior derecho, sin componente sólido. Enfisema centrolobulillar leve."
+    },
+    {
+      "id": "t_tc_actual",
+      "n": "Tomografía de tórax actual (lectura comparativa)",
+      "min": 5,
+      "r": {
+        "progresion": "Nódulo de 27 mm con componente sólido de 20 mm y adenopatías mediastinales.",
+        "*": "El nódulo creció de 16 a 18 mm y desarrolló un componente sólido nuevo de 9 mm: ahora es parcialmente sólido. Bordes lobulados. Sin adenopatías ni derrame."
+      }
+    },
+    {
+      "id": "t_brock",
+      "n": "Calculadora de riesgo de malignidad (modelo de Brock)",
+      "min": 3,
+      "r": "La calculadora usa un solo estudio y no incorpora el crecimiento ni la aparición de un componente sólido. En un nódulo subsólido que desarrolla componente sólido el riesgo clínico es alto (> 70 %) aunque el modelo dé una cifra menor."
+    },
+    {
+      "id": "t_pet",
+      "n": "PET-CT con ¹⁸F-FDG",
+      "min": 40,
+      "r": {
+        "progresion": "Captación intensa en el nódulo y en ganglios mediastinales subcarinales y paratraqueales derechos.",
+        "*": "Captación leve en el nódulo (SUVmax 1.8). Sin captación ganglionar ni a distancia. Una captación baja no descarta adenocarcinoma en nódulos subsólidos."
+      }
+    },
+    {
+      "id": "t_espiro",
+      "n": "Espirometría y DLCO",
+      "min": 20,
+      "r": "FEV1 2.2 L (90 % del predicho) · FVC 2.9 L (95 % del predicho) · FEV1/FVC 0.76 · DLCO 80 % del predicho. Buena reserva para cirugía."
+    },
+    {
+      "id": "t_bh",
+      "n": "Biometría hemática",
+      "min": 20,
+      "r": "Hb 13.8 g/dL · Leucocitos 7 200 /µL · Plaquetas 262 000 /µL"
+    },
+    {
+      "id": "t_qs",
+      "n": "Química sanguínea",
+      "min": 20,
+      "r": "Glucosa 94 mg/dL · Creatinina 0.8 mg/dL · Calcio 9.4 mg/dL"
+    },
+    {
+      "id": "t_biomarc",
+      "n": "Biomarcador sanguíneo de cáncer pulmonar",
+      "min": 30,
+      "r": "Resultado «riesgo intermedio». Los biomarcadores aún no tienen utilidad clínica demostrada y no cambian el manejo de este nódulo."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_explicar",
+      "n": "Explicar el cambio del nódulo, el riesgo de cáncer y las opciones (decisión compartida)",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "incertidumbre"
+          ],
+          "goto": "explicado",
+          "note": "Se siente escuchada. Entiende por qué el componente sólido cambia el plan."
+        },
+        {
+          "when": [
+            "confirmado"
+          ],
+          "note": "Comprende el resultado de la biopsia y que la cirugía es el tratamiento preferido."
+        }
+      ],
+      "note": "Se explica con lenguaje claro y se resuelven dudas."
+    },
+    {
+      "id": "r_cirugia",
+      "n": "Referir a cirugía torácica: resección diagnóstica y terapéutica (segmentectomía) tras estadificar",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "explicado",
+            "incertidumbre",
+            "confirmado"
+          ],
+          "ifDone": [
+            "t_pet",
+            "r_explicar"
+          ],
+          "goto": "plan"
+        },
+        {
+          "when": [
+            "inicial",
+            "explicado",
+            "incertidumbre",
+            "confirmado"
+          ],
+          "ifDone": [
+            "t_pet"
+          ],
+          "note": "Cirugía la acepta, pero la paciente no entiende por qué la van a operar y pide otra opinión. Explícale el riesgo y las opciones."
+        },
+        {
+          "when": [
+            "inicial",
+            "explicado",
+            "incertidumbre",
+            "confirmado"
+          ],
+          "note": "Cirugía torácica pide PET-CT de estadificación antes de programar la resección."
+        }
+      ],
+      "harm": {
+        "when": [
+          "progresion"
+        ],
+        "msg": "Con ganglios mediastinales la resección inicial ya no es el tratamiento; se requiere estadificación invasiva y manejo multidisciplinario."
+      },
+      "note": "Se envía con resumen de los estudios."
+    },
+    {
+      "id": "r_biopsia_bronc",
+      "n": "Biopsia por broncoscopia navegacional",
+      "min": 30,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "explicado",
+            "incertidumbre"
+          ],
+          "goto": "confirmado"
+        }
+      ],
+      "note": "Procedimiento ambulatorio sin complicaciones; neumotórax en ~2–3 % con esta técnica."
+    },
+    {
+      "id": "r_biopsia_ttnb",
+      "n": "Biopsia transtorácica con aguja guiada por tomografía",
+      "min": 30,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "explicado",
+            "incertidumbre"
+          ],
+          "goto": "neumotorax"
+        }
+      ],
+      "note": "La biopsia confirma adenocarcinoma, pero se complica con neumotórax (ocurre en 20–28 % de las punciones; es más probable con enfisema)."
+    },
+    {
+      "id": "r_vigilancia",
+      "n": "Continuar vigilancia con tomografía en 12 meses",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "explicado",
+            "incertidumbre",
+            "confirmado"
+          ],
+          "goto": "progresion"
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "explicado",
+          "incertidumbre",
+          "confirmado"
+        ],
+        "msg": "Un nódulo en vidrio deslustrado que desarrolla un componente sólido tiene alto riesgo de adenocarcinoma invasor: se debe considerar tratamiento definitivo. Vigilar expone a progresión de estadio."
+      },
+      "note": "Se agenda tomografía en un año."
+    },
+    {
+      "id": "r_alta_pet",
+      "n": "Si el PET-CT no capta, dar de alta: «es benigno»",
+      "min": 5,
+      "needs": [
+        "t_pet"
+      ],
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "explicado",
+            "incertidumbre",
+            "confirmado"
+          ],
+          "goto": "progresion"
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "explicado",
+          "incertidumbre",
+          "confirmado"
+        ],
+        "msg": "En los nódulos subsólidos el PET-CT tiene más falsos negativos por su crecimiento lento: una captación baja no debe desalentar el tratamiento definitivo de un nódulo que evoluciona. El PET-CT sirve aquí para estadificar."
+      },
+      "note": "Se da de alta."
+    },
+    {
+      "id": "r_regla2",
+      "n": "Alta: un nódulo estable por más de un año es benigno",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "explicado",
+            "incertidumbre",
+            "confirmado"
+          ],
+          "goto": "progresion"
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "explicado",
+          "incertidumbre",
+          "confirmado"
+        ],
+        "msg": "La regla de 2 años de estabilidad aplica a nódulos sólidos. Los subsólidos requieren ≥ 4 años de estabilidad, y este nódulo no está estable: creció y desarrolló componente sólido."
+      },
+      "note": "Se da de alta."
+    },
+    {
+      "id": "r_antibiotico",
+      "n": "Levofloxacino por 10 días y repetir tomografía en 3 meses",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "explicado",
+            "incertidumbre"
+          ],
+          "goto": "incertidumbre"
+        }
+      ],
+      "harm": {
+        "msg": "La repetición a 3–6 meses sirve para confirmar la persistencia de un nódulo subsólido nuevo. Este ya persiste desde hace 14 meses y evolucionó: tratarlo como infección solo retrasa el diagnóstico."
+      },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_sbrt",
+      "n": "Radioterapia estereotáctica corporal",
+      "min": 5,
+      "note": "Es la alternativa para nódulos médicamente inoperables o si la paciente rechaza la cirugía. Ella está en buena condición; se discute en comité como segunda opción."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Granuloma calcificado benigno por histoplasmosis",
+      "Neumonía organizada focal en resolución",
+      "Ganglio linfático intrapulmonar perifisural",
+      "Hiperplasia adenomatosa atípica estable",
+      "Nódulo parcialmente sólido: probable adenocarcinoma"
+    ],
+    "correct": 4
+  },
+  "disposition": {
+    "options": [
+      "Alta a medicina familiar sin seguimiento",
+      "Tomografía de control en 12 meses",
+      "Cirugía torácica preferente con PET-CT de estadificación",
+      "Hospitalización urgente para resección inmediata",
+      "Oncología médica para quimioterapia"
+    ],
+    "correct": 2,
+    "why": "Un nódulo en vidrio deslustrado que desarrolla componente sólido (≥ 8 mm) en una paciente operable tiene alto riesgo de adenocarcinoma invasor: se estadifica con PET-CT y se considera resección (con o sin biopsia previa, según preferencia y experiencia local). Es preferente, no urgente."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Comparar con la tomografía previa",
+        "a": [
+          "t_tc_previa"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Revisar la tomografía actual y describir el componente sólido",
+        "a": [
+          "t_tc_actual"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Interrogar tabaquismo y antecedente familiar de cáncer de pulmón",
+        "a": [
+          "h3",
+          "h7"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Explicar el riesgo de cáncer y decidir en conjunto",
+        "a": [
+          "r_explicar"
+        ],
+        "by": 45
+      },
+      {
+        "label": "PET-CT para estadificar antes del tratamiento",
+        "a": [
+          "t_pet"
+        ],
+        "by": 50
+      },
+      {
+        "label": "Referir a cirugía torácica para tratamiento definitivo",
+        "a": [
+          "r_cirugia"
+        ]
+      },
+      {
+        "label": "Valorar la reserva pulmonar para cirugía",
+        "a": [
+          "t_espiro",
+          "h9"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "progresion",
+        "label": "Evitó la progresión durante la vigilancia"
+      },
+      {
+        "state": "incertidumbre",
+        "label": "Evitó dejar a la paciente sin plan"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Nódulo en vidrio deslustrado puro de 16 mm que, 14 meses después, creció a 18 mm y desarrolló un componente sólido de 9 mm en una exfumadora operable con antecedente familiar de cáncer de pulmón. El riesgo de adenocarcinoma invasor es alto: se explica a la paciente, se estadifica con PET-CT y se refiere a resección.",
+    "points": [
+      "Los nódulos se clasifican en sólidos y subsólidos (vidrio deslustrado puro y parcialmente sólidos); el manejo es distinto en cada tipo.",
+      "Siempre compara con estudios previos: el crecimiento o el cambio de morfología pesa más que una sola medición.",
+      "Los nódulos sólidos estables 2 años se consideran benignos; los subsólidos necesitan ≥ 4 años de estabilidad.",
+      "Un subsólido nuevo se repite a los 3–6 meses para confirmar persistencia: muchos se resuelven por inflamación o infección.",
+      "La aparición o crecimiento de un componente sólido, o un componente sólido persistente ≥ 8 mm, indica alto riesgo de adenocarcinoma invasor y obliga a considerar tratamiento definitivo.",
+      "En nódulos subsólidos el PET-CT tiene más falsos negativos; una captación baja no debe frenar el tratamiento, aunque sirve para estadificar.",
+      "Nódulos sólidos de riesgo intermedio (10–70 %) y ≥ 8 mm: PET-CT, biopsia o ambos. Riesgo alto (> 70 %): cirugía, con o sin biopsia previa.",
+      "La biopsia transtorácica y la broncoscopia navegacional tienen precisión similar; el neumotórax es mucho más frecuente con la punción.",
+      "La angustia es frecuente: explicar el riesgo con claridad y decidir en conjunto reduce la incertidumbre."
+    ],
+    "refs": [
+      "Callister MEJ, Silvestri GA. Pulmonary Nodules. N Engl J Med 2026;395:894-905. DOI: 10.1056/NEJMcp2515063",
+      "MacMahon H, Naidich DP, Goo JM, et al. Guidelines for management of incidental pulmonary nodules detected on CT images: from the Fleischner Society 2017. Radiology 2017;284:228-43.",
+      "Callister ME, Baldwin DR, Akram AR, et al. British Thoracic Society guidelines for the investigation and management of pulmonary nodules. Thorax 2015;70:Suppl 2:ii1-ii54.",
+      "Lentz RJ, Frederick-Dyer K, Planz VB, et al. Navigational bronchoscopy or transthoracic needle biopsy for lung nodules. N Engl J Med 2025;392:2100-12."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "¿Cuánto tiempo de estabilidad se requiere para considerar benigno un nódulo subsólido?",
+      "options": [
+        "6 meses",
+        "1 año",
+        "Al menos 4 años",
+        "2 años"
+      ],
+      "correct": 2,
+      "why": "Los nódulos sólidos estables 2 años (1 año si la estabilidad se confirma por volumetría) se consideran benignos. Los subsólidos crecen más lento y requieren ≥ 4 años."
+    },
+    {
+      "q": "Nódulo sólido de 12 mm con riesgo calculado de malignidad de 35 %. ¿Cuál es la conducta recomendada?",
+      "options": [
+        "PET-CT, biopsia no quirúrgica o ambos",
+        "Tomografía de control en 12 meses",
+        "Alta, porque el riesgo es menor de 50 %",
+        "Lobectomía sin más estudios"
+      ],
+      "correct": 0,
+      "why": "En riesgo intermedio (10–70 %) y ≥ 8 mm se recomienda PET-CT, biopsia o ambos; la vigilancia es para riesgo bajo (< 10 %) y la cirugía directa para riesgo alto (> 70 %)."
+    },
+    {
+      "q": "En comparación con la biopsia transtorácica con aguja, la broncoscopia navegacional para un nódulo periférico:",
+      "options": [
+        "Tiene mucho mayor rendimiento diagnóstico",
+        "Está contraindicada en exfumadores",
+        "Requiere siempre anestesia y sonda pleural",
+        "Tiene precisión similar y menos neumotórax"
+      ],
+      "correct": 3,
+      "why": "En un ensayo aleatorizado la precisión fue similar (79 % vs 74 %), con neumotórax en 3 % con broncoscopia contra 28 % con punción transtorácica."
+    }
+  ]
+}

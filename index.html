@@ -3972,7 +3972,7 @@ function debrief(){
     ${[['Representación del problema','representation'],['Diagnóstico diferencial','differential'],['Justificación de decisiones','justification'],['Plan y reevaluación','plan']].map(([l,k])=>`<div style="margin:10px 0"><b>${l}</b><p class="small">${S.reasoning?.[k]?esc(S.reasoning[k]):'<span class="mute">Sin registro.</span>'}</p></div>`).join('')}
   </section>
   <div class="two" style="margin-top:28px"><div><h2>Puntos clave</h2><ul>${(c.debrief.points||[]).map(p=>`<li style="margin-bottom:6px">${esc(p)}</li>`).join('')}</ul>
-  <h2 style="font-size:17px">Referencias</h2><ul class="small mute">${(c.debrief.refs||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul><p class="small mute">${esc(c.source||'')}</p><p class="small mute case-lic">Caso © ${esc(caseOwner(c))} · Pulso · Licencia <a href="${CASE_LIC_URL}" target="_blank" rel="noopener">${esc(c.license||CASE_LIC)}</a>. Puedes compartirlo para estudiar citando la fuente; no se permite su uso comercial.</p></div>
+  <h2 style="font-size:17px">Referencias</h2><ul class="small mute" style="overflow-wrap:anywhere">${(c.debrief.refs||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul><p class="small mute">${esc(c.source||'')}</p><p class="small mute case-lic">Caso © ${esc(caseOwner(c))} · Pulso · Licencia <a href="${CASE_LIC_URL}" target="_blank" rel="noopener">${esc(c.license||CASE_LIC)}</a>. Puedes compartirlo para estudiar citando la fuente; no se permite su uso comercial.</p></div>
   <div><h2>Tu línea de tiempo</h2><div class="feed" style="max-height:520px">${S.log.map((e,i)=>[e,i]).reverse().map(([e,i])=>entHTML(e,i)).join('')}</div></div></div>
   </section>`;
   drawTrend(S.trend,S.t);bindThumbs(app);

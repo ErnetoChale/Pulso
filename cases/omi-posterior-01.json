@@ -1,0 +1,544 @@
+{
+  "id": "omi-posterior-01",
+  "v": 1,
+  "title": "Hombre de 61 años con dolor en el pecho y un ECG «sin elevación del ST»",
+  "specialty": "Urgencias · Cardiología",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Helseth HC, et al. Electrocardiographic principles for the diagnosis of occlusion myocardial infarction. Eur Heart J Acute Cardiovasc Care 2026",
+  "setting": "Urgencias de hospital general con sala de hemodinamia 24 h, 06:40 h",
+  "patient": {
+    "name": "Rodolfo M.",
+    "age": 61,
+    "sex": "M",
+    "weight": 84,
+    "cc": "Dolor opresivo en el pecho desde hace 1 hora"
+  },
+  "intro": "Llega caminando, sudoroso y con la mano en el pecho. En triage le tomaron un ECG y la lectura automática dice «sin criterios de IAMCEST». La enfermera te pregunta si lo pasa a la sala de espera de observación.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Dolor activo",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 56,
+        "sbp": 132,
+        "dbp": 80,
+        "rr": 20,
+        "spo2": 96,
+        "t": 36.5
+      },
+      "d": "Diaforético, dolor retroesternal 8/10 que se irradia a la espalda. Bradicardia sinusal en el monitor.",
+      "worse": {
+        "after": 45,
+        "to": "extension"
+      }
+    },
+    "extension": {
+      "label": "Infarto que se extiende",
+      "rhythm": "ectopia",
+      "v": {
+        "hr": 44,
+        "sbp": 88,
+        "dbp": 54,
+        "rr": 24,
+        "spo2": 92,
+        "t": 36.4
+      },
+      "d": "Pálido, frío y con dolor 10/10. Bradicardia sinusal con extrasístoles ventriculares frecuentes.",
+      "worse": {
+        "after": 20,
+        "to": "fv"
+      }
+    },
+    "fv": {
+      "label": "Fibrilación ventricular",
+      "rhythm": "fv",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 36.3
+      },
+      "d": "Pierde el estado de alerta y no tiene pulso.",
+      "worse": {
+        "after": 6,
+        "to": "muerte"
+      }
+    },
+    "rosc": {
+      "label": "Tras desfibrilación",
+      "rhythm": "sinus",
+      "v": {
+        "hr": 68,
+        "sbp": 94,
+        "dbp": 58,
+        "rr": 20,
+        "spo2": 93,
+        "t": 36.3
+      },
+      "d": "Recupera el pulso y responde. La arteria sigue cerrada y el dolor continúa.",
+      "worse": {
+        "after": 20,
+        "to": "fv"
+      }
+    },
+    "reperfundido": {
+      "label": "Arteria abierta",
+      "goal": true,
+      "rhythm": "sinus",
+      "v": {
+        "hr": 72,
+        "sbp": 124,
+        "dbp": 76,
+        "rr": 16,
+        "spo2": 97,
+        "t": 36.5
+      },
+      "d": "Angiografía: oclusión total (TIMI 0) de la circunfleja proximal. Se coloca stent con flujo TIMI 3 y el dolor desaparece."
+    },
+    "reperfusion_tardia": {
+      "label": "Arteria abierta (tarde)",
+      "goal": true,
+      "rhythm": "sinus",
+      "v": {
+        "hr": 84,
+        "sbp": 102,
+        "dbp": 64,
+        "rr": 18,
+        "spo2": 95,
+        "t": 36.5
+      },
+      "d": "Se abre la circunfleja con stent y flujo TIMI 3, pero el infarto ya es extenso: FEVI estimada de 35 % e insuficiencia mitral moderada."
+    },
+    "muerte": {
+      "label": "Muerte",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 36.0
+      },
+      "d": "Fibrilación ventricular refractaria que termina en asistolia pese a la reanimación."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasó y cómo empezó?",
+      "a": "Hace una hora, al subir las escaleras de su casa, sintió una opresión muy fuerte en el pecho que se le pasa a la espalda, con sudor frío y náuseas. No se le ha quitado."
+    },
+    {
+      "id": "h2",
+      "q": "¿Había tenido este dolor antes?",
+      "a": "Desde hace 3 días le daban molestias cortas al caminar que se le quitaban al descansar. Nunca tan fuerte ni tan largo."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué enfermedades tiene?",
+      "a": "Diabetes tipo 2 desde hace 8 años e hipertensión."
+    },
+    {
+      "id": "h4",
+      "q": "¿Qué medicamentos toma?",
+      "a": "Metformina 850 mg cada 12 h y losartán 50 mg al día."
+    },
+    {
+      "id": "h5",
+      "q": "¿Es alérgico a algún medicamento?",
+      "a": "No."
+    },
+    {
+      "id": "h6",
+      "q": "¿Fuma, toma alcohol o usa drogas?",
+      "a": "Fuma 15 cigarros al día desde hace 30 años. Toma alcohol solo en fiestas. Niega cocaína u otras drogas."
+    },
+    {
+      "id": "h7",
+      "q": "¿Alguien en su familia ha tenido infartos?",
+      "a": "Su papá murió de un infarto a los 58 años."
+    },
+    {
+      "id": "h8",
+      "q": "¿El dolor cambia al respirar o al moverse?",
+      "a": "No. Es igual acostado o sentado y no cambia al respirar."
+    },
+    {
+      "id": "h9",
+      "q": "¿Ha tenido sangrados, cirugías o embolia cerebral recientes?",
+      "a": "No."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto general",
+      "f": "Diaforético, pálido, inquieto por el dolor. Alerta y orientado."
+    },
+    {
+      "id": "e2",
+      "n": "Cardiovascular y pulsos",
+      "f": "Ruidos rítmicos y lentos, sin soplos ni frote. Pulsos simétricos: PA en brazo derecho 132/80 y en el izquierdo 130/78."
+    },
+    {
+      "id": "e3",
+      "n": "Pulmones",
+      "f": "Murmullo vesicular normal, sin estertores (Killip I)."
+    },
+    {
+      "id": "e4",
+      "n": "Cuello",
+      "f": "Sin ingurgitación yugular."
+    },
+    {
+      "id": "e5",
+      "n": "Abdomen",
+      "f": "Blando, sin dolor a la palpación."
+    },
+    {
+      "id": "e6",
+      "n": "Extremidades",
+      "f": "Llenado capilar de 2 s, sin edema."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_ecg",
+      "n": "ECG de 12 derivaciones",
+      "min": 3,
+      "r": {
+        "inicial": "Ritmo sinusal 56 lpm. Depresión horizontal del ST de 2 mm en V1–V3, máxima en V2, con ondas T positivas y R prominente en V2. Elevación del ST de 0.5 mm en DIII y aVF con depresión mínima del ST en aVL. Ninguna derivación cumple criterios de IAMCEST.",
+        "extension": "Bradicardia sinusal 44 lpm con extrasístoles ventriculares. Depresión del ST de 3 mm en V1–V4; elevación del ST de 1 mm en DIII y aVF con depresión recíproca en aVL.",
+        "rosc": "Ritmo sinusal 68 lpm. Persiste la depresión del ST máxima en V1–V4.",
+        "fv": "Fibrilación ventricular.",
+        "reperfundido": "Ritmo sinusal 72 lpm. Se resuelve la depresión del ST en V1–V3; ondas T terminalmente negativas en DIII y aVF (patrón de reperfusión).",
+        "reperfusion_tardia": "Ritmo sinusal 84 lpm. R alta en V1–V2 y ondas Q en DIII y aVF.",
+        "*": "Depresión del ST máxima en V1–V3 sin criterios de IAMCEST."
+      }
+    },
+    {
+      "id": "t_ecg_post",
+      "n": "ECG con derivaciones posteriores V7–V9 (en lugar de V4–V6)",
+      "min": 5,
+      "r": {
+        "inicial": "Elevación del ST de 0.5 mm en V7–V9 y, en el mismo trazo, persiste la depresión del ST en V1–V3. Las derivaciones posteriores tienen voltaje bajo: un resultado negativo no habría descartado la oclusión.",
+        "extension": "Elevación del ST de 1 mm en V7–V9 con depresión del ST en V1–V3.",
+        "*": "Elevación del ST de 0.5 mm en V7–V9; voltaje bajo."
+      }
+    },
+    {
+      "id": "t_ecg_serie",
+      "n": "ECG seriado a los 15 min",
+      "min": 15,
+      "r": {
+        "inicial": "La depresión del ST en V1–V3 aumentó de 2 a 3 mm y la elevación en DIII es ahora de 1 mm: cambios dinámicos.",
+        "extension": "Mayor depresión del ST en V1–V4 y bradicardia de 44 lpm.",
+        "reperfundido": "Resolución de la depresión del ST.",
+        "*": "Cambios dinámicos del ST en V1–V3."
+      }
+    },
+    {
+      "id": "t_eco",
+      "n": "Ultrasonido cardiaco a pie de cama (POCUS)",
+      "min": 5,
+      "r": {
+        "inicial": "Hipocinesia de la pared inferolateral basal con FEVI visual de 50 %. Sin derrame pericárdico, ventrículo derecho normal, raíz aórtica no dilatada, sin colgajo de disección.",
+        "extension": "Acinesia inferolateral e inferior, FEVI visual de 35 %, insuficiencia mitral moderada. Sin derrame.",
+        "*": "Alteración de la movilidad inferolateral. Sin derrame ni datos de disección."
+      }
+    },
+    {
+      "id": "t_trop",
+      "n": "Troponina I de alta sensibilidad",
+      "min": 60,
+      "r": {
+        "reperfundido": "Troponina I-as 1 840 ng/L",
+        "reperfusion_tardia": "Troponina I-as 9 600 ng/L",
+        "*": "Troponina I-as 18 ng/L (percentil 99: 26 ng/L). Un valor inicial normal no descarta oclusión."
+      }
+    },
+    {
+      "id": "t_lab",
+      "n": "Química sanguínea y biometría hemática",
+      "min": 30,
+      "r": "Glucosa 186 mg/dL · Creatinina 0.9 mg/dL · Potasio 4.1 mmol/L · Hemoglobina 15.2 g/dL · Plaquetas 245 000 /µL"
+    },
+    {
+      "id": "t_rx",
+      "n": "Radiografía de tórax portátil",
+      "min": 15,
+      "r": "Silueta cardiaca normal, mediastino no ensanchado, sin congestión pulmonar."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_asa",
+      "n": "Ácido acetilsalicílico 300 mg VO masticado",
+      "min": 2,
+      "delay": 5,
+      "note": "Lo mastica y lo traga sin problema."
+    },
+    {
+      "id": "r_ticag",
+      "n": "Ticagrelor 180 mg VO (dosis de carga)",
+      "min": 2,
+      "note": "Se administra."
+    },
+    {
+      "id": "r_hep",
+      "n": "Heparina no fraccionada 70–100 UI/kg IV en bolo (≈6 000 UI)",
+      "min": 3,
+      "delay": 5,
+      "note": "Se aplica el bolo antes de pasar a la sala de hemodinamia."
+    },
+    {
+      "id": "r_cath",
+      "n": "Activar hemodinamia: angiografía coronaria emergente (ICP primaria)",
+      "min": 15,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "reperfundido"
+        },
+        {
+          "when": [
+            "extension",
+            "rosc"
+          ],
+          "goto": "reperfusion_tardia",
+          "note": "Se abre la arteria, pero llegó tarde."
+        }
+      ],
+      "note": "El hemodinamista revisa el ECG y acepta el caso."
+    },
+    {
+      "id": "r_nstemi",
+      "n": "Manejar como SICA sin elevación del ST: troponinas seriadas y cateterismo en 24 h",
+      "min": 5,
+      "harm": {
+        "when": [
+          "inicial",
+          "extension",
+          "rosc"
+        ],
+        "msg": "Con dolor activo, la depresión del ST máxima en V1–V4 indica oclusión de la pared posterior (≈97 % específica). Esperar 24 h deja morir miocardio que todavía se puede salvar."
+      },
+      "note": "Se deja en observación con monitoreo."
+    },
+    {
+      "id": "r_alta",
+      "n": "Alta con cita a consulta si la troponina inicial sale normal",
+      "min": 3,
+      "harm": {
+        "msg": "Una troponina inicial normal no descarta oclusión: alrededor de 14 % de los IAMCEST confirmados la tienen debajo del percentil 99, y sube demasiado lento para decidir la reperfusión."
+      },
+      "note": "El adscrito detiene el egreso."
+    },
+    {
+      "id": "r_nitro",
+      "n": "Nitroglicerina 0.4 mg sublingual",
+      "min": 2,
+      "harm": {
+        "when": [
+          "extension",
+          "rosc"
+        ],
+        "msg": "Con PAS menor de 90 mmHg los nitratos empeoran la hipotensión y la perfusión coronaria."
+      },
+      "note": "El dolor baja de 8 a 7/10, pero el ECG no cambia. El alivio con nitratos no descarta oclusión."
+    },
+    {
+      "id": "r_atropina",
+      "n": "Atropina 1 mg IV",
+      "min": 2,
+      "effects": [
+        {
+          "when": [
+            "extension"
+          ],
+          "note": "La FC sube a 60 lpm y la PA mejora un poco, pero la causa (arteria ocluida) sigue."
+        }
+      ],
+      "delay": 5,
+      "note": "Se administra."
+    },
+    {
+      "id": "r_fibrino",
+      "n": "Fibrinólisis con tenecteplasa IV",
+      "min": 5,
+      "harm": {
+        "when": [
+          "inicial",
+          "extension",
+          "rosc"
+        ],
+        "msg": "Con sala de hemodinamia disponible de inmediato, la ICP primaria es la reperfusión de elección; la fibrinólisis agrega riesgo de sangrado sin ventaja."
+      },
+      "note": "El hemodinamista avisa que la sala está lista; se suspende la fibrinólisis."
+    },
+    {
+      "id": "r_desfib",
+      "n": "Desfibrilación 200 J bifásica y RCP",
+      "min": 2,
+      "effects": [
+        {
+          "when": [
+            "fv"
+          ],
+          "goto": "rosc"
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "extension",
+          "rosc",
+          "reperfundido",
+          "reperfusion_tardia"
+        ],
+        "msg": "Desfibrilar a un paciente con pulso puede provocar una arritmia letal."
+      },
+      "note": "Descarga entregada."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "SICA sin elevación del ST de bajo riesgo",
+      "Disección aórtica con compromiso coronario",
+      "Infarto por oclusión de la pared posterior",
+      "Pericarditis aguda con derrame pericárdico",
+      "Tromboembolia pulmonar con sobrecarga del VD",
+      "Infarto tipo 2 por desequilibrio oferta-demanda"
+    ],
+    "correct": 2
+  },
+  "disposition": {
+    "options": [
+      "Alta con cita a la consulta externa",
+      "Observación en urgencias con troponinas seriadas",
+      "Hospitalización en medicina interna",
+      "Unidad coronaria después de la ICP primaria",
+      "Cateterismo programado en 48–72 h"
+    ],
+    "correct": 3,
+    "why": "Una oclusión coronaria aguda se reperfunde de inmediato, cumpla o no los criterios en milímetros, y después se vigila en la unidad coronaria."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "ECG de 12 derivaciones en los primeros 10 min",
+        "a": [
+          "t_ecg"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Aspirina en los primeros 20 min",
+        "a": [
+          "r_asa"
+        ],
+        "by": 20
+      },
+      {
+        "label": "POCUS para alteración segmentaria y descartar imitadores",
+        "a": [
+          "t_eco"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Reconocer la oclusión y activar hemodinamia en los primeros 45 min",
+        "a": [
+          "r_cath"
+        ],
+        "by": 45
+      },
+      {
+        "label": "Anticoagular antes del cateterismo",
+        "a": [
+          "r_hep"
+        ],
+        "before": "r_cath"
+      },
+      {
+        "label": "Buscar datos de disección (pulsos y PA en ambos brazos) antes de anticoagular",
+        "a": [
+          "e2"
+        ],
+        "before": "r_hep"
+      }
+    ],
+    "avoid": [
+      {
+        "state": "extension",
+        "label": "Reperfundió antes de que el infarto se extendiera"
+      },
+      {
+        "state": "fv",
+        "label": "Evitó la fibrilación ventricular"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Oclusión aguda de la circunfleja (infarto de pared posterior o inferolateral) que no cumple criterios de IAMCEST: depresión del ST máxima en V1–V3 con T positivas, mínima elevación inferior con depresión recíproca en aVL, bradicardia sinusal y alteración segmentaria en el POCUS. El ECG se lee completo y en contexto: estima la probabilidad de oclusión. Si es alta, se reperfunde de inmediato aunque falten los milímetros.",
+    "points": [
+      "Con un solo ECG, los criterios de IAMCEST detectan menos de la mitad de las oclusiones coronarias agudas (sensibilidad agrupada ≈44 %); la lectura experta con criterios de OMI llegó a 86 %.",
+      "Dinamismo: el trombo crece y se lisa; repite el ECG cada pocos minutos mientras persistan los síntomas.",
+      "Reciprocidad: la depresión del ST máxima en V1–V4 con dolor torácico es ≈97 % específica de oclusión posterior. Cualquier elevación inferior acompañada de depresión del ST en aVL apoya oclusión y no pericarditis.",
+      "Las derivaciones V7–V9 tienen voltaje bajo y son poco confiables. Colócalas en lugar de V4–V6, no de V1–V3, para ver la depresión anterior en el mismo trazo.",
+      "Proporcionalidad: valora el ST y la T en relación con el QRS. Las T hiperagudas pueden ser el primer signo, o el único.",
+      "Totalidad: lee todo el trazo. La bradicardia sinusal sugiere oclusión de la coronaria derecha o de la circunfleja, que irrigan el nodo sinusal.",
+      "La troponina no sirve para decidir la reperfusión en tiempo real: puede salir normal al inicio y no localiza la arteria culpable.",
+      "Subrogación: el ECG solo modifica la probabilidad previa. El POCUS con alteración segmentaria y el cuadro clínico ayudan a decidir la activación.",
+      "Una cuarta parte de los «IAMSEST» tienen la arteria culpable ocluida, sobre todo la circunfleja o la coronaria derecha, y su mortalidad es mayor."
+    ],
+    "refs": [
+      "Helseth HC, Mansur P, El-Baba M, McLaren JTT, Nunes de Alencar J, Smith SW. Electrocardiographic principles for the diagnosis of occlusion myocardial infarction. Eur Heart J Acute Cardiovasc Care. 2026;00:1–16. doi:10.1093/ehjacc/zuag114",
+      "Meyers H, Bracey A, Lee D, Lichtenheld A, Li W, Singer D, et al. Ischemic ST-segment depression maximal in V1-V4 (versus V5-V6) of any amplitude is specific for occlusion myocardial infarction (versus nonocclusive ischemia). J Am Heart Assoc 2021;10:e022866.",
+      "Meyers HP, Bracey A, Lee D, Lichtenheld A, Li WJ, Singer DD, et al. Accuracy of OMI ECG findings versus STEMI criteria for diagnosis of acute coronary occlusion myocardial infarction. IJC Heart Vasc 2021;33:100767.",
+      "Byrne RA, Rossello X, Coughlan JJ, Barbato E, Berry C, Chieffo A, et al. 2023 ESC guidelines for the management of acute coronary syndromes. Eur Heart J 2023;44:3720–3826."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Hombre con dolor torácico activo y depresión del ST máxima en V1–V3 con ondas T positivas, sin elevación del ST. ¿Qué es lo más probable?",
+      "options": [
+        "Isquemia subendocárdica difusa por enfermedad de tres vasos",
+        "Oclusión coronaria aguda de la pared posterior (inferolateral)",
+        "Repolarización precoz benigna",
+        "Hipertrofia ventricular izquierda con sobrecarga"
+      ],
+      "correct": 1,
+      "why": "Con síntomas de isquemia, la depresión del ST máxima en V1–V4 es la imagen recíproca de una lesión posterior y es ≈97 % específica de oclusión."
+    },
+    {
+      "q": "Al registrar derivaciones posteriores V7–V9, ¿qué electrodos conviene reubicar?",
+      "options": [
+        "V1–V3",
+        "DI, DII y DIII",
+        "aVR, aVL y aVF",
+        "V4–V6"
+      ],
+      "correct": 3,
+      "why": "Se mueven V4–V6 para que V1–V3 sigan mostrando la depresión anterior en el mismo trazo."
+    },
+    {
+      "q": "Paciente con dolor de 1 hora y ECG sugestivo de oclusión. La troponina I de alta sensibilidad inicial está por debajo del percentil 99. ¿Qué haces?",
+      "options": [
+        "Activar la sala de hemodinamia para angiografía emergente",
+        "Repetir la troponina en 3 horas antes de decidir",
+        "Dar de alta con prueba de esfuerzo ambulatoria",
+        "Pedir angiotomografía coronaria programada"
+      ],
+      "correct": 0,
+      "why": "La troponina sube despacio y puede ser normal al inicio de una oclusión; la decisión de reperfundir se basa en el ECG y la clínica, no en la troponina."
+    }
+  ]
+}
