@@ -3380,7 +3380,30 @@ function lib(){
   stopMon();stopRT();S=null;app.dataset.view='lib';
   const best=id=>{const s=(me()?.history||[]).filter(x=>x.caseId===id);return s.length?Math.max(...s.map(x=>x.score)):null};
   const list=all(),pad=n=>String(n).padStart(2,'0');
-  const tags=c=>[...new Set(String(c.specialty||'General').split(/\s*[·\/,]\s*/).map(s=>s.trim().replace(/^Medicina de Urgencias$/i,'Urgencias')).filter(Boolean))];
+  const specialtyAliases={
+    cardio:'Cardiología',cardiologia:'Cardiología',cardiología:'Cardiología',
+    onco:'Oncología',oncologia:'Oncología',oncología:'Oncología',
+    nefro:'Nefrología',neumologia:'Neumología',neumología:'Neumología',
+    neuro:'Neurología',neurologia:'Neurología',neurología:'Neurología',
+    endócrino:'Endocrinología',endocrino:'Endocrinología',endocrinologia:'Endocrinología',endocrinología:'Endocrinología',
+    gastro:'Gastroenterología',hema:'Hematología',hemato:'Hematología',
+    infecto:'Infectología',reuma:'Reumatología',derma:'Dermatología',
+    gineco:'Ginecología',pedia:'Pediatría',pediatria:'Pediatría',pediatría:'Pediatría',
+    urg:'Urgencias',uci:'Medicina Crítica'
+  };
+  const specialtyKey=s=>String(s||'').trim().toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const tags=c=>{
+    const raw=String(c.specialty||'General').trim();
+    const parts=raw.split(/\s*(?:[·/,;+|]|\by\b)\s*/i).map(s=>s.trim()).filter(Boolean);
+    const result=[];
+    parts.forEach(part=>{
+      const words=part.split(/\s+/).filter(Boolean),keys=words.map(specialtyKey);
+      const known=keys.map(k=>specialtyAliases[k]||null);
+      if(words.length>1&&known.every(Boolean))result.push(...known);
+      else result.push(specialtyAliases[specialtyKey(part)]||part.replace(/^Medicina de Urgencias$/i,'Urgencias'));
+    });
+    return [...new Set(result.length?result:['General'])];
+  };
   const cnt={};list.forEach(c=>tags(c).forEach(t=>cnt[t]=(cnt[t]||0)+1));
   const specs=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b,'es'));
   const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
