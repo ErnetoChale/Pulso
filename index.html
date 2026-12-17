@@ -3380,27 +3380,53 @@ function lib(){
   stopMon();stopRT();S=null;app.dataset.view='lib';
   const best=id=>{const s=(me()?.history||[]).filter(x=>x.caseId===id);return s.length?Math.max(...s.map(x=>x.score)):null};
   const list=all(),pad=n=>String(n).padStart(2,'0');
+  // Catálogo controlado: los filtros muestran especialidades, no diagnósticos ni procedimientos.
+  const specialtyKey=s=>String(s||'').trim().toLocaleLowerCase('es').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/\\s+/g,' ');
   const specialtyAliases={
-    cardio:'Cardiología',cardiologia:'Cardiología',cardiología:'Cardiología',
-    onco:'Oncología',oncologia:'Oncología',oncología:'Oncología',
-    nefro:'Nefrología',neumologia:'Neumología',neumología:'Neumología',
-    neuro:'Neurología',neurologia:'Neurología',neurología:'Neurología',
-    endócrino:'Endocrinología',endocrino:'Endocrinología',endocrinologia:'Endocrinología',endocrinología:'Endocrinología',
-    gastro:'Gastroenterología',hema:'Hematología',hemato:'Hematología',
-    infecto:'Infectología',reuma:'Reumatología',derma:'Dermatología',
-    gineco:'Ginecología',pedia:'Pediatría',pediatria:'Pediatría',pediatría:'Pediatría',
-    urg:'Urgencias',uci:'Medicina Crítica'
+    cardiologia:'Cardiología',cardio:'Cardiología','cardiologia preventiva':'Cardiología','cardiologia critica':'Cardiología',
+    oncologia:'Oncología',onco:'Oncología','oncologia toracica':'Oncología',
+    nefrologia:'Nefrología',nefro:'Nefrología','nefrologia pediatrica':'Nefrología','enfermedad renal cronica':'Nefrología',
+    neumologia:'Neumología',neumo:'Neumología','enfermedades intersticiales':'Neumología','infecciones pulmonares':'Neumología','insuficiencia respiratoria':'Neumología',
+    neurologia:'Neurología',neuro:'Neurología',neurointensivismo:'Neurología',neuromuscular:'Neurología','enfermedad vascular cerebral':'Neurología',
+    endocrinologia:'Endocrinología',endocrino:'Endocrinología',
+    gastroenterologia:'Gastroenterología',gastro:'Gastroenterología','cirugia digestiva':'Cirugía General','hepatologia':'Hepatología',
+    hematologia:'Hematología',hemato:'Hematología',anticoagulacion:'Hematología',
+    infectologia:'Infectología',infecto:'Infectología',
+    reumatologia:'Reumatología',reuma:'Reumatología',lupus:'Reumatología',
+    dermatologia:'Dermatología',derma:'Dermatología',
+    ginecologia:'Ginecología',gineco:'Ginecología',
+    obstetricia:'Obstetricia',
+    pediatria:'Pediatría',pedia:'Pediatría',
+    urgencias:'Urgencias',urg:'Urgencias','medicina de urgencias':'Urgencias',
+    'medicina critica':'Medicina Crítica',uci:'Medicina Crítica',neurointensivismo:'Neurología',
+    'medicina interna':'Medicina Interna',
+    'medicina familiar':'Medicina Familiar','atencion primaria':'Medicina Familiar',
+    geriatria:'Geriatría',cirugia:'Cirugía General','cirugia general':'Cirugía General',
+    angiologia:'Angiología',nutricion:'Nutrición'
   };
-  const specialtyKey=s=>String(s||'').trim().toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const topicAliases={
+    arritmias:'Cardiología',hemodinamia:'Cardiología','insuficiencia cardiaca':'Cardiología',
+    'cardiologia preventiva':'Cardiología','cardiologia critica':'Cardiología',
+    'enfermedad renal cronica':'Nefrología','nefrologia pediatrica':'Nefrología',electrolitos:'Nefrología',
+    'enfermedad vascular cerebral':'Neurología',neurointensivismo:'Neurología',neuromuscular:'Neurología',
+    lupus:'Reumatología','enfermedades intersticiales':'Neumología','infecciones pulmonares':'Neumología','insuficiencia respiratoria':'Neumología',
+    'oncologia toracica':'Oncología','cirugia digestiva':'Cirugía General',
+    anticoagulacion:'Hematología','atencion primaria':'Medicina Familiar'
+  };
   const tags=c=>{
     const raw=String(c.specialty||'General').trim();
-    const parts=raw.split(/\s*(?:[·/,;+|]|\by\b)\s*/i).map(s=>s.trim()).filter(Boolean);
+    const parts=raw.split(/\\s*(?:[·/,;+|]|\\by\\b)\\s*/i).map(s=>s.trim()).filter(Boolean);
     const result=[];
     parts.forEach(part=>{
-      const words=part.split(/\s+/).filter(Boolean),keys=words.map(specialtyKey);
-      const known=keys.map(k=>specialtyAliases[k]||null);
-      if(words.length>1&&known.every(Boolean))result.push(...known);
-      else result.push(specialtyAliases[specialtyKey(part)]||part.replace(/^Medicina de Urgencias$/i,'Urgencias'));
+      const key=specialtyKey(part);
+      const canonical=specialtyAliases[key]||topicAliases[key];
+      if(canonical)result.push(canonical);
+      else {
+        const words=key.split(/\\s+/).filter(Boolean);
+        const mapped=words.map(w=>specialtyAliases[w]||topicAliases[w]).filter(Boolean);
+        if(mapped.length===words.length&&words.length>1)result.push(...mapped);
+        else result.push('General');
+      }
     });
     return [...new Set(result.length?result:['General'])];
   };
