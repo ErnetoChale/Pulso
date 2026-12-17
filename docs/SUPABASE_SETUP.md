@@ -50,7 +50,7 @@ No agregues ninguna Secret key ni `service_role` al repositorio, al HTML o a Git
 
 - Registro, inicio de sesión, cierre de sesión y recuperación de contraseña están implementados en esta rama.
 - Los perfiles anteriores de este navegador se conservan y siguen disponibles desde la opción de perfil local.
-- Los historiales y casos personalizados siguen siendo locales; su sincronización requiere una fase posterior.
+- La sincronización de historiales, casos personalizados y tarjetas se implementa en la rama `feature/cloud-workspace-sync`; revisa su PR y pruébala antes de incorporarla a producción.
 
 ## 6. Qué conectaremos después
 
