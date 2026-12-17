@@ -3464,7 +3464,11 @@ function lib(){
   const cl=$('#clrf');if(cl)cl.onclick=()=>{LF.q='';LF.sp='';LF.lv='';lib();$('#bento').scrollIntoView({block:'start'})}};
   const refresh=()=>{const f=filtered(),B=$('#bento');B.innerHTML=cardsOf(f);B.classList.toggle('list-mode',LF.view==='list');$('#libn').textContent=pad(f.length);$('#libsort').value=LF.sort;
     $('#view-grid').setAttribute('aria-pressed',LF.view!=='list');$('#view-list').setAttribute('aria-pressed',LF.view==='list');
-    app.querySelectorAll('[data-sp]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sp===LF.sp));app.querySelectorAll('[data-lv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===LF.lv));bind()};
+    app.querySelectorAll('[data-sp]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sp===LF.sp));app.querySelectorAll('[data-lv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===LF.lv));
+    const sf=$('#specialty-filter .filter-current'),df=$('#difficulty-filter .filter-current');
+    if(sf)sf.textContent=(LF.sp||'Todas las especialidades')+' · '+specs.length;
+    if(df)df.textContent=LF.lv||'Todos los niveles';
+    bind()};
   $('#libq').oninput=e=>{LF.q=e.target.value;refresh()};
   $('#libsort').onchange=e=>{LF.sort=e.target.value;refresh()};
   $('#view-grid').onclick=()=>{LF.view='grid';refresh()};$('#view-list').onclick=()=>{LF.view='list';refresh()};
