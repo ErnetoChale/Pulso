@@ -40,15 +40,11 @@ La interfaz ya está preparada en esta rama para usar Supabase Auth (registro, i
 
 El cliente se inicializa desde `supabase-config.js` con la publishable key. Esa clave es pública y está protegida por RLS; no debe sustituirse por una Secret key ni por `service_role`.
 
-## 4. Obtener los datos de conexión
+## 4. Datos de conexión
 
-En **Project Settings → API Keys** o en el cuadro **Connect**, copia únicamente:
-- Project URL.
-- Publishable key (empieza con `sb_publishable_`).
+El archivo `supabase-config.js` ya contiene la URL del proyecto y su publishable key. Esta clave está diseñada para uso público en el navegador y las tablas permanecen protegidas mediante RLS.
 
-La publishable key está diseñada para el navegador, siempre junto con RLS. **Nunca copies la Secret key / service_role en `index.html`, GitHub Pages, variables públicas ni mensajes.** La clave secreta solo se configurará como secreto de Edge Functions cuando implementemos la aprobación administrativa.
-
-No pegues aquí contraseñas ni claves secretas. Cuando termines, puedes compartir solo la Project URL y la publishable key, o indicarme que ya están listas y te guío para agregarlas de forma segura.
+No agregues ninguna Secret key ni `service_role` al repositorio, al HTML o a GitHub Pages. No necesitas enviarme claves por el chat.
 
 ## 5. Estado de integración
 
