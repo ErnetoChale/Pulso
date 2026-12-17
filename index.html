@@ -3071,6 +3071,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BUILTIN=JSON.parse($('#builtin').textContent);
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const sb=window.PULSO_SUPABASE||null;
 /* Perfiles locales: viven en este navegador. El PIN se guarda como hash, pero cualquiera con acceso al dispositivo puede leer los datos. */
 let profiles=ls.get(PK,[]),active=ls.get(AK,null),repo=[],shared=[];
 const me=()=>profiles.find(p=>p.id===active)||null;
@@ -4069,7 +4070,6 @@ function legacyAuth(mode,then){
     (ov.querySelector('#plist')&&!pick?ov.querySelector('[data-p]'):ov.querySelector('form input'))?.focus()};
   document.body.append(ov);draw();
 }
-}
 
 function auth(mode='in',then){
  if(!sb){legacyAuth(mode,then);return}const ov=document.createElement('div');ov.className='overlay';const redirect=()=>location.origin+location.pathname+'?recovery=1';const fld=(id,l,t,x='')=>`<label class="fld">${l}<input id="${id}" type="${t}" ${x}></label>`;
@@ -4085,7 +4085,7 @@ function auth(mode='in',then){
  document.body.append(ov);draw();
 }
 function cloudLogin(user){let p=profiles.find(x=>x.id===user.id);const name=user.user_metadata?.display_name||user.email?.split('@')[0]||'Usuario';if(!p){p={id:user.id,name,email:user.email||'',created:user.created_at||new Date().toISOString(),history:[],cases:[],cloud:true};profiles.push(p)}else{p.name=name;p.email=user.email||p.email;p.cloud=true;p.history=p.history||[];p.cases=p.cases||[]}saveAll();login(p)}
-function cloudProfile(p){stopMon();S=null;app.dataset.view='me';scrollTo(0,0);app.innerHTML=`<section class="band"><p class="eyebrow">Cuenta Pulso</p><h1>${esc(p.name)}</h1><p class="mute">${esc(p.email)} · Cuenta sincronizada</p><div class="modal" style="position:static;margin-top:24px;max-height:none;box-shadow:none"><h2>Cambiar contraseña</h2><form id="cpw"><label class="fld">Nueva contraseña<input id="npw" type="password" minlength="8" required></label><label class="fld">Repite la contraseña<input id="npw2" type="password" minlength="8" required></label><p class="msg" id="cmsg"></p><div class="row"><button class="pri" type="submit">Actualizar contraseña</button><button type="button" class="ghost" id="cout">Cerrar sesión</button></div></form></div><p class="small mute">Historial y casos personalizados conservados en este navegador; sincronización de ese contenido pendiente.</p><button id="cback">Volver a la biblioteca</button></section>`;$(' #cback'.trim()).onclick=lib;$('#cout').onclick=async()=>{const {error}=await sb.auth.signOut();if(error){$('#cmsg').textContent=error.message;return}active=null;ls.set(AK,null);mine=[];nav();lib()};$('#cpw').onsubmit=async e=>{e.preventDefault();const m=$('#cmsg'),v=$('#npw').value;if(v.length<8||v!==$('#npw2').value){m.textContent='Las contraseñas deben coincidir y tener al menos 8 caracteres.';return}const {error}=await sb.auth.updateUser({password:v});m.textContent=error?error.message:'Contraseña actualizada.';if(!error)e.target.reset()}}
+function cloudProfile(p){stopMon();S=null;app.dataset.view='me';scrollTo(0,0);app.innerHTML=`<section class="band"><p class="eyebrow">Cuenta Pulso</p><h1>${esc(p.name)}</h1><p class="mute">${esc(p.email)} · Cuenta sincronizada</p><div class="modal" style="position:static;margin-top:24px;max-height:none;box-shadow:none"><h2>Cambiar contraseña</h2><form id="cpw"><label class="fld">Nueva contraseña<input id="npw" type="password" minlength="8" required></label><label class="fld">Repite la contraseña<input id="npw2" type="password" minlength="8" required></label><p class="msg" id="cmsg"></p><div class="row"><button class="pri" type="submit">Actualizar contraseña</button><button type="button" class="ghost" id="cout">Cerrar sesión</button></div></form></div><p class="small mute">Historial y casos personalizados conservados en este navegador; sincronización de ese contenido pendiente.</p><button id="cback">Volver a la biblioteca</button></section>`;$('#cback').onclick=lib;$('#cout').onclick=async()=>{const {error}=await sb.auth.signOut();if(error){$('#cmsg').textContent=error.message;return}active=null;ls.set(AK,null);mine=[];nav();lib()};$('#cpw').onsubmit=async e=>{e.preventDefault();const m=$('#cmsg'),v=$('#npw').value;if(v.length<8||v!==$('#npw2').value){m.textContent='Las contraseñas deben coincidir y tener al menos 8 caracteres.';return}const {error}=await sb.auth.updateUser({password:v});m.textContent=error?error.message:'Contraseña actualizada.';if(!error)e.target.reset()}}
 
 function imgManager(c){
   const ov=document.createElement('div');ov.className='overlay';
