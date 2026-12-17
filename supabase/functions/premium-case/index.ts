@@ -4,6 +4,7 @@ function json(data: unknown, status = 200, extraHeaders: Record<string, string> 
   return new Response(JSON.stringify(data), {
     status,
     headers: {
+      ...extraHeaders,
       "Content-Type": "application/json",
       "Cache-Control": "no-store",
       "Vary": "Origin",
