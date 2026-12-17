@@ -3144,9 +3144,10 @@ const othersPublic=()=>profiles.filter(p=>p.id!==active).flatMap(p=>(p.cases||[]
 const all=()=>{const out=[],ids=new Set();for(const c of [...BUILTIN,...repo,...mine,...othersPublic(),...shared])if(!ids.has(c.id)){ids.add(c.id);out.push(c)}
   // Acceso provisional de interfaz: 15 casos Avanzado/Experto quedan como muestra gratuita.
   // Los siguientes se ocultan y bloquean; esto NO protege los JSON mientras sigan en GitHub público.
-  const complex=out.filter(c=>['Avanzado','Experto'].includes(String(c.level||'')));
+  const curatedIds=new Set([...BUILTIN,...repo].map(c=>c.id));
+  const complex=out.filter(c=>curatedIds.has(c.id)&&['Avanzado','Experto'].includes(String(c.level||'')));
   const freeComplex=new Set(complex.slice(0,15).map(c=>c.id));
-  for(const c of out)c._premium=c.access_tier==='premium'||c.premium===true||(['Avanzado','Experto'].includes(String(c.level||''))&&!freeComplex.has(c.id));
+  for(const c of out)c._premium=c.access_tier==='premium'||c.premium===true||(curatedIds.has(c.id)&&['Avanzado','Experto'].includes(String(c.level||''))&&!freeComplex.has(c.id));
   return out};
 const OWNER='Alejandro Ernesto Chale de la Cruz',CASE_LIC='CC BY-NC-SA 4.0',CASE_LIC_URL='https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es';
 const caseOwner=c=>c.author||c._by||OWNER;
