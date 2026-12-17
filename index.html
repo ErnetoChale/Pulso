@@ -4457,7 +4457,7 @@ if(/github\.io$/i.test(location.hostname)){
 {const b=$('#nav-inst');if(b)b.onclick=async()=>{if(!installEvt)return;installEvt.prompt();await installEvt.userChoice.catch(()=>{});installEvt=null;b.hidden=true}}
 if(/github\.io$/i.test(location.hostname)){const gs=document.createElement('script');gs.async=true;gs.src='https://gc.zgo.at/count.js';gs.dataset.goatcounter='https://ernestochale.goatcounter.com/count';document.head.append(gs)}
 estFoot();
-{const rl=$('#repolink');if(rl)rl.href='https://github.com/'+LIB}nav();if(sb){sb.auth.onAuthStateChange((event,session)=>{if(session?.user){cloudLogin(session.user);if(event==='PASSWORD_RECOVERY')setTimeout(()=>auth('recovery'),0)}else if(event==='SIGNED_OUT'&&me()?.cloud){active=null;ls.set(AK,null);mine=[];nav()}});sb.auth.getSession().then(({data})=>{if(data.session?.user)cloudLogin(data.session.user);if(new URLSearchParams(location.search).has('recovery')&&data.session?.user)setTimeout(()=>auth('recovery'),0)}).catch(console.warn)}openShared().then(ok=>{if(!ok)lib()});loadRepo();
+{const rl=$('#repolink');if(rl)rl.href='https://github.com/'+LIB}nav();if(sb){sb.auth.onAuthStateChange((event,session)=>{if(session?.user){cloudLogin(session.user);if(event==='PASSWORD_RECOVERY')setTimeout(()=>auth('recovery'),0)}else if(event==='SIGNED_OUT'&&me()?.cloud){active=null;ls.set(AK,null);mine=[];nav()}});sb.auth.getSession().then(({data})=>{if(data.session?.user)cloudLogin(data.session.user);}).catch(console.warn)}openShared().then(ok=>{if(!ok)lib()});loadRepo();
 }
 </script>
 </body>
