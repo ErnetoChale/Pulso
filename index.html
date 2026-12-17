@@ -1075,6 +1075,11 @@ button:active:not(:disabled){transform:scale(.97)}
  .hero2 .mini .wavebox path{stroke-dashoffset:0}
  .spec,.bento .card,button{transition:none}
 }
+.pprog{margin:22px 0 8px}
+.pstats5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.badges{grid-template-columns:repeat(8,minmax(0,1fr))}
+@media(max-width:1020px){.pstats5{grid-template-columns:repeat(3,minmax(0,1fr))}.badges{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:640px){.pstats5{grid-template-columns:repeat(2,minmax(0,1fr))}.pstats5 .pstat:last-child{grid-column:1/-1}}
 </style>
 <script>
 (()=> {
@@ -3606,9 +3611,6 @@ function lib(){
     <div class="row" style="margin-top:auto;padding-top:10px"><button class="pri" data-play="${esc(c.id)}">Iniciar caso</button>${c._shared&&me()?`<button data-keep="${esc(c.id)}">Guardar en mis casos</button>`:''}
     <button class="ghost" data-copy="${esc(c.id)}">Copiar JSON</button>${own?`<button class="ghost" data-del="${esc(c.id)}">Eliminar</button>`:''}</div></article>`}).join('')||`<div class="empty"><p class="num">00</p><p>Ningún caso coincide con tu búsqueda.</p><button id="clrf">Quitar filtros</button></div>`;
   const done=(me()?.history||[]).length;
-  const H=me()?.history||[],avg=H.length?Math.round(H.reduce((t,x)=>t+(+x.score||0),0)/H.length):null,top=H.length?Math.max(...H.map(x=>+x.score||0)):null,streak=streakOf(H);
-  const hspecs=new Set(H.map(x=>tags({specialty:x.spec||''})[0]).filter(t=>t&&t!=='General'));
-  const BADGES=[['Primer paciente','Termina tu primer caso','heart',H.length>=1],['Constancia','Racha de 3 días','fire',streak>=3],['Diez guardias','10 casos resueltos','clock',H.length>=10],['Ojo clínico','5 diagnósticos correctos','target',H.filter(x=>x.dx===true).length>=5],['Manos seguras','90+ sin errores','shield',H.some(x=>(+x.score||0)>=90&&!x.harms)],['Explorador','5 especialidades','compass',hspecs.size>=5],['Nadie se fue','5 casos sin muertes','steth',H.filter(x=>!x.death).length>=5],['Excelencia','Puntaje de 100','star',H.some(x=>(+x.score||0)>=100)]];
   const today=new Date(),dkey=today.getFullYear()*10000+(today.getMonth()+1)*100+today.getDate();
   const pool=list.filter(c=>c.patient&&c.title),cod=pool.length?pool[(dkey*2654435761>>>0)%pool.length]:null,codSp=cod?tags(cod)[0]:'General';
   const steps=[['chat','Interroga y explora','Escribe tus preguntas como en consulta y revisa al paciente por regiones.'],['clock','Decide a tiempo','Pide estudios y trata: cada acción cuesta minutos y el paciente evoluciona.'],['book','Aprende al cerrar','Diagnóstico, destino, retroalimentación con referencias y 3 preguntas tipo ENARM.']];
@@ -3632,19 +3634,6 @@ function lib(){
         <div class="wavebox"><svg viewBox="0 0 1200 150" preserveAspectRatio="none"><path d="${stripPath().replace(/ (\d+)(?= L|$)/g,(m,y)=>' '+(+y*1.3+8))}"/></svg></div>
         <div class="vrow"><div class="hr"><small>FC</small>124</div><div class="bp"><small>PA</small>96/58</div><div class="sp"><small>SpO₂</small>98</div><div class="rr"><small>FR</small>30</div></div>
       </div>
-    </div>
-  </section>
-  <section class="hsec" aria-labelledby="prog-t">
-    <div class="hsec-head reveal"><div><p class="eyebrow">Tu progreso</p><h2 id="prog-t">${me()?'Así vas, '+esc(me().name):'Gana insignias mientras practicas'}</h2></div></div>
-    <div class="prog">
-      <div class="pstats">
-        <div class="pstat hl reveal"><b>${me()?H.length:'—'}</b><span>casos resueltos</span></div>
-        <div class="pstat reveal" style="--d:1"><b>${avg??'—'}</b><span>puntaje promedio</span></div>
-        <div class="pstat reveal" style="--d:2"><b>${top??'—'}</b><span>mejor puntaje</span></div>
-        <div class="pstat reveal" style="--d:3"><b>${me()?streak:'—'}</b><span>días seguidos practicando</span></div>
-      </div>
-      <div class="badges reveal" style="--d:2" role="list" aria-label="Insignias">${BADGES.map(([t,d,ic,on])=>`<div class="badge${on?' on':''}" role="listitem" title="${esc(d)}"><span class="bic">${uiIcon(ic,22)}</span><b>${esc(t)}</b><span>${on?'Lograda':esc(d)}</span></div>`).join('')}</div>
-      ${me()?'':`<div class="prog-cta reveal"><span><b>Crea tu cuenta gratis</b> para guardar tus puntajes, tu racha y tus insignias.</span><button class="pri" id="cta2">Crear cuenta</button></div>`}
     </div>
   </section>
   <section class="hsec" aria-labelledby="cod-t">
@@ -3681,7 +3670,6 @@ function lib(){
   for(const ns of [mine,BUILTIN])for(const c of ns)normalize(c);
   $('#rnd').onclick=()=>{const a=all();play(a[Math.floor(Math.random()*a.length)].id)};
   $('#toadd').onclick=add;$('#cta')&&($('#cta').onclick=()=>auth('new'));
-  $('#cta2')&&($('#cta2').onclick=()=>auth('new'));
   const goLib=()=>{const t=document.querySelector('.libsec');t&&t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
   $('#tolib').onclick=goLib;
   app.querySelectorAll('.cod [data-play]').forEach(b=>b.onclick=()=>play(b.dataset.play));
@@ -4520,7 +4508,8 @@ function cloudProfile(p){
   const candidates=profiles.filter(x=>!x.cloud&&x.id!==p.id&&((x.history||[]).length||(x.cases||[]).length||(x.cards||[]).length));
   const importOptions=candidates.map(x=>`<option value="${esc(x.id)}">${esc(x.name)} · ${(x.history||[]).length} resultados · ${(x.cases||[]).length} casos</option>`).join('')+(legacy.length?'<option value="__legacy__">Datos antiguos · '+legacy.length+' casos</option>':'');
   const importPanel=importOptions?`<div class="modal" style="position:static;margin-top:18px;max-height:none;box-shadow:none"><h2>Importar datos de este navegador</h2><p class="small mute">Puedes incorporar el historial, los casos personalizados y las tarjetas de un perfil local. El perfil original no se elimina ni se modifica.</p><label class="fld">Perfil de origen<select id="wsource">${importOptions}</select></label><button type="button" class="pri" id="wimport">Importar y sincronizar</button></div>`:'';
-  app.innerHTML=`<section class="band"><p class="eyebrow">Cuenta Pulso</p><h1>${esc(p.name)}</h1><p class="mute">${esc(p.email)} · Cuenta sincronizada</p><div class="modal" style="position:static;margin-top:24px;max-height:none;box-shadow:none"><h2>Cambiar contraseña</h2><form id="cpw"><label class="fld">Nueva contraseña<input id="npw" type="password" minlength="8" required></label><label class="fld">Repite la contraseña<input id="npw2" type="password" minlength="8" required></label><p class="msg" id="cmsg"></p><div class="row"><button class="pri" type="submit">Actualizar contraseña</button><button type="button" class="ghost" id="cout">Cerrar sesión</button></div></form></div>${importPanel}<p class="small mute" id="wsmsg">${esc(workspaceMessage)}</p><button id="cback">Volver a la biblioteca</button></section>`;
+  app.innerHTML=`<section class="band"><p class="eyebrow">Cuenta Pulso</p><h1>${esc(p.name)}</h1><p class="mute">${esc(p.email)} · Cuenta sincronizada</p>${progressHTML(p)}<div class="modal" style="position:static;margin-top:24px;max-height:none;box-shadow:none"><h2>Cambiar contraseña</h2><form id="cpw"><label class="fld">Nueva contraseña<input id="npw" type="password" minlength="8" required></label><label class="fld">Repite la contraseña<input id="npw2" type="password" minlength="8" required></label><p class="msg" id="cmsg"></p><div class="row"><button class="pri" type="submit">Actualizar contraseña</button><button type="button" class="ghost" id="cout">Cerrar sesión</button></div></form></div>${importPanel}<p class="small mute" id="wsmsg">${esc(workspaceMessage)}</p><button id="cback">Volver a la biblioteca</button></section>`;
+  revealIn(app);
   $('#cback').onclick=lib;
   $('#cout').onclick=async()=>{const {error}=await sb.auth.signOut();if(error){$('#cmsg').textContent=error.message;return}active=null;ls.set(AK,null);mine=[];nav();lib()};
   $('#cpw').onsubmit=async e=>{e.preventDefault();const m=$('#cmsg'),v=$('#npw').value;if(v.length<8||v!==$('#npw2').value){m.textContent='Las contraseñas deben coincidir y tener al menos 8 caracteres.';return}const {error}=await sb.auth.updateUser({password:v});m.textContent=error?error.message:'Contraseña actualizada.';if(!error)e.target.reset()};
@@ -4554,6 +4543,24 @@ function imgManager(c){
     ov.querySelector('#imok').onclick=()=>{ov.remove();profile()}};
   document.body.append(ov);draw()}
 const fmtD=s=>{try{return new Date(s).toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'})}catch(e){return s}};
+
+/* Progreso en el perfil: cifras, racha e insignias calculadas con el historial */
+function progressHTML(p){
+  const H=p.history||[],sc=x=>+x.score||0,avg=H.length?Math.round(H.reduce((t,x)=>t+sc(x),0)/H.length):null,top=H.length?Math.max(...H.map(sc)):null,streak=streakOf(H),ok=H.filter(x=>x.dx===true).length;
+  const specOf=x=>String(x.spec||all().find(c=>c.id===x.caseId)?.specialty||'').split(/[·/]/)[0].trim().toLowerCase();
+  const hspecs=new Set(H.map(specOf).filter(Boolean));
+  const B=[['Primer paciente','Termina tu primer caso','heart',H.length>=1],['Constancia','Racha de 3 días','fire',streak>=3],['Diez guardias','10 casos resueltos','clock',H.length>=10],['Ojo clínico','5 diagnósticos correctos','target',ok>=5],['Manos seguras','90+ sin errores','shield',H.some(x=>sc(x)>=90&&!x.harms)],['Explorador','5 especialidades','compass',hspecs.size>=5],['Nadie se fue','5 casos sin muertes','steth',H.filter(x=>!x.death).length>=5],['Excelencia','Puntaje de 100','star',H.some(x=>sc(x)>=100)]];
+  const got=B.filter(x=>x[3]).length;
+  return `<section class="pprog" aria-labelledby="pprog-t"><div class="hsec-head"><div><p class="eyebrow">Tu progreso</p><h2 id="pprog-t" style="margin:6px 0 0">${got} de ${B.length} insignias</h2></div></div>
+  <div class="pstats pstats5">
+    <div class="pstat hl reveal"><b>${H.length}</b><span>casos resueltos</span></div>
+    <div class="pstat reveal" style="--d:1"><b>${avg??'—'}</b><span>puntaje promedio</span></div>
+    <div class="pstat reveal" style="--d:2"><b>${top??'—'}</b><span>mejor puntaje</span></div>
+    <div class="pstat reveal" style="--d:3"><b>${H.length?ok+'/'+H.length:'—'}</b><span>diagnósticos correctos</span></div>
+    <div class="pstat reveal" style="--d:4"><b>${streak}</b><span>día${streak===1?'':'s'} seguido${streak===1?'':'s'} practicando</span></div>
+  </div>
+  <div class="badges reveal" style="--d:2;margin-top:12px" role="list" aria-label="Insignias">${B.map(([t,d,ic,on])=>`<div class="badge${on?' on':''}" role="listitem" title="${esc(d)}"><span class="bic">${uiIcon(ic,22)}</span><b>${esc(t)}</b><span>${on?'Lograda':esc(d)}</span></div>`).join('')}</div></section>`;
+}
 function profile(){
   stopMon();S=null;app.dataset.view='me';scrollTo(0,0);const p=me();if(!p)return auth('in');if(p.cloud)return cloudProfile(p);
   const hs=p.history||[],avg=hs.length?Math.round(hs.reduce((a,b)=>a+b.score,0)/hs.length):null,bestS=hs.length?Math.max(...hs.map(x=>x.score)):null;
@@ -4561,7 +4568,7 @@ function profile(){
   const bySpec={};for(const x of hs){const sp=String(x.spec||all().find(c=>c.id===x.caseId)?.specialty||'General').split('·')[0].trim();(bySpec[sp]=bySpec[sp]||[]).push(x.score)}
   const specRows=Object.entries(bySpec).map(([k,v])=>[k,Math.round(v.reduce((a,b)=>a+b,0)/v.length),v.length]).sort((a,b)=>a[1]-b[1]);
   app.innerHTML=`<section class="band"><h1>${esc(p.name)}</h1><p class="mute" style="margin-top:-6px">${p.email?esc(p.email)+' · ':''}Cuenta creada el ${fmtD(p.created)}</p>
-  <div class="stats">${[['Casos resueltos',hs.length],['Promedio',avg??'—'],['Mejor puntaje',bestS??'—'],['Diagnósticos correctos',hs.length?ok+'/'+hs.length:'—']].map(([k,v])=>`<div class="stat"><span>${v}</span><small>${k}</small></div>`).join('')}</div>
+  ${progressHTML(p)}
   <div class="two" style="margin-top:28px"><div>
     ${specRows.length?`<h2>Por especialidad</h2><div class="bars">${specRows.map(([k,a,n])=>`<div class="bar"><span>${esc(k)} <small class="mute">${n} caso${n>1?'s':''}</small></span><div class="track"><i style="width:${a}%;background:${a>=80?'var(--ok)':a>=60?'#d99a00':'var(--red)'}"></i></div><b>${a}</b></div>`).join('')}</div>
     <p class="small mute" style="margin-top:6px">Ordenado de menor a mayor promedio: arriba está lo que más conviene repasar.</p>`:''}
@@ -4593,6 +4600,7 @@ function profile(){
     <div class="row"><button id="bk">Respaldar mi cuenta</button><button id="rs">Restaurar respaldo</button><button class="ghost" id="lo">Cerrar sesión</button><button class="ghost" id="dl" style="color:var(--red)">Eliminar cuenta</button></div>
     <div id="bkbox" hidden style="margin-top:12px"><textarea id="bkt" placeholder="Pega aquí un respaldo para restaurarlo"></textarea><div class="row" style="margin-top:8px"><button id="bkc">Copiar</button><button class="pri" id="bki" hidden>Restaurar</button></div></div>
   </div></div></section>`;
+  revealIn(app);
   const pm=$('#pm'),say=(t,c)=>{pm.style.color=c||'var(--ok)';pm.textContent=t};
   app.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>play(b.dataset.play));
   app.querySelectorAll('[data-pub]').forEach(b=>b.onchange=()=>{const c=mine.find(x=>x.id===b.dataset.pub);c._pub=b.checked;saveMine();profile()});
