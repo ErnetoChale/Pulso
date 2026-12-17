@@ -40,8 +40,8 @@ Deno.serve(async (req: Request) => {
   const cors = corsHeaders(origin);
 
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
-  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  if (origin && !cors["Access-Control-Allow-Origin"]) return json({ error: "origin_not_allowed" }, 403, cors);
+  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405, cors);
+  if (origin && !cors["Access-Control-Allow-Origin"]) return json({ error: "origin_not_allowed" }, 403);
 
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
