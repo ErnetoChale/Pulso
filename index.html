@@ -3141,7 +3141,13 @@ const saveAll=()=>{const ok=ls.set(PK,profiles);if(ok)queueWorkspaceSync();retur
 const saveMine=()=>{const p=me();if(p){p.cases=mine;saveAll()}};
 const legacy=ls.get(KEY,[]);
 const othersPublic=()=>profiles.filter(p=>p.id!==active).flatMap(p=>(p.cases||[]).filter(c=>c._pub));
-const all=()=>{const out=[],ids=new Set();for(const c of [...BUILTIN,...repo,...mine,...othersPublic(),...shared])if(!ids.has(c.id)){ids.add(c.id);out.push(c)}return out};
+const all=()=>{const out=[],ids=new Set();for(const c of [...BUILTIN,...repo,...mine,...othersPublic(),...shared])if(!ids.has(c.id)){ids.add(c.id);out.push(c)}
+  // Acceso provisional de interfaz: 15 casos Avanzado/Experto quedan como muestra gratuita.
+  // Los siguientes se ocultan y bloquean; esto NO protege los JSON mientras sigan en GitHub público.
+  const complex=out.filter(c=>['Avanzado','Experto'].includes(String(c.level||'')));
+  const freeComplex=new Set(complex.slice(0,15).map(c=>c.id));
+  for(const c of out)c._premium=c.access_tier==='premium'||c.premium===true||(['Avanzado','Experto'].includes(String(c.level||''))&&!freeComplex.has(c.id));
+  return out};
 const OWNER='Alejandro Ernesto Chale de la Cruz',CASE_LIC='CC BY-NC-SA 4.0',CASE_LIC_URL='https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es';
 const caseOwner=c=>c.author||c._by||OWNER;
 const clean=c=>{const o={...c};if(c._by)o.author=c._by;for(const k of Object.keys(o))if(k.startsWith('_'))delete o[k];o.license=o.license||CASE_LIC;o.copyright=o.copyright||('© '+caseOwner(c)+' · Pulso');return o};
@@ -3272,7 +3278,7 @@ function stripPath(){let d='M0 60',x=0;const beat=[[18,60],[24,52],[30,60],[44,6
 function lib(){
   stopMon();stopRT();S=null;app.dataset.view='lib';
   const best=id=>{const s=(me()?.history||[]).filter(x=>x.caseId===id);return s.length?Math.max(...s.map(x=>x.score)):null};
-  const list=all(),pad=n=>String(n).padStart(2,'0');
+  const catalog=all(),list=catalog.filter(c=>!c._premium),lockedCount=catalog.filter(c=>c._premium).length,pad=n=>String(n).padStart(2,'0');
   const tags=c=>[...new Set(String(c.specialty||'General').split(/\s*[·\/,]\s*/).map(s=>s.trim().replace(/^Medicina de Urgencias$/i,'Urgencias')).filter(Boolean))];
   const cnt={};list.forEach(c=>tags(c).forEach(t=>cnt[t]=(cnt[t]||0)+1));
   const specs=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b,'es'));
@@ -3287,7 +3293,7 @@ function lib(){
     <div class="small mute">${esc(c.source||'')}${c._by||c.author?` · por ${esc(c._by||c.author)}`:''}${own?(c._pub?' · público':' · privado'):''}${c._shared?' · compartido contigo':''}</div>
     ${b!=null?`<div class="small"><b>Tu mejor puntaje: ${b}</b></div>`:''}
     <div class="row" style="margin-top:auto;padding-top:10px"><button class="pri" data-play="${esc(c.id)}">Iniciar caso</button>${c._shared&&me()?`<button data-keep="${esc(c.id)}">Guardar en mis casos</button>`:''}
-    <button class="ghost" data-copy="${esc(c.id)}">Copiar JSON</button>${own?`<button class="ghost" data-del="${esc(c.id)}">Eliminar</button>`:''}</div></article>`}).join('')||`<div class="empty"><p class="num">00</p><p>Ningún caso coincide con tu búsqueda.</p><button id="clrf">Quitar filtros</button></div>`;
+    ${own?`<button class="ghost" data-del="${esc(c.id)}">Eliminar</button>`:''}</div></article>`}).join('')||`<div class="empty"><p class="num">00</p><p>Ningún caso coincide con tu búsqueda.</p><button id="clrf">Quitar filtros</button></div>`;
   const done=(me()?.history||[]).length;
   app.innerHTML=`<section class="hero">
     <div class="hero-txt">
@@ -3310,6 +3316,7 @@ function lib(){
   <section class="libsec">
     <div class="libhead"><div><p class="eyebrow">Biblioteca · <span id="libn">${pad(filtered().length)}</span> de ${pad(list.length)} casos</p><h2 style="font-size:clamp(34px,4vw,52px)">Biblioteca de casos clínicos</h2></div>
     <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="libq" type="search" placeholder="Buscar por diagnóstico, síntoma o fuente" value="${esc(LF.q)}" aria-label="Buscar casos"></label></div>
+    ${lockedCount?`<div class="plan-note" style="margin:18px 0"><b>Colección avanzada restringida.</b> ${lockedCount} caso(s) reservados para Pulso Premium. La muestra gratuita incluye hasta 15 casos de dificultad Avanzado o Experto. El acceso Premium aún no está habilitado.</div>`:''}
     <div class="fbar">
       <div class="frow"><span class="flabel">Especialidad</span>
         <div class="srail" role="group" aria-label="Especialidad">${['',...specs].map(s=>`<button class="chip" data-sp="${esc(s)}" aria-pressed="${LF.sp===s}">${esc(s||'Todas')}<small>${s?cnt[s]:list.length}</small></button>`).join('')}</div></div>
@@ -3320,11 +3327,10 @@ function lib(){
      <div class="bento ${LF.view==='list'?'list-mode':''}" id="bento">${cardsOf(filtered())}</div>
   </section>`;
   for(const ns of [mine,BUILTIN])for(const c of ns)normalize(c);
-  $('#rnd').onclick=()=>{const a=all();play(a[Math.floor(Math.random()*a.length)].id)};
+  $('#rnd').onclick=()=>{const a=all().filter(c=>!c._premium);if(a.length)play(a[Math.floor(Math.random()*a.length)].id)};
   $('#toadd').onclick=add;$('#cta')&&($('#cta').onclick=()=>auth('new'));
   const bind=()=>{const B=$('#bento');
   B.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>play(b.dataset.play));
-  B.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const c=all().find(x=>x.id===b.dataset.copy);try{await navigator.clipboard.writeText(JSON.stringify(clean(c),null,2));b.textContent='Copiado'}catch(e){b.textContent='No se pudo copiar'}});
   B.querySelectorAll('[data-keep]').forEach(b=>b.onclick=()=>{const c=shared.find(x=>x.id===b.dataset.keep);if(c){mine.push({...clean(c),_owner:active,_by:c._by||me().name,_pub:false});shared=[];saveMine();lib()}});
   B.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.armed){mine=mine.filter(m=>m.id!==b.dataset.del);saveMine();lib()}else{b.dataset.armed=1;b.textContent='¿Seguro? Toca otra vez'}});
   const cl=$('#clrf');if(cl)cl.onclick=()=>{LF.q='';LF.sp='';LF.lv='';lib();$('#bento').scrollIntoView({block:'start'})}};
@@ -3374,7 +3380,7 @@ function estFoot(){const b=document.getElementById('estlink'),o=document.getElem
   b.onclick=()=>{const x=est()||{};if(x.ok){setEst({...x,ok:false,nivel:''});estFoot()}else estudioModal()};
   if(o){o.textContent=e.optout?'Volver a registrar mis partidas':'No registrar mis partidas';o.onclick=()=>{const x=est()||{};setEst({...x,optout:!x.optout,ok:x.optout?x.ok:false});estFoot()}}}
 function play(id){
-  const c=all().find(x=>x.id===id);if(!c)return lib();
+  const c=all().find(x=>x.id===id);if(!c)return lib();if(c._premium)return premiumNotice(c.title);
   stopRT();app.dataset.view='sim';S={c,st:c.start,t:0,tin:0,done:[],log:[],visited:new Set([c.start]),harms:[],tab:'h',over:null,dx:null,pending:[],trend:[],rt:ls.get(RTK,false),entering:true,window:null,region:'all',equipment:'iv',nurseTopic:'status',reasoning:{representation:'',differential:'',justification:'',plan:''},rechecks:[]};
   track('caso/'+c.id+'/inicio',c.title);
   addLog('s',`${c.setting||''}. ${c.intro||''}`,'Llegada',undefined,imgOf(c.patient),c.patient.cap);snap();
@@ -3931,6 +3937,12 @@ document.addEventListener('visibilitychange',()=>{
 });
 
 /* ---------- Tarjetas para Anki (mazo Pulso::Especialidad::Caso) ---------- */
+const hasPremiumAccess=()=>false; // Se habilitará sólo cuando exista validación real de acceso en servidor.
+function premiumNotice(item='esta función'){
+  const ov=document.createElement('div');ov.className='overlay';
+  ov.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="premium-title"><p class="eyebrow">Pulso Premium</p><h2 id="premium-title">Acceso restringido</h2><p class="small">${esc(item)} forma parte de las herramientas Premium. El acceso de pago todavía no está habilitado; por ahora puedes continuar con la biblioteca gratuita y sus 15 casos complejos de muestra.</p><p class="small mute">No se realizará ningún cobro ni se solicitarán datos de pago.</p><div class="row" style="justify-content:flex-end"><button class="ghost" id="premium-close">Cerrar</button><button class="pri" id="premium-library">Explorar casos gratuitos</button></div></div>`;
+  document.body.append(ov);ov.querySelector('#premium-close').onclick=()=>ov.remove();ov.querySelector('#premium-library').onclick=()=>{ov.remove();lib()};
+}
 const deckOf=c=>['Pulso',String(c.specialty||'General').split(/\s*[·\/,]\s*/)[0]||'General',c.title].map(s=>String(s).replace(/::/g,':').trim()).join('::');
 function caseCards(c,list){const deck=deckOf(c),tag='pulso '+String(c.id).replace(/\s+/g,'_'),dx=c.diagnosis?.options?.[c.diagnosis.correct]||c.title,out=[];
   const crit=list.filter(x=>!x.avoid);if(crit.some(x=>!x.ok))out.push({front:`${dx}: ¿cuáles son las acciones críticas y en qué tiempo?`,back:[...crit].sort((a,b)=>(a.by??999)-(b.by??999)).map(x=>(x.by!=null?`≤ ${x.by} min: `:'')+x.label+(x.ok?'':' (te faltó)')).join(' · '),deck,tags:tag+' ruta'});
@@ -3938,7 +3950,7 @@ function caseCards(c,list){const deck=deckOf(c),tag='pulso '+String(c.id).replac
   for(const[i,a]of Object.entries(S.quizAns||{})){const q=c.quiz[i];if(q&&a!==q.correct)out.push({front:q.q,back:q.options[q.correct]+(q.why?' — '+q.why:''),deck,tags:tag+' enarm'})}
   const seen=new Set();return out.filter(k=>!seen.has(k.front)&&seen.add(k.front))}
 const ankiTSV=cs=>'#separator:tab\n#html:false\n#deck column:3\n#tags column:4\n'+cs.map(k=>[k.front,k.back,k.deck,k.tags].map(s=>String(s).replace(/[\t\n]+/g,' ')).join('\t')).join('\n')+'\n';
-function downloadAnki(cs,name,msg){if(!cs.length){if(msg)msg.textContent='No hay tarjetas.';return}
+function downloadAnki(cs,name,msg){if(!hasPremiumAccess()){if(msg)msg.textContent='La descarga de mazos Anki es una función Premium y aún no está habilitada.';return}if(!cs.length){if(msg)msg.textContent='No hay tarjetas.';return}
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ankiTSV(cs)],{type:'text/plain'}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);if(msg)msg.textContent=`${cs.length} tarjeta(s). En Anki: Archivo → Importar.`}
   catch(e){if(msg)msg.textContent='Tu navegador no permitió la descarga; usa «Copiar».'}}
 /* ---------- Cierre y retroalimentación ---------- */
@@ -4197,7 +4209,7 @@ function profile(){
     ${specRows.length?`<h2>Por especialidad</h2><div class="bars">${specRows.map(([k,a,n])=>`<div class="bar"><span>${esc(k)} <small class="mute">${n} caso${n>1?'s':''}</small></span><div class="track"><i style="width:${a}%;background:${a>=80?'var(--ok)':a>=60?'#d99a00':'var(--red)'}"></i></div><b>${a}</b></div>`).join('')}</div>
     <p class="small mute" style="margin-top:6px">Ordenado de menor a mayor promedio: arriba está lo que más conviene repasar.</p>`:''}
     <div class="deckbox"><div><h2 style="margin:0">Mis tarjetas para repasar</h2><p class="small mute" style="margin:4px 0 0">${(p.cards||[]).length} tarjeta(s) de tus errores, en mazos Pulso › especialidad › caso.</p></div>
-      <div class="row">${(p.cards||[]).length?`<button class="pri" id="pdl">Descargar para Anki</button><button class="ghost" id="pclr">Vaciar</button>`:''}</div></div>
+      <div class="row">${(p.cards||[]).length?`<button class="pri" id="pdl">Anki · Premium</button><button class="ghost" id="pclr">Vaciar</button>`:''}</div></div>
     <h2 style="margin-top:22px">Historial</h2>
     ${hs.length?`<table class="stack hist"><thead><tr><th>Fecha</th><th>Caso</th><th>Puntaje</th><th>Dx</th><th>Errores</th></tr></thead><tbody>${hs.map(x=>`<tr><td>${fmtD(x.date)}</td><td>${esc(x.title)}${x.death?' <span style="color:var(--red)">(falleció)</span>':''}</td><td class="num"><b>${x.score}</b></td><td>${x.dx===true?'✓':x.dx===false?'✗':'—'}</td><td class="num">${x.harms}${x.quiz?` · ENARM ${esc(x.quiz)}`:''}</td></tr>`).join('')}</tbody></table>`:'<p class="mute">Aún no resuelves ningún caso. Tus puntajes aparecerán aquí.</p>'}
   </div><div>
@@ -4235,7 +4247,7 @@ function profile(){
   app.querySelectorAll('[data-gh]').forEach(b=>b.onclick=()=>{const c=mine.find(x=>x.id===b.dataset.gh);say('Subiendo…','var(--ink)');ghSave([c]).then(()=>say('Publicado en GitHub. Aparece para todos en 1–2 min.')).catch(e=>say(e.message,'var(--red)'))});
   app.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.armed){mine=mine.filter(m=>m.id!==b.dataset.del);saveMine();profile()}else{b.dataset.armed=1;b.textContent='¿Seguro?'}});
   $('#pnew').onclick=add;
-  $('#pdl')&&($('#pdl').onclick=()=>downloadAnki(p.cards,'pulso-mis-tarjetas.txt',$('#pm')));
+  $('#pdl')&&($('#pdl').onclick=()=>premiumNotice('La descarga de mazos Anki'));
   $('#pclr')&&($('#pclr').onclick=e=>{if(e.target.dataset.armed){p.cards=[];saveAll();profile()}else{e.target.dataset.armed=1;e.target.textContent='¿Seguro?'}});
   app.querySelectorAll('[data-imgs]').forEach(b=>b.onclick=()=>imgManager(mine.find(x=>x.id===b.dataset.imgs)));
   const chk=async()=>{if(await hashPin(p.id,$('#scur').value)!==p.pin){say('La contraseña actual no es correcta.','var(--red)');$('#scur').focus();return false}return true};
