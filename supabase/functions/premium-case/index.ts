@@ -1,6 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2.120.1";
 
-function json(data: unknown, status = 200) {
+function json(data: unknown, status = 200, extraHeaders: Record<string, string> = {}) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
@@ -19,7 +19,7 @@ function getSecretKey(): string {
   return parsed.default as string;
 }
 
-function corsHeaders(origin: string | null): HeadersInit {
+function corsHeaders(origin: string | null): Record<string, string> {
   const allowed = new Set([
     "https://ernetochale.github.io",
     "http://localhost:5173",
@@ -41,7 +41,7 @@ Deno.serve(async (req: Request) => {
 
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  if (origin && !cors["Access-Control-Allow-Origin"]) return json({ error: "origin_not_allowed" }, 403);
+  if (origin && !cors["Access-Control-Allow-Origin"]) return json({ error: "origin_not_allowed" }, 403, cors);
 
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
@@ -49,19 +49,19 @@ Deno.serve(async (req: Request) => {
 
     const authHeader = req.headers.get("authorization") || "";
     const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
-    if (!token) return json({ error: "authentication_required" }, 401);
+    if (!token) return json({ error: "authentication_required" }, 401, cors);
 
     const server = createClient(supabaseUrl, getSecretKey(), {
       auth: { persistSession: false, autoRefreshToken: false },
     });
     const { data: userData, error: userError } = await server.auth.getUser(token);
-    if (userError || !userData.user) return json({ error: "invalid_session" }, 401);
+    if (userError || !userData.user) return json({ error: "invalid_session" }, 401, cors);
     const userId = userData.user.id;
 
     const raw = await req.text();
-    if (raw.length > 8192) return json({ error: "payload_too_large" }, 413);
+    if (raw.length > 8192) return json({ error: "payload_too_large" }, 413, cors);
     let input: { action?: string; case_key?: string };
-    try { input = JSON.parse(raw); } catch { return json({ error: "invalid_json" }, 400); }
+    try { input = JSON.parse(raw); } catch { return json({ error: "invalid_json" }, 400, cors); }
 
     if (input.action === "catalog") {
       const { data, error } = await server
