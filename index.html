@@ -887,6 +887,34 @@ footer.foot b,
   .primary-tabs button{transition:none}
 }
 
+
+/* Asistente flotante de apoyo a Pulso */
+.pulso-support-widget{position:fixed;right:22px;bottom:22px;z-index:1200;width:min(340px,calc(100vw - 28px));font-family:inherit}
+.pulso-support-card{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--surface,#fff);color:var(--ink);box-shadow:0 14px 42px #10182824}
+.pulso-support-head{display:flex;align-items:center;gap:10px;padding:13px 15px;background:var(--surface-2,#f5f7fa);border-bottom:1px solid var(--line)}
+.pulso-support-mark{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--accent);color:#fff;font-size:15px;font-weight:750}
+.pulso-support-heading{min-width:0;flex:1}
+.pulso-support-heading strong{display:block;font-size:13px;line-height:1.3}
+.pulso-support-heading span{display:block;margin-top:2px;color:var(--muted);font-size:11px}
+.pulso-support-min{width:30px;height:30px;min-height:30px;padding:0;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font-size:18px;line-height:1}
+.pulso-support-body{padding:15px}
+.pulso-support-body p{margin:0 0 12px;font-size:13px;line-height:1.55;color:var(--muted)}
+.pulso-support-clabe{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2,#f5f7fa)}
+.pulso-support-clabe code{font-size:12px;letter-spacing:.035em;overflow-wrap:anywhere}
+.pulso-support-copy{width:100%;min-height:38px;border-radius:9px}
+.pulso-support-foot{margin-top:9px!important;margin-bottom:0!important;font-size:10px!important}
+.pulso-support-launcher{display:none;margin-left:auto;align-items:center;gap:9px;padding:11px 15px;border:1px solid var(--line);border-radius:999px;background:var(--surface,#fff);color:var(--ink);box-shadow:0 8px 28px #10182824;font-size:12px;font-weight:700}
+.pulso-support-widget.is-minimized .pulso-support-card{display:none}
+.pulso-support-widget.is-minimized .pulso-support-launcher{display:flex}
+.pulso-support-launcher-mark{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff}
+@media(max-width:640px){
+ .pulso-support-widget{right:12px;bottom:12px;width:min(310px,calc(100vw - 24px))}
+ .pulso-support-body{padding:12px}
+ .pulso-support-card{border-radius:14px}
+ .pulso-support-launcher{padding:9px 12px}
+}
+@media(prefers-reduced-motion:reduce){.pulso-support-widget *{transition:none!important}}
+
 </style>
 <script>
 (()=> {
@@ -4617,6 +4645,55 @@ if(/github\.io$/i.test(location.hostname)){
 }
 {const b=$('#nav-inst');if(b)b.onclick=async()=>{if(!installEvt)return;installEvt.prompt();await installEvt.userChoice.catch(()=>{});installEvt=null;b.hidden=true}}
 if(/github\.io$/i.test(location.hostname)){const gs=document.createElement('script');gs.async=true;gs.src='https://gc.zgo.at/count.js';gs.dataset.goatcounter='https://ernestochale.goatcounter.com/count';document.head.append(gs)}
+
+/* Acceso persistente al apoyo voluntario */
+(()=>{
+  if(document.getElementById('pulso-support-widget'))return;
+  const widget=document.createElement('aside');
+  widget.id='pulso-support-widget';
+  widget.className='pulso-support-widget';
+  widget.setAttribute('aria-label','Apoyo voluntario a Pulso');
+  widget.innerHTML=`
+    <section class="pulso-support-card" aria-label="Apoya a Pulso">
+      <header class="pulso-support-head">
+        <span class="pulso-support-mark" aria-hidden="true">P</span>
+        <div class="pulso-support-heading"><strong>Apoya a Pulso</strong><span>Una iniciativa académica independiente</span></div>
+        <button class="pulso-support-min" type="button" aria-label="Minimizar ventana" title="Minimizar">−</button>
+      </header>
+      <div class="pulso-support-body">
+        <p>Ayúdanos a mantener y mejorar esta herramienta gratuita para el aprendizaje clínico. Cualquier aportación voluntaria suma.</p>
+        <div class="pulso-support-clabe"><span><small>BBVA · SPEI</small><br><code>012180015000044189</code></span></div>
+        <button class="pri pulso-support-copy" type="button">Copiar CLABE</button>
+        <p class="pulso-support-foot" role="status" aria-live="polite">Aportación voluntaria; no desbloquea funciones Premium.</p>
+      </div>
+    </section>
+    <button class="pulso-support-launcher" type="button" aria-label="Abrir Apoya a Pulso">
+      <span class="pulso-support-launcher-mark" aria-hidden="true">P</span><span>Apoya a Pulso</span>
+    </button>`;
+  document.body.append(widget);
+  const panel=widget.querySelector('.pulso-support-card');
+  const minimize=widget.querySelector('.pulso-support-min');
+  const launcher=widget.querySelector('.pulso-support-launcher');
+  const copy=widget.querySelector('.pulso-support-copy');
+  const status=widget.querySelector('[role="status"]');
+  minimize.addEventListener('click',()=>{widget.classList.add('is-minimized');launcher.focus()});
+  launcher.addEventListener('click',()=>{widget.classList.remove('is-minimized');minimize.focus()});
+  copy.addEventListener('click',async()=>{
+    const value='012180015000044189';
+    try{
+      if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(value);
+      else{
+        const field=document.createElement('textarea');field.value=value;field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();
+        const copied=document.execCommand('copy');field.remove();if(!copied)throw new Error('copy unavailable');
+      }
+      status.textContent='CLABE copiada. Verifica el beneficiario y los datos antes de confirmar.';
+      copy.textContent='CLABE copiada';
+    }catch(e){
+      status.textContent='No fue posible copiarla automáticamente. Selecciona la CLABE y cópiala manualmente.';
+    }
+  });
+})();
+
 estFoot();
 {const rl=$('#repolink');if(rl)rl.href='https://github.com/'+LIB}nav();if(sb){sb.auth.onAuthStateChange((event,session)=>{if(session?.user){cloudLogin(session.user);if(event==='PASSWORD_RECOVERY')setTimeout(()=>auth('recovery'),0)}else if(event==='SIGNED_OUT'&&me()?.cloud){active=null;ls.set(AK,null);mine=[];nav()}});sb.auth.getSession().then(({data})=>{if(data.session?.user)cloudLogin(data.session.user);}).catch(console.warn)}openShared().then(ok=>{if(!ok)lib()});loadRepo();
 }
