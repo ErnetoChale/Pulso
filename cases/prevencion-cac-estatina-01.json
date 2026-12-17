@@ -1,0 +1,429 @@
+{
+  "id": "prevencion-cac-estatina-01",
+  "v": 1,
+  "title": "Hombre de 54 años que no quiere tomar pastillas «de por vida»",
+  "specialty": "Medicina familiar · Cardiología preventiva",
+  "level": "Intermedio",
+  "source": "Caso modelo basado en: Khera A, et al. 2026 ACC/AHA Guideline on the Primary Prevention of Cardiovascular Disease (secciones 3.2 PREVENT, potenciadores de riesgo y CAC)",
+  "setting": "Consulta externa de medicina familiar, chequeo anual",
+  "patient": {
+    "name": "Arturo V.",
+    "age": 54,
+    "sex": "M",
+    "weight": 84,
+    "cc": "Viene por resultados de laboratorio de su chequeo"
+  },
+  "intro": "Contador, asintomático. Trae su perfil de lípidos y dice: «Mi papá se infartó joven, pero yo me siento bien y no quiero tomar pastillas de por vida si no hace falta».",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Consulta: riesgo por definir",
+      "v": {
+        "hr": 74,
+        "sbp": 128,
+        "dbp": 80,
+        "rr": 14,
+        "spo2": 98,
+        "t": 36.5
+      },
+      "d": "Asintomático, sin enfermedad cardiovascular conocida. La decisión sobre la estatina está en duda y el paciente es renuente.",
+      "worse": {
+        "after": 75,
+        "to": "evento"
+      }
+    },
+    "estatina": {
+      "label": "Estatina aceptada",
+      "v": {
+        "hr": 72,
+        "sbp": 126,
+        "dbp": 78,
+        "rr": 14,
+        "spo2": 98,
+        "t": 36.5
+      },
+      "d": "Acepta la estatina tras ver su calcio coronario. Falta el plan de hábitos saludables y el seguimiento.",
+      "worse": {
+        "after": 60,
+        "to": "evento"
+      }
+    },
+    "plan": {
+      "label": "Prevención personalizada en marcha",
+      "goal": true,
+      "v": {
+        "hr": 68,
+        "sbp": 122,
+        "dbp": 76,
+        "rr": 14,
+        "spo2": 99,
+        "t": 36.5
+      },
+      "d": "A los 3 meses: LDL de 148 a 82 mg/dL, camina 150 min por semana y hace pesas 2 veces por semana. Sin efectos adversos."
+    },
+    "evento": {
+      "label": "Infarto 3 años después",
+      "v": {
+        "hr": 104,
+        "sbp": 102,
+        "dbp": 64,
+        "rr": 22,
+        "spo2": 93,
+        "t": 36.8
+      },
+      "d": "Tres años después llega a urgencias con un infarto agudo de miocardio con elevación del ST anterior. Nunca inició tratamiento hipolipemiante."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué lo trae hoy y cómo se ha sentido?",
+      "a": "Viene por los resultados de su chequeo anual. Se siente bien: no tiene dolor de pecho, falta de aire ni palpitaciones, ni al subir escaleras."
+    },
+    {
+      "id": "h2",
+      "q": "¿Hay infartos o embolias en su familia? ¿A qué edad?",
+      "a": "Su papá tuvo un infarto a los 49 años y su hermano mayor un cateterismo con stent a los 52. Su mamá vive, con hipertensión."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué enfermedades tiene?",
+      "a": "Ninguna diagnosticada: no tiene diabetes ni hipertensión. Nunca ha tomado medicamentos para el colesterol."
+    },
+    {
+      "id": "h4",
+      "q": "¿Fuma, toma alcohol o usa drogas?",
+      "a": "Nunca ha fumado ni vapea. Toma 2 o 3 cervezas el fin de semana. No usa drogas."
+    },
+    {
+      "id": "h5",
+      "q": "¿Toma algún medicamento o suplemento?",
+      "a": "Ninguno. Un amigo le recomendó tomar una aspirina diaria «para el corazón» y lo está pensando."
+    },
+    {
+      "id": "h6",
+      "q": "¿Tiene alergias a medicamentos?",
+      "a": "Ninguna."
+    },
+    {
+      "id": "h7",
+      "q": "¿Tiene problemas de erección?",
+      "a": "Desde hace un año nota dificultad para mantener la erección; no lo relaciona con estrés ni con ningún medicamento."
+    },
+    {
+      "id": "h8",
+      "q": "¿Cómo es su alimentación, ejercicio y sueño?",
+      "a": "Come fuera casi diario (tacos, refresco), no hace ejercicio y duerme unas 6 horas."
+    },
+    {
+      "id": "h9",
+      "q": "¿Qué le preocupa de tomar una estatina?",
+      "a": "Leyó que daña el hígado y los músculos. Dice que la tomaría «si de verdad le demuestran que la necesita»."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Presión arterial (promedio de 2 tomas)",
+      "f": "128/80 mmHg sentado, brazo derecho, manguito adecuado, tras 5 minutos de reposo."
+    },
+    {
+      "id": "e2",
+      "n": "Antropometría",
+      "f": "Peso 84 kg, talla 1.72 m, IMC 28.4 kg/m², cintura 99 cm."
+    },
+    {
+      "id": "e3",
+      "n": "Cardiovascular",
+      "f": "Ruidos rítmicos sin soplos. Pulsos periféricos simétricos. Sin soplos carotídeos."
+    },
+    {
+      "id": "e4",
+      "n": "Piel y ojos",
+      "f": "Sin xantomas tendinosos ni xantelasmas. Sin arco corneal."
+    },
+    {
+      "id": "e5",
+      "n": "Abdomen",
+      "f": "Sin hepatomegalia, sin masas pulsátiles."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_lipidos",
+      "n": "Perfil de lípidos",
+      "min": 5,
+      "r": "Colesterol total 222 mg/dL · LDL 148 mg/dL · HDL 42 mg/dL · Triglicéridos 160 mg/dL · Colesterol no HDL 180 mg/dL"
+    },
+    {
+      "id": "t_qs",
+      "n": "Glucosa, HbA1c, creatinina y TFGe",
+      "min": 5,
+      "r": "Glucosa 96 mg/dL · HbA1c 5.5 % · Creatinina 0.9 mg/dL · TFGe 98 mL/min/1.73 m²"
+    },
+    {
+      "id": "t_prevent",
+      "n": "Calcular riesgo con ecuaciones PREVENT",
+      "min": 3,
+      "r": "PREVENT-ASCVD a 10 años: 4.4 % (riesgo limítrofe, 3 a < 5 %). PREVENT-CVD a 10 años: 6.1 %. Con sus datos, el riesgo a 30 años es mayor de 10 %."
+    },
+    {
+      "id": "t_lpa",
+      "n": "Lipoproteína(a)",
+      "min": 10,
+      "r": "Lp(a) 168 nmol/L (potenciador de riesgo: ≥ 125 nmol/L)"
+    },
+    {
+      "id": "t_cac",
+      "n": "Puntaje de calcio coronario (CAC) por tomografía sin contraste",
+      "min": 15,
+      "r": "Agatston 142 UA (percentil 88 para edad y sexo), en descendente anterior y coronaria derecha."
+    },
+    {
+      "id": "t_ecg",
+      "n": "Electrocardiograma en reposo",
+      "min": 5,
+      "r": "Ritmo sinusal a 72 lpm, sin alteraciones."
+    },
+    {
+      "id": "t_pcr",
+      "n": "PCR de alta sensibilidad",
+      "min": 10,
+      "r": "PCR-us 2.6 mg/L (una sola medición)"
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_estatina",
+      "n": "Proponer estatina (p. ej., atorvastatina 20 mg al día) con decisión compartida",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "ifDone": [
+            "t_cac"
+          ],
+          "goto": "estatina",
+          "note": "Al ver placas calcificadas en sus coronarias (CAC 142) acepta iniciar la estatina."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "note": "No acepta: «Con 4 % no me convence». Ante la duda y su renuencia, la guía sugiere personalizar el riesgo (potenciadores, CAC) antes de decidir."
+        }
+      ],
+      "note": "Se explica el beneficio y los efectos adversos."
+    },
+    {
+      "id": "r_estilo",
+      "n": "Plan de hábitos: dieta saludable, ≥ 150 min/sem de ejercicio aeróbico y fuerza 2 días/sem, sueño y menos alcohol",
+      "min": 5,
+      "delay": 10,
+      "effects": [
+        {
+          "when": [
+            "estatina"
+          ],
+          "goto": "plan"
+        }
+      ],
+      "note": "Se pactan metas concretas y control de lípidos en 4–12 semanas."
+    },
+    {
+      "id": "r_nada",
+      "n": "Tranquilizar: riesgo bajo a 10 años, solo dieta y control en 5 años",
+      "min": 3,
+      "harm": {
+        "msg": "Un riesgo limítrofe con varios potenciadores (antecedente familiar prematuro, Lp(a) alta, disfunción eréctil vasculogénica) no debe usarse para posponer la prevención, y menos si hay calcio coronario."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "evento"
+        }
+      ],
+      "note": "Se va sin plan."
+    },
+    {
+      "id": "r_aspirina",
+      "n": "Aspirina 100 mg diaria de forma rutinaria",
+      "min": 3,
+      "harm": {
+        "msg": "La aspirina rutinaria en prevención primaria no está respaldada: el beneficio es pequeño y se compensa con más sangrado. Solo puede considerarse en adultos seleccionados con alto riesgo isquémico y bajo riesgo de sangrado, en decisión compartida."
+      },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_carotida",
+      "n": "Grosor íntima-media carotídeo y Doppler carotídeo para buscar estenosis",
+      "min": 10,
+      "harm": {
+        "msg": "La guía considera de utilidad limitada el grosor íntima-media (poco valor predictivo adicional) y el Doppler de tamizaje para estenosis (bajo rendimiento y daño por procedimientos en cascada). El CAC es la prueba indicada para reclasificar el riesgo."
+      },
+      "note": "Se solicita."
+    },
+    {
+      "id": "r_cateter",
+      "n": "Referir a hemodinamia para coronariografía por el CAC elevado",
+      "min": 5,
+      "harm": {
+        "msg": "En un adulto asintomático, el CAC alto indica iniciar o intensificar la prevención (estatina, hábitos), no buscar revascularización. Los procedimientos en cascada exponen a daño sin beneficio."
+      },
+      "note": "El servicio rechaza la referencia por tratarse de un paciente asintomático."
+    },
+    {
+      "id": "r_antihta",
+      "n": "Iniciar losartán por presión de 128/80 mmHg",
+      "min": 3,
+      "harm": {
+        "msg": "128/80 mmHg no es hipertensión (la etapa 1 empieza en 130/80). Se indican hábitos saludables y vigilancia; los fármacos para la presión se deciden con PREVENT-CVD cuando hay hipertensión."
+      },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_repetir_cac",
+      "n": "Repetir el CAC en 1 año antes de decidir",
+      "min": 3,
+      "harm": {
+        "when": [
+          "inicial",
+          "estatina",
+          "plan"
+        ],
+        "msg": "Con CAC ≥ 100 ya es candidato a prevención intensiva; repetir el CAC no cambia la decisión y retrasa el tratamiento. Solo se considera repetir a 3–7 años cuando el CAC inicial es 0."
+      },
+      "note": "Se programa."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Hipercolesterolemia familiar heterocigota con LDL ≥ 190",
+      "Riesgo bajo: solo vigilancia sin tratamiento",
+      "Cardiopatía isquémica estable que requiere cateterismo",
+      "Riesgo limítrofe reclasificado a alto por potenciadores y CAC 142",
+      "Síndrome metabólico sin riesgo aterosclerótico relevante"
+    ],
+    "correct": 3
+  },
+  "disposition": {
+    "options": [
+      "Referencia urgente a hemodinamia",
+      "Seguimiento en medicina familiar: lípidos en 4–12 semanas y revisión de adherencia",
+      "Alta sin seguimiento: es asintomático",
+      "Hospitalización para estudio de cardiopatía isquémica"
+    ],
+    "correct": 1,
+    "why": "Es prevención primaria en un paciente asintomático: se maneja en consulta con estatina, hábitos saludables y control de lípidos para verificar la respuesta y la adherencia."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Interrogar antecedente familiar de enfermedad cardiovascular prematura",
+        "a": [
+          "h2"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Estimar el riesgo con PREVENT-ASCVD",
+        "a": [
+          "t_prevent"
+        ],
+        "by": 25
+      },
+      {
+        "label": "Buscar potenciadores de riesgo (Lp(a), disfunción eréctil)",
+        "a": [
+          "t_lpa",
+          "h7"
+        ],
+        "by": 40
+      },
+      {
+        "label": "Solicitar CAC ante riesgo limítrofe con incertidumbre",
+        "a": [
+          "t_cac"
+        ],
+        "by": 50
+      },
+      {
+        "label": "Iniciar estatina con decisión compartida",
+        "a": [
+          "r_estatina"
+        ],
+        "by": 70
+      },
+      {
+        "label": "Plan de dieta, ejercicio aeróbico y de fuerza",
+        "a": [
+          "r_estilo"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "evento",
+        "label": "Evitó un infarto a futuro"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Hombre de 54 años sin enfermedad cardiovascular con LDL de 148 mg/dL y PREVENT-ASCVD a 10 años de 4.4 % (limítrofe). Tiene potenciadores de riesgo: padre con infarto a los 49 años, Lp(a) de 168 nmol/L y disfunción eréctil vasculogénica. Ante la incertidumbre y su renuencia, el CAC de 142 UA reclasifica el riesgo y respalda iniciar estatina junto con hábitos saludables.",
+    "points": [
+      "En adultos de 30 a 79 años se estima el riesgo con las ecuaciones PREVENT: PREVENT-ASCVD para decidir hipolipemiantes y PREVENT-CVD para la presión arterial.",
+      "Hipolipemiante: iniciar con riesgo a 10 años ≥ 5 %, considerar con 3 a < 5 % (limítrofe); en 30 a 59 años con riesgo bajo, el riesgo a 30 años ≥ 10 % ayuda a decidir.",
+      "Potenciadores de riesgo: familiar de primer grado con enfermedad aterosclerótica prematura (hombre < 55, mujer < 65 años), ascendencia de alto riesgo, enfermedades inflamatorias crónicas, VIH, Lp(a) ≥ 125 nmol/L, PCR-us ≥ 2 mg/L en más de una ocasión, triglicéridos persistentes ≥ 175, LDL 160–189, ApoB ≥ 120, antecedentes reproductivos en la mujer y disfunción eréctil vasculogénica en el hombre.",
+      "El CAC es útil de 40 a 75 años con riesgo intermedio (5 a < 10 %) o limítrofe seleccionado cuando hay duda sobre iniciar o intensificar el tratamiento.",
+      "CAC ≥ 100 o > percentil 75: es razonable iniciar hipolipemiante. CAC 0: favorece diferir la estatina, salvo tabaquismo, diabetes, hipercolesterolemia grave o familiar, o antecedente familiar prematuro; se puede repetir en 3–7 años.",
+      "Si hay CAC o lípidos muy elevados, un riesgo calculado bajo no debe retrasar el tratamiento.",
+      "Mostrar el CAC al paciente mejora la adherencia y apoya la decisión compartida.",
+      "La aspirina no es rutinaria en prevención primaria y es dañina como rutina después de los 70 años. El grosor íntima-media carotídeo y el Doppler carotídeo de tamizaje no se recomiendan.",
+      "Base de todo: dieta saludable, ≥ 150 min/sem de actividad aeróbica moderada a vigorosa y ejercicio de fuerza al menos 2 días por semana."
+    ],
+    "refs": [
+      "Khera A, Johnson HM, Shaw LJ, et al. 2026 ACC/AHA/AAFP/AANP/ACCP/ACOG/AMA/ASPC/PCNA guideline on the primary prevention of cardiovascular disease: a report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines. J Am Coll Cardiol. 2026;88(23S1):e3873-e3972. doi:10.1016/j.jacc.2026.08.038",
+      "Khan SS, Matsushita K, Sang Y, et al. Development and validation of the American Heart Association's PREVENT equations. Circulation. 2024;149:430–449.",
+      "Blumenthal RS, Morris PB, Gaudino M, et al. 2026 ACC/AHA/AACVPR/ABC/ACPM/ADA/AGS/APhA/ASPC/NLA/PCNA guideline on the management of dyslipidemia: a report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines. J Am Coll Cardiol. 2026;87:2624–2757."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Según la guía ACC/AHA 2026, ¿qué herramienta se usa para estimar el riesgo a 10 años y decidir el tratamiento hipolipemiante en adultos de 30 a 79 años?",
+      "options": [
+        "Ecuaciones de cohortes agrupadas (PCE) de 2013",
+        "Puntaje de Framingham",
+        "SCORE2 europeo",
+        "Ecuación PREVENT-ASCVD"
+      ],
+      "correct": 3,
+      "why": "La guía 2026 recomienda las ecuaciones PREVENT: PREVENT-ASCVD para decisiones sobre lípidos y PREVENT-CVD para la presión arterial."
+    },
+    {
+      "q": "Mujer de 58 años con PREVENT-ASCVD de 6 %, LDL 135 mg/dL, no fuma, sin diabetes ni antecedentes familiares. Prefiere no tomar estatina. Su CAC es 0. ¿Qué es lo más adecuado?",
+      "options": [
+        "Es razonable diferir la estatina, reforzar hábitos y repetir el CAC en 3–7 años",
+        "Iniciar estatina de alta intensidad de inmediato",
+        "Solicitar angiotomografía coronaria",
+        "Iniciar aspirina en lugar de estatina"
+      ],
+      "correct": 0,
+      "why": "Un CAC de 0 en riesgo limítrofe o intermedio se asocia a tasas bajas de eventos y apoya diferir la estatina si el paciente lo prefiere, salvo que fume, tenga diabetes, hipercolesterolemia grave o antecedente familiar prematuro."
+    },
+    {
+      "q": "¿Cuál de los siguientes es un potenciador de riesgo cardiovascular según la guía?",
+      "options": [
+        "Lp(a) de 30 nmol/L",
+        "Madre con infarto a los 78 años",
+        "Lp(a) ≥ 125 nmol/L",
+        "Triglicéridos de 120 mg/dL en ayuno"
+      ],
+      "correct": 2,
+      "why": "La Lp(a) ≥ 125 nmol/L (o ≥ 50 mg/dL) es un potenciador. El antecedente familiar cuenta si es prematuro (hombre < 55, mujer < 65 años). Los triglicéridos cuentan si son persistentemente ≥ 150 en ayuno o ≥ 175 sin ayuno."
+    }
+  ]
+}

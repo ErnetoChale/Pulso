@@ -1,0 +1,518 @@
+{
+  "id": "neumotorax-tension-vm-01",
+  "v": 1,
+  "title": "Paciente intubado en terapia intensiva que de pronto desatura y se pone hipotenso",
+  "specialty": "Medicina crítica · Neumología",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Subedi A, Shah DM, Cherian SV. Pleural diseases in the intensive care unit: A narrative review. World J Crit Care Med 2026",
+  "setting": "Unidad de cuidados intensivos, 23:10 h",
+  "patient": {
+    "name": "Arturo M.",
+    "age": 48,
+    "sex": "M",
+    "weight": 78,
+    "cc": "Alarma de presión alta del ventilador, SpO₂ en descenso e hipotensión"
+  },
+  "intro": "Cuarto día de ventilación mecánica por SDRA secundario a neumonía por influenza. Hace 15 minutos el residente colocó un catéter venoso central subclavio derecho por referencias anatómicas, sin ultrasonido. Enfermería te llama: suena la alarma de presión pico y la saturación cae.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Deterioro agudo",
+      "v": {
+        "hr": 128,
+        "sbp": 86,
+        "dbp": 52,
+        "rr": 24,
+        "spo2": 84,
+        "t": 37.4
+      },
+      "d": "Presión pico 50 cmH₂O (antes 32). Hemitórax derecho se mueve poco, sedado y sin esfuerzo respiratorio propio.",
+      "worse": {
+        "after": 12,
+        "to": "colapso"
+      }
+    },
+    "colapso": {
+      "label": "Colapso hemodinámico",
+      "v": {
+        "hr": 142,
+        "sbp": 60,
+        "dbp": 34,
+        "rr": 24,
+        "spo2": 72,
+        "t": 37.4
+      },
+      "d": "Pulso filiforme, yugulares ingurgitadas, presión pico 58 cmH₂O. Tráquea desviada a la izquierda.",
+      "worse": {
+        "after": 7,
+        "to": "paro"
+      }
+    },
+    "descomprimido": {
+      "label": "Descompresión con aguja",
+      "v": {
+        "hr": 112,
+        "sbp": 102,
+        "dbp": 62,
+        "rr": 24,
+        "spo2": 89,
+        "t": 37.4
+      },
+      "d": "Salida de aire a presión por la aguja. Mejoran la presión arterial y la saturación, pero la aguja es temporal y la fuga continúa.",
+      "worse": {
+        "after": 25,
+        "to": "inicial"
+      }
+    },
+    "drenado": {
+      "label": "Sonda pleural colocada",
+      "v": {
+        "hr": 104,
+        "sbp": 110,
+        "dbp": 66,
+        "rr": 24,
+        "spo2": 91,
+        "t": 37.4
+      },
+      "d": "Sonda pleural a succión con burbujeo continuo (fuga aérea). Presión pico 36 cmH₂O, presión meseta 31, PEEP 12: presión de distensión de 19 cmH₂O.",
+      "worse": {
+        "after": 40,
+        "to": "fuga"
+      }
+    },
+    "fuga": {
+      "label": "Fuga aérea persistente",
+      "v": {
+        "hr": 112,
+        "sbp": 100,
+        "dbp": 60,
+        "rr": 24,
+        "spo2": 87,
+        "t": 37.6
+      },
+      "d": "Burbujeo intenso, parte del volumen corriente se escapa por la sonda; enfisema subcutáneo que avanza al cuello. La presión de distensión sigue alta."
+    },
+    "estable": {
+      "label": "Estabilizado con ventilación ajustada",
+      "goal": true,
+      "v": {
+        "hr": 96,
+        "sbp": 114,
+        "dbp": 68,
+        "rr": 26,
+        "spo2": 92,
+        "t": 37.3
+      },
+      "d": "Pulmón derecho reexpandido, fuga aérea menor. Volumen corriente y PEEP reducidos con presión de distensión de 13 cmH₂O; se tolera hipercapnia moderada."
+    },
+    "paro": {
+      "label": "Paro cardiaco",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 37.0
+      },
+      "d": "Actividad eléctrica sin pulso que evoluciona a asistolia por obstrucción al retorno venoso no resuelta."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué pasó y cuándo empezó?",
+      "a": "Enfermería: a los 10 minutos de terminar el catéter subclavio derecho empezó la alarma de presión alta; la saturación bajó de 93 a 84 % y la presión arterial de 118 a 86 de sistólica."
+    },
+    {
+      "id": "h2",
+      "q": "¿Cuál es su diagnóstico de ingreso y su evolución?",
+      "a": "SDRA moderado por neumonía por influenza, cuarto día de ventilación. Venía estable, sin vasopresor."
+    },
+    {
+      "id": "h3",
+      "q": "¿Cómo estaba programado el ventilador?",
+      "a": "Volumen control, 420 mL (6 mL/kg de peso predicho), frecuencia 24, PEEP 12, FiO₂ 0.6. Presión meseta previa 26 cmH₂O."
+    },
+    {
+      "id": "h4",
+      "q": "¿Qué medicamentos recibe?",
+      "a": "Propofol y fentanilo en infusión, oseltamivir, ceftriaxona y enoxaparina profiláctica."
+    },
+    {
+      "id": "h5",
+      "q": "¿Tiene alergias?",
+      "a": "Ninguna registrada."
+    },
+    {
+      "id": "h6",
+      "q": "¿Fuma, toma alcohol o tiene enfermedades previas?",
+      "a": "Fumador de 20 paquetes-año. Obesidad grado I. Sin EPOC diagnosticada."
+    },
+    {
+      "id": "h7",
+      "q": "¿Han aspirado secreciones o movido el tubo?",
+      "a": "Se aspiró hace una hora con secreciones escasas. La fijación del tubo sigue en 23 cm en la comisura."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Tórax: inspección y palpación",
+      "f": "Hemitórax derecho hiperexpandido y con poca excursión. Crepitación subcutánea leve en región infraclavicular derecha."
+    },
+    {
+      "id": "e2",
+      "n": "Auscultación pulmonar",
+      "f": "Ruidos respiratorios ausentes en hemitórax derecho; izquierdo con estertores difusos. Percusión timpánica a la derecha."
+    },
+    {
+      "id": "e3",
+      "n": "Cuello",
+      "f": "Yugulares ingurgitadas. Tráquea discretamente desviada a la izquierda."
+    },
+    {
+      "id": "e4",
+      "n": "Tubo endotraqueal y circuito",
+      "f": "Tubo en 23 cm, sin acodamientos. La sonda de aspiración pasa sin resistencia y no obtiene secreciones."
+    },
+    {
+      "id": "e5",
+      "n": "Cardiovascular y perfusión",
+      "f": "Taquicardia, pulsos débiles, llenado capilar de 4 s, extremidades frías."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_pocus",
+      "n": "Ultrasonido pulmonar en cama (POCUS)",
+      "min": 3,
+      "r": {
+        "drenado": "Deslizamiento pleural presente en la cara anterior derecha; pulmón reexpandido.",
+        "estable": "Deslizamiento pleural presente bilateral.",
+        "fuga": "Deslizamiento ausente en la parte anterior derecha con punto pulmonar en la línea axilar media: neumotórax parcial.",
+        "*": "Derecho: sin deslizamiento pleural ni líneas B; en modo M «código de barras» en lugar de «orilla de mar». Izquierdo: deslizamiento presente con líneas B."
+      }
+    },
+    {
+      "id": "t_vent",
+      "n": "Mecánica del ventilador (pausa inspiratoria)",
+      "min": 2,
+      "r": {
+        "drenado": "Presión pico 36 · meseta 31 · PEEP 12 · presión de distensión 19 cmH₂O. Volumen exhalado menor que el inspirado por la fuga.",
+        "estable": "Volumen corriente 360 mL · meseta 21 · PEEP 8 · presión de distensión 13 cmH₂O.",
+        "fuga": "Presión de distensión 19 cmH₂O; se pierden 150 mL por la sonda en cada respiración.",
+        "*": "Presión pico 50 · meseta 42 · PEEP 12. Aumento brusco de la meseta: el problema es de distensibilidad (pleura o pulmón), no de resistencia de la vía aérea."
+      }
+    },
+    {
+      "id": "t_gaso",
+      "n": "Gasometría arterial",
+      "min": 8,
+      "r": {
+        "colapso": "pH 7.14 · pCO₂ 66 mmHg · pO₂ 44 mmHg · Lactato 5.1 mmol/L",
+        "drenado": "pH 7.28 · pCO₂ 54 mmHg · pO₂ 66 mmHg · Lactato 2.4 mmol/L",
+        "estable": "pH 7.29 · pCO₂ 57 mmHg · pO₂ 70 mmHg · Lactato 1.6 mmol/L",
+        "*": "pH 7.22 · pCO₂ 58 mmHg · pO₂ 52 mmHg · Lactato 3.2 mmol/L"
+      }
+    },
+    {
+      "id": "t_rx",
+      "n": "Radiografía de tórax portátil en decúbito",
+      "min": 25,
+      "r": {
+        "drenado": "Sonda pleural derecha, pulmón reexpandido, enfisema subcutáneo leve.",
+        "estable": "Sonda pleural derecha, pulmón reexpandido, opacidades bilaterales de SDRA.",
+        "*": "Signo del surco profundo derecho con hiperlucidez basal; desplazamiento leve del mediastino. En decúbito la radiografía no detecta casi la mitad de los neumotórax."
+      }
+    },
+    {
+      "id": "t_eco",
+      "n": "Ecocardiograma enfocado",
+      "min": 4,
+      "r": "Ventrículos pequeños e hiperdinámicos, sin derrame pericárdico, ventrículo derecho no dilatado. Vena cava inferior dilatada sin variación."
+    },
+    {
+      "id": "t_lab",
+      "n": "Biometría hemática",
+      "min": 20,
+      "r": "Hb 12.8 g/dL (previa 13.0) · Leucocitos 11 400 /µL · Plaquetas 212 000 /µL"
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_fio2",
+      "n": "FiO₂ al 100 % mientras se resuelve la causa",
+      "min": 1,
+      "note": "La SpO₂ sube 2–3 puntos; no corrige la causa."
+    },
+    {
+      "id": "r_aguja",
+      "n": "Descompresión con aguja de calibre grueso en el 2.º espacio intercostal derecho",
+      "min": 2,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "colapso"
+          ],
+          "goto": "descomprimido"
+        }
+      ],
+      "note": "Sale aire a presión."
+    },
+    {
+      "id": "r_sonda",
+      "n": "Sonda pleural derecha de pequeño calibre (≤ 14 F) guiada por ultrasonido, a succión",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "descomprimido",
+            "inicial"
+          ],
+          "ifDone": [
+            "r_vent"
+          ],
+          "goto": "estable"
+        },
+        {
+          "when": [
+            "descomprimido",
+            "inicial"
+          ],
+          "goto": "drenado"
+        }
+      ],
+      "harm": {
+        "when": [
+          "colapso"
+        ],
+        "msg": "En el colapso por neumotórax a tensión primero se descomprime con aguja; colocar la sonda toma minutos que el paciente no tiene."
+      },
+      "note": "Se coloca con técnica de Seldinger y se conecta a sello de agua con succión."
+    },
+    {
+      "id": "r_vent",
+      "n": "Ajustar el ventilador: menor volumen corriente y PEEP para bajar la presión de distensión, tolerando hipercapnia",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "drenado",
+            "fuga"
+          ],
+          "goto": "estable"
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "colapso"
+        ],
+        "msg": "Ajustar el ventilador no resuelve un neumotórax a tensión: primero hay que evacuar el aire."
+      },
+      "note": "Volumen corriente a 360 mL y PEEP a 8; se vigila oxigenación y pH."
+    },
+    {
+      "id": "r_reclut",
+      "n": "Maniobra de reclutamiento con PEEP de 20 cmH₂O por la desaturación",
+      "min": 3,
+      "harm": {
+        "msg": "Subir la PEEP y la presión alveolar con un neumotórax aumenta la fuga y la presión intrapleural, y empeora el retorno venoso."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "descomprimido"
+          ],
+          "goto": "colapso"
+        },
+        {
+          "when": [
+            "drenado"
+          ],
+          "goto": "fuga"
+        }
+      ],
+      "note": "Se realiza la maniobra."
+    },
+    {
+      "id": "r_relaj",
+      "n": "Bolo de sedante y relajante muscular por «asincronía» con el ventilador",
+      "min": 5,
+      "harm": {
+        "msg": "No hay esfuerzo respiratorio propio: la presión alta con meseta elevada y signos unilaterales indica un problema pleural, no asincronía. Además el bolo agrava la hipotensión."
+      },
+      "note": "La presión pico no cambia y la presión arterial baja un poco más."
+    },
+    {
+      "id": "r_nora",
+      "n": "Norepinefrina en infusión titulada a PAM ≥ 65 mmHg",
+      "min": 5,
+      "delay": 3,
+      "note": "Sube discretamente la presión; no corrige la obstrucción al retorno venoso."
+    },
+    {
+      "id": "r_tc",
+      "n": "Trasladar a tomografía de tórax para confirmar antes de intervenir",
+      "min": 30,
+      "harm": {
+        "msg": "La TC es el estándar de oro solo en pacientes estables; trasladar a un paciente inestable con sospecha de neumotórax a tensión retrasa la descompresión."
+      },
+      "note": "Se organiza el traslado."
+    },
+    {
+      "id": "r_pericardio",
+      "n": "Pericardiocentesis de urgencia por sospecha de taponamiento",
+      "min": 8,
+      "harm": {
+        "msg": "El ecocardiograma no muestra derrame pericárdico; puncionar sin indicación arriesga lesión cardiaca y retrasa el tratamiento correcto."
+      },
+      "note": "No se obtiene líquido."
+    },
+    {
+      "id": "r_qx",
+      "n": "Interconsulta a cirugía de tórax si la fuga aérea persiste más de 5–7 días",
+      "min": 2,
+      "note": "Queda indicado: fuga persistente sugiere fístula broncopleural y puede requerir VATS u otras opciones."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Tapón de moco con atelectasia del pulmón derecho",
+      "Intubación selectiva del bronquio principal derecho",
+      "Tromboembolia pulmonar masiva",
+      "Asincronía grave entre paciente y ventilador",
+      "Neumotórax a tensión derecho por punción subclavia",
+      "Taponamiento cardiaco por perforación del catéter"
+    ],
+    "correct": 4
+  },
+  "disposition": {
+    "options": [
+      "Quirófano para toracotomía urgente",
+      "Continuar en UCI con sonda pleural y ventilación protectora ajustada",
+      "Traslado a tomografía para confirmar y luego decidir",
+      "Piso de neumología con sonda pleural",
+      "Canular para ECMO venovenoso de inmediato"
+    ],
+    "correct": 1,
+    "why": "Resuelto el neumotórax a tensión, se maneja en la UCI con sonda pleural y ventilación que minimice volumen, presiones y PEEP. La cirugía o la ECMO se reservan para fuga persistente o refractaria."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Explorar el tórax y el circuito en los primeros 5 min",
+        "a": [
+          "e1",
+          "e2",
+          "e4"
+        ],
+        "by": 5
+      },
+      {
+        "label": "Confirmar en la cama con ultrasonido pulmonar, sin esperar radiografía",
+        "a": [
+          "t_pocus"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Descompresión con aguja en los primeros 12 min",
+        "a": [
+          "r_aguja"
+        ],
+        "by": 12
+      },
+      {
+        "label": "Sonda pleural tras la descompresión en los primeros 30 min",
+        "a": [
+          "r_sonda"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Ajustar el ventilador para reducir la presión de distensión",
+        "a": [
+          "r_vent"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Relacionar el evento con la punción subclavia",
+        "a": [
+          "h1"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "colapso",
+        "label": "Evitó el colapso hemodinámico"
+      },
+      {
+        "state": "fuga",
+        "label": "Evitó la fuga aérea persistente por presiones altas"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Paciente con SDRA en ventilación mecánica que, minutos después de una punción subclavia sin ultrasonido, presenta aumento brusco de presión pico y meseta, hipoxemia, hipotensión y signos unilaterales: neumotórax a tensión iatrogénico. La ventilación con presión positiva convierte una lesión pleural pequeña en tensión. El ultrasonido en cama confirma en segundos; se descomprime con aguja, se coloca sonda pleural y se ajusta el ventilador para que cierre la fuga.",
+    "points": [
+      "Causas de neumotórax en la UCI: iatrogénicas (catéter central —sobre todo subclavio y sin ultrasonido—, toracocentesis, broncoscopia con biopsia, traqueostomía, marcapasos), barotrauma/volutrauma y enfermedad necrosante del pulmón.",
+      "La ventilación con presión positiva aumenta el riesgo de que un neumotórax evolucione a tensión.",
+      "La radiografía en decúbito pierde casi la mitad de los neumotórax; busca el signo del surco profundo.",
+      "Ultrasonido: ausencia de deslizamiento pleural y de líneas B, «código de barras» en modo M y punto pulmonar. Es más sensible que la radiografía en decúbito.",
+      "La TC es el estándar de oro, pero solo en pacientes estables que pueden trasladarse.",
+      "Neumotórax a tensión: descompresión inmediata con aguja gruesa en el 2.º espacio intercostal y luego sonda pleural urgente; la sonda de pequeño calibre (≤ 14 F) es la estrategia inicial recomendada.",
+      "Después, minimiza volumen corriente, presiones y PEEP; una presión de distensión mayor de 14–15 cmH₂O se asocia a más mortalidad y neumotórax.",
+      "Fuga aérea mayor de 5–7 días sugiere fístula broncopleural: valora cirugía (VATS) u opciones endobronquiales; en casos refractarios, ECMO venovenosa.",
+      "Prevención: catéteres centrales guiados por ultrasonido."
+    ],
+    "refs": [
+      "Subedi A, Shah DM, Cherian SV. Pleural diseases in the intensive care unit: A narrative review. World J Crit Care Med 2026; 15(4): 126025. DOI: 10.5492/wjccm.126025",
+      "Yarmus L, Feller-Kopman D. Pneumothorax in the critically ill patient. Chest 2012; 141: 1098-1105.",
+      "Roberts ME, Rahman NM, Maskell NA, et al; BTS Pleural Guideline Development Group. British Thoracic Society Guideline for pleural disease. Thorax 2023; 78: s1-s42. DOI: 10.1136/thorax-2022-219784",
+      "Thachuthara-George J. Pneumothorax in patients with respiratory failure in ICU. J Thorac Dis 2021; 13: 5195-5204. DOI: 10.21037/jtd-19-3752"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Paciente intubado con hipotensión súbita tras colocar un catéter subclavio. En el ultrasonido pulmonar derecho, ¿qué hallazgo confirma neumotórax?",
+      "options": [
+        "Líneas B abundantes y signo de «orilla de mar»",
+        "Consolidación con broncograma aéreo",
+        "Punto pulmonar y ausencia de deslizamiento pleural",
+        "Derrame anecoico sobre el diafragma"
+      ],
+      "correct": 2,
+      "why": "El neumotórax se reconoce por ausencia de deslizamiento y de líneas B, patrón de «código de barras» en modo M y el punto pulmonar, que marca el borde del neumotórax."
+    },
+    {
+      "q": "En un paciente con SDRA, ¿qué valor ventilatorio se asocia con mayor riesgo de neumotórax y de muerte?",
+      "options": [
+        "Presión de distensión mayor de 14–15 cmH₂O",
+        "PEEP de 5 cmH₂O",
+        "Frecuencia respiratoria de 24 por minuto",
+        "FiO₂ de 0.4"
+      ],
+      "correct": 0,
+      "why": "La presión de distensión (meseta menos PEEP) refleja la deformación cíclica del pulmón; valores mayores de 14–15 cmH₂O se asocian a más mortalidad y neumotórax, independientemente de la meseta o la PEEP."
+    },
+    {
+      "q": "Un paciente ventilado con sonda pleural por neumotórax sigue con fuga aérea continua al día 8. ¿Qué indica y qué procede?",
+      "options": [
+        "Mala posición de la sonda; cambiarla por una de 36 F",
+        "Fístula broncopleural; valorar cirugía (VATS) u otras opciones",
+        "Reexpansión completa; retirar la sonda",
+        "Neumotórax contralateral; colocar otra sonda"
+      ],
+      "correct": 1,
+      "why": "La fuga aérea que persiste más de 5–7 días sugiere fístula broncopleural y justifica un procedimiento definitivo, como interconsulta para VATS; en no candidatos se consideran válvulas endobronquiales o parche hemático."
+    }
+  ]
+}

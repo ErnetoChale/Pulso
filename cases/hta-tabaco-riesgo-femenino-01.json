@@ -1,0 +1,448 @@
+{
+  "id": "hta-tabaco-riesgo-femenino-01",
+  "v": 1,
+  "title": "Mujer de 51 años con bochornos que pide «hormonas para cuidar el corazón»",
+  "specialty": "Medicina familiar · Cardiología preventiva",
+  "level": "Intermedio",
+  "source": "Caso modelo basado en: Khera A, et al. 2026 ACC/AHA Guideline on the Primary Prevention of Cardiovascular Disease (secciones 3.3.1 riesgo específico de la mujer, 4.3 tabaco y alcohol, 7.2 hipertensión)",
+  "setting": "Consulta externa de medicina familiar, 12:00 h",
+  "patient": {
+    "name": "Leticia R.",
+    "age": 51,
+    "sex": "F",
+    "weight": 76,
+    "cc": "Bochornos y presión alta en la farmacia"
+  },
+  "intro": "Viene porque en la farmacia le tomaron la presión «alta» dos veces. Tiene bochornos que no la dejan dormir y una amiga le dijo que las hormonas «protegen el corazón». Huele a cigarro.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Consulta: riesgo por definir",
+      "v": {
+        "hr": 82,
+        "sbp": 152,
+        "dbp": 94,
+        "rr": 15,
+        "spo2": 97,
+        "t": 36.6
+      },
+      "d": "Asintomática cardiovascular. Presión elevada en consultorio, fuma a diario y no tiene tratamiento.",
+      "worse": {
+        "after": 70,
+        "to": "evc"
+      }
+    },
+    "tratada": {
+      "label": "Antihipertensivo iniciado",
+      "v": {
+        "hr": 78,
+        "sbp": 134,
+        "dbp": 84,
+        "rr": 15,
+        "spo2": 97,
+        "t": 36.6
+      },
+      "d": "La presión baja con la combinación, pero sigue fumando 15 cigarros al día: su riesgo sigue alto.",
+      "worse": {
+        "after": 60,
+        "to": "evc"
+      }
+    },
+    "plan": {
+      "label": "Prevención integral en marcha",
+      "goal": true,
+      "v": {
+        "hr": 72,
+        "sbp": 126,
+        "dbp": 78,
+        "rr": 14,
+        "spo2": 98,
+        "t": 36.5
+      },
+      "d": "A los 3 meses: presión en casa 124/78 mmHg, lleva 8 semanas sin fumar con vareniclina y consejería, y camina 30 minutos diarios."
+    },
+    "evc": {
+      "label": "EVC isquémico 4 años después",
+      "v": {
+        "hr": 92,
+        "sbp": 186,
+        "dbp": 104,
+        "rr": 18,
+        "spo2": 95,
+        "t": 36.8
+      },
+      "d": "Cuatro años después llega a urgencias con hemiparesia derecha y afasia de inicio súbito: evento vascular cerebral isquémico. Nunca controló la presión y siguió fumando."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasó y desde cuándo?",
+      "a": "En la farmacia le salió 150/95 y 148/92 en dos semanas distintas. No tiene dolor de cabeza, de pecho ni falta de aire. Desde hace un año tiene bochornos y sudores nocturnos."
+    },
+    {
+      "id": "h2",
+      "q": "¿Cómo fueron sus embarazos?",
+      "a": "Tuvo 2 embarazos. En los dos tuvo preeclampsia; el segundo bebé nació a las 34 semanas. En el segundo también le dijeron que tenía «azúcar alta del embarazo»."
+    },
+    {
+      "id": "h3",
+      "q": "¿Cuándo fue su última regla?",
+      "a": "Dejó de reglar a los 44 años; no le han quitado matriz ni ovarios. No está embarazada."
+    },
+    {
+      "id": "h4",
+      "q": "¿Fuma, toma alcohol o usa drogas?",
+      "a": "Fuma 15 cigarros al día desde los 25 años; ha intentado dejarlo sola dos veces. Toma una copa de vino «porque le dijeron que es bueno para el corazón». No usa drogas."
+    },
+    {
+      "id": "h5",
+      "q": "¿Qué enfermedades tiene y qué medicamentos toma?",
+      "a": "Ninguna diagnosticada. No toma medicamentos; a veces paracetamol."
+    },
+    {
+      "id": "h6",
+      "q": "¿Tiene alergias a medicamentos?",
+      "a": "Ninguna."
+    },
+    {
+      "id": "h7",
+      "q": "¿Hay infartos o embolias en su familia?",
+      "a": "Su papá tuvo una embolia a los 72 años. Su mamá es diabética. Nadie con infarto antes de los 55–65 años."
+    },
+    {
+      "id": "h8",
+      "q": "¿Cómo son su alimentación y ejercicio?",
+      "a": "Come muchos alimentos procesados y le pone sal a todo; no hace ejercicio. Duerme mal por los bochornos."
+    },
+    {
+      "id": "h9",
+      "q": "¿Ha tenido convulsiones, depresión o problemas de riñón?",
+      "a": "No ha tenido convulsiones ni problemas renales. Nunca ha estado en tratamiento por depresión."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Presión arterial con técnica estandarizada",
+      "f": "Promedio de 2 tomas tras 5 minutos sentada, manguito adecuado: 152/94 mmHg (brazo derecho) y 150/92 mmHg (izquierdo)."
+    },
+    {
+      "id": "e2",
+      "n": "Antropometría",
+      "f": "Peso 76 kg, talla 1.58 m, IMC 30.4 kg/m², cintura 96 cm."
+    },
+    {
+      "id": "e3",
+      "n": "Cardiovascular",
+      "f": "Ruidos rítmicos, sin soplos ni galope. Pulsos simétricos, sin soplos abdominales ni carotídeos."
+    },
+    {
+      "id": "e4",
+      "n": "Fondo de ojo",
+      "f": "Discreto adelgazamiento arteriolar, sin hemorragias ni exudados."
+    },
+    {
+      "id": "e5",
+      "n": "Cuello y tiroides",
+      "f": "Tiroides no palpable, sin nódulos."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_mdpa",
+      "n": "Monitoreo domiciliario de presión arterial (7 días)",
+      "min": 15,
+      "r": "Promedio de 7 días, mañana y noche: 146/92 mmHg. Confirma hipertensión etapa 2; no es efecto de bata blanca."
+    },
+    {
+      "id": "t_lab",
+      "n": "Química, perfil de lípidos y HbA1c",
+      "min": 10,
+      "r": "Glucosa 104 mg/dL · HbA1c 5.9 % · Creatinina 0.8 mg/dL · TFGe 89 mL/min/1.73 m² · Potasio 4.2 mmol/L · Sodio 140 mmol/L · Colesterol total 214 mg/dL · LDL 132 mg/dL · HDL 46 mg/dL · Triglicéridos 180 mg/dL"
+    },
+    {
+      "id": "t_orina",
+      "n": "Examen general de orina y albúmina/creatinina urinaria",
+      "min": 10,
+      "r": "Sin proteinuria ni hematuria. Albúmina/creatinina 18 mg/g (normal)."
+    },
+    {
+      "id": "t_ecg",
+      "n": "Electrocardiograma",
+      "min": 5,
+      "r": "Ritmo sinusal a 80 lpm. Sin criterios de hipertrofia ventricular izquierda ni isquemia."
+    },
+    {
+      "id": "t_prevent",
+      "n": "Calcular riesgo con ecuaciones PREVENT",
+      "min": 3,
+      "r": "PREVENT-CVD a 10 años: 9.2 % (≥ 7.5 %). PREVENT-ASCVD a 10 años: 5.6 % (intermedio). Además tiene potenciadores femeninos: preeclampsia en 2 embarazos, parto pretérmino, diabetes gestacional y menopausia temprana."
+    },
+    {
+      "id": "t_tsh",
+      "n": "TSH",
+      "min": 10,
+      "r": "TSH 2.1 mUI/L (normal)"
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_combo",
+      "n": "Dos antihipertensivos de primera línea en una sola tableta (ARA-II + amlodipino, p. ej., telmisartán/amlodipino 40/5 mg)",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "ifDone": [
+            "r_tabaco"
+          ],
+          "goto": "plan"
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "tratada"
+        }
+      ],
+      "note": "Meta < 130/80 mmHg, idealmente sistólica < 120. Se acompaña de dieta con < 2,300 mg de sodio al día (ideal < 1,500), patrón DASH y ejercicio."
+    },
+    {
+      "id": "r_tabaco",
+      "n": "Consejería conductual para dejar de fumar + vareniclina por 12 semanas",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "tratada"
+          ],
+          "goto": "plan"
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "note": "Fija fecha para dejar de fumar. Falta controlar la presión."
+        }
+      ],
+      "delay": 10,
+      "note": "La combinación de intervención conductual y farmacoterapia maximiza la abstinencia."
+    },
+    {
+      "id": "r_estatina",
+      "n": "Atorvastatina 20 mg al día con decisión compartida",
+      "min": 3,
+      "delay": 5,
+      "note": "PREVENT-ASCVD ≥ 5 % con LDL 70–189 mg/dL: se recomienda iniciar hipolipemiante; sus antecedentes obstétricos refuerzan la decisión."
+    },
+    {
+      "id": "r_estilo_solo",
+      "n": "Solo cambios de hábitos por 6 meses y revalorar la presión",
+      "min": 3,
+      "harm": {
+        "msg": "Con presión promedio ≥ 140/90 mmHg se inician medicamentos junto con los cambios de hábitos, idealmente dos fármacos de primera línea en una sola tableta. Esperar 3–6 meses solo aplica a la etapa 1 de bajo riesgo."
+      },
+      "note": "Se va sin medicamento."
+    },
+    {
+      "id": "r_monoterapia",
+      "n": "Hidroclorotiazida 12.5 mg sola y control en 6 meses",
+      "min": 3,
+      "harm": {
+        "msg": "Con ≥ 140/90 mmHg la guía indica iniciar con dos fármacos de primera línea de distinta clase (de preferencia en una tableta); la monoterapia a dosis baja casi nunca alcanza la meta y prolonga la exposición."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "note": "La presión casi no cambia: 146/90 mmHg."
+        }
+      ],
+      "note": "Se indica."
+    },
+    {
+      "id": "r_thm",
+      "n": "Terapia hormonal oral (estrógeno + progestágeno) para prevenir enfermedad cardiovascular",
+      "min": 3,
+      "harm": {
+        "msg": "La terapia hormonal oral no se recomienda solo para prevención cardiovascular. Si la desea por los bochornos, antes se reevalúa su riesgo y, en mujeres de riesgo alto, se prefiere la vía transdérmica o alternativas no hormonales en decisión compartida."
+      },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_vape",
+      "n": "Cambiar el cigarro por cigarro electrónico como estrategia para dejar de fumar",
+      "min": 3,
+      "harm": {
+        "msg": "Los cigarros electrónicos no se recomiendan como estrategia inicial para dejar de fumar: prolongan la dependencia a la nicotina y su uso se asocia a hipertensión incidente."
+      },
+      "note": "Se le sugiere."
+    },
+    {
+      "id": "r_vino",
+      "n": "Recomendar mantener una copa de vino tinto diaria «por el corazón»",
+      "min": 2,
+      "harm": {
+        "msg": "No se recomienda iniciar ni mantener alcohol para mejorar la salud cardiovascular: incluso cantidades pequeñas elevan la presión arterial."
+      },
+      "note": "Se le indica."
+    },
+    {
+      "id": "r_aspirina",
+      "n": "Aspirina 100 mg diaria de forma rutinaria",
+      "min": 2,
+      "harm": {
+        "msg": "La aspirina rutinaria en prevención primaria no está respaldada: el pequeño beneficio se compensa con más sangrado gastrointestinal y extracraneal. Solo se considera en adultos seleccionados con beneficio esperado mayor que el riesgo de sangrado."
+      },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_reducir",
+      "n": "Reducir poco a poco los cigarros, sin fecha ni medicamento",
+      "min": 2,
+      "harm": {
+        "msg": "Dejar de fumar pronto y por completo es claramente preferible a reducir gradualmente. Se recomienda combinar intervención conductual con farmacoterapia."
+      },
+      "note": "Se le sugiere."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Hipertensión de bata blanca sin riesgo aumentado",
+      "Hipertensión etapa 1 de bajo riesgo, solo hábitos",
+      "Hipertensión secundaria a hiperaldosteronismo primario",
+      "Hipertensión etapa 2 con tabaquismo y potenciadores femeninos",
+      "Presión elevada transitoria por síntomas de menopausia"
+    ],
+    "correct": 3
+  },
+  "disposition": {
+    "options": [
+      "Urgencias por crisis hipertensiva",
+      "Hospitalización para estudio de hipertensión secundaria",
+      "Alta sin seguimiento: no tiene síntomas",
+      "Seguimiento en 1 mes en medicina familiar con monitoreo en casa y apoyo para dejar de fumar",
+      "Referencia a ginecología para iniciar terapia hormonal"
+    ],
+    "correct": 3,
+    "why": "Es prevención primaria en consulta: se titula el tratamiento hasta la meta < 130/80 mmHg con monitoreo domiciliario y seguimiento cercano del plan para dejar de fumar. No hay datos de daño agudo a órgano blanco."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Interrogar antecedentes obstétricos y reproductivos (preeclampsia, menopausia)",
+        "a": [
+          "h2",
+          "h3"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Preguntar por tabaco y alcohol",
+        "a": [
+          "h4"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Medir la presión con técnica estandarizada y confirmarla fuera del consultorio",
+        "a": [
+          "e1",
+          "t_mdpa"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Estimar el riesgo con PREVENT",
+        "a": [
+          "t_prevent"
+        ],
+        "by": 40
+      },
+      {
+        "label": "Iniciar dos antihipertensivos en una sola tableta",
+        "a": [
+          "r_combo"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Consejería + farmacoterapia para dejar de fumar",
+        "a": [
+          "r_tabaco"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Iniciar estatina (PREVENT-ASCVD ≥ 5 %)",
+        "a": [
+          "r_estatina"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "evc",
+        "label": "Evitó un evento vascular cerebral a futuro"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Mujer de 51 años con hipertensión etapa 2 confirmada en casa (146/92 mmHg), tabaquismo activo y potenciadores de riesgo propios de la mujer: preeclampsia en 2 embarazos, parto pretérmino, diabetes gestacional y menopausia temprana. PREVENT-CVD 9.2 % y PREVENT-ASCVD 5.6 %. El plan: dos antihipertensivos en una tableta, dejar de fumar con consejería y fármaco, estatina y hábitos saludables; no terapia hormonal oral para «proteger el corazón».",
+    "points": [
+      "A toda mujer hay que hacerle historia reproductiva y obstétrica: preeclampsia, hipertensión gestacional, diabetes gestacional, parto pretérmino, pérdidas, menopausia temprana (< 45) o prematura (< 40) y síndrome de ovario poliquístico aumentan el riesgo aterosclerótico.",
+      "La preeclampsia es el antecedente obstétrico con mayor asociación con hipertensión crónica y enfermedad cardiovascular futura; dos o más eventos adversos del embarazo aumentan más el riesgo.",
+      "La presión se mide con técnica estandarizada y se confirma con monitoreo en casa o ambulatorio.",
+      "Con presión promedio ≥ 140/90 mmHg: iniciar medicamentos junto con hábitos, con dos fármacos de primera línea de distinta clase, de preferencia en una sola tableta. Con 130–139/80–89 se inicia fármaco si PREVENT-CVD ≥ 7.5 %, diabetes o ERC; si no, tras 3–6 meses de hábitos sin control.",
+      "Meta para la mayoría: < 130/80 mmHg, con estímulo para lograr sistólica < 120. Sodio < 2,300 mg/día e idealmente < 1,500.",
+      "Tabaco: preguntar en cada consulta y recomendar abstinencia con intervención conductual más farmacoterapia. Dejarlo pronto es mejor que reducir poco a poco; el cigarro electrónico no es estrategia inicial.",
+      "No se recomienda iniciar alcohol en ninguna cantidad para mejorar la salud cardiovascular.",
+      "La terapia hormonal oral no se recomienda solo para prevención cardiovascular; si se considera por síntomas, reevaluar el riesgo y preferir vía transdérmica en mujeres de riesgo alto.",
+      "Estatina: iniciar con PREVENT-ASCVD ≥ 5 % y LDL 70–189 mg/dL. La aspirina no es rutinaria en prevención primaria."
+    ],
+    "refs": [
+      "Khera A, Johnson HM, Shaw LJ, et al. 2026 ACC/AHA/AAFP/AANP/ACCP/ACOG/AMA/ASPC/PCNA guideline on the primary prevention of cardiovascular disease: a report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines. J Am Coll Cardiol. 2026;88(23S1):e3873-e3972. doi:10.1016/j.jacc.2026.08.038",
+      "Jones DW, Ferdinand KC, Taler SJ, et al. 2025 AHA/ACC/AANP/AAPA/ABC/ACCP/ACPM/AGS/AMA/ASPC/NMA/PCNA/SGIM guideline for the prevention, detection, evaluation, and management of high blood pressure in adults: a report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines. J Am Coll Cardiol. 2025;86:1567–1678.",
+      "Khan SS, Matsushita K, Sang Y, et al. Development and validation of the American Heart Association's PREVENT equations. Circulation. 2024;149:430–449."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Hombre de 48 años con presión promedio en casa de 148/94 mmHg, sin otras enfermedades. ¿Cuál es el tratamiento inicial recomendado?",
+      "options": [
+        "Cambios de hábitos por 6 meses y después decidir",
+        "Monoterapia con dosis baja de diurético",
+        "Dos fármacos de primera línea de distinta clase, de preferencia en una tableta",
+        "Betabloqueador como primera elección"
+      ],
+      "correct": 2,
+      "why": "Con presión ≥ 140/90 mmHg se inician medicamentos junto con hábitos saludables, con dos fármacos de primera línea de distinta clase, de preferencia en combinación en una sola tableta."
+    },
+    {
+      "q": "Mujer de 45 años que fuma 20 cigarros al día y quiere dejarlo. ¿Qué estrategia recomienda la guía?",
+      "options": [
+        "Intervención conductual más farmacoterapia con evidencia",
+        "Cambiar a cigarro electrónico como primer paso",
+        "Reducir un cigarro por semana hasta dejarlo",
+        "Solo consejo breve; los fármacos se reservan a quien recae"
+      ],
+      "correct": 0,
+      "why": "Se recomienda abstinencia facilitada con la combinación de intervención conductual y farmacoterapia. El cigarro electrónico no es estrategia inicial y la reducción gradual es inferior a dejarlo pronto."
+    },
+    {
+      "q": "¿Cuál de estos antecedentes se considera potenciador de riesgo cardiovascular específico de la mujer?",
+      "options": [
+        "Menarca a los 12 años",
+        "Lactancia materna por 12 meses",
+        "Menopausia natural a los 52 años",
+        "Preeclampsia en un embarazo previo"
+      ],
+      "correct": 3,
+      "why": "La preeclampsia y otros eventos adversos del embarazo, la menopausia temprana (< 45 años) y el ovario poliquístico son potenciadores. La lactancia, en cambio, se asocia a menor riesgo."
+    }
+  ]
+}

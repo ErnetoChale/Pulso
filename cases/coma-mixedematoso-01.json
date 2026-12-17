@@ -1,0 +1,648 @@
+{
+  "id": "coma-mixedematoso-01",
+  "v": 1,
+  "title": "Mujer de 74 años encontrada somnolienta y fría en su casa",
+  "specialty": "Endocrinología · Urgencias endocrinas",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Taylor P, et al. Management of endocrine emergencies: joint consensus statement for management of myxoedema coma. Eur Thyroid J 2026",
+  "setting": "Urgencias de hospital general, enero, 07:40 h",
+  "patient": {
+    "name": "Eulalia V.",
+    "age": 74,
+    "sex": "F",
+    "weight": 60,
+    "cc": "Su hija la encontró muy dormida y fría en la cama"
+  },
+  "intro": "La trae su hija en ambulancia. Vive sola y la noche fue de helada. Está tapada con dos cobijas, apenas abre los ojos cuando le hablan fuerte y contesta con voz ronca y lenta.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Ingreso",
+      "v": {
+        "hr": 46,
+        "sbp": 86,
+        "dbp": 54,
+        "rr": 9,
+        "spo2": 88,
+        "t": 33.2
+      },
+      "d": "Somnolienta, responde a la voz fuerte con frases lentas. Piel fría, seca y pálida; cara abotagada. Respira lento y superficial.",
+      "worse": {
+        "after": 35,
+        "to": "grave"
+      }
+    },
+    "grave": {
+      "label": "Estupor e hipoventilación",
+      "v": {
+        "hr": 38,
+        "sbp": 72,
+        "dbp": 42,
+        "rr": 6,
+        "spo2": 82,
+        "t": 32.4
+      },
+      "d": "Ya no abre los ojos al llamado, solo al dolor. Respiraciones muy lentas, labios cianóticos, pulso apenas palpable.",
+      "worse": {
+        "after": 20,
+        "to": "paro"
+      }
+    },
+    "ventilado": {
+      "label": "Intubada, sin hormonas aún",
+      "v": {
+        "hr": 42,
+        "sbp": 78,
+        "dbp": 46,
+        "rr": 14,
+        "spo2": 94,
+        "t": 32.8
+      },
+      "d": "Intubada con ventilación controlada; la oxigenación mejora, pero sigue hipotérmica, bradicárdica e hipotensa.",
+      "worse": {
+        "after": 40,
+        "to": "paro"
+      }
+    },
+    "isquemia": {
+      "label": "Isquemia y arritmia por exceso de hormona",
+      "v": {
+        "hr": 148,
+        "sbp": 74,
+        "dbp": 40,
+        "rr": 22,
+        "spo2": 86,
+        "t": 33.4
+      },
+      "d": "Fibrilación auricular rápida con depresión del ST en cara lateral. Diaforética y cada vez más hipotensa.",
+      "rhythm": "st",
+      "worse": {
+        "after": 30,
+        "to": "paro"
+      }
+    },
+    "respuesta": {
+      "label": "Respuesta inicial",
+      "v": {
+        "hr": 54,
+        "sbp": 94,
+        "dbp": 58,
+        "rr": 12,
+        "spo2": 93,
+        "t": 33.8
+      },
+      "d": "Recibió hidrocortisona y levotiroxina IV. La presión sube un poco; aún está somnolienta, hipotérmica y con riesgo de hipoglucemia y de infección oculta.",
+      "worse": {
+        "after": 60,
+        "to": "grave"
+      }
+    },
+    "estable": {
+      "label": "Estabilización inicial completa",
+      "goal": true,
+      "v": {
+        "hr": 60,
+        "sbp": 102,
+        "dbp": 62,
+        "rr": 14,
+        "spo2": 95,
+        "t": 34.9
+      },
+      "d": "Glucosa normal, temperatura en ascenso con calentamiento pasivo, antibiótico iniciado. Abre los ojos al llamado. Pasa a terapia intensiva."
+    },
+    "paro": {
+      "label": "Paro cardiaco",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 32.0
+      },
+      "d": "La bradicardia extrema progresa a asistolia y no responde a la reanimación."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasó y cómo empezó?",
+      "a": "Su hija dice que desde hace semanas estaba muy lenta, dormía casi todo el día, se quejaba de frío y de estreñimiento. Ayer casi no comió y hoy no despertaba bien."
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué enfermedades tiene?",
+      "a": "Hace años le dieron yodo radiactivo por hipertiroidismo y desde entonces es hipotiroidea. Hipertensa. Tuvo un infarto hace 4 años y le pusieron un stent."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué medicamentos toma?",
+      "a": "Debía tomar levotiroxina, pero dejó de surtirla hace unos 5 meses. Hace una semana un médico le dio tramadol y diazepam por dolor de espalda."
+    },
+    {
+      "id": "h4",
+      "q": "¿Es alérgica a algún medicamento?",
+      "a": "No que sepa la familia."
+    },
+    {
+      "id": "h5",
+      "q": "¿Fuma, toma alcohol o usa drogas?",
+      "a": "No fuma ni toma alcohol."
+    },
+    {
+      "id": "h6",
+      "q": "¿Pasó frío o tuvo alguna infección reciente?",
+      "a": "Su casa no tiene calefacción y anoche heló. Tosía un poco desde hace 4 días, pero nunca tuvo fiebre."
+    },
+    {
+      "id": "h7",
+      "q": "¿Ha tenido convulsiones, caídas o golpes en la cabeza?",
+      "a": "No convulsionó ni se cayó; la encontraron acostada en su cama."
+    },
+    {
+      "id": "h8",
+      "q": "¿Hay enfermedades en la familia?",
+      "a": "Una hermana con hipotiroidismo y su madre con diabetes."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Estado neurológico",
+      "f": "Glasgow 11 (O3 V3 M5). Habla lento y ronco. Sin focalización ni rigidez de nuca. Pupilas iguales y reactivas."
+    },
+    {
+      "id": "e2",
+      "n": "Piel y cara",
+      "f": "Piel fría, seca y áspera; edema periorbitario y de manos que no deja fóvea; cejas escasas en su tercio externo."
+    },
+    {
+      "id": "e3",
+      "n": "Boca y cuello",
+      "f": "Macroglosia, voz ronca. Cicatriz de tiroides ausente; tiroides no palpable."
+    },
+    {
+      "id": "e4",
+      "n": "Cardiovascular",
+      "f": "Bradicardia regular, ruidos cardiacos velados, pulsos débiles, llenado capilar de 4 s."
+    },
+    {
+      "id": "e5",
+      "n": "Respiratorio",
+      "f": "Respiración lenta y superficial. Estertores finos en la base derecha."
+    },
+    {
+      "id": "e6",
+      "n": "Abdomen",
+      "f": "Distendido, peristalsis muy disminuida, sin datos de irritación peritoneal."
+    },
+    {
+      "id": "e7",
+      "n": "Reflejos osteotendinosos",
+      "f": "Fase de relajación del reflejo aquíleo claramente retardada."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_glu",
+      "n": "Glucemia capilar",
+      "min": 2,
+      "r": {
+        "estable": "98 mg/dL",
+        "*": "52 mg/dL"
+      }
+    },
+    {
+      "id": "t_gaso",
+      "n": "Gasometría arterial",
+      "min": 10,
+      "r": {
+        "grave": "pH 7.16 · pCO₂ 81 mmHg · pO₂ 49 mmHg · HCO₃⁻ 28 mmol/L · Lactato 3.4 mmol/L",
+        "ventilado": "pH 7.31 · pCO₂ 52 mmHg · pO₂ 78 mmHg · HCO₃⁻ 26 mmol/L · Lactato 2.8 mmol/L",
+        "respuesta": "pH 7.30 · pCO₂ 55 mmHg · pO₂ 66 mmHg · HCO₃⁻ 27 mmol/L · Lactato 2.2 mmol/L",
+        "estable": "pH 7.34 · pCO₂ 49 mmHg · pO₂ 76 mmHg · HCO₃⁻ 26 mmol/L · Lactato 1.6 mmol/L",
+        "*": "pH 7.25 · pCO₂ 64 mmHg · pO₂ 55 mmHg · HCO₃⁻ 28 mmol/L · Lactato 2.6 mmol/L"
+      }
+    },
+    {
+      "id": "t_quim",
+      "n": "Química sanguínea, electrolitos y CK",
+      "min": 20,
+      "r": "Na 121 mmol/L · K 4.6 mmol/L · Glucosa 54 mg/dL · Creatinina 1.6 mg/dL · CK 1450 U/L · Colesterol total 312 mg/dL"
+    },
+    {
+      "id": "t_bh",
+      "n": "Biometría hemática",
+      "min": 20,
+      "r": "Hb 10.4 g/dL · VCM 104 fL · Leucocitos 7800 /µL · Plaquetas 186 000 /µL. Sin leucocitosis pese a la neumonía."
+    },
+    {
+      "id": "t_tiro",
+      "n": "TSH y T4 libre",
+      "min": 45,
+      "r": "TSH 92 mUI/L · T4L < 0.3 ng/dL"
+    },
+    {
+      "id": "t_cort",
+      "n": "Cortisol sérico basal (antes de esteroide)",
+      "min": 60,
+      "r": "Cortisol 24 µg/dL en muestra previa a la hidrocortisona: eje suprarrenal adecuado; el esteroide podrá suspenderse."
+    },
+    {
+      "id": "t_ecg",
+      "n": "Electrocardiograma",
+      "min": 5,
+      "r": {
+        "isquemia": "Fibrilación auricular a 148 lpm con depresión del ST de 2 mm en V4–V6.",
+        "*": "Bradicardia sinusal a 46 lpm, complejos de bajo voltaje, QT prolongado, ondas T aplanadas. Sin elevación del ST."
+      }
+    },
+    {
+      "id": "t_rx",
+      "n": "Radiografía de tórax portátil",
+      "min": 15,
+      "r": "Cardiomegalia en «garrafa», derrame pleural derecho pequeño y opacidad basal derecha compatible con neumonía."
+    },
+    {
+      "id": "t_eco",
+      "n": "Ecocardiograma en cama (POCUS)",
+      "min": 8,
+      "r": "Derrame pericárdico moderado sin colapso de cavidades derechas (sin tamponade). FEVI conservada. VCI de 15 mm con colapso parcial."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_o2",
+      "n": "Oxígeno y monitoreo continuo con vigilancia de la ventilación",
+      "min": 2,
+      "note": "SpO₂ mejora unos puntos; la pCO₂ seguirá alta mientras respire tan lento."
+    },
+    {
+      "id": "r_dx",
+      "n": "Dextrosa al 50 % 50 mL IV y luego infusión de glucosa al 10 %",
+      "min": 3,
+      "delay": 5,
+      "effects": [
+        {
+          "when": [
+            "respuesta"
+          ],
+          "ifDone": [
+            "r_cal",
+            "r_abx"
+          ],
+          "goto": "estable"
+        }
+      ],
+      "note": "Glucemia de control 110 mg/dL; se deja infusión y glucometrías frecuentes."
+    },
+    {
+      "id": "r_hc",
+      "n": "Hidrocortisona 100 mg IV ahora y luego 50 mg IV cada 6 h",
+      "min": 3,
+      "delay": 10,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "ventilado"
+          ],
+          "ifDone": [
+            "r_lt4",
+            "r_dx",
+            "r_cal",
+            "r_abx"
+          ],
+          "goto": "estable"
+        },
+        {
+          "when": [
+            "inicial",
+            "ventilado"
+          ],
+          "ifDone": [
+            "r_lt4"
+          ],
+          "goto": "respuesta",
+          "note": "Con esteroide y hormona tiroidea la presión empieza a responder."
+        }
+      ],
+      "note": "Se cubre una posible insuficiencia suprarrenal antes de acelerar el metabolismo con hormona tiroidea."
+    },
+    {
+      "id": "r_lt4",
+      "n": "Levotiroxina IV: carga reducida de 100–200 µg (edad e infarto previo), luego 1.6 µg/kg/día al 75 % por vía IV",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "ventilado"
+          ],
+          "ifDone": [
+            "r_hc",
+            "r_dx",
+            "r_cal",
+            "r_abx"
+          ],
+          "goto": "estable"
+        },
+        {
+          "when": [
+            "inicial",
+            "ventilado"
+          ],
+          "ifDone": [
+            "r_hc"
+          ],
+          "goto": "respuesta"
+        },
+        {
+          "when": [
+            "inicial",
+            "ventilado"
+          ],
+          "note": "Sin hidrocortisona previa, la hormona tiroidea puede desenmascarar una crisis suprarrenal; la presión no mejora."
+        },
+        {
+          "when": [
+            "grave"
+          ],
+          "note": "Persiste hipoventilación grave: necesita asegurar la vía aérea y ventilación antes de que la hormona tenga tiempo de actuar."
+        }
+      ],
+      "note": "Se administra en infusión lenta por vía IV."
+    },
+    {
+      "id": "r_vo",
+      "n": "Reiniciar levotiroxina 100 µg VO por sonda nasogástrica",
+      "min": 3,
+      "harm": {
+        "msg": "En el coma mixedematoso la absorción intestinal está muy alterada (íleo, edema de mucosa): la hormona debe darse IV al inicio."
+      },
+      "note": "Se pasa por sonda; no hay cambio clínico."
+    },
+    {
+      "id": "r_alta_dosis",
+      "n": "Levotiroxina 500 µg IV más liotironina 25 µg IV, repitiendo la T3 cada 8 h",
+      "min": 5,
+      "harm": {
+        "msg": "Dosis excesiva en una mujer mayor con cardiopatía isquémica: la hormona en exceso, sobre todo la T3, puede precipitar arritmias o infarto fatales."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "ventilado",
+            "respuesta",
+            "grave"
+          ],
+          "goto": "isquemia"
+        }
+      ],
+      "note": "Se administra el esquema."
+    },
+    {
+      "id": "r_cal",
+      "n": "Calentamiento pasivo con cobijas en ambiente templado",
+      "min": 2,
+      "effects": [
+        {
+          "when": [
+            "respuesta"
+          ],
+          "ifDone": [
+            "r_dx",
+            "r_abx"
+          ],
+          "goto": "estable"
+        }
+      ],
+      "note": "La temperatura sube lentamente, sin caída de la presión."
+    },
+    {
+      "id": "r_activo",
+      "n": "Calentamiento activo externo con manta de aire forzado a máxima temperatura",
+      "min": 3,
+      "harm": {
+        "msg": "Está vasoconstreñida al máximo: el calentamiento activo periférico produce vasodilatación y puede desencadenar colapso cardiovascular."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "respuesta",
+            "ventilado"
+          ],
+          "goto": "grave",
+          "note": "Al vasodilatarse, la presión se desploma."
+        }
+      ],
+      "note": "Se coloca la manta térmica."
+    },
+    {
+      "id": "r_abx",
+      "n": "Hemocultivos y antibiótico IV de amplio espectro empírico",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "respuesta"
+          ],
+          "ifDone": [
+            "r_dx",
+            "r_cal"
+          ],
+          "goto": "estable"
+        }
+      ],
+      "note": "Se toman cultivos e inicia antibiótico; en el coma mixedematoso la infección suele cursar sin fiebre ni leucocitosis."
+    },
+    {
+      "id": "r_liq",
+      "n": "Carga cautelosa de cristaloide isotónico 250–500 mL, vigilando sodio",
+      "min": 10,
+      "delay": 8,
+      "note": "La presión sube discretamente; se vigila el sodio por la hiponatremia."
+    },
+    {
+      "id": "r_glucosado",
+      "n": "Solución glucosada al 5 % 2 L IV a chorro para la hipotensión",
+      "min": 10,
+      "harm": {
+        "msg": "Líquido hipotónico en exceso en una paciente con Na 121: empeora la hiponatremia. La expansión de volumen debe ser cautelosa y con cristaloide isotónico."
+      },
+      "note": "Se pasa la carga; el sodio de control baja a 116 mmol/L."
+    },
+    {
+      "id": "r_iot",
+      "n": "Intubación y ventilación mecánica",
+      "min": 12,
+      "effects": [
+        {
+          "when": [
+            "grave",
+            "inicial"
+          ],
+          "goto": "ventilado"
+        }
+      ],
+      "note": "Secuencia de intubación con dosis reducidas por la hipotensión."
+    },
+    {
+      "id": "r_esperar",
+      "n": "Esperar el resultado de TSH y T4 libre antes de iniciar hormonas",
+      "min": 30,
+      "harm": {
+        "msg": "El tratamiento se inicia con la sospecha clínica; esperar el perfil tiroideo retrasa medidas que salvan la vida."
+      },
+      "note": "Pasan 30 minutos sin tratamiento específico."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Sepsis de origen pulmonar con encefalopatía séptica",
+      "Intoxicación por benzodiacepina y opioide",
+      "Crisis suprarrenal primaria con hipoglucemia",
+      "Coma mixedematoso precipitado por frío e infección",
+      "Hipotermia accidental ambiental aislada",
+      "Evento vascular cerebral de tallo"
+    ],
+    "correct": 3
+  },
+  "disposition": {
+    "options": [
+      "Alta con levotiroxina oral y cita a endocrinología",
+      "Observación 24 h en urgencias",
+      "Hospitalización en piso de medicina interna",
+      "Unidad de cuidados intensivos",
+      "Traslado a otro hospital sin estabilizar"
+    ],
+    "correct": 3,
+    "why": "El consenso recomienda manejar el coma mixedematoso en cuidados intermedios o intensivos: riesgo alto de necesitar ventilación mecánica, hipotensión, hipoglucemia y complicaciones tardías (lesión renal, sangrado digestivo)."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Medir la glucemia en los primeros 10 min",
+        "a": [
+          "t_glu"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Corregir la hipoglucemia en los primeros 20 min",
+        "a": [
+          "r_dx"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Tomar cortisol basal antes de dar hidrocortisona",
+        "a": [
+          "t_cort"
+        ],
+        "before": "r_hc"
+      },
+      {
+        "label": "Hidrocortisona IV en los primeros 30 min",
+        "a": [
+          "r_hc"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Levotiroxina IV con dosis ajustada en los primeros 45 min",
+        "a": [
+          "r_lt4"
+        ],
+        "by": 45
+      },
+      {
+        "label": "Calentamiento pasivo",
+        "a": [
+          "r_cal"
+        ]
+      },
+      {
+        "label": "Antibiótico empírico tras cultivos en la primera hora",
+        "a": [
+          "r_abx"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Preguntar por el apego a la levotiroxina y fármacos recientes",
+        "a": [
+          "h3"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "grave",
+        "label": "Evitó el estupor con hipoventilación grave"
+      },
+      {
+        "state": "isquemia",
+        "label": "Evitó la isquemia por dosis excesiva de hormona"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Mujer mayor con hipotiroidismo posyodo que abandonó la levotiroxina y, tras frío, sedantes y una neumonía sin fiebre, presenta alteración del estado mental, hipotermia, bradicardia, hipoventilación, hipoglucemia e hiponatremia: coma mixedematoso. El tratamiento se inicia por sospecha clínica, sin esperar laboratorios: hidrocortisona, levotiroxina IV con dosis ajustada a edad y cardiopatía, calentamiento pasivo, antibiótico empírico y soporte en UCI.",
+    "points": [
+      "Sospecha coma mixedematoso con: antecedente de hipotiroidismo, deterioro mental de semanas, hipotermia y un factor precipitante (frío, infección, infarto, EVC, sangrado o fármacos como sedantes, analgésicos y diuréticos).",
+      "La mayoría no está en coma: es un hipotiroidismo profundo descompensado. La hipotermia más intensa predice mayor mortalidad.",
+      "Laboratorio típico: T4L muy baja con TSH muy alta (normal o baja si es central), hiponatremia, hipoglucemia, CK y colesterol elevados, anemia macrocítica.",
+      "Hidrocortisona 100 mg IV de inmediato y luego 50 mg cada 6 h en todos los pacientes; toma cortisol antes de la primera dosis para poder suspenderla si el eje es normal.",
+      "Levotiroxina IV (no oral): carga de 200–400 µg, o 100–200 µg en personas mayores, pequeñas o con cardiopatía isquémica o arritmias; luego 1.6 µg/kg/día al 75 % mientras sea IV.",
+      "La liotironina es controvertida: dosis altas pueden causar arritmias o infarto fatales. Resérvala para quien no mejora con levotiroxina.",
+      "Calentamiento pasivo con cobijas; el calentamiento activo periférico puede provocar colapso cardiovascular.",
+      "Antibiótico empírico hasta descartar infección: la fiebre, la taquicardia y la leucocitosis pueden faltar. Corrige la hipoglucemia y expande volumen con cautela vigilando el sodio.",
+      "Vigila la necesidad de ventilación mecánica. La TSH tarda en normalizarse: ajusta con T4L en días alternos."
+    ],
+    "refs": [
+      "Taylor P, Gibb F, Medici M, Parekh D, Moran C, Duntas L, Vaidya B, Dayan C, Boelaert K. Management of endocrine emergencies: joint consensus statement for management of myxoedema coma. European Thyroid Journal 2026;15:ETJ260044. https://doi.org/10.1530/ETJ-26-0044",
+      "Jonklaas J, Bianco AC, Bauer AJ, et al. Guidelines for the treatment of hypothyroidism: prepared by the American Thyroid Association task force on thyroid hormone replacement. Thyroid 2014 24 1670–1751.",
+      "Popoveniuc G, Chandra T, Sud A, et al. A diagnostic scoring system for myxedema coma. Endocr Pract 2014 20 808–817."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Mujer de 70 años con hipotiroidismo sin tratamiento, hipotermia de 33 °C, bradicardia y somnolencia. Antes de administrar levotiroxina IV, ¿qué fármaco debe darse?",
+      "options": [
+        "Liotironina 25 µg IV",
+        "Hidrocortisona 100 mg IV",
+        "Propranolol 1 mg IV",
+        "Fludrocortisona 0.1 mg VO"
+      ],
+      "correct": 1,
+      "why": "Al restaurar el metabolismo, la hormona tiroidea puede desencadenar una crisis suprarrenal si coexiste insuficiencia suprarrenal; por eso se da hidrocortisona 100 mg IV a todos, tomando antes cortisol basal."
+    },
+    {
+      "q": "En un paciente con coma mixedematoso e hipotermia de 32.5 °C, ¿cuál es la medida de recalentamiento recomendada?",
+      "options": [
+        "Manta de aire forzado a máxima temperatura",
+        "Lavado gástrico con solución tibia",
+        "Inmersión en agua tibia",
+        "Calentamiento pasivo con cobijas"
+      ],
+      "correct": 3,
+      "why": "Estos pacientes están vasoconstreñidos al máximo; el calentamiento activo periférico produce vasodilatación y puede causar colapso cardiovascular. Se recomienda calentamiento pasivo."
+    },
+    {
+      "q": "Hombre de 78 años con infarto previo y coma mixedematoso. ¿Cuál es el esquema inicial de levotiroxina más adecuado?",
+      "options": [
+        "100–200 µg IV como carga y luego dosis diaria IV",
+        "400 µg IV más liotironina 25 µg IV cada 8 h",
+        "100 µg VO por sonda nasogástrica cada día",
+        "25 µg VO al día y aumentar cada 2 semanas"
+      ],
+      "correct": 0,
+      "why": "La vía inicial es IV por la mala absorción intestinal. En personas mayores o con cardiopatía isquémica o arritmias se usa una carga menor (100–200 µg) para no precipitar taquiarritmias o infarto."
+    }
+  ]
+}

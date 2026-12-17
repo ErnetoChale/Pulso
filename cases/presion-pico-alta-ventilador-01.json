@@ -1,0 +1,490 @@
+{
+  "id": "presion-pico-alta-ventilador-01",
+  "v": 1,
+  "title": "Suena la alarma de presión alta del ventilador y el paciente desatura",
+  "specialty": "Medicina crítica · Ventilación mecánica",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Keller M, Seam N, Lee B. How I Teach Mechanical Ventilator Waveform Analysis: A Focus on Normal Ventilator Waveforms. ATS Scholar 2026",
+  "setting": "Unidad de cuidados intensivos, 23:10 h",
+  "patient": {
+    "name": "Arturo P.",
+    "age": 52,
+    "sex": "M",
+    "weight": 76,
+    "cc": "Alarma de presión inspiratoria alta y caída de la saturación en un paciente intubado"
+  },
+  "intro": "Enfermería te llama porque el ventilador de la cama 3 no deja de sonar: «presión alta». El paciente está intubado desde hace 2 días por neumonía grave. Hace una hora la presión pico era de 28 cmH₂O; ahora marca 47.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Alarma de presión alta",
+      "v": {
+        "hr": 118,
+        "sbp": 138,
+        "dbp": 82,
+        "rr": 20,
+        "spo2": 88,
+        "t": 37.6
+      },
+      "d": "Volumen control con flujo constante: VT 420 mL, flujo 60 L/min, PEEP 8, FiO₂ 0.50. Presión pico 47 cmH₂O. El volumen entregado es el programado.",
+      "worse": {
+        "after": 22,
+        "to": "obstruccion"
+      }
+    },
+    "obstruccion": {
+      "label": "Obstrucción casi total del tubo",
+      "v": {
+        "hr": 132,
+        "sbp": 150,
+        "dbp": 90,
+        "rr": 20,
+        "spo2": 79,
+        "t": 37.6
+      },
+      "d": "La presión pico llega al límite de 55 cmH₂O y el ventilador corta la inspiración: el volumen entregado cae a 190 mL. Cianosis peribucal.",
+      "worse": {
+        "after": 8,
+        "to": "bradicardia"
+      }
+    },
+    "bradicardia": {
+      "label": "Hipoxemia grave con bradicardia",
+      "v": {
+        "hr": 44,
+        "sbp": 78,
+        "dbp": 40,
+        "rr": 20,
+        "spo2": 62,
+        "t": 37.5
+      },
+      "d": "Bradicardia sinusal por hipoxemia, hipotensión. Apenas entra aire.",
+      "worse": {
+        "after": 5,
+        "to": "paro"
+      }
+    },
+    "ambu": {
+      "label": "Ventilación manual con bolsa",
+      "v": {
+        "hr": 120,
+        "sbp": 132,
+        "dbp": 78,
+        "rr": 18,
+        "spo2": 86,
+        "t": 37.6
+      },
+      "d": "Desconectado del ventilador y ventilado con bolsa y oxígeno al 100 %: la bolsa se siente muy dura y entra poco aire. Gana minutos, pero el problema sigue.",
+      "worse": {
+        "after": 15,
+        "to": "obstruccion"
+      }
+    },
+    "resuelto": {
+      "label": "Vía aérea permeable",
+      "goal": true,
+      "v": {
+        "hr": 98,
+        "sbp": 128,
+        "dbp": 74,
+        "rr": 20,
+        "spo2": 95,
+        "t": 37.6
+      },
+      "d": "Tras aspirar un tapón espeso, la presión pico baja a 29 cmH₂O con meseta de 22: la diferencia pico-meseta vuelve a 7. Saturación de 95 % con FiO₂ 0.50."
+    },
+    "paro": {
+      "label": "Paro cardiaco",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 37.4
+      },
+      "d": "Paro hipóxico por obstrucción completa del tubo endotraqueal; no hay retorno a la circulación espontánea."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué pasó y cuándo empezó la alarma?",
+      "a": "Enfermería refiere que hace 20 minutos empezó a sonar de forma intermitente y desde hace 5 minutos suena con cada respiración. La saturación bajó de 94 a 88 %."
+    },
+    {
+      "id": "h2",
+      "q": "¿Por qué está intubado?",
+      "a": "Neumonía grave adquirida en la comunidad con insuficiencia respiratoria; se intubó hace 2 días."
+    },
+    {
+      "id": "h3",
+      "q": "¿Cómo han sido las secreciones?",
+      "a": "Muy espesas y abundantes; el humidificador se cambió por un filtro intercambiador de calor ayer y lo han aspirado poco en este turno."
+    },
+    {
+      "id": "h4",
+      "q": "¿Qué enfermedades tenía antes?",
+      "a": "Hipertensión arterial. Nunca ha tenido asma ni EPOC."
+    },
+    {
+      "id": "h5",
+      "q": "¿Fuma, toma alcohol o usa drogas?",
+      "a": "Fumaba media cajetilla al día; alcohol los fines de semana."
+    },
+    {
+      "id": "h6",
+      "q": "¿Alergias a medicamentos?",
+      "a": "Ninguna conocida."
+    },
+    {
+      "id": "h7",
+      "q": "¿Se movió el tubo o se hizo algún procedimiento reciente?",
+      "a": "Lo cambiaron de posición hace una hora para el baño. La fijación marca 23 cm en la comisura, igual que en la mañana."
+    },
+    {
+      "id": "h8",
+      "q": "¿Cuáles eran las presiones del ventilador en la mañana?",
+      "a": "Presión pico 28 y meseta 21 cmH₂O con los mismos parámetros."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto general y sedación",
+      "f": "Sedado (RASS −3), sin esfuerzo respiratorio propio, no muerde el tubo. Cianosis peribucal leve."
+    },
+    {
+      "id": "e2",
+      "n": "Auscultación pulmonar",
+      "f": "Ruidos respiratorios presentes y simétricos en ambos hemitórax, disminuidos de forma global; estertores gruesos transmitidos. Sin sibilancias."
+    },
+    {
+      "id": "e3",
+      "n": "Tórax: inspección y percusión",
+      "f": "Expansión simétrica. Tráquea central. Sin enfisema subcutáneo. Percusión sin timpanismo."
+    },
+    {
+      "id": "e4",
+      "n": "Tubo endotraqueal y circuito",
+      "f": "Tubo 7.5 fijo a 23 cm, sin acodaduras visibles. Se oye un gorgoteo dentro del tubo. Hay agua en el circuito."
+    },
+    {
+      "id": "e5",
+      "n": "Cardiovascular",
+      "f": "Taquicardia rítmica, pulsos presentes, llenado capilar de 2 s. Sin ingurgitación yugular."
+    },
+    {
+      "id": "e6",
+      "n": "Curvas del ventilador",
+      "f": "Flujo-tiempo: rectangular y sin cambios (está fijo en volumen control). Volumen-tiempo: rampa lineal normal. Presión-tiempo: el salto vertical inicial (componente flujo × resistencia) es mucho más alto que antes; la pendiente posterior (volumen/distensibilidad) se ve igual."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_pausa",
+      "n": "Pausa inspiratoria: presión meseta",
+      "min": 1,
+      "r": {
+        "resuelto": "Presión pico 29 · meseta 22 cmH₂O. Diferencia pico-meseta 7.",
+        "*": "Presión pico 47 · meseta 22 cmH₂O. Diferencia pico-meseta 25: el aumento está en el componente flujo × resistencia; la distensibilidad no cambió."
+      }
+    },
+    {
+      "id": "t_peep",
+      "n": "Pausa espiratoria: PEEP total",
+      "min": 1,
+      "r": "PEEP total 9 cmH₂O con PEEP programada de 8: sin auto-PEEP importante. El flujo espiratorio regresa a cero antes de la siguiente respiración."
+    },
+    {
+      "id": "t_sonda",
+      "n": "Pasar sonda de aspiración por el tubo",
+      "min": 2,
+      "r": {
+        "resuelto": "La sonda pasa libre; secreciones escasas.",
+        "*": "La sonda avanza con dificultad a 20 cm y se obtiene un poco de secreción muy espesa y amarillenta."
+      }
+    },
+    {
+      "id": "t_gaso",
+      "n": "Gasometría arterial",
+      "min": 6,
+      "r": {
+        "resuelto": "pH 7.36 · pCO₂ 46 mmHg · pO₂ 78 mmHg · HCO₃ 25 mEq/L",
+        "*": "pH 7.26 · pCO₂ 58 mmHg · pO₂ 54 mmHg · HCO₃ 25 mEq/L"
+      }
+    },
+    {
+      "id": "t_rx",
+      "n": "Radiografía de tórax portátil",
+      "min": 20,
+      "r": "Tubo endotraqueal 4 cm por encima de la carina. Consolidación basal derecha conocida, sin cambios. Sin neumotórax ni nuevas opacidades."
+    },
+    {
+      "id": "t_us",
+      "n": "Ultrasonido pulmonar",
+      "min": 5,
+      "r": "Deslizamiento pleural presente en ambos lados: descarta neumotórax en los puntos explorados. Consolidación basal derecha conocida."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_asp",
+      "n": "Aspirar el tubo endotraqueal (con instilación mínima si el tapón es muy espeso)",
+      "min": 4,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "obstruccion",
+            "ambu"
+          ],
+          "goto": "resuelto",
+          "note": "Sale un tapón de moco espeso de 3 cm. La presión pico baja de inmediato."
+        },
+        {
+          "when": [
+            "bradicardia"
+          ],
+          "goto": "ambu",
+          "note": "Se retira el tapón y mejora la entrada de aire; persiste hipoxemia por unos minutos."
+        }
+      ],
+      "note": "Aspiración con técnica estéril."
+    },
+    {
+      "id": "r_bolsa",
+      "n": "Desconectar del ventilador y ventilar con bolsa y O₂ al 100 %",
+      "min": 2,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "obstruccion",
+            "bradicardia"
+          ],
+          "goto": "ambu"
+        }
+      ],
+      "note": "Si la bolsa se siente dura, el problema está en el tubo o en el paciente, no en el ventilador."
+    },
+    {
+      "id": "r_fio2",
+      "n": "Subir la FiO₂ a 1.0 mientras se busca la causa",
+      "min": 1,
+      "delay": 5,
+      "note": "Mejora unos puntos la saturación."
+    },
+    {
+      "id": "r_reint",
+      "n": "Retirar el tubo y reintubar",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "obstruccion",
+            "bradicardia"
+          ],
+          "goto": "resuelto",
+          "note": "El tubo retirado venía casi ocluido por secreciones."
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "ambu",
+          "resuelto"
+        ],
+        "msg": "Cambiar el tubo sin intentar primero la aspiración expone a una vía aérea difícil y a hipoxemia; se reserva para cuando la sonda no pasa o la aspiración falla."
+      },
+      "note": "Se reintuba con videolaringoscopio."
+    },
+    {
+      "id": "r_pc",
+      "n": "Cambiar a presión control para que deje de sonar la alarma",
+      "min": 3,
+      "goto": "obstruccion",
+      "when": [
+        "inicial",
+        "ambu"
+      ],
+      "harm": {
+        "msg": "En presión control la presión queda fija y el volumen pasa a ser la variable: con la resistencia alta el volumen corriente cae y empeora la hipoxemia. Solo cambia qué curva te avisa del problema."
+      },
+      "note": "Se silencia la alarma de presión, pero ahora el volumen entregado es de 210 mL."
+    },
+    {
+      "id": "r_flujo",
+      "n": "Bajar el flujo inspiratorio a 40 L/min",
+      "min": 2,
+      "note": "La presión pico baja algo porque disminuye el componente flujo × resistencia, pero la resistencia sigue alta: el problema no se ha resuelto."
+    },
+    {
+      "id": "r_aguja",
+      "n": "Descompresión con aguja en el 2.º espacio intercostal derecho",
+      "min": 3,
+      "harm": {
+        "msg": "En el neumotórax a tensión sube también la meseta (cae la distensibilidad) y hay asimetría o hipotensión. Aquí la meseta es normal y el deslizamiento pleural está presente: la punción puede causar un neumotórax."
+      },
+      "note": "Sale aire a la jeringa al atravesar el pulmón; no cambian las presiones."
+    },
+    {
+      "id": "r_furo",
+      "n": "Furosemida 40 mg IV por probable edema pulmonar",
+      "min": 3,
+      "harm": {
+        "msg": "El edema baja la distensibilidad y aumenta tanto la pico como la meseta; aquí la meseta no cambió. El diurético no resuelve un problema de resistencia."
+      },
+      "note": "Se administra."
+    },
+    {
+      "id": "r_bnm",
+      "n": "Bolo de sedante y bloqueador neuromuscular",
+      "min": 3,
+      "harm": {
+        "msg": "El paciente ya está pasivo y sin asincronía: la sedación y el bloqueo no bajan la resistencia del tubo y retrasan la solución."
+      },
+      "note": "Se administra; la presión pico sigue en 47."
+    },
+    {
+      "id": "r_salb",
+      "n": "Salbutamol inhalado por el circuito",
+      "min": 3,
+      "note": "No hay sibilancias ni historia de broncoespasmo; la presión pico no cambia."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Neumotórax a tensión del lado derecho",
+      "Intubación selectiva del bronquio principal derecho",
+      "Edema pulmonar con caída de la distensibilidad",
+      "Hiperinflación dinámica con auto-PEEP",
+      "Obstrucción del tubo endotraqueal por tapón de secreciones",
+      "Broncoespasmo grave por hiperreactividad bronquial"
+    ],
+    "correct": 4
+  },
+  "disposition": {
+    "options": [
+      "Extubar hoy porque ya resolvió la alarma",
+      "Continuar en UCI con humidificación adecuada y aspiración programada",
+      "Trasladar a piso con oxígeno por cánula",
+      "Programar traqueostomía urgente esta noche",
+      "Trasladar a quirófano para broncoscopia rígida"
+    ],
+    "correct": 1,
+    "why": "La causa se resolvió con aspiración, pero la neumonía y la ventilación mecánica continúan: sigue en UCI con humidificación y vigilancia de las presiones."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Revisar al paciente, el tubo y las curvas del ventilador al llegar",
+        "a": [
+          "e6",
+          "e4"
+        ],
+        "by": 5
+      },
+      {
+        "label": "Medir la presión meseta con pausa inspiratoria",
+        "a": [
+          "t_pausa"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Comprobar si la sonda de aspiración pasa por el tubo",
+        "a": [
+          "t_sonda"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Aspirar el tubo antes de que se ocluya por completo",
+        "a": [
+          "r_asp"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Descartar neumotórax con exploración o ultrasonido",
+        "a": [
+          "e2",
+          "e3",
+          "t_us"
+        ]
+      },
+      {
+        "label": "Preguntar por las presiones previas",
+        "a": [
+          "h8"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "obstruccion",
+        "label": "Evitó la obstrucción casi total del tubo"
+      },
+      {
+        "state": "bradicardia",
+        "label": "Evitó la bradicardia por hipoxemia"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "En volumen control, la presión pico subió de 28 a 47 cmH₂O con la meseta sin cambios (22): la diferencia pico-meseta de 25 señala un problema de resistencia (flujo × resistencia), no de distensibilidad. La causa fue un tapón de secreciones espesas en el tubo, que se resolvió con aspiración.",
+    "points": [
+      "Ecuación de movimiento: Paw = flujo × resistencia + volumen/distensibilidad + PEEP total. Es la ley de Ohm aplicada al ventilador.",
+      "Presión pico: depende de los cinco componentes. Presión meseta (pausa inspiratoria, flujo cero): desaparece flujo × resistencia y solo refleja volumen, distensibilidad y PEEP total.",
+      "Pico alta con meseta normal (diferencia pico-meseta amplia) = aumento de resistencia: tubo con secreciones, acodado o mordido, broncoespasmo.",
+      "Pico y meseta altas = caída de la distensibilidad: neumotórax, intubación selectiva, edema, atelectasia, SDRA, distensión abdominal.",
+      "En volumen control fijas el flujo y el volumen; la curva de presión es la variable y la que te muestra el cambio de mecánica. En presión control es al revés: la presión está fija y cambian el flujo y el volumen.",
+      "Con flujo constante, el salto vertical inicial de la curva de presión es flujo × resistencia, y la pendiente es volumen/distensibilidad.",
+      "La pausa espiratoria mide la PEEP total y descarta auto-PEEP.",
+      "Cambiar de modo o bajar el flujo para silenciar la alarma no corrige la causa; busca y trata el problema."
+    ],
+    "refs": [
+      "Keller M, Seam N, Lee B. How I Teach Mechanical Ventilator Waveform Analysis: A Focus on Normal Ventilator Waveforms. ATS Scholar. 2026;7(3):233–240. doi:10.1093/atsscholar/aapag020",
+      "Keller M, Applefeld W, Acho M, Lee BW. How I teach auto-PEEP: applying the physiology of expiration. ATS Sch. 2022;3:610-624.",
+      "Chatburn RL, El-Khatib M, Mireles-Cabodevila E. A taxonomy for mechanical ventilation: 10 fundamental maxims. Respir Care. 2014;59:1747-1763."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Paciente en volumen control con presión pico de 45 y meseta de 21 cmH₂O (antes 27 y 20). ¿Qué componente de la ecuación de movimiento cambió?",
+      "options": [
+        "Volumen/distensibilidad",
+        "PEEP total",
+        "Flujo × resistencia",
+        "Esfuerzo muscular del paciente"
+      ],
+      "correct": 2,
+      "why": "La meseta, que no incluye flujo × resistencia, no cambió; el aumento de la pico se explica por mayor resistencia de la vía aérea o del tubo."
+    },
+    {
+      "q": "¿Cuál de estas causas eleva tanto la presión pico como la presión meseta?",
+      "options": [
+        "Neumotórax a tensión",
+        "Tubo endotraqueal mordido",
+        "Secreciones en el tubo",
+        "Broncoespasmo"
+      ],
+      "correct": 0,
+      "why": "El neumotórax disminuye la distensibilidad (volumen/distensibilidad), lo que eleva la meseta y, por ende, la pico. Las otras tres aumentan la resistencia."
+    },
+    {
+      "q": "En ventilación en presión control, si aumenta la resistencia de la vía aérea, ¿qué se espera?",
+      "options": [
+        "Sube la presión pico",
+        "Sube la presión meseta",
+        "Aumenta el flujo inspiratorio máximo",
+        "Disminuye el volumen corriente entregado"
+      ],
+      "correct": 3,
+      "why": "En presión control la presión está fija; el flujo y el volumen son las variables, así que con más resistencia entra menos flujo y menos volumen."
+    }
+  ]
+}

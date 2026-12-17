@@ -1,0 +1,573 @@
+{
+  "id": "epoc-exacerbacion-hipercapnica-01",
+  "v": 1,
+  "title": "Hombre de 68 años con flemas verdes que ya no puede ni caminar al baño",
+  "specialty": "Urgencias · Neumología",
+  "level": "Intermedio",
+  "source": "Caso modelo basado en: GOLD 2027 Report, capítulo 4 «Management of exacerbations»",
+  "setting": "Urgencias de hospital general, 06:40 h",
+  "patient": {
+    "name": "Rogelio M.",
+    "age": 68,
+    "sex": "M",
+    "weight": 61,
+    "cc": "Falta de aire que empeora desde hace 3 días, con más flemas"
+  },
+  "intro": "Lo trae su hija en silla de ruedas. Está sentado en posición de trípode, respira con los labios fruncidos y se le nota el esfuerzo en el cuello. Contesta con frases cortas.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Ingreso",
+      "v": {
+        "hr": 112,
+        "sbp": 152,
+        "dbp": 86,
+        "rr": 30,
+        "spo2": 82,
+        "t": 37.8
+      },
+      "d": "Taquipneico, usa músculos accesorios, habla en frases cortas. Alerta pero ansioso. Respira aire ambiente.",
+      "worse": {
+        "after": 25,
+        "to": "narcosis"
+      }
+    },
+    "parcial": {
+      "label": "Oxígeno y broncodilatador",
+      "v": {
+        "hr": 106,
+        "sbp": 148,
+        "dbp": 84,
+        "rr": 28,
+        "spo2": 89,
+        "t": 37.8
+      },
+      "d": "Algo menos de sibilancias, pero sigue con tiraje y respiración paradójica leve. Persiste la acidosis respiratoria.",
+      "worse": {
+        "after": 30,
+        "to": "narcosis"
+      }
+    },
+    "vni": {
+      "label": "En ventilación no invasiva",
+      "v": {
+        "hr": 98,
+        "sbp": 140,
+        "dbp": 80,
+        "rr": 23,
+        "spo2": 90,
+        "t": 37.7
+      },
+      "d": "Tolera la mascarilla oronasal, mejor sincronía, menos uso de accesorios. Falta completar el tratamiento farmacológico de la exacerbación.",
+      "worse": {
+        "after": 45,
+        "to": "narcosis"
+      }
+    },
+    "estable": {
+      "label": "Respuesta a VNI y tratamiento",
+      "goal": true,
+      "v": {
+        "hr": 90,
+        "sbp": 136,
+        "dbp": 78,
+        "rr": 20,
+        "spo2": 91,
+        "t": 37.3
+      },
+      "d": "Más tranquilo, habla en frases completas con la VNI. Control de gases con pH en mejoría y PaCO₂ en descenso."
+    },
+    "narcosis": {
+      "label": "Narcosis por CO₂",
+      "v": {
+        "hr": 124,
+        "sbp": 160,
+        "dbp": 92,
+        "rr": 12,
+        "spo2": 80,
+        "t": 37.8
+      },
+      "d": "Somnoliento, solo abre los ojos al estímulo fuerte, asterixis. Respiraciones superficiales. No protege bien la vía aérea.",
+      "worse": {
+        "after": 15,
+        "to": "paro"
+      }
+    },
+    "iot": {
+      "label": "Intubado en UCI",
+      "v": {
+        "hr": 108,
+        "sbp": 118,
+        "dbp": 70,
+        "rr": 16,
+        "spo2": 92,
+        "t": 37.6
+      },
+      "d": "Intubado con ventilación mecánica invasiva y trasladado a terapia intensiva. La ventilación invasiva tras fracasar o llegar tarde a la VNI aumenta morbilidad, estancia y mortalidad."
+    },
+    "paro": {
+      "label": "Paro cardiorrespiratorio",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 37.0
+      },
+      "d": "Paro respiratorio por acidosis hipercápnica grave que evoluciona a asistolia pese a la reanimación."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasó y cómo empezó?",
+      "a": "Hace 5 días le dio gripa. Desde hace 3 días le falta más el aire, tose más y saca flemas verdes, más que de costumbre. Anoche no pudo dormir acostado."
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué enfermedades tiene?",
+      "a": "EPOC desde hace 8 años; le dijeron que era «avanzada». Hipertensión. Nunca le han dicho que tenga asma ni problemas del corazón."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué medicamentos usa?",
+      "a": "Un inhalador de tiotropio diario y salbutamol de rescate; en los últimos 2 días lo usó «cada rato» sin alivio. Losartán 50 mg al día. No usa oxígeno en casa."
+    },
+    {
+      "id": "h4",
+      "q": "¿Ha tenido crisis así antes o lo han internado?",
+      "a": "El año pasado estuvo 6 días internado por lo mismo; le pusieron «una mascarilla con aire a presión». Nunca lo han intubado."
+    },
+    {
+      "id": "h5",
+      "q": "¿Fuma, toma alcohol o usa drogas?",
+      "a": "Fumó una cajetilla diaria por 45 años; dejó hace 2 años. No toma alcohol ni usa drogas."
+    },
+    {
+      "id": "h6",
+      "q": "¿Tiene alergias a medicamentos?",
+      "a": "No conocidas."
+    },
+    {
+      "id": "h7",
+      "q": "¿Ha tenido dolor en el pecho, hinchazón de piernas o tos con sangre?",
+      "a": "No ha tenido dolor de pecho ni sangre en las flemas. Las piernas no se le hinchan más de lo habitual."
+    },
+    {
+      "id": "h8",
+      "q": "¿Ha tenido fiebre?",
+      "a": "Se ha sentido caliente desde ayer, no se tomó la temperatura."
+    },
+    {
+      "id": "h9",
+      "q": "¿Ha hablado con su familia sobre qué medidas quiere si se pone grave?",
+      "a": "Su hija dice que él quiere «todo lo que se pueda hacer»; no tiene voluntad anticipada por escrito."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto, estado de alerta y trabajo respiratorio",
+      "f": "Alerta, orientado, ansioso. Posición de trípode, tiraje supraclavicular e intercostal, respiración con labios fruncidos. Leve movimiento paradójico del abdomen."
+    },
+    {
+      "id": "e2",
+      "n": "Auscultación pulmonar",
+      "f": "Murmullo vesicular disminuido en forma global, espiración prolongada, sibilancias y estertores gruesos dispersos que cambian con la tos. Sin asimetría."
+    },
+    {
+      "id": "e3",
+      "n": "Tórax e inspección",
+      "f": "Tórax en tonel, hiperresonancia bilateral. Tráquea central. Expansión simétrica."
+    },
+    {
+      "id": "e4",
+      "n": "Cardiovascular y congestión",
+      "f": "Taquicardia rítmica, sin galope ni soplos. Ingurgitación yugular leve con la espiración forzada. Edema maleolar +, sin cambios según la hija."
+    },
+    {
+      "id": "e5",
+      "n": "Extremidades",
+      "f": "Sin asimetría ni dolor en pantorrillas. Acropaquias ausentes. Cianosis distal leve."
+    },
+    {
+      "id": "e6",
+      "n": "Neurológico",
+      "f": "Glasgow 15, sin asterixis por ahora. Sin focalización."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_gaso",
+      "n": "Gasometría arterial",
+      "min": 10,
+      "r": {
+        "inicial": "pH 7.28 · PaCO₂ 68 mmHg · PaO₂ 47 mmHg · HCO₃⁻ 31 mmol/L · Lactato 1.4 mmol/L (aire ambiente)",
+        "parcial": "pH 7.29 · PaCO₂ 70 mmHg · PaO₂ 58 mmHg · HCO₃⁻ 32 mmol/L (Venturi 28 %)",
+        "vni": "pH 7.32 · PaCO₂ 62 mmHg · PaO₂ 61 mmHg · HCO₃⁻ 31 mmol/L (VNI)",
+        "estable": "pH 7.36 · PaCO₂ 55 mmHg · PaO₂ 63 mmHg · HCO₃⁻ 30 mmol/L (VNI)",
+        "narcosis": "pH 7.17 · PaCO₂ 94 mmHg · PaO₂ 52 mmHg · HCO₃⁻ 33 mmol/L",
+        "iot": "pH 7.30 · PaCO₂ 66 mmHg · PaO₂ 78 mmHg · HCO₃⁻ 31 mmol/L",
+        "*": "pH 7.28 · PaCO₂ 68 mmHg · PaO₂ 47 mmHg · HCO₃⁻ 31 mmol/L"
+      }
+    },
+    {
+      "id": "t_rx",
+      "n": "Radiografía de tórax",
+      "min": 15,
+      "r": "Hiperinsuflación con aplanamiento de diafragmas y aumento del espacio retroesternal. Engrosamiento peribronquial. Sin consolidación, sin neumotórax, sin derrame. Silueta cardiaca normal."
+    },
+    {
+      "id": "t_bh",
+      "n": "Biometría hemática",
+      "min": 20,
+      "r": "Leucocitos 13.8 ×10³/µL · Neutrófilos 82 % · Eosinófilos 0.09 ×10³/µL · Hemoglobina 15.9 g/dL · Plaquetas 268 ×10³/µL"
+    },
+    {
+      "id": "t_qs",
+      "n": "Química sanguínea, electrolitos y PCR",
+      "min": 20,
+      "r": "Glucosa 128 mg/dL · Creatinina 0.9 mg/dL · Sodio 138 mmol/L · Potasio 4.1 mmol/L · PCR 46 mg/L"
+    },
+    {
+      "id": "t_card",
+      "n": "ECG, troponina y NT-proBNP",
+      "min": 25,
+      "r": "ECG: taquicardia sinusal a 110 lpm, onda P pulmonar, sin cambios agudos del ST. Troponina I de alta sensibilidad 9 ng/L (normal). NT-proBNP 310 pg/mL."
+    },
+    {
+      "id": "t_esputo",
+      "n": "Cultivo de expectoración",
+      "min": 60,
+      "r": "Tinción de Gram: abundantes polimorfonucleares y cocobacilos gramnegativos. Cultivo final en 48–72 h."
+    },
+    {
+      "id": "t_dimero",
+      "n": "Dímero D",
+      "min": 20,
+      "r": "Dímero D 0.42 µg/mL FEU (normal). Con probabilidad clínica baja, hace poco probable una TEP."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_o2",
+      "n": "Oxígeno controlado con mascarilla Venturi al 28 %, meta de SpO₂ 88–92 %",
+      "min": 2,
+      "delay": 10,
+      "note": "La SpO₂ sube sin hiperoxia. Hay que vigilar la PaCO₂ con gasometría."
+    },
+    {
+      "id": "r_o2alto",
+      "n": "Mascarilla con reservorio a 15 L/min para «llevarlo a 100 %»",
+      "min": 2,
+      "harm": {
+        "msg": "En la EPOC con retención de CO₂ el oxígeno a flujo alto sin control empeora la hipercapnia y la acidosis. El oxígeno debe ser controlado y titulado."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "parcial",
+            "vni"
+          ],
+          "goto": "narcosis",
+          "note": "La SpO₂ llega a 99 %, pero 15 minutos después está somnoliento."
+        }
+      ],
+      "note": "Se coloca."
+    },
+    {
+      "id": "r_bd",
+      "n": "Salbutamol 2.5 mg + bromuro de ipratropio 500 µg nebulizados con aire comprimido, cada hora por 2–3 dosis",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "parcial",
+          "note": "Mejora un poco el broncoespasmo, pero persiste el trabajo respiratorio."
+        },
+        {
+          "when": [
+            "vni"
+          ],
+          "ifDone": [
+            "r_pred",
+            "r_abx"
+          ],
+          "goto": "estable"
+        }
+      ],
+      "note": "Se nebuliza con aire, no con oxígeno, para no elevar la PaCO₂; el oxígeno sigue por puntas o Venturi."
+    },
+    {
+      "id": "r_vni",
+      "n": "Ventilación no invasiva binivel con mascarilla oronasal",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "parcial"
+          ],
+          "goto": "vni",
+          "note": "Se ajusta la presión inspiratoria; mejora la sincronía y baja la frecuencia respiratoria."
+        }
+      ],
+      "harm": {
+        "when": [
+          "narcosis"
+        ],
+        "msg": "Con deterioro del estado de alerta y sin protección de la vía aérea ya hay indicación de ventilación invasiva; insistir con VNI retrasa la intubación."
+      },
+      "note": "Se coloca VNI con monitoreo continuo."
+    },
+    {
+      "id": "r_pred",
+      "n": "Prednisona 40 mg VO al día por 5 días",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "vni"
+          ],
+          "ifDone": [
+            "r_bd",
+            "r_abx"
+          ],
+          "goto": "estable"
+        }
+      ],
+      "delay": 10,
+      "note": "La vía oral es tan eficaz como la intravenosa si puede deglutir."
+    },
+    {
+      "id": "r_abx",
+      "n": "Amoxicilina/ácido clavulánico 875/125 mg VO cada 12 h por 5 días",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "vni"
+          ],
+          "ifDone": [
+            "r_bd",
+            "r_pred"
+          ],
+          "goto": "estable"
+        }
+      ],
+      "delay": 5,
+      "note": "Indicado: esputo purulento con más disnea y requiere ventilación mecánica no invasiva."
+    },
+    {
+      "id": "r_hbpm",
+      "n": "Enoxaparina 40 mg SC cada 24 h (profilaxis de trombosis)",
+      "min": 2,
+      "note": "Profilaxis indicada en el paciente hospitalizado con exacerbación."
+    },
+    {
+      "id": "r_amino",
+      "n": "Aminofilina IV en bolo e infusión",
+      "min": 5,
+      "harm": {
+        "msg": "Las metilxantinas IV no se recomiendan en la exacerbación de EPOC por sus efectos adversos (arritmias, náusea, convulsiones) sin beneficio claro."
+      },
+      "note": "Presenta palpitaciones y extrasístoles frecuentes."
+    },
+    {
+      "id": "r_benzo",
+      "n": "Diazepam 5 mg IV para la ansiedad",
+      "min": 2,
+      "harm": {
+        "msg": "La ansiedad aquí es hipoxemia e hipercapnia. Un sedante deprime el impulso respiratorio y precipita narcosis por CO₂."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "parcial",
+            "vni"
+          ],
+          "goto": "narcosis"
+        }
+      ],
+      "note": "Se administra."
+    },
+    {
+      "id": "r_iot",
+      "n": "Intubación orotraqueal y ventilación mecánica invasiva",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "narcosis"
+          ],
+          "goto": "iot"
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "parcial",
+          "vni",
+          "estable"
+        ],
+        "msg": "Con acidosis respiratoria y paciente alerta, la VNI es el modo inicial: reduce intubación y mortalidad. Intubar de entrada expone a neumonía asociada a ventilador, barotrauma y ventilación prolongada."
+      },
+      "note": "Secuencia rápida de intubación y traslado a UCI."
+    },
+    {
+      "id": "r_alta",
+      "n": "Alta con prednisona y antibiótico por vía oral",
+      "min": 5,
+      "harm": {
+        "msg": "Tiene insuficiencia respiratoria hipercápnica con acidosis: requiere hospitalización con VNI y monitoreo, no manejo ambulatorio."
+      },
+      "note": "El adscrito suspende el egreso."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Neumonía adquirida en la comunidad con sepsis grave",
+      "Insuficiencia cardiaca aguda con edema pulmonar",
+      "Exacerbación grave de EPOC con hipercapnia",
+      "Tromboembolia pulmonar aguda de riesgo intermedio",
+      "Neumotórax espontáneo secundario a enfisema",
+      "Crisis asmática grave en el adulto mayor"
+    ],
+    "correct": 2
+  },
+  "disposition": {
+    "options": [
+      "Alta a domicilio con tratamiento oral",
+      "Observación en urgencias 6 horas y alta",
+      "Piso de medicina interna sin monitoreo continuo",
+      "Unidad de cuidados intermedios respiratorios o UCI para VNI con monitoreo",
+      "Quirófano para pleurostomía"
+    ],
+    "correct": 3,
+    "why": "Si requiere VNI o flujo alto, debe ingresar a un área con monitoreo y personal entrenado en insuficiencia respiratoria aguda. Si fracasa la VNI o se deteriora el estado de alerta, pasa a UCI para ventilación invasiva."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Oxígeno controlado (Venturi) en los primeros 10 min",
+        "a": [
+          "r_o2"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Broncodilatador de acción corta (SABA ± SAMA) en los primeros 15 min",
+        "a": [
+          "r_bd"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Gasometría arterial para decidir soporte ventilatorio",
+        "a": [
+          "t_gaso"
+        ],
+        "by": 20
+      },
+      {
+        "label": "VNI ante acidosis respiratoria (pH ≤ 7.35, PaCO₂ ≥ 45) antes de 45 min",
+        "a": [
+          "r_vni"
+        ],
+        "by": 45
+      },
+      {
+        "label": "Esteroide sistémico en la primera hora",
+        "a": [
+          "r_pred"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Antibiótico en la primera hora (esputo purulento y ventilación mecánica)",
+        "a": [
+          "r_abx"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Buscar condiciones que simulan o agravan la exacerbación (Rx, ECG/troponina)",
+        "a": [
+          "t_rx",
+          "t_card"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "narcosis",
+        "label": "Evitó la narcosis por CO₂"
+      },
+      {
+        "state": "iot",
+        "label": "Evitó la intubación"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Exacerbación grave de EPOC (clasificación de Roma) desencadenada por infección viral con sobreinfección: disnea, aumento de volumen y purulencia del esputo, FR 30, FC 112, SpO₂ 82 % y gasometría con pH 7.28 y PaCO₂ 68 mmHg. Requiere oxígeno controlado, broncodilatadores de acción corta, prednisona 40 mg por 5 días, antibiótico por 5 días y VNI en un área con monitoreo.",
+    "points": [
+      "La gravedad de la exacerbación se clasifica a la cabecera del paciente (propuesta de Roma): disnea EVA ≥ 5, FR ≥ 24, FC ≥ 95, SaO₂ < 92 % y PCR ≥ 10 mg/L; es grave si además hay hipercapnia y acidosis (PaCO₂ > 45 mmHg y pH < 7.35).",
+      "Descarta lo que simula o agrava una exacerbación: neumonía, TEP, insuficiencia cardiaca, infarto, arritmias y neumotórax. El riesgo cardiovascular se mantiene alto hasta un año después.",
+      "Oxígeno controlado y titulado (Venturi) vigilando la PaCO₂; las nebulizaciones se dan con aire y no con oxígeno para no subir la PaCO₂.",
+      "Broncodilatadores iniciales: SABA con o sin anticolinérgico de acción corta. Las metilxantinas IV no se recomiendan.",
+      "Esteroide sistémico: 40 mg de prednisona al día por 5 días; la vía oral equivale a la IV. Cursos más largos se asocian a neumonía y mortalidad.",
+      "Antibiótico (5 días) si hay esputo purulento con otro síntoma cardinal, cultivo previo positivo o necesidad de ventilación mecánica (invasiva o no invasiva). Elegir según resistencias locales: aminopenicilina con clavulanato, macrólido o tetraciclina.",
+      "La VNI es el modo inicial en la insuficiencia respiratoria por exacerbación: indicada con pH ≤ 7.35 y PaCO₂ ≥ 45 mmHg, disnea grave con fatiga muscular o hipoxemia persistente. Reduce intubación y mortalidad.",
+      "Intubar si no tolera o fracasa la VNI, hay deterioro del estado de alerta, paro, aspiración, inestabilidad hemodinámica o arritmias graves. No sedes al paciente con hipercapnia.",
+      "Al egreso: broncodilatadores de acción prolongada lo antes posible (considerar añadir ICS si hay eosinófilos elevados), vacunas, rehabilitación temprana y cita en menos de un mes."
+    ],
+    "refs": [
+      "Global Initiative for Chronic Obstructive Lung Disease (GOLD). Global Strategy for the Diagnosis, Management, and Prevention of Chronic Obstructive Pulmonary Disease: 2027 Report. GOLD; 2026. www.goldcopd.org",
+      "Leuppi JD, Schuetz P, Bingisser R, et al. Short-term vs conventional glucocorticoid therapy in acute exacerbations of chronic obstructive pulmonary disease: the REDUCE randomized clinical trial. JAMA 2013; 309(21): 2223-31.",
+      "Brochard L, Mancebo J, Wysocki M, et al. Noninvasive ventilation for acute exacerbations of chronic obstructive pulmonary disease. N Engl J Med 1995; 333(13): 817-22."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Hombre de 70 años con EPOC que llega con exacerbación. Gasometría: pH 7.31, PaCO₂ 62 mmHg. Está alerta y coopera. ¿Cuál es el soporte ventilatorio inicial de elección?",
+      "options": [
+        "Intubación orotraqueal inmediata",
+        "Mascarilla con reservorio a 15 L/min",
+        "Ventilación mecánica no invasiva",
+        "Estimulante respiratorio IV"
+      ],
+      "correct": 2,
+      "why": "La acidosis respiratoria (PaCO₂ ≥ 45 mmHg y pH ≤ 7.35) es indicación de VNI, el modo inicial en la exacerbación de EPOC; reduce intubación y mortalidad. Los estimulantes respiratorios no se recomiendan."
+    },
+    {
+      "q": "Según GOLD, ¿qué esquema de esteroide sistémico se recomienda en una exacerbación moderada o grave de EPOC?",
+      "options": [
+        "Prednisona 40 mg al día por 5 días",
+        "Metilprednisolona 1 g IV por 3 días",
+        "Prednisona 60 mg al día por 14 días con reducción",
+        "Ninguno; solo budesonida inhalada a dosis habitual"
+      ],
+      "correct": 0,
+      "why": "Se recomiendan 40 mg de prednisona o equivalente al día por 5 días (estudio REDUCE). La vía oral es igual de eficaz que la IV y los cursos largos aumentan neumonía y mortalidad."
+    },
+    {
+      "q": "¿En cuál de estos pacientes con exacerbación de EPOC está indicado el antibiótico?",
+      "options": [
+        "Tos seca y sibilancias tras un resfriado, sin cambios en el esputo",
+        "Disnea leve, esputo blanco de volumen habitual y procalcitonina baja",
+        "Solo fiebre de 37.6 °C sin otros cambios",
+        "Más disnea y esputo purulento, y requiere VNI"
+      ],
+      "correct": 3,
+      "why": "El antibiótico se indica con purulencia del esputo más otro síntoma cardinal (disnea, fiebre o volumen), cultivo previo positivo o necesidad de ventilación mecánica invasiva o no invasiva. GOLD no recomienda decidir con protocolos de procalcitonina."
+    }
+  ]
+}

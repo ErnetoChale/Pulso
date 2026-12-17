@@ -1,0 +1,333 @@
+{
+  "id": "cad-euglucemica-embarazo-01",
+  "v": 1,
+  "title": "Embarazada de 32 semanas con vómito y glucosa «normal»",
+  "specialty": "Ginecología y obstetricia · Medicina crítica",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Rowe JC IV, et al. Diagnosis and Management of Euglycemic Diabetic Ketoacidosis in Pregnancy. Obstet Gynecol 2026",
+  "setting": "Urgencias obstétricas, 22:30 h",
+  "patient": {
+    "name": "Daniela P.",
+    "age": 27,
+    "sex": "F",
+    "weight": 72,
+    "cc": "Vómito, dolor abdominal y cansancio desde hace 2 días"
+  },
+  "intro": "Llega con su pareja. Respira rápido y se ve agotada. «Tengo diabetes tipo 1, pero no creo que sea eso: mi azúcar ha estado bien, en 130 o 140. Creo que me cayó mal algo; en la casa todos tuvieron diarrea.»",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Ingreso: acidosis con glucosa casi normal",
+      "v": { "hr": 116, "sbp": 104, "dbp": 62, "rr": 28, "spo2": 98, "t": 37.4 },
+      "d": "Alerta pero decaída, respiraciones profundas y rápidas, mucosas secas. Náusea constante. La glucemia capilar no explica lo mal que se ve.",
+      "worse": { "after": 40, "to": "grave" }
+    },
+    "grave": {
+      "label": "Acidosis grave y sufrimiento fetal",
+      "v": { "hr": 134, "sbp": 86, "dbp": 48, "rr": 34, "spo2": 97, "t": 37.3 },
+      "d": "Somnolienta, respiración de Kussmaul franca, extremidades frías. El registro fetal muestra desaceleraciones tardías recurrentes.",
+      "worse": { "after": 35, "to": "muerte" }
+    },
+    "liquidos": {
+      "label": "Volumen en curso, sin frenar la cetogénesis",
+      "v": { "hr": 104, "sbp": 112, "dbp": 66, "rr": 26, "spo2": 98, "t": 37.3 },
+      "d": "Mejoran la presión y el pulso, empieza a orinar. Sigue con respiración profunda: sin insulina no se detiene la producción de cetonas.",
+      "worse": { "after": 45, "to": "inicial" }
+    },
+    "hipoglucemia": {
+      "label": "Hipoglucemia por insulina sin dextrosa",
+      "v": { "hr": 122, "sbp": 108, "dbp": 64, "rr": 26, "spo2": 98, "t": 37.1 },
+      "d": "Diaforética, temblorosa y confusa. Glucemia capilar de 48 mg/dL: se dio insulina sin aportar glucosa.",
+      "worse": { "after": 15, "to": "grave" }
+    },
+    "sin_k": {
+      "label": "Hipokalemia por insulina sin reponer potasio",
+      "rhythm": "ectopia",
+      "v": { "hr": 112, "sbp": 108, "dbp": 64, "rr": 24, "spo2": 98, "t": 37.2 },
+      "d": "Refiere debilidad en las piernas; el monitor muestra extrasístoles ventriculares frecuentes. La insulina metió el potasio a las células.",
+      "worse": { "after": 20, "to": "grave" }
+    },
+    "corrigiendo": {
+      "label": "Cetoacidosis en corrección",
+      "goal": true,
+      "v": { "hr": 96, "sbp": 114, "dbp": 68, "rr": 20, "spo2": 98, "t": 37.1 },
+      "d": "Respiración más tranquila, tolera sorbos. La brecha aniónica empieza a cerrarse con glucosa de 110–150 mg/dL y potasio entre 4 y 5 mEq/L. La frecuencia cardiaca fetal se normaliza conforme mejora la madre."
+    },
+    "muerte": {
+      "label": "Paro cardiaco materno",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": { "hr": 0, "sbp": 0, "dbp": 0, "rr": 0, "spo2": 0, "t": 37.0 },
+      "d": "Acidosis extrema con choque que termina en paro cardiorrespiratorio; se realiza cesárea perimortem sin éxito."
+    }
+  },
+  "history": [
+    { "id": "h1", "q": "¿Qué le pasó y cómo empezó?", "a": "Hace 2 días empezó con diarrea y vómito, como el resto de la familia. Desde ayer no tolera ni el agua, le duele el abdomen y se siente cada vez más cansada y con falta de aire." },
+    { "id": "h2", "q": "¿Qué enfermedades tiene?", "a": "Diabetes tipo 1 desde los 12 años. Nunca ha tenido cetoacidosis. Sin otras enfermedades." },
+    { "id": "h3", "q": "¿Cómo se ha puesto la insulina estos días?", "a": "Usa glargina en la noche e insulina rápida con las comidas. «Como no comía, dejé la rápida y me puse la mitad de la glargina para no bajarme.»" },
+    { "id": "h4", "q": "¿Cuántas semanas de embarazo tiene y cómo ha ido?", "a": "32 semanas por ultrasonido temprano. Primer embarazo, sin complicaciones hasta ahora. Siente menos movimientos del bebé desde la tarde." },
+    { "id": "h5", "q": "¿Ha tenido sangrado, pérdida de líquido, contracciones o dolor de cabeza?", "a": "Sin sangrado ni pérdida de líquido. Sin contracciones regulares. Sin dolor de cabeza ni visión borrosa." },
+    { "id": "h6", "q": "¿Toma otros medicamentos?", "a": "Solo vitaminas prenatales. No toma inhibidores de SGLT2 ni otros antidiabéticos." },
+    { "id": "h7", "q": "¿Tiene alergias?", "a": "Ninguna." },
+    { "id": "h8", "q": "¿Fuma, toma alcohol o usa drogas?", "a": "No fuma, no toma alcohol, no usa drogas." },
+    { "id": "h9", "q": "¿Ha tenido fiebre, ardor al orinar o tos?", "a": "Febrícula ayer. Sin ardor al orinar ni tos." }
+  ],
+  "exam": [
+    { "id": "e1", "n": "Aspecto y estado de conciencia", "f": "Alerta, orientada, decaída. Glasgow 15." },
+    { "id": "e2", "n": "Respiratorio", "f": "Respiraciones profundas y rápidas (Kussmaul). Campos pulmonares limpios. Aliento con olor afrutado." },
+    { "id": "e3", "n": "Piel y mucosas (hidratación)", "f": "Mucosa oral seca, llenado capilar de 3 s, turgencia de piel disminuida." },
+    { "id": "e4", "n": "Abdomen y útero", "f": "Útero acorde a 32 semanas, sin hipertonía ni contracciones palpables. Dolor difuso leve en el epigastrio, sin rebote. Peristalsis aumentada." },
+    { "id": "e5", "n": "Presión arterial y datos de preeclampsia", "f": "PA 104/62. Reflejos normales, sin edema, sin dolor en el hipocondrio derecho." },
+    { "id": "e6", "n": "Exploración obstétrica", "f": "Cérvix cerrado y posterior. Sin salida de líquido ni sangrado." }
+  ],
+  "tests": [
+    {
+      "id": "t_gluc",
+      "n": "Glucemia capilar",
+      "min": 2,
+      "r": {
+        "hipoglucemia": "Glucemia 48 mg/dL",
+        "corrigiendo": "Glucemia 132 mg/dL",
+        "*": "Glucemia 138 mg/dL"
+      }
+    },
+    {
+      "id": "t_tira",
+      "n": "Tira reactiva de orina (cetonas)",
+      "min": 3,
+      "r": "Cetonas 3+, glucosa 2+. Más de 2+ de cetonas tiene una sensibilidad de alrededor de 98 % para CAD, aun con glucosa normal."
+    },
+    {
+      "id": "t_gaso",
+      "n": "Gasometría venosa con electrolitos y lactato",
+      "min": 8,
+      "r": {
+        "grave": "pH 7.02 · pCO₂ 16 mmHg · HCO₃⁻ 4 mEq/L · Na 132 mEq/L · K 4.6 mEq/L · Cl 102 mEq/L · Lactato 2.4 mmol/L",
+        "liquidos": "pH 7.16 · pCO₂ 21 mmHg · HCO₃⁻ 7 mEq/L · Na 135 mEq/L · K 3.9 mEq/L · Cl 106 mEq/L · Lactato 1.1 mmol/L",
+        "sin_k": "pH 7.20 · pCO₂ 22 mmHg · HCO₃⁻ 9 mEq/L · Na 136 mEq/L · K 2.8 mEq/L · Cl 107 mEq/L",
+        "corrigiendo": "pH 7.25 · pCO₂ 26 mmHg · HCO₃⁻ 12 mEq/L · Na 136 mEq/L · K 4.3 mEq/L · Cl 108 mEq/L",
+        "*": "pH 7.14 · pCO₂ 20 mmHg · HCO₃⁻ 8 mEq/L · Na 133 mEq/L · K 4.1 mEq/L · Cl 103 mEq/L · Lactato 1.3 mmol/L"
+      }
+    },
+    {
+      "id": "t_bhb",
+      "n": "β-hidroxibutirato sérico",
+      "min": 15,
+      "r": {
+        "corrigiendo": "β-hidroxibutirato 2.8 mmol/L. En descenso.",
+        "*": "β-hidroxibutirato 5.9 mmol/L"
+      }
+    },
+    {
+      "id": "t_qs",
+      "n": "Química sanguínea completa",
+      "min": 20,
+      "r": "Glucosa 142 mg/dL · BUN 19 mg/dL · Creatinina 0.9 mg/dL · Na 133 mEq/L · K 4.1 mEq/L · Cl 103 mEq/L. Brecha aniónica de 22 mEq/L."
+    },
+    {
+      "id": "t_hep",
+      "n": "Pruebas de función hepática y lipasa",
+      "min": 20,
+      "r": "AST 24 U/L · ALT 19 U/L · Bilirrubina 0.5 mg/dL · Lipasa 32 U/L · Plaquetas 236 000 /µL"
+    },
+    { "id": "t_bh", "n": "Biometría hemática", "min": 15, "r": "Hemoglobina 13.1 g/dL · Leucocitos 12 900 /µL · Bandas 3 % · Plaquetas 236 000 /µL" },
+    { "id": "t_ego", "n": "Examen general de orina y urocultivo", "min": 15, "r": "Sin nitritos, leucocitos 0–2 por campo, sin bacterias. Urocultivo pendiente." },
+    {
+      "id": "t_ctg",
+      "n": "Monitoreo fetal continuo (cardiotocografía)",
+      "min": 5,
+      "r": {
+        "inicial": "FCF basal de 170 lpm, variabilidad mínima, sin aceleraciones y desaceleraciones tardías ocasionales. Sin contracciones regulares.",
+        "grave": "FCF basal de 175 lpm, variabilidad mínima y desaceleraciones tardías recurrentes.",
+        "liquidos": "FCF basal de 160 lpm, variabilidad mínima, sin desaceleraciones.",
+        "hipoglucemia": "FCF basal de 165 lpm, variabilidad mínima.",
+        "sin_k": "FCF basal de 160 lpm, variabilidad mínima.",
+        "corrigiendo": "FCF basal de 148 lpm, variabilidad moderada, con aceleraciones. Mejora con la corrección materna.",
+        "*": "FCF basal de 170 lpm, variabilidad mínima."
+      }
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_liq",
+      "n": "Lactato de Ringer 1–2 L/h por 1–2 h, luego 250–500 mL/h (meta 4–6 L en 12 h)",
+      "min": 5,
+      "delay": 15,
+      "effects": [
+        { "when": ["inicial"], "goto": "liquidos", "note": "Primer litro en curso. Mejora la perfusión." },
+        { "when": ["grave"], "goto": "inicial", "note": "Recupera algo de presión, pero la acidosis sigue." },
+        { "when": ["liquidos", "hipoglucemia", "sin_k", "corrigiendo"], "note": "Se ajusta el ritmo de infusión según la perfusión y la uresis." }
+      ],
+      "note": "Se usa Ringer porque cierra la brecha aniónica más rápido que la solución salina."
+    },
+    {
+      "id": "r_dext",
+      "n": "Agregar dextrosa al 5 % desde el inicio (glucosa menor de 200 mg/dL), con meta de glucosa de 100–150 mg/dL",
+      "min": 3,
+      "effects": [
+        { "when": ["hipoglucemia"], "ifDone": ["r_k"], "goto": "corrigiendo", "note": "Se corrige la glucosa y se mantiene la insulina: ahora sí se frena la cetogénesis sin hipoglucemia." },
+        { "when": ["hipoglucemia"], "goto": "liquidos", "note": "Se corrige la hipoglucemia. Hay que mantener la insulina junto con la dextrosa." }
+      ],
+      "note": "La dextrosa permite dar la insulina que se necesita y corrige el déficit de carbohidratos. Si no alcanza, se sube a dextrosa al 10 %."
+    },
+    {
+      "id": "r_k",
+      "n": "Agregar KCl 20 mmol por litro con meta de K 4–5 mEq/L",
+      "min": 3,
+      "effects": [
+        { "when": ["sin_k"], "goto": "corrigiendo", "note": "El potasio se repone y desaparecen las extrasístoles. La acidosis sigue corrigiéndose." }
+      ],
+      "note": "El potasio corporal total está bajo aunque el sérico sea normal; la insulina lo mete a las células. Control de electrolitos cada 1–2 h."
+    },
+    {
+      "id": "r_insulina",
+      "n": "Infusión IV de insulina regular a 0.05 U/kg/h (3.6 U/h)",
+      "min": 5,
+      "effects": [
+        { "when": ["liquidos"], "ifDone": ["r_dext", "r_k"], "goto": "corrigiendo", "note": "La insulina detiene la cetogénesis aunque la glucosa sea normal. Se sube a 0.1 U/kg/h si la brecha no mejora en 12–24 h." },
+        { "when": ["liquidos"], "ifDone": ["r_dext"], "goto": "sin_k", "note": "Mejora la acidosis, pero el potasio cae." },
+        { "when": ["liquidos"], "goto": "hipoglucemia", "note": "Sin dextrosa, la glucosa cae rápido." },
+        { "when": ["inicial", "grave"], "note": "Primero repón volumen; se inicia la infusión en cuanto haya líquidos con dextrosa." }
+      ],
+      "note": "Bomba de infusión con glucemia capilar cada hora."
+    },
+    {
+      "id": "r_antiem",
+      "n": "Antiemético IV y vigilar la tolerancia a la vía oral",
+      "min": 3,
+      "delay": 5,
+      "note": "Disminuye la náusea. Tratar el vómito ayuda a corregir el déficit de carbohidratos que mantiene la cetosis."
+    },
+    {
+      "id": "r_noins",
+      "n": "No dar insulina porque la glucosa es normal; solo soluciones",
+      "min": 3,
+      "harm": { "msg": "La CAD euglucémica requiere insulina para frenar la cetogénesis aunque la glucosa sea menor de 200 mg/dL; se da junto con dextrosa para evitar la hipoglucemia." },
+      "effects": [ { "when": ["inicial", "liquidos"], "goto": "grave", "note": "Horas después la acidosis empeora." } ],
+      "note": "Se deja solo con soluciones."
+    },
+    {
+      "id": "r_cesarea",
+      "n": "Cesárea urgente por registro fetal no tranquilizador",
+      "min": 10,
+      "harm": { "msg": "La alteración de la FCF en la CAD suele corregirse al tratar a la madre. No se recomienda interrumpir el embarazo hasta lograr la estabilidad metabólica materna: operar a una madre en acidosis grave aumenta el riesgo para ambos." },
+      "effects": [ { "when": ["inicial", "liquidos", "hipoglucemia", "sin_k"], "goto": "grave", "note": "Se deteriora durante la anestesia y la cirugía." } ],
+      "note": "Se pasa a quirófano."
+    },
+    {
+      "id": "r_bicarb",
+      "n": "Bicarbonato de sodio IV por pH de 7.14",
+      "min": 5,
+      "harm": { "msg": "El bicarbonato solo se reserva para pH menor de 7.0. La acidosis se corrige al tratar la causa con líquidos, dextrosa e insulina." },
+      "note": "Se suspende tras la revisión del adscrito."
+    },
+    {
+      "id": "r_alta",
+      "n": "Diagnosticar hiperémesis o gastroenteritis, dar antiemético y alta",
+      "min": 5,
+      "harm": { "msg": "Error típico: descartar la CAD porque la glucosa es normal. En una embarazada con diabetes, con vómito y taquipnea, hay que buscar cetonas y acidosis aunque la glucemia sea menor de 200 mg/dL." },
+      "effects": [ { "when": ["inicial", "liquidos"], "goto": "grave", "note": "Regresa horas después, somnolienta y con desaceleraciones fetales." } ],
+      "note": "Se va a casa."
+    },
+    {
+      "id": "r_auto",
+      "n": "Insulina con un algoritmo automatizado que dosifica solo según la glucosa",
+      "min": 5,
+      "harm": { "msg": "No se recomiendan los algoritmos automatizados en la CAD euglucémica del embarazo: con la glucosa «en meta», el sistema deja de dar insulina y la acidosis empeora." },
+      "note": "Con glucosa de 130 mg/dL, el sistema no administra insulina."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Hiperémesis gravídica con cetosis por ayuno",
+      "Cetoacidosis diabética euglucémica del embarazo",
+      "Hígado graso agudo del embarazo",
+      "Gastroenteritis aguda con deshidratación moderada",
+      "Preeclampsia con datos de severidad",
+      "Acidosis láctica por sepsis de origen abdominal"
+    ],
+    "correct": 1
+  },
+  "disposition": {
+    "options": [
+      "Alta con antiemético y control en 48 horas",
+      "Piso de obstetricia con soluciones y glucemia cada 6 horas",
+      "Quirófano para cesárea urgente",
+      "Terapia intensiva obstétrica con insulina IV, electrolitos cada 1–2 h y monitoreo fetal",
+      "Observación en urgencias 6 horas sin insulina"
+    ],
+    "correct": 3,
+    "why": "Necesita insulina IV, dextrosa, electrolitos cada 1–2 h hasta cerrar la brecha y monitoreo fetal continuo (32 semanas, feto viable) en una unidad con equipo multidisciplinario. El monitoreo fetal se suspende cuando la brecha aniónica se normaliza."
+  },
+  "scoring": {
+    "critical": [
+      { "label": "Buscar cetonas (tira de orina o β-hidroxibutirato) aunque la glucosa sea normal", "a": ["t_tira", "t_bhb"], "by": 15 },
+      { "label": "Gasometría con electrolitos y brecha aniónica en los primeros 20 min", "a": ["t_gaso"], "by": 20 },
+      { "label": "Cristaloide en los primeros 15 min", "a": ["r_liq"], "by": 15 },
+      { "label": "Dextrosa desde el inicio, antes de la insulina", "a": ["r_dext"], "before": "r_insulina" },
+      { "label": "Reponer potasio antes de la insulina (meta 4–5)", "a": ["r_k"], "before": "r_insulina" },
+      { "label": "Insulina IV en la primera hora pese a la glucosa normal", "a": ["r_insulina"], "by": 60 },
+      { "label": "Monitoreo fetal continuo", "a": ["t_ctg"], "by": 30 },
+      { "label": "Preguntar por los cambios en la dosis de insulina", "a": ["h3"] }
+    ],
+    "avoid": [
+      { "state": "grave", "label": "Evitó la acidosis grave" },
+      { "state": "hipoglucemia", "label": "Evitó la hipoglucemia por insulina sin dextrosa" },
+      { "state": "sin_k", "label": "Evitó la hipokalemia" }
+    ]
+  },
+  "debrief": {
+    "summary": "Embarazada de 32 semanas con diabetes tipo 1, gastroenteritis, ayuno y dosis de insulina reducida. Llega con glucosa de 138 mg/dL, cetonas 3+, β-hidroxibutirato de 5.9 mmol/L, pH 7.14, HCO₃⁻ de 8 y brecha aniónica de 22: cetoacidosis diabética euglucémica. El embarazo favorece la «inanición acelerada»; la clave es sospecharla y dar insulina con dextrosa desde el inicio.",
+    "points": [
+      "La CAD euglucémica es una CAD con glucosa menor de 200 mg/dL. Entre el 10 y el 35 % de las CAD en el embarazo son euglucémicas.",
+      "Por qué en el embarazo: las hormonas placentarias causan resistencia a la insulina, el feto consume glucosa, el metabolismo está acelerado (inanición acelerada), la alcalosis respiratoria basal reduce el bicarbonato y el filtrado glomerular aumentado elimina glucosa.",
+      "Error común: descartar la CAD porque la glucosa es normal. En una embarazada con diabetes y síntomas inespecíficos, pide tira de orina para cetonas (más de 2+ tiene una sensibilidad de alrededor de 98 %) y, si sale positiva, electrolitos, gasometría y cetonas séricas.",
+      "Diferencial: la cetosis por ayuno da una acidosis leve (pH mayor de 7.3, bicarbonato normal o poco bajo). Descarta también acidosis láctica, falla renal o hepática y tóxicos. No retrases el tratamiento mientras se aclara el diagnóstico.",
+      "Líquidos: lactato de Ringer 1–2 L/h por 1–2 h y luego 250–500 mL/h (4–6 L en 12 h). Agrega dextrosa al 5 % desde el inicio si la glucosa es menor de 200 mg/dL, y súbela al 10 % si hace falta (en el tercer trimestre, más de 175 g de carbohidratos al día).",
+      "Insulina IV aunque la glucosa sea normal: los autores sugieren 0.05 U/kg/h con meta de glucosa de 100–150 mg/dL, y subir a 0.1 U/kg/h si la brecha no mejora en 12–24 h. La brecha tarda más en cerrarse que en la CAD clásica.",
+      "Potasio entre 4 y 5 mEq/L, electrolitos cada 1–2 h hasta cerrar la brecha y bicarbonato solo con pH menor de 7.0. Evita los algoritmos automatizados de insulina basados solo en la glucosa.",
+      "Monitoreo fetal continuo si el feto es viable. No interrumpas el embarazo por la FCF alterada: mejora al corregir a la madre.",
+      "Trata la causa: revisa el apego a la insulina (y la bomba, si la usa), controla la náusea y el vómito, busca infección y enseña a no ayunar por periodos prolongados."
+    ],
+    "refs": [
+      "Rowe JC IV, Scaglione M, Ma'ayeh M, Saade G. Diagnosis and Management of Euglycemic Diabetic Ketoacidosis in Pregnancy. Obstet Gynecol 2026;147:336–43. doi: 10.1097/AOG.0000000000006143",
+      "Pregestational diabetes mellitus. ACOG Practice Bulletin No. 201. American College of Obstetricians and Gynecologists. Obstet Gynecol 2018;132:e228–48. doi: 10.1097/AOG.0000000000002960",
+      "Arora S, Henderson SO, Long T, Menchine M. Diagnostic accuracy of point-of-care testing for diabetic ketoacidosis at emergency-department triage: β-hydroxybutyrate versus the urine dipstick. Diabetes Care 2011;34:852–4. doi: 10.2337/dc10-1844"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Embarazada de 30 semanas con diabetes tipo 1, vómito de 2 días y taquipnea. Glucemia capilar de 135 mg/dL. ¿Qué estudio inicial es el más útil?",
+      "options": [
+        "Ultrasonido de hígado y vías biliares",
+        "Tira reactiva de orina para cetonas",
+        "Curva de tolerancia a la glucosa",
+        "Hemoglobina glucosilada"
+      ],
+      "correct": 1,
+      "why": "Una glucosa normal no descarta la CAD en el embarazo. La cetonuria de más de 2+ tiene una sensibilidad de alrededor de 98 %; si es positiva, siguen electrolitos, gasometría y cetonas séricas."
+    },
+    {
+      "q": "En la CAD euglucémica del embarazo con glucosa de 140 mg/dL, ¿cuándo se agrega dextrosa a las soluciones?",
+      "options": [
+        "Cuando la glucosa baje de 250 mg/dL",
+        "Solo si aparece hipoglucemia",
+        "Desde el inicio, junto con la insulina",
+        "Nunca; se suspende la insulina"
+      ],
+      "correct": 2,
+      "why": "Con glucosa menor de 200 mg/dL, la dextrosa al 5 % se inicia desde el comienzo de la reanimación para poder dar la insulina que frena la cetogénesis y corregir el déficit de carbohidratos."
+    },
+    {
+      "q": "Paciente con CAD a las 32 semanas y desaceleraciones tardías en el registro fetal. ¿Qué conducta es la adecuada?",
+      "options": [
+        "Cesárea urgente",
+        "Inducción del trabajo de parto",
+        "Tocólisis y esteroides antes de la insulina",
+        "Corregir la acidosis materna y mantener el monitoreo fetal"
+      ],
+      "correct": 3,
+      "why": "Las alteraciones de la FCF suelen resolverse al tratar a la madre. No se recomienda la interrupción hasta lograr la estabilidad metabólica materna."
+    }
+  ]
+}

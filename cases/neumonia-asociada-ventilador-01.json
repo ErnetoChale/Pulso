@@ -1,0 +1,508 @@
+{
+  "id": "neumonia-asociada-ventilador-01",
+  "v": 1,
+  "title": "Paciente intubado que vuelve a tener fiebre y pide más oxígeno al sexto día",
+  "specialty": "Medicina crítica · Infectología",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Ariès P, et al. Diagnosis and prevention of ventilator-associated pneumonia. Anaesth Crit Care Pain Med 2026",
+  "setting": "Unidad de cuidados intensivos, 04:30 h",
+  "patient": {
+    "name": "Rogelio T.",
+    "age": 64,
+    "sex": "M",
+    "weight": 78,
+    "cc": "Fiebre nueva, secreciones purulentas y mayor necesidad de oxígeno en el sexto día de ventilación mecánica"
+  },
+  "intro": "Te llama enfermería: el paciente de la cama 6, intubado hace 6 días tras una laparotomía por colecistitis perforada, tiene 38.9 °C y hubo que subir la FiO₂ de 0.35 a 0.60 en las últimas horas. Al aspirar el tubo sale material verde y espeso. Lleva 3 días sin vasopresor.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Sospecha de infección nosocomial",
+      "v": {
+        "hr": 112,
+        "sbp": 108,
+        "dbp": 62,
+        "rr": 26,
+        "spo2": 89,
+        "t": 38.9
+      },
+      "d": "Febril y taquicárdico, con FiO₂ 0.60 y PEEP 8. Secreciones purulentas por el tubo. Aún sin hipotensión.",
+      "worse": {
+        "after": 45,
+        "to": "choque"
+      }
+    },
+    "choque": {
+      "label": "Choque séptico",
+      "v": {
+        "hr": 134,
+        "sbp": 80,
+        "dbp": 42,
+        "rr": 30,
+        "spo2": 85,
+        "t": 39.4
+      },
+      "d": "Hipotensión con PAM < 65 mmHg, piel moteada en rodillas, llenado capilar de 4 s y orina escasa. Requiere FiO₂ 0.80.",
+      "worse": {
+        "after": 30,
+        "to": "muerte"
+      }
+    },
+    "vasopresor": {
+      "label": "Choque en reanimación",
+      "v": {
+        "hr": 118,
+        "sbp": 98,
+        "dbp": 56,
+        "rr": 28,
+        "spo2": 88,
+        "t": 39.1
+      },
+      "d": "PAM de 70 mmHg con norepinefrina. Persisten fiebre e hipoxemia: el foco infeccioso sigue sin tratarse.",
+      "worse": {
+        "after": 30,
+        "to": "choque"
+      }
+    },
+    "estable": {
+      "label": "Antibiótico dirigido en curso",
+      "goal": true,
+      "v": {
+        "hr": 98,
+        "sbp": 116,
+        "dbp": 66,
+        "rr": 22,
+        "spo2": 94,
+        "t": 38.0
+      },
+      "d": "La fiebre cede, baja la FiO₂ a 0.45 y las secreciones disminuyen. Se planea reevaluar a las 48–72 h con cultivos."
+    },
+    "muerte": {
+      "label": "Paro cardiaco",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 38.5
+      },
+      "d": "Choque séptico refractario con falla orgánica múltiple; paro cardiaco que no responde a la reanimación."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué pasó y cómo empezó el cuadro de hoy?",
+      "a": "Enfermería refiere que desde la medianoche subió la temperatura, aumentaron las secreciones y bajó la saturación; hubo que subir la FiO₂ dos veces."
+    },
+    {
+      "id": "h2",
+      "q": "¿Por qué está intubado y desde cuándo?",
+      "a": "Se intubó hace 6 días para una laparotomía urgente por colecistitis perforada con choque séptico. No se ha podido extubar por debilidad y sedación profunda los primeros días."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué antibióticos ha recibido?",
+      "a": "Ceftriaxona y metronidazol durante 5 días por la peritonitis; se suspendieron ayer."
+    },
+    {
+      "id": "h4",
+      "q": "¿Qué enfermedades tenía antes?",
+      "a": "Diabetes tipo 2 y EPOC leve. Exfumador de 30 paquetes-año."
+    },
+    {
+      "id": "h5",
+      "q": "¿Es alérgico a algún medicamento?",
+      "a": "No tiene alergias conocidas."
+    },
+    {
+      "id": "h6",
+      "q": "¿Qué sedación y medidas de prevención tiene?",
+      "a": "Midazolam y fentanilo en infusión, con RASS −4 desde hace días. La cabecera se ha encontrado a 10–15° en las últimas rondas. Le hacen aseo bucal con clorhexidina."
+    },
+    {
+      "id": "h7",
+      "q": "¿Qué tubo endotraqueal tiene?",
+      "a": "Tubo convencional del 8.0 sin puerto de aspiración subglótica, colocado en urgencias."
+    },
+    {
+      "id": "h8",
+      "q": "¿Ha tenido diarrea, problemas del catéter o de la herida?",
+      "a": "No. La herida está limpia, el catéter central es de 2 días y no tiene diarrea."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto general y piel",
+      "f": "Sedado, diaforético. Sin moteado al inicio; extremidades tibias."
+    },
+    {
+      "id": "e2",
+      "n": "Auscultación pulmonar",
+      "f": "Estertores crepitantes y soplo tubario en la base derecha. Sin sibilancias."
+    },
+    {
+      "id": "e3",
+      "n": "Secreciones traqueales",
+      "f": "Abundantes, verdosas y espesas; requieren aspiración cada hora."
+    },
+    {
+      "id": "e4",
+      "n": "Abdomen y herida quirúrgica",
+      "f": "Herida limpia, sin eritema ni salida de material. Abdomen blando, drenaje con líquido seroso escaso."
+    },
+    {
+      "id": "e5",
+      "n": "Catéteres y accesos",
+      "f": "Catéter venoso central yugular derecho sin eritema ni secreción en el sitio de inserción."
+    },
+    {
+      "id": "e6",
+      "n": "Ventilador",
+      "f": "Volumen control, VT 420 mL (6 mL/kg de peso predicho), PEEP 8, FiO₂ 0.60. Presión meseta 24 cmH₂O."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_asp",
+      "n": "Aspirado endotraqueal cuantitativo con tinción de Gram (antes de antibiótico)",
+      "min": 10,
+      "r": "Gram (1 h): abundantes polimorfonucleares y bacilos gramnegativos; sin cocos grampositivos. Cultivo cuantitativo (48 h): Pseudomonas aeruginosa 10⁶ UFC/mL, sensible a cefepima y piperacilina-tazobactam."
+    },
+    {
+      "id": "t_rx",
+      "n": "Radiografía de tórax portátil",
+      "min": 15,
+      "r": "Opacidad nueva en el lóbulo inferior derecho con broncograma aéreo. Sin derrame significativo."
+    },
+    {
+      "id": "t_us",
+      "n": "Ultrasonido pulmonar",
+      "min": 8,
+      "r": "Consolidación en la base derecha con broncograma aéreo dinámico (se mueve con la inspiración) y líneas B alrededor: sugiere neumonía más que atelectasia."
+    },
+    {
+      "id": "t_bh",
+      "n": "Biometría hemática y química",
+      "min": 20,
+      "r": "Leucocitos 17 600 /µL · Neutrófilos 89 % · Hemoglobina 10.8 g/dL · Plaquetas 214 000 /µL · Creatinina 1.1 mg/dL · Glucosa 186 mg/dL"
+    },
+    {
+      "id": "t_gaso",
+      "n": "Gasometría arterial y lactato",
+      "min": 5,
+      "r": {
+        "choque": "pH 7.29 · pCO₂ 44 mmHg · pO₂ 54 mmHg · HCO₃ 20 mEq/L · Lactato 4.6 mmol/L",
+        "vasopresor": "pH 7.31 · pCO₂ 42 mmHg · pO₂ 58 mmHg · HCO₃ 21 mEq/L · Lactato 3.8 mmol/L",
+        "estable": "pH 7.40 · pCO₂ 40 mmHg · pO₂ 82 mmHg · HCO₃ 24 mEq/L · Lactato 1.4 mmol/L",
+        "*": "pH 7.38 · pCO₂ 41 mmHg · pO₂ 58 mmHg · HCO₃ 24 mEq/L · Lactato 2.1 mmol/L"
+      }
+    },
+    {
+      "id": "t_pct",
+      "n": "Procalcitonina",
+      "min": 30,
+      "r": "1.8 ng/mL. Ojo: la procalcitonina sirve para guiar la duración del antibiótico, no para diagnosticar ni descartar NAV por sí sola."
+    },
+    {
+      "id": "t_pcr",
+      "n": "Panel PCR múltiple de muestra respiratoria",
+      "min": 30,
+      "r": "Detecta Pseudomonas aeruginosa y Staphylococcus aureus sin gen mecA. Interpretar junto con el cultivo cuantitativo y la clínica: la PCR también detecta colonizantes."
+    },
+    {
+      "id": "t_hc",
+      "n": "Hemocultivos (2 sets)",
+      "min": 30,
+      "r": "Tomados. Sin crecimiento a las 48 h."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_abx",
+      "n": "Antibiótico empírico antipseudomónico (p. ej., cefepima o piperacilina-tazobactam) según la ecología local",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "estable"
+        },
+        {
+          "when": [
+            "vasopresor"
+          ],
+          "goto": "estable",
+          "note": "Con la presión ya sostenida, el antibiótico controla el foco."
+        },
+        {
+          "when": [
+            "choque"
+          ],
+          "note": "Se inicia, pero sin reanimación ni vasopresor la hipotensión persiste."
+        }
+      ],
+      "note": "Ajustar al resultado del cultivo y reevaluar a las 48–72 h."
+    },
+    {
+      "id": "r_cab",
+      "n": "Elevar la cabecera a 30–45° y verificarla en cada turno",
+      "min": 2,
+      "delay": 5,
+      "note": "Medida básica de prevención que estaba olvidada."
+    },
+    {
+      "id": "r_sed",
+      "n": "Ajustar sedación: analgesia primero y meta de sedación ligera",
+      "min": 3,
+      "note": "La sedación profunda abate la tos y favorece la microaspiración; también retrasa la extubación."
+    },
+    {
+      "id": "r_liq",
+      "n": "Cristaloide balanceado 30 mL/kg IV (2.3 L) en bolos con reevaluación",
+      "min": 10,
+      "delay": 10,
+      "effects": [
+        {
+          "when": [
+            "choque"
+          ],
+          "note": "Mejora leve de la presión; sigue con PAM < 65 mmHg."
+        }
+      ],
+      "harm": {
+        "when": [
+          "estable"
+        ],
+        "msg": "Volumen sin hipoperfusión en un paciente con hipoxemia: agrava el edema pulmonar."
+      },
+      "note": "Se administra en bolos."
+    },
+    {
+      "id": "r_nore",
+      "n": "Norepinefrina IV para PAM ≥ 65 mmHg",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "choque"
+          ],
+          "goto": "vasopresor"
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "estable"
+        ],
+        "msg": "Vasopresor sin hipotensión: no está indicado."
+      },
+      "note": "Por catéter central."
+    },
+    {
+      "id": "r_esperar",
+      "n": "Esperar el cultivo 48 h sin antibiótico",
+      "min": 5,
+      "goto": "choque",
+      "when": [
+        "inicial",
+        "vasopresor"
+      ],
+      "harm": {
+        "msg": "Vigilar sin antibiótico solo es una opción en NAV no grave con paciente estable y muestra ya tomada; este paciente empeora y tiene criterios de gravedad."
+      },
+      "note": "Se pospone el tratamiento."
+    },
+    {
+      "id": "r_pctno",
+      "n": "No dar antibiótico porque la procalcitonina es menor de 2 ng/mL",
+      "min": 3,
+      "goto": "choque",
+      "when": [
+        "inicial"
+      ],
+      "harm": {
+        "msg": "La procalcitonina no diagnostica ni descarta NAV; se usa para guiar la duración del tratamiento."
+      },
+      "note": "Se decide observar."
+    },
+    {
+      "id": "r_ceftri",
+      "n": "Ceftriaxona 2 g IV dosis única",
+      "min": 5,
+      "harm": {
+        "msg": "Es el esquema de profilaxis temprana en coma por lesión cerebral aguda (PROPHY-VAP), no tratamiento de una NAV tardía; además no cubre Pseudomonas y el paciente acaba de recibir ceftriaxona."
+      },
+      "note": "Se administra; la fiebre persiste."
+    },
+    {
+      "id": "r_clx",
+      "n": "Intensificar aseo bucal con clorhexidina cada 4 h",
+      "min": 3,
+      "harm": {
+        "msg": "La clorhexidina oral no reduce la NAV en adultos críticos y no se recomienda; el aseo bucal se hace sin clorhexidina."
+      },
+      "note": "Se indica a enfermería."
+    },
+    {
+      "id": "r_reint",
+      "n": "Reintubar ahora con un tubo con aspiración subglótica",
+      "min": 15,
+      "harm": {
+        "msg": "La aspiración subglótica se elige al intubar a quien se espera ventilar > 48 h; cambiar un tubo funcional en un paciente hipoxémico agrega riesgo sin tratar la neumonía actual."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "choque",
+          "note": "Desatura a 78 % durante la maniobra y queda hipotenso."
+        }
+      ],
+      "note": "Se cambia el tubo."
+    },
+    {
+      "id": "r_tac",
+      "n": "Trasladar a tomografía de tórax antes de decidir",
+      "min": 40,
+      "note": "La TC se reserva para casos dudosos o falla terapéutica; el traslado retrasa el tratamiento."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Atelectasia del lóbulo inferior derecho por tapón de moco",
+      "Tromboembolia pulmonar posoperatoria con infarto pulmonar",
+      "Neumonía asociada a ventilación mecánica tardía por bacilo gramnegativo",
+      "Sobrecarga hídrica con edema pulmonar cardiogénico",
+      "Colonización traqueal sin infección del parénquima",
+      "Absceso subfrénico con derrame pleural reactivo"
+    ],
+    "correct": 2
+  },
+  "disposition": {
+    "options": [
+      "Pasar hoy a piso de medicina interna",
+      "Extubar hoy para reducir el riesgo de nuevas infecciones",
+      "Continuar en UCI con reevaluación clínica y microbiológica a las 48–72 h",
+      "Trasladar a otra unidad solo para broncoscopia",
+      "Cuidados paliativos exclusivos"
+    ],
+    "correct": 2,
+    "why": "Sigue con ventilación mecánica y antibiótico empírico; a las 48–72 h se ajusta o se desescala el antibiótico con el cultivo, la evolución y la procalcitonina."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Auscultar y revisar las secreciones al llegar",
+        "a": [
+          "e2",
+          "e3"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Tomar la muestra respiratoria cuantitativa con Gram antes del antibiótico",
+        "a": [
+          "t_asp"
+        ],
+        "before": "r_abx",
+        "by": 30
+      },
+      {
+        "label": "Iniciar antibiótico empírico en la primera hora",
+        "a": [
+          "r_abx"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Confirmar el infiltrado nuevo con imagen (radiografía o ultrasonido)",
+        "a": [
+          "t_rx",
+          "t_us"
+        ],
+        "by": 45
+      },
+      {
+        "label": "Preguntar por los antibióticos recientes",
+        "a": [
+          "h3"
+        ]
+      },
+      {
+        "label": "Corregir la cabecera y revisar la sedación (prevención)",
+        "a": [
+          "r_cab",
+          "r_sed"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "choque",
+        "label": "Evitó que progresara a choque séptico"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Neumonía asociada a ventilación mecánica tardía (sexto día) por Pseudomonas aeruginosa en un paciente con antibiótico reciente, cabecera baja, sedación profunda y aseo con clorhexidina. La clave fue tomar la muestra cuantitativa con Gram antes del antibiótico, iniciar cobertura empírica antipseudomónica sin retraso y corregir las medidas de prevención.",
+    "points": [
+      "NAV: neumonía que aparece después de 48 h de intubación y ventilación mecánica. Es la infección nosocomial más frecuente en UCI.",
+      "Fiebre, leucocitosis, secreciones purulentas, peor oxigenación e infiltrado nuevo son sensibles pero poco específicos; descarta atelectasia, sobrecarga, TEP, SDRA e infecciones fuera del pulmón.",
+      "Toma la muestra respiratoria antes de cualquier antibiótico nuevo, de preferencia en menos de 12 h. Umbrales cuantitativos: aspirado traqueal ≥ 10⁵ UFC/mL, LBA ≥ 10⁴ y cepillo protegido ≥ 10³.",
+      "El Gram está listo en una hora y orienta el esquema empírico; un Gram sin bacterias tiene alto valor predictivo negativo cuando la sospecha es baja.",
+      "El ultrasonido pulmonar con broncograma aéreo dinámico ayuda a distinguir neumonía de atelectasia; la TC se reserva para duda diagnóstica o falla.",
+      "La procalcitonina guía la duración del antibiótico, no el diagnóstico. La PCR múltiple es rápida, pero detecta colonizantes: interprétala con el cultivo y la clínica.",
+      "El CPIS no sirve para diagnosticar al inicio; un CPIS < 6 a las 72 h apoya suspender el antibiótico en un paciente estable.",
+      "Prevención: cabecera a 30–60°, higiene de manos, aseo bucal sin clorhexidina, sedación ligera con analgesia primero y acortar la ventilación. Tubo con aspiración subglótica si se espera ventilar > 48 h.",
+      "Ceftriaxona 2 g dosis única en las primeras 12 h de intubación reduce la NAV temprana en coma por lesión cerebral aguda (GCS ≤ 12); no es tratamiento de una NAV establecida."
+    ],
+    "refs": [
+      "Ariès P, Desmard M, Collange O, Allaouchiche B; French Society of Anesthesiology and Critical Care. Diagnosis and prevention of ventilator-associated pneumonia, what you should know, what is debated and what should come next. Anaesth Crit Care Pain Med. 2026;45:101887. doi:10.1016/j.accpm.2026.101887",
+      "Kalil AC, Metersky ML, Klompas M, et al. Management of adults with hospital-acquired and ventilator-associated pneumonia: 2016 clinical practice guidelines by the Infectious Diseases Society of America and the American Thoracic Society. Clin Infect Dis. 2016;63:e61–111.",
+      "Dahyot-Fizelier C, Lasocki S, Kerforne T, et al. Ceftriaxone to prevent early ventilator-associated pneumonia in patients with acute brain injury: a multicentre, randomised, double-blind, placebo-controlled, assessor-masked superiority trial. Lancet Respir Med. 2024;12:375–85.",
+      "De Cassai A, Pettenuzzo T, Busetto V, et al. Chlorhexidine is not effective at any concentration in preventing ventilator-associated pneumonia: a systematic review and network meta-analysis. J Anesth Analg Crit Care. 2024;4:30."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "En un paciente con sospecha de NAV, ¿cuál es el paso que no debe omitirse antes de iniciar un antibiótico nuevo?",
+      "options": [
+        "Medir procalcitonina y esperar su resultado",
+        "Tomar una muestra respiratoria para cultivo cuantitativo y Gram",
+        "Solicitar tomografía de tórax",
+        "Calcular el CPIS para confirmar el diagnóstico"
+      ],
+      "correct": 1,
+      "why": "El cultivo cuantitativo antes del antibiótico es la piedra angular del diagnóstico; un cultivo tomado después del antibiótico puede salir negativo aunque exista NAV."
+    },
+    {
+      "q": "¿Cuál es el umbral de cultivo cuantitativo del lavado broncoalveolar para diagnosticar NAV?",
+      "options": [
+        "≥ 10² UFC/mL",
+        "≥ 10³ UFC/mL",
+        "≥ 10⁵ UFC/mL",
+        "≥ 10⁴ UFC/mL"
+      ],
+      "correct": 3,
+      "why": "LBA ≥ 10⁴ UFC/mL; aspirado endotraqueal ≥ 10⁵ UFC/mL; cepillo protegido ≥ 10³ UFC/mL."
+    },
+    {
+      "q": "¿Cuál de estas medidas NO se recomienda para prevenir la NAV en adultos?",
+      "options": [
+        "Cabecera elevada a 30–60°",
+        "Tubo con aspiración subglótica si se espera ventilar más de 48 h",
+        "Minimizar la profundidad de la sedación",
+        "Descontaminación oral con clorhexidina"
+      ],
+      "correct": 3,
+      "why": "La clorhexidina oral no reduce la NAV en adultos críticos y su uso rutinario no se recomienda; las otras tres son medidas con respaldo."
+    }
+  ]
+}

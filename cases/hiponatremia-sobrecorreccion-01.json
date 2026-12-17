@@ -1,0 +1,617 @@
+{
+  "id": "hiponatremia-sobrecorreccion-01",
+  "v": 1,
+  "title": "Hombre de 56 años internado por sodio bajo que ahora orina demasiado",
+  "specialty": "Nefrología · Agua y electrolitos",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Kamel KS, Harel Z, Schreiber M. Managing hyponatremia: fast or slow? Why, when, how, and controversies. Clin Kidney J 2026",
+  "setting": "Piso de medicina interna, guardia nocturna, 02:30 h",
+  "patient": {
+    "name": "Rogelio T.",
+    "age": 56,
+    "sex": "M",
+    "weight": 52,
+    "cc": "Enfermería avisa: lleva 3 horas orinando más de 300 mL por hora"
+  },
+  "intro": "Ingresó hace 8 horas con sodio de 108 mmol/L, K 2.6 mmol/L, cansancio y marcha inestable, sin convulsiones ni vómito. En urgencias le suspendieron la hidroclorotiazida y le pasaron 2 L de solución salina 0.9 % y 40 mEq de KCl. Está despierto y orientado. El sodio de las 02:00 es 115 mmol/L.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Acuaresis en curso",
+      "v": {
+        "hr": 92,
+        "sbp": 118,
+        "dbp": 72,
+        "rr": 16,
+        "spo2": 96,
+        "t": 36.6
+      },
+      "d": "Despierto y orientado, camina inestable al baño cada media hora. Orina clara, abundante, 350 mL/h. Sodio +7 mmol/L en 8 h.",
+      "worse": {
+        "after": 30,
+        "to": "sobre"
+      }
+    },
+    "sobre": {
+      "label": "Sobrecorrección",
+      "v": {
+        "hr": 90,
+        "sbp": 120,
+        "dbp": 74,
+        "rr": 16,
+        "spo2": 96,
+        "t": 36.6
+      },
+      "d": "Sigue orinando 400 mL/h. El sodio ya subió 11 mmol/L en 10 h: rebasó el límite para un paciente de alto riesgo (8 mmol/L en 24 h).",
+      "worse": {
+        "after": 40,
+        "to": "sobre2"
+      }
+    },
+    "sobre2": {
+      "label": "Sobrecorrección grave",
+      "v": {
+        "hr": 88,
+        "sbp": 122,
+        "dbp": 76,
+        "rr": 16,
+        "spo2": 96,
+        "t": 36.7
+      },
+      "d": "Sodio +16 mmol/L en 12 h. Se siente «mejor que nunca», pero el riesgo de desmielinización osmótica es muy alto.",
+      "worse": {
+        "after": 45,
+        "to": "ods"
+      }
+    },
+    "frenado_alto": {
+      "label": "Acuaresis frenada, sodio aún excesivo",
+      "v": {
+        "hr": 86,
+        "sbp": 120,
+        "dbp": 74,
+        "rr": 16,
+        "spo2": 96,
+        "t": 36.6
+      },
+      "d": "Con desmopresina la orina bajó a 40 mL/h y se concentró, pero el sodio quedó por encima del límite: falta volver a bajarlo.",
+      "worse": {
+        "after": 45,
+        "to": "ods"
+      }
+    },
+    "frenado": {
+      "label": "Acuaresis controlada",
+      "v": {
+        "hr": 84,
+        "sbp": 120,
+        "dbp": 74,
+        "rr": 16,
+        "spo2": 97,
+        "t": 36.6
+      },
+      "d": "Orina 40–60 mL/h, concentrada. Sodio estable alrededor de 115–116 mmol/L. Falta vigilancia estrecha y reponer el potasio con cuidado."
+    },
+    "controlado": {
+      "label": "Corrección controlada",
+      "goal": true,
+      "v": {
+        "hr": 80,
+        "sbp": 122,
+        "dbp": 74,
+        "rr": 15,
+        "spo2": 97,
+        "t": 36.6
+      },
+      "d": "Sodio de 116 mmol/L a las 24 h (+8): dentro del límite de alto riesgo. Potasio en reposición, mediciones seriadas y plan para seguir corrigiendo 4–6 mmol/L por día."
+    },
+    "ods": {
+      "label": "Desmielinización osmótica (evolución)",
+      "v": {
+        "hr": 96,
+        "sbp": 128,
+        "dbp": 80,
+        "rr": 18,
+        "spo2": 94,
+        "t": 37.0
+      },
+      "d": "Mejoró los primeros dos días, pero al tercero aparecen disartria, disfagia y debilidad de las cuatro extremidades: síndrome de desmielinización osmótica."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasó y cómo empezó?",
+      "a": "Desde hace un mes se siente muy cansado y se tambalea al caminar; se ha caído dos veces. Lo trajo su hermano porque lo vio confundido con las fechas. No ha convulsionado."
+    },
+    {
+      "id": "h2",
+      "q": "¿Toma alcohol? ¿Cuánto?",
+      "a": "Toma cerveza diario desde hace años, unos 10 a 12 botes al día. Fuma media cajetilla. No usa drogas."
+    },
+    {
+      "id": "h3",
+      "q": "¿Cómo come normalmente?",
+      "a": "Casi no come: un pan o unas galletas al día. Ha bajado unos 8 kg este año."
+    },
+    {
+      "id": "h4",
+      "q": "¿Qué medicamentos toma?",
+      "a": "Hidroclorotiazida 25 mg al día por la presión, desde hace 4 meses. Nada más."
+    },
+    {
+      "id": "h5",
+      "q": "¿Qué enfermedades tiene?",
+      "a": "Presión alta. Le dijeron que tiene «hígado graso por el alcohol», nunca lo han internado por eso."
+    },
+    {
+      "id": "h6",
+      "q": "¿Tiene alergias?",
+      "a": "Ninguna conocida."
+    },
+    {
+      "id": "h7",
+      "q": "¿Cuánto ha orinado y cuánto ha tomado esta noche?",
+      "a": "Enfermería reporta 1 050 mL de orina en las últimas 3 horas. Él ha tomado unos 300 mL de agua; ya no tiene suero."
+    },
+    {
+      "id": "h8",
+      "q": "¿Siente dolor de cabeza, náusea o se siente más confundido?",
+      "a": "No. Dice que se siente más despierto que cuando llegó."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Estado neurológico",
+      "f": "Despierto, orientado, lenguaje claro. Marcha con base amplia. Sin disartria, disfagia ni debilidad."
+    },
+    {
+      "id": "e2",
+      "n": "Estado de volumen",
+      "f": "Mucosas húmedas, sin ortostatismo, sin edema ni ingurgitación yugular."
+    },
+    {
+      "id": "e3",
+      "n": "Aspecto general y nutrición",
+      "f": "Delgado, con pérdida de masa muscular en sienes y brazos. IMC 18."
+    },
+    {
+      "id": "e4",
+      "n": "Abdomen",
+      "f": "Hepatomegalia leve, sin ascitis ni red venosa colateral."
+    },
+    {
+      "id": "e5",
+      "n": "Piel",
+      "f": "Telangiectasias aisladas en tórax, sin ictericia."
+    },
+    {
+      "id": "e6",
+      "n": "Cardiopulmonar",
+      "f": "Ruidos cardiacos rítmicos, campos pulmonares limpios."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_na",
+      "n": "Sodio y potasio séricos de control",
+      "min": 10,
+      "r": {
+        "inicial": "Na 115 mmol/L · K 3.1 mmol/L",
+        "sobre": "Na 119 mmol/L · K 3.2 mmol/L",
+        "sobre2": "Na 124 mmol/L · K 3.3 mmol/L",
+        "frenado_alto": "Na 120 mmol/L · K 3.2 mmol/L",
+        "frenado": "Na 116 mmol/L · K 3.2 mmol/L",
+        "controlado": "Na 116 mmol/L · K 3.8 mmol/L",
+        "ods": "Na 131 mmol/L · K 3.9 mmol/L",
+        "*": "Na 115 mmol/L · K 3.1 mmol/L"
+      }
+    },
+    {
+      "id": "t_uosm",
+      "n": "Osmolalidad y sodio urinarios",
+      "min": 15,
+      "r": {
+        "frenado": "Osmolalidad urinaria 560 mOsm/kg · Na urinario 70 mmol/L",
+        "frenado_alto": "Osmolalidad urinaria 540 mOsm/kg · Na urinario 68 mmol/L",
+        "controlado": "Osmolalidad urinaria 580 mOsm/kg · Na urinario 72 mmol/L",
+        "*": "Osmolalidad urinaria 85 mOsm/kg · Na urinario 18 mmol/L. Orina muy diluida: diuresis de agua libre."
+      }
+    },
+    {
+      "id": "t_ingreso",
+      "n": "Laboratorios de ingreso (hace 8 h)",
+      "min": 2,
+      "r": "Na 108 mmol/L · K 2.6 mmol/L · Cl 72 mmol/L · Glucosa 84 mg/dL · Urea 12 mg/dL · Creatinina 0.6 mg/dL · Osm plasmática 222 mOsm/kg · Osm urinaria 310 mOsm/kg"
+    },
+    {
+      "id": "t_mgp",
+      "n": "Magnesio y fósforo",
+      "min": 20,
+      "r": "Mg 1.4 mg/dL · P 1.9 mg/dL"
+    },
+    {
+      "id": "t_hep",
+      "n": "Pruebas de función hepática",
+      "min": 30,
+      "r": "AST 112 U/L · ALT 48 U/L · Bilirrubina total 1.1 mg/dL · Albúmina 2.9 g/dL · INR 1.1"
+    },
+    {
+      "id": "t_endo",
+      "n": "TSH y cortisol matutino",
+      "min": 60,
+      "r": "TSH 2.1 mUI/L · Cortisol 18 µg/dL. Sin hipotiroidismo grave ni déficit de cortisol."
+    },
+    {
+      "id": "t_rm",
+      "n": "Resonancia magnética de cráneo",
+      "min": 60,
+      "r": {
+        "ods": "Hiperintensidad central en la protuberancia en T2, compatible con mielinólisis pontina.",
+        "*": "Sin alteraciones. Una RM temprana normal no descarta desmielinización: las lesiones pueden tardar 2 a 4 semanas en aparecer."
+      }
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_stop",
+      "n": "Suspender todo líquido IV con sodio y no reponer la orina",
+      "min": 2,
+      "delay": 5,
+      "note": "Ya no tiene suero; el problema es el agua libre que está orinando."
+    },
+    {
+      "id": "r_ddavp",
+      "n": "Desmopresina (DDAVP) IV para frenar la diuresis de agua",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "ifDone": [
+            "r_mon",
+            "r_k"
+          ],
+          "goto": "controlado"
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "frenado",
+          "note": "En 1–2 h la orina baja a 50 mL/h y se concentra; el sodio se estabiliza."
+        },
+        {
+          "when": [
+            "sobre",
+            "sobre2"
+          ],
+          "goto": "frenado_alto",
+          "note": "La diuresis se frena, pero el sodio ya rebasó el límite."
+        }
+      ],
+      "note": "Se aplica la dosis y se deja indicado repetirla según diuresis y sodio."
+    },
+    {
+      "id": "r_d5",
+      "n": "Solución glucosada al 5 % IV para volver a bajar el sodio por debajo del límite",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "frenado_alto"
+          ],
+          "ifDone": [
+            "r_mon",
+            "r_k"
+          ],
+          "goto": "controlado",
+          "note": "Con DDAVP activo, el agua se retiene y el sodio regresa a 116 mmol/L."
+        },
+        {
+          "when": [
+            "frenado_alto"
+          ],
+          "goto": "frenado",
+          "note": "Con DDAVP activo, el agua se retiene y el sodio regresa a 116 mmol/L."
+        },
+        {
+          "when": [
+            "sobre",
+            "sobre2"
+          ],
+          "note": "Sin DDAVP la orina sigue diluida: el agua que entra se pierde por la orina y el sodio no baja."
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "frenado",
+          "controlado"
+        ],
+        "msg": "El sodio aún no rebasa el límite: dar agua libre ahora solo prolonga la hiponatremia grave."
+      },
+      "note": "Se pasa la infusión con sodio cada 1–2 h."
+    },
+    {
+      "id": "r_mon",
+      "n": "Sodio sérico cada 2 h, diuresis horaria y límite de corrección de 8 mmol/L en 24 h (alto riesgo)",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "frenado"
+          ],
+          "ifDone": [
+            "r_k"
+          ],
+          "goto": "controlado"
+        }
+      ],
+      "note": "Se fija como meta subir solo 4–6 mmol/L por día; el máximo hoy es 116 mmol/L."
+    },
+    {
+      "id": "r_k",
+      "n": "Reponer potasio (KCl) y magnesio, contando que el KCl también sube el sodio",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "frenado"
+          ],
+          "ifDone": [
+            "r_mon"
+          ],
+          "goto": "controlado"
+        }
+      ],
+      "note": "Se repone a ritmo moderado; el sodio se recalcula tras cada dosis."
+    },
+    {
+      "id": "r_3",
+      "n": "Bolo de NaCl 3 % 150 mL IV",
+      "min": 20,
+      "harm": {
+        "msg": "No tiene síntomas graves ni datos de hipertensión intracraneal y el sodio ya sube rápido: la solución hipertónica solo acelera la sobrecorrección."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "sobre"
+        },
+        {
+          "when": [
+            "sobre",
+            "frenado_alto"
+          ],
+          "goto": "sobre2"
+        },
+        {
+          "when": [
+            "frenado"
+          ],
+          "goto": "frenado_alto"
+        }
+      ],
+      "note": "Se pasa el bolo."
+    },
+    {
+      "id": "r_ss",
+      "n": "Reponer la orina con solución salina 0.9 % mililitro por mililitro",
+      "min": 5,
+      "harm": {
+        "msg": "Reponer la orina diluida con solución isotónica añade sodio y mantiene la acuaresis: el sodio sube aún más rápido."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "sobre"
+        },
+        {
+          "when": [
+            "sobre"
+          ],
+          "goto": "sobre2"
+        }
+      ],
+      "note": "Se indica la reposición."
+    },
+    {
+      "id": "r_restr",
+      "n": "Restricción estricta de agua a 800 mL al día",
+      "min": 2,
+      "harm": {
+        "msg": "Durante una diuresis de agua, restringir líquidos genera un balance de agua muy negativo y acelera la sobrecorrección."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "sobre"
+        }
+      ],
+      "note": "Se le retira la jarra de agua."
+    },
+    {
+      "id": "r_tolv",
+      "n": "Tolvaptán 15 mg VO",
+      "min": 3,
+      "harm": {
+        "msg": "El vaptán provoca acuaresis: está contraindicado aquí (ya hay diuresis de agua, alto riesgo de sobrecorrección y hepatopatía)."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "frenado"
+          ],
+          "goto": "sobre"
+        },
+        {
+          "when": [
+            "sobre",
+            "frenado_alto"
+          ],
+          "goto": "sobre2"
+        }
+      ],
+      "note": "Se administra."
+    },
+    {
+      "id": "r_furo",
+      "n": "Furosemida 40 mg IV para eliminar agua libre",
+      "min": 3,
+      "harm": {
+        "msg": "El diurético de asa aumenta la excreción de agua libre; con una acuaresis en curso solo acelera la subida del sodio."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "sobre"
+        }
+      ],
+      "note": "Se aplica."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Diabetes insípida central por traumatismo craneal",
+      "SIADH por neumonía adquirida en la comunidad",
+      "Sobrecorrección de hiponatremia crónica por acuaresis",
+      "Polidipsia primaria con hiponatremia aguda",
+      "Diuresis osmótica por hiperglucemia no detectada"
+    ],
+    "correct": 2
+  },
+  "disposition": {
+    "options": [
+      "Alta con restricción de líquidos y cita en una semana",
+      "Seguir en piso con vigilancia habitual cada 8 h",
+      "Unidad de cuidados intermedios con sodio cada 2 h y DDAVP",
+      "Hemodiálisis urgente",
+      "Traslado a psiquiatría por consumo de alcohol"
+    ],
+    "correct": 2,
+    "why": "Un paciente de alto riesgo de desmielinización con acuaresis en curso necesita mediciones de sodio cada 1–2 h y ajuste inmediato de DDAVP o agua libre; eso requiere un área con monitoreo estrecho."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Identificar la diuresis de agua (diuresis y osmolalidad urinaria)",
+        "a": [
+          "h7",
+          "t_uosm"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Desmopresina para frenar la acuaresis en los primeros 20 min",
+        "a": [
+          "r_ddavp"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Suspender líquidos con sodio",
+        "a": [
+          "r_stop"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Sodio seriado con límite de 8 mmol/L en 24 h",
+        "a": [
+          "r_mon"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Reponer potasio contando su efecto sobre el sodio",
+        "a": [
+          "r_k"
+        ]
+      },
+      {
+        "label": "Reconocer factores de alto riesgo (alcohol, desnutrición)",
+        "a": [
+          "h2",
+          "h3"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "sobre",
+        "label": "Evitó rebasar el límite de corrección"
+      },
+      {
+        "state": "ods",
+        "label": "Evitó el síndrome de desmielinización osmótica"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Hiponatremia crónica grave (108 mmol/L) por tiazida y baja ingesta de solutos (cerveza, poca comida) en un paciente con alto riesgo de desmielinización: alcoholismo, desnutrición, hipokalemia y sodio inicial muy bajo. Al suspender la tiazida y reponer volumen y potasio, desaparece el estímulo para retener agua y aparece una diuresis de agua libre que sube el sodio demasiado rápido. La clave es anticiparla y frenarla con DDAVP, y si ya se rebasó el límite, volver a bajar el sodio con agua libre.",
+    "points": [
+      "En la hiponatremia crónica (> 48 h) el cerebro perdió electrolitos y osmolitos orgánicos; estos últimos tardan días en recuperarse, por eso una subida rápida del sodio puede causar desmielinización osmótica.",
+      "Alto riesgo de desmielinización: sodio inicial ≤ 105–110 mmol/L, trastorno por consumo de alcohol, hepatopatía avanzada, desnutrición, hipokalemia e hipofosfatemia.",
+      "Límites: no más de 10 mmol/L en 24 h (18 en 48 h) en riesgo promedio, con meta de 4–8 por día; no más de 8 mmol/L en 24 h en alto riesgo, con meta de 4–6 por día.",
+      "La sobrecorrección suele ocurrir cuando se revierte la causa: corrección de hipovolemia, retiro de tiazida, reposición de cortisol, fin del dolor, náusea o fármacos (ISRS) o suspensión de DDAVP.",
+      "Una orina abundante y muy diluida (osmolalidad baja) anuncia la sobrecorrección: mide sodio cada 1–2 h y usa DDAVP para frenar la diuresis de agua, de forma preventiva o reactiva.",
+      "Si el sodio ya rebasó el límite, volver a bajarlo pronto (con DDAVP y agua libre) puede reducir la desmielinización, según estudios experimentales.",
+      "Reponer potasio también sube el sodio: inclúyelo en el cálculo del ritmo de corrección.",
+      "Sin síntomas graves no se usa solución al 3 %; los vaptanes, los diuréticos de asa y la restricción estricta empeoran una acuaresis en curso.",
+      "La desmielinización es bifásica: mejora inicial y, días después, disartria, disfagia y cuadriparesia. La RM temprana puede ser normal."
+    ],
+    "refs": [
+      "Kamel KS, Harel Z, Schreiber M. Managing hyponatremia: fast or slow? Why, when, how, and controversies. Clinical Kidney Journal 2026;19(10):sfag288. https://doi.org/10.1093/ckj/sfag288",
+      "Sterns RH, Rondon-Berrios H, Adrogué HJ et al. Treatment guidelines for hyponatremia: stay the course. Clin J Am Soc Nephrol 2024;19:129–35. https://doi.org/10.2215/CJN.0000000000000244",
+      "Perianayagam A, Sterns RH, Silver SM et al. DDAVP is effective in preventing and reversing inadvertent overcorrection of hyponatremia. Clin J Am Soc Nephro 2008;3:331–6.",
+      "Spasovski G, Vanholder R, Allolio B et al. Clinical practice guideline on diagnosis and treatment of hyponatraemia. Nephrol Dial Transplant 2014;29 Suppl 2:i1–i39. https://doi.org/10.1093/ndt/gfu040"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Hombre con alcoholismo y desnutrición, Na inicial 107 mmol/L sin síntomas graves. ¿Cuál es el aumento máximo de sodio permitido en las primeras 24 h?",
+      "options": [
+        "6 mmol/L",
+        "12 mmol/L",
+        "18 mmol/L",
+        "8 mmol/L"
+      ],
+      "correct": 3,
+      "why": "En pacientes de alto riesgo de desmielinización el límite es 8 mmol/L en 24 h, con meta de 4–6 mmol/L por día. El límite de 10 mmol/L en 24 h (18 en 48 h) aplica al riesgo promedio."
+    },
+    {
+      "q": "Mujer con hiponatremia crónica por tiazida a la que se suspendió el diurético. A las 6 h orina 300 mL/h con osmolalidad urinaria de 80 mOsm/kg y el sodio subió 7 mmol/L. ¿Qué indicas?",
+      "options": [
+        "Desmopresina y sodio sérico cada 1–2 h",
+        "Tolvaptán para mantener la diuresis",
+        "Restricción de líquidos a 800 mL/día",
+        "Bolo de NaCl 3 % 100 mL"
+      ],
+      "correct": 0,
+      "why": "La orina abundante y diluida indica diuresis de agua libre al revertirse la causa; la DDAVP frena la acuaresis y evita la sobrecorrección mientras se vigila el sodio de cerca."
+    },
+    {
+      "q": "Tres días después de corregir una hiponatremia de 106 mmol/L, un paciente que había mejorado presenta disartria, disfagia y cuadriparesia. ¿Cuál es el diagnóstico más probable?",
+      "options": [
+        "Edema cerebral por hiponatremia recurrente",
+        "Síndrome de desmielinización osmótica",
+        "Encefalopatía de Wernicke",
+        "Evento vascular cerebral lacunar"
+      ],
+      "correct": 1,
+      "why": "La desmielinización osmótica es típicamente bifásica: mejoría inicial y, días después, déficit pontino (disartria, disfagia, cuadriparesia). La RM puede tardar 2 a 4 semanas en mostrar lesiones."
+    }
+  ]
+}
