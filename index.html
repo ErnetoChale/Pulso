@@ -3062,6 +3062,8 @@ footer.foot b,
 ]
 </script>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
+<script src="supabase-config.js"></script>
 <script>
 {
 const KEY='guardia.cases.v1',PK='pulso.profiles.v1',AK='pulso.active.v1';
@@ -3083,8 +3085,8 @@ const caseOwner=c=>c.author||c._by||OWNER;
 const clean=c=>{const o={...c};if(c._by)o.author=c._by;for(const k of Object.keys(o))if(k.startsWith('_'))delete o[k];o.license=o.license||CASE_LIC;o.copyright=o.copyright||('© '+caseOwner(c)+' · Pulso');return o};
 async function hashPin(salt,pin){const s=salt+':'+pin;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let x=5381;for(const ch of s)x=((x<<5)+x+ch.charCodeAt(0))|0;return 'f'+(x>>>0).toString(16)}}
 function login(p){active=p.id;ls.set(AK,active);mine=p.cases=p.cases||[];
-  if(legacy.length&&!p.cases.length){p.cases=mine=legacy.map(c=>({...c,_owner:p.id,_by:p.name,_pub:false}));ls.set(KEY,[]);legacy.length=0}saveAll();nav()}
-function logout(){active=null;ls.set(AK,null);mine=[];nav()}
+  if(!p.cloud&&legacy.length&&!p.cases.length){p.cases=mine=legacy.map(c=>({...c,_owner:p.id,_by:p.name,_pub:false}));ls.set(KEY,[]);legacy.length=0}saveAll();nav()}
+async function logout(){if(me()?.cloud&&sb){const {error}=await sb.auth.signOut();if(error)console.warn(error)}active=null;ls.set(AK,null);mine=[];nav()}
 function nav(){const b=$('#nav-me');if(b)b.textContent=me()?me().name:'Entrar'}
 /* Enlaces para compartir un caso: el JSON va comprimido en el hash de la URL */
 const toB64u=u8=>btoa(String.fromCharCode(...u8)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -4011,7 +4013,7 @@ function showCode(code,then){
   ov.querySelector('#ck').onchange=e=>ov.querySelector('#cok').disabled=!e.target.checked;
   ov.querySelector('#cok').onclick=()=>{ov.remove();then&&then()};
 }
-function auth(mode,then){
+function legacyAuth(mode,then){
   const ov=document.createElement('div');ov.className='overlay';
   let pick=profiles.length===1?profiles[0].id:null;
   const fld=(id,label,type,extra)=>`<label class="fld">${label}<input id="${id}" type="${type||'text'}" ${extra||''}></label>`;
@@ -4067,6 +4069,24 @@ function auth(mode,then){
     (ov.querySelector('#plist')&&!pick?ov.querySelector('[data-p]'):ov.querySelector('form input'))?.focus()};
   document.body.append(ov);draw();
 }
+}
+
+function auth(mode='in',then){
+ if(!sb){legacyAuth(mode,then);return}const ov=document.createElement('div');ov.className='overlay';const redirect=()=>location.origin+location.pathname+'?recovery=1';const fld=(id,l,t,x='')=>`<label class="fld">${l}<input id="${id}" type="${t}" ${x}></label>`;
+ const draw=()=>{const body=mode==='new'?`${fld('nm','Nombre','text','required autocomplete="name"')}${fld('em','Correo electrónico','email','required autocomplete="email"')}${fld('pw','Contraseña (mínimo 8 caracteres)','password','required minlength="8"')}${fld('pw2','Repite la contraseña','password','required minlength="8"')}`:mode==='forgot'?fld('em','Correo electrónico','email','required'):mode==='recovery'?`${fld('pw','Nueva contraseña','password','required minlength="8"')}${fld('pw2','Repite la contraseña','password','required minlength="8"')}`:`${fld('em','Correo electrónico','email','required autocomplete="email"')}${fld('pw','Contraseña','password','required autocomplete="current-password"')}`;
+ ov.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><div class="tabs"><button data-m="in">Entrar</button><button data-m="new">Crear cuenta</button></div><h2>${mode==='in'?'Entrar a Pulso':mode==='new'?'Crear cuenta':mode==='forgot'?'Recuperar contraseña':'Nueva contraseña'}</h2><form id="af">${body}<p class="msg" id="am" role="status"></p>${mode==='in'?'<button class="linkbtn" type="button" id="forgot">¿Olvidaste tu contraseña?</button>':''}<p class="small mute">Cuenta sincronizada entre dispositivos.</p><div class="row"><button type="button" class="ghost" id="ax">Cancelar</button><span style="flex:1"></span><button class="pri" id="ao" type="submit">${mode==='in'?'Entrar':mode==='new'?'Crear cuenta':mode==='forgot'?'Enviar enlace':'Guardar contraseña'}</button></div>${mode==='in'?'<p class="small mute">¿Tenías un perfil local? <button type="button" class="linkbtn" id="legacy">Acceder al perfil anterior</button></p>':''}</form></div>`;
+ const q=x=>ov.querySelector(x),say=t=>q('#am').textContent=t;q('#ax').onclick=()=>ov.remove();q('#forgot')?.addEventListener('click',()=>{mode='forgot';draw()});q('#legacy')?.addEventListener('click',()=>{ov.remove();legacyAuth('in',then)});ov.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>{mode=x.dataset.m;draw()});
+ q('#af').onsubmit=async e=>{e.preventDefault();const btn=q('#ao');btn.disabled=true;try{
+ if(mode==='new'){const name=q('#nm').value.trim(),email=q('#em').value.trim().toLowerCase(),password=q('#pw').value;if(!name)return say('Escribe tu nombre.');if(password.length<8||password!==q('#pw2').value)return say('Verifica que las contraseñas coincidan y tengan al menos 8 caracteres.');const {data,error}=await sb.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:location.origin+location.pathname}});if(error)throw error;if(data.session&&data.user){cloudLogin(data.user);ov.remove();then?then():profile()}else say('Cuenta creada. Confirma tu correo desde el enlace enviado.')}
+ else if(mode==='in'){const {data,error}=await sb.auth.signInWithPassword({email:q('#em').value.trim().toLowerCase(),password:q('#pw').value});if(error)throw error;cloudLogin(data.user);ov.remove();then?then():profile()}
+ else if(mode==='forgot'){const {error}=await sb.auth.resetPasswordForEmail(q('#em').value.trim().toLowerCase(),{redirectTo:redirect()});if(error)throw error;say('Si el correo corresponde a una cuenta, recibirás un enlace para restablecer la contraseña.')}
+ else{const password=q('#pw').value;if(password.length<8||password!==q('#pw2').value)return say('Verifica que las contraseñas coincidan y tengan al menos 8 caracteres.');const {error}=await sb.auth.updateUser({password});if(error)throw error;history.replaceState({},'',location.pathname);ov.remove();const {data}=await sb.auth.getUser();if(data.user)cloudLogin(data.user);profile()}
+ }catch(err){say(/invalid login credentials/i.test(err.message)?'Correo o contraseña incorrectos.':/email not confirmed/i.test(err.message)?'Confirma tu correo antes de entrar.':err.message||'Ocurrió un error.')}finally{if(document.body.contains(ov))btn.disabled=false}};q('#em')?.focus()};
+ document.body.append(ov);draw();
+}
+function cloudLogin(user){let p=profiles.find(x=>x.id===user.id);const name=user.user_metadata?.display_name||user.email?.split('@')[0]||'Usuario';if(!p){p={id:user.id,name,email:user.email||'',created:user.created_at||new Date().toISOString(),history:[],cases:[],cloud:true};profiles.push(p)}else{p.name=name;p.email=user.email||p.email;p.cloud=true;p.history=p.history||[];p.cases=p.cases||[]}saveAll();login(p)}
+function cloudProfile(p){stopMon();S=null;app.dataset.view='me';scrollTo(0,0);app.innerHTML=`<section class="band"><p class="eyebrow">Cuenta Pulso</p><h1>${esc(p.name)}</h1><p class="mute">${esc(p.email)} · Cuenta sincronizada</p><div class="modal" style="position:static;margin-top:24px;max-height:none;box-shadow:none"><h2>Cambiar contraseña</h2><form id="cpw"><label class="fld">Nueva contraseña<input id="npw" type="password" minlength="8" required></label><label class="fld">Repite la contraseña<input id="npw2" type="password" minlength="8" required></label><p class="msg" id="cmsg"></p><div class="row"><button class="pri" type="submit">Actualizar contraseña</button><button type="button" class="ghost" id="cout">Cerrar sesión</button></div></form></div><p class="small mute">Historial y casos personalizados conservados en este navegador; sincronización de ese contenido pendiente.</p><button id="cback">Volver a la biblioteca</button></section>`;$(' #cback'.trim()).onclick=lib;$('#cout').onclick=async()=>{const {error}=await sb.auth.signOut();if(error){$('#cmsg').textContent=error.message;return}active=null;ls.set(AK,null);mine=[];nav();lib()};$('#cpw').onsubmit=async e=>{e.preventDefault();const m=$('#cmsg'),v=$('#npw').value;if(v.length<8||v!==$('#npw2').value){m.textContent='Las contraseñas deben coincidir y tener al menos 8 caracteres.';return}const {error}=await sb.auth.updateUser({password:v});m.textContent=error?error.message:'Contraseña actualizada.';if(!error)e.target.reset()}}
+
 function imgManager(c){
   const ov=document.createElement('div');ov.className='overlay';
   const draw=()=>{const slots=imgSlots(c);
@@ -4089,7 +4109,7 @@ function imgManager(c){
   document.body.append(ov);draw()}
 const fmtD=s=>{try{return new Date(s).toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'})}catch(e){return s}};
 function profile(){
-  stopMon();S=null;app.dataset.view='me';scrollTo(0,0);const p=me();if(!p)return auth('in');
+  stopMon();S=null;app.dataset.view='me';scrollTo(0,0);const p=me();if(!p)return auth('in');if(p.cloud)return cloudProfile(p);
   const hs=p.history||[],avg=hs.length?Math.round(hs.reduce((a,b)=>a+b.score,0)/hs.length):null,bestS=hs.length?Math.max(...hs.map(x=>x.score)):null;
   const ok=hs.filter(x=>x.dx===true).length;
   const bySpec={};for(const x of hs){const sp=String(x.spec||all().find(c=>c.id===x.caseId)?.specialty||'General').split('·')[0].trim();(bySpec[sp]=bySpec[sp]||[]).push(x.score)}
@@ -4437,7 +4457,7 @@ if(/github\.io$/i.test(location.hostname)){
 {const b=$('#nav-inst');if(b)b.onclick=async()=>{if(!installEvt)return;installEvt.prompt();await installEvt.userChoice.catch(()=>{});installEvt=null;b.hidden=true}}
 if(/github\.io$/i.test(location.hostname)){const gs=document.createElement('script');gs.async=true;gs.src='https://gc.zgo.at/count.js';gs.dataset.goatcounter='https://ernestochale.goatcounter.com/count';document.head.append(gs)}
 estFoot();
-{const rl=$('#repolink');if(rl)rl.href='https://github.com/'+LIB}nav();openShared().then(ok=>{if(!ok)lib()});loadRepo();
+{const rl=$('#repolink');if(rl)rl.href='https://github.com/'+LIB}nav();if(sb){sb.auth.onAuthStateChange((event,session)=>{if(session?.user){cloudLogin(session.user);if(event==='PASSWORD_RECOVERY')setTimeout(()=>auth('recovery'),0)}else if(event==='SIGNED_OUT'&&me()?.cloud){active=null;ls.set(AK,null);mine=[];nav()}});sb.auth.getSession().then(({data})=>{if(data.session?.user)cloudLogin(data.session.user);if(new URLSearchParams(location.search).has('recovery')&&data.session?.user)setTimeout(()=>auth('recovery'),0)}).catch(console.warn)}openShared().then(ok=>{if(!ok)lib()});loadRepo();
 }
 </script>
 </body>
