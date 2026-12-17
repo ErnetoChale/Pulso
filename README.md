@@ -78,6 +78,10 @@ La pantalla del caso es una sala a pantalla completa:
 - **Encima de la escena:** el monitor con signos y alarmas, el médico adscrito (abre el expediente) y enfermería, el cuadro «Ahora» con el estado actual y el último evento, y abajo una barra con el expediente y los botones para reevaluar (+5, +15, +30 min, siguiente resultado).
 - **En el celular** todo se apila: monitor, tiempo, sala, estado y las pestañas en dos columnas.
 
+- **Monitor con alarmas:** cada signo se pinta en ámbar (fuera de rango) o rojo y parpadea (crítico), con flecha ▲▼ si cambió respecto al estado anterior. El monitor brilla en ámbar o rojo y destella cuando el paciente empeora (las alarmas sonoras siguen con el sonido activo).
+- **Estudios en proceso:** bajo el monitor aparece cada estudio pedido con su cuenta regresiva y barra de avance; al llegar el resultado sale un aviso «Resultado listo» con botón «Ver».
+- La ventana «Apoya a Pulso» se oculta mientras se juega un caso.
+
 ## Imágenes
 
 Cada hallazgo de exploración, cada estudio y la presentación del paciente pueden llevar una imagen (radiografía, ECG, foto clínica, tomografía). Aparece en el expediente junto al resultado y se amplía con un toque.

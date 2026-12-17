@@ -1080,6 +1080,39 @@ button:active:not(:disabled){transform:scale(.97)}
 .badges{grid-template-columns:repeat(8,minmax(0,1fr))}
 @media(max-width:1020px){.pstats5{grid-template-columns:repeat(3,minmax(0,1fr))}.badges{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:640px){.pstats5{grid-template-columns:repeat(2,minmax(0,1fr))}.pstats5 .pstat:last-child{grid-column:1/-1}}
+
+/* Sala: monitor con alarmas, estudios en proceso y aviso de resultados */
+body:has(#app[data-view="sim"]) .pulso-support-widget{display:none}
+.fc-monitor{transition:box-shadow .3s}
+.fc-monitor.mon-warn{box-shadow:0 0 0 2px #e4b44a99,0 10px 30px #0b152440}
+.fc-monitor.mon-crit{animation:mon-crit 1.2s ease-in-out infinite}
+@keyframes mon-crit{0%,100%{box-shadow:0 0 0 2px #ff5a5f88,0 10px 30px #0b152440}50%{box-shadow:0 0 0 5px #ff5a5fcc,0 0 34px #ff5a5f66}}
+.fc-monitor.mon-flash{animation:mon-flash .5s ease-in-out 3}
+@keyframes mon-flash{50%{background:#4a1820;box-shadow:0 0 0 5px #ff5a5f}}
+.mon-st{display:inline-flex;align-items:center;gap:6px}
+.mon-dot{width:8px;height:8px;border-radius:50%;background:#ff5a5f;animation:h2beat 1s infinite}
+.fc-monitor.mon-warn .mon-dot{background:#e4b44a}
+.vit .v.lv1 span{color:#f2c14e!important}
+.vit .v.lv2 span{color:#ff6b6b!important}
+.vit .v.lv2{animation:v-blink 1s steps(2,start) infinite}
+@keyframes v-blink{50%{background:#ff5a5f22}}
+.vit .tr{display:inline-block;margin-left:4px;font-style:normal;font-size:.55em;vertical-align:middle}
+.vit .tr.up{color:#ffb4a8}.vit .tr.dn{color:#a8d1ff}
+.fc-pend{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;padding:6px 4px 0;border-top:1px solid #ffffff1a}
+.fc-pend-t{font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9fb4cf}
+.fc-pchip{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:4px 9px 6px;border-radius:999px;background:#1b2b40;color:#dbe7f6;font-size:11.5px}
+.fc-pchip .nm{max-width:190px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.fc-pchip b{color:#fff;font-variant-numeric:tabular-nums}
+.fc-pchip i{position:absolute;left:0;bottom:0;height:2px;width:var(--p);background:#5fb3ff;transition:width .4s}
+.fc-toast{position:fixed;z-index:80;top:86px;left:50%;translate:-50% 0;display:flex;align-items:center;gap:10px;max-width:min(520px,calc(100vw - 24px));padding:10px 10px 10px 14px;border-radius:14px;background:#13243a;color:#e8f1fb;box-shadow:0 18px 40px -12px #07101f99;animation:toast-in .35s cubic-bezier(.2,.8,.2,1)}
+.fc-toast .ic{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:#2e9d6a;color:#fff;font-weight:800}
+.fc-toast span b{display:block;font-size:12px;color:#9fd8bd;letter-spacing:.04em}
+.fc-toast span{font-size:13.5px;line-height:1.35}
+.fc-toast button{flex:none;min-height:38px;padding:6px 14px;border-radius:999px;border:0;background:#fff;color:#14284a;font-weight:700}
+.fc-toast.out{opacity:0;transform:translateY(-8px);transition:.3s}
+@keyframes toast-in{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.fc-toast{top:12px}.fc-pchip .nm{max-width:140px}}
+@media(prefers-reduced-motion:reduce){.fc-monitor.mon-crit,.fc-monitor.mon-flash,.vit .v.lv2,.mon-dot,.fc-toast{animation:none!important}}
 </style>
 <script>
 (()=> {
@@ -3775,7 +3808,7 @@ function nurseNote(a,b){if(!a||!b||!b.hr)return '';const d=[];
   return d.length?d.join(' · ')+'.':''}
 function setState(id,auto){
   const prevV=S.c.states[S.st]?.v;
-  S.st=id;S.tin=0;S.visited.add(id);const s=cur();
+  const lv0=alarmLevel();S.st=id;S.tin=0;S.visited.add(id);const s=cur();S.prevV=prevV||null;if(alarmLevel()>lv0||(auto&&!s.goal))S._flash=Date.now();
   addLog('s',s.d||'',(auto?'Evolución: ':'Respuesta: ')+(s.label||id));snap();
   if(!s.end){const nn=nurseNote(prevV,s.v);if(nn){const w=s.v.sbp<(prevV?.sbp||0)-9||s.v.spo2<(prevV?.spo2||0)-2||s.v.hr>(prevV?.hr||0)+9;addLog('n',(w?'Avisa al médico: ':'Reporta: ')+nn,'Enfermería')}}
   if(s.end){S.over=s.end;if(s.end==='muerte')sfx.death()}
@@ -3783,7 +3816,7 @@ function setState(id,auto){
 }
 function snap(){const v=cur().v||{};S.trend.push({t:S.t,st:S.st,hr:v.hr||0,sbp:v.sbp||0,dbp:v.dbp||0,spo2:v.spo2||0,rr:v.rr||0})}
 function deliver(){const due=S.pending.filter(p=>p.due<=S.t);if(!due.length)return;S.pending=S.pending.filter(p=>p.due>S.t);
-  for(const p of due){const it=S.c.tests.find(x=>x.id===p.id);addLog('t',resolve(it.r),it.n+' · resultado',undefined,imgOf(it),it.cap)}sfx.tick()}
+  for(const p of due){const it=S.c.tests.find(x=>x.id===p.id);addLog('t',resolve(it.r),it.n+' · resultado',undefined,imgOf(it),it.cap)}S._toast={names:due.map(p=>S.c.tests.find(x=>x.id===p.id)?.n||p.id),at:Date.now()};sfx.tick()}
 function advance(m){
   const s0=cur();if(s0.worse&&S.tin>=s0.worse.after&&!S.over)setState(s0.worse.to,true);
   for(let i=0;i<m&&!S.over;i++){S.t++;S.tin++;deliver();const s=cur();if(s.worse&&S.tin>=s.worse.after)setState(s.worse.to,true)}
@@ -3791,8 +3824,9 @@ function advance(m){
 /* Reloj en tiempo real: 1 min simulado cada 3 s */
 const RTK='pulso.rt.v1';let rtIv=0;
 function startRT(){stopRT();rtIv=setInterval(()=>{if(!S||S.over||app.dataset.view!=='sim')return stopRT();const k=S.log.length+'|'+S.st+'|'+S.pending.length;advance(1);
-  if(S.log.length+'|'+S.st+'|'+S.pending.length!==k||S.over)renderSim();else{const c=$('#clk');if(c)c.textContent=hhmm(S.t);const pd=$('#pend');if(pd)pd.innerHTML=pendHTML()}},3000)}
+  if(S.log.length+'|'+S.st+'|'+S.pending.length!==k||S.over)renderSim();else{const c=$('#clk');if(c)c.textContent=hhmm(S.t);const pd=$('#pend');if(pd)pd.innerHTML=pendHTML();const fd=$('#fc-pend');if(fd)fd.outerHTML=pendDock()}},3000)}
 function stopRT(){clearInterval(rtIv);rtIv=0}
+const pendDock=()=>S.pending.length&&!S.over?`<div class="fc-pend" id="fc-pend" aria-label="Estudios en proceso"><span class="fc-pend-t">En proceso</span>${S.pending.map(p=>{const tot=Math.max(1,p.due-(p.t0??p.due-5)),left=Math.max(0,p.due-S.t),pct=Math.round(100*(1-left/tot));return `<span class="fc-pchip"><span class="nm">${esc(S.c.tests.find(x=>x.id===p.id)?.n||p.id)}</span><b>${left} min</b><i style="--p:${pct}%"></i></span>`}).join('')}</div>`:'';
 const pendHTML=()=>S.pending.length?S.pending.map(p=>`<span class="pchip">${esc(S.c.tests.find(x=>x.id===p.id)?.n||p.id)} <b>${Math.max(0,p.due-S.t)} min</b></span>`).join(''):'<span class="mute small">Sin órdenes pendientes</span>';
 function resolve(r){if(r&&typeof r==='object')return r[S.st]??r['*']??'';return r??''}
 function act(kind,it){
@@ -3802,7 +3836,7 @@ function act(kind,it){
   if(it.needs&&!it.needs.every(n=>S.done.some(d=>d.id===n))){addLog('r','Necesitas antes: '+it.needs.map(n=>name(n)).join(', ')+'.',name(it.id));return renderSim()}
   if(kind==='t'&&min>5){
     if(S.pending.some(p=>p.id===it.id)){addLog('t','Ya está solicitado; el resultado llega en '+(S.pending.find(p=>p.id===it.id).due-S.t)+' min.',it.n);return renderSim()}
-    advance(1);if(S.over)return renderSim();S.done.push({id:it.id,t:S.t});S.pending.push({id:it.id,due:S.t+min-1});
+    advance(1);if(S.over)return renderSim();S.done.push({id:it.id,t:S.t});S.pending.push({id:it.id,due:S.t+min-1,t0:S.t});
     addLog('t',`Solicitado. Resultado en ~${min} min.`,it.n+' · orden');sfx.tick();return renderSim()}
   advance(min);if(S.over)return renderSim();
   S.done.push({id:it.id,t:S.t});
@@ -4182,8 +4216,9 @@ function renderSim(){
         <button class="fc-tab fc-handoff" id="fin"><span>${S.over?'Ver retroalimentación':'Entrega'}</span></button></nav>
       <button class="fc-person fc-attending" data-window="record" title="Expediente y evolución">${avatar('#2f5f9e')}<span>Médico adscrito</span></button>
       <button class="fc-person fc-nurse" data-window="nurse" title="Hablar con enfermería">${avatar('#3e8f7a')}<span>Enfermería</span></button>
-      <div class="sim-monitor-wrap fc-monitor"><div class="sim-monitor-title"><span class="meta">Monitor</span><span class="small mute">${esc(s.label||S.st)}</span></div>
-        <div class="mon" role="group" aria-label="Monitor de signos vitales"><div class="scr"><div class="wave"><canvas id="cv"></canvas></div><div class="vit" id="vit"></div></div></div></div>
+      <div class="sim-monitor-wrap fc-monitor${S.over?'':Math.max(...vLv(s.v))===2?' mon-crit':Math.max(...vLv(s.v))===1?' mon-warn':''}${S._flash?(S._flash=0,' mon-flash'):''}"><div class="sim-monitor-title"><span class="meta">Monitor</span><span class="small mute mon-st">${!S.over&&Math.max(...vLv(s.v))?'<i class="mon-dot" aria-hidden="true"></i>':''}${esc(s.label||S.st)}</span></div>
+        <div class="mon" role="group" aria-label="Monitor de signos vitales"><div class="scr"><div class="wave"><canvas id="cv"></canvas></div><div class="vit" id="vit"></div></div></div>${pendDock()}</div>
+      ${S._toast&&Date.now()-S._toast.at<6000&&!S.over?`<div class="fc-toast" role="status"><span class="ic" aria-hidden="true">✓</span><span><b>Resultado listo</b>${esc(S._toast.names.join(', '))}</span><button data-window="res">Ver</button></div>`:''}
       <div class="fc-now"><span class="meta">Ahora</span><p>${esc(s.d||'Sin cambios clínicos descritos.')}</p>${banner}
         ${last&&last.k!=='s'?`<button class="fc-last" data-window="record"><b>${esc(last.title||'')}</b> ${esc(String(last.txt||'').slice(0,140))}${String(last.txt||'').length>140?'…':''}</button>`:''}</div>
       <div class="fc-pill" role="group" aria-label="Tiempo y registro">
@@ -4198,6 +4233,7 @@ function renderSim(){
   if(S._lastWin&&!S.window){const t=app.querySelector(`.sim-tool[data-window="${S._lastWin}"]`);t&&t.focus({preventScroll:true})}
   if(S.window==='patient'){const n=(S.chat||[]).length;if(n!==S._chatN){const body=app.querySelector('.sim-drawer-body'),tgt=app.querySelector('.chat-last')||app.querySelector('.chat-next');if(body&&tgt&&n)requestAnimationFrame(()=>{const r=tgt.getBoundingClientRect(),br=body.getBoundingClientRect();body.scrollTo({top:body.scrollTop+r.top-br.top-90,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});const nx=$('#chat-q');if(nx&&n)nx.focus({preventScroll:true})}S._chatN=n;S._chatNew=false}
   S._lastWin=S.window;
+  const tst=app.querySelector('.fc-toast');if(tst){clearTimeout(S._toastT);S._toastT=setTimeout(()=>{tst.classList.add('out');setTimeout(()=>{tst.remove();S._toast=null},350)},Math.max(800,6000-(Date.now()-S._toast.at)))}
   if(S.window==='record')S.seen.record=S.log.length;if(S.window==='res'||(S.window==='record'&&S.ctab==='res'))S.seen.res=nRes;
   bindThumbs(app);
   app.querySelectorAll('[data-window]').forEach(b=>b.onclick=()=>{S.window=b.dataset.window;if(S.window==='record')S.ctab='exp';if(['h','e','t','r'].includes(S.window)){S.tab=S.window;S.q=''}renderSim()});
@@ -4230,11 +4266,14 @@ function renderSim(){
 
 /* ---------- Monitor ---------- */
 let jit={hr:0,sp:0},lastJ=0,lastDraw=0,cvs=null,ctx=null,x=0,tt=0,lastTs=0,prevY=[null,null],observedWave=null;
+function vLv(v){v=v||{};return[!v.hr?2:(v.hr<40||v.hr>150)?2:(v.hr<50||v.hr>110)?1:0,!v.sbp?2:(v.sbp<80||v.sbp>200)?2:(v.sbp<90||v.sbp>160)?1:0,!v.spo2?2:v.spo2<88?2:v.spo2<93?1:0,!v.rr?2:(v.rr<8||v.rr>30)?2:v.rr>22?1:0,v.t==null?0:(v.t>=40||v.t<35)?2:(v.t>=38.3||v.t<36)?1:0]}
 function vitals(){
   const v=cur().v,el=$('#vit');if(!el)return;
   const hr=v.hr?v.hr+jit.hr:0,sp=v.spo2?Math.min(100,v.spo2+jit.sp):0;
-  const cell=(cls,lab,val,alarm)=>`<div class="v ${cls}${alarm?' alarm':''}"><small>${lab}</small><span>${val}</span></div>`;
-  el.innerHTML=cell('hr','FC lpm',hr||'---',hr<50||hr>130)+cell('bp','PA mmHg',v.sbp?`${v.sbp}/${v.dbp}`:'---',v.sbp<90)+cell('sp','SpO₂ %',sp||'---',sp<90)+cell('rr','FR rpm',v.rr||'---',v.rr<8||v.rr>28)+cell('tp','Temp °C',(v.t??'').toString());
+  const pv=S.prevV||{},ar=(a,b,d)=>!a||b==null||!b||Math.abs(a-b)<d?'':`<i class="tr ${a>b?'up':'dn'}" aria-label="${a>b?'subió':'bajó'}">${a>b?'▲':'▼'}</i>`;
+  const [lvHR,lvBP,lvSp,lvRR,lvT]=vLv(v);
+  const cell=(cls,lab,val,lv,trend)=>`<div class="v ${cls}${lv?' lv'+lv:''}${lv===2?' alarm':''}"><small>${lab}</small><span>${val}${trend||''}</span></div>`;
+  el.innerHTML=cell('hr','FC lpm',hr||'---',lvHR,ar(v.hr,pv.hr,8))+cell('bp','PA mmHg',v.sbp?`${v.sbp}/${v.dbp}`:'---',lvBP,ar(v.sbp,pv.sbp,8))+cell('sp','SpO₂ %',sp||'---',lvSp,ar(v.spo2,pv.spo2,2))+cell('rr','FR rpm',v.rr||'---',lvRR,ar(v.rr,pv.rr,3))+cell('tp','Temp °C',(v.t??'').toString(),lvT,ar(v.t,pv.t,.5));
 }
 function bindCanvas(){
   cvs=$('#cv');if(!cvs)return;
