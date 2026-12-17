@@ -915,6 +915,22 @@ footer.foot b,
 }
 @media(prefers-reduced-motion:reduce){.pulso-support-widget *{transition:none!important}}
 
+
+/* Flujo plegable del asistente de apoyo */
+.pulso-support-intro{margin:0 0 12px!important}
+.pulso-support-actions{display:grid;gap:7px}
+.pulso-support-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:42px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2,#f5f7fa);color:var(--ink);text-align:left;font:600 12px inherit;cursor:pointer}
+.pulso-support-toggle:hover{border-color:var(--accent)}
+.pulso-support-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pulso-support-chevron{flex:0 0 auto;color:var(--muted);transition:transform .18s ease}
+.pulso-support-toggle[aria-expanded="true"] .pulso-support-chevron{transform:rotate(180deg)}
+.pulso-support-panel{margin-top:8px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--surface,#fff)}
+.pulso-support-panel[hidden]{display:none}
+.pulso-support-panel p{margin:0 0 9px;font-size:12px;line-height:1.5;color:var(--muted)}
+.pulso-support-panel p:last-child{margin-bottom:0}
+.pulso-support-panel .pulso-support-copy{margin-top:8px}
+.pulso-support-panel .pulso-support-clabe{margin-bottom:0}
+@media(prefers-reduced-motion:reduce){.pulso-support-chevron{transition:none}}
 </style>
 <script>
 (()=> {
@@ -4646,7 +4662,7 @@ if(/github\.io$/i.test(location.hostname)){
 {const b=$('#nav-inst');if(b)b.onclick=async()=>{if(!installEvt)return;installEvt.prompt();await installEvt.userChoice.catch(()=>{});installEvt=null;b.hidden=true}}
 if(/github\.io$/i.test(location.hostname)){const gs=document.createElement('script');gs.async=true;gs.src='https://gc.zgo.at/count.js';gs.dataset.goatcounter='https://ernestochale.goatcounter.com/count';document.head.append(gs)}
 
-/* Acceso persistente al apoyo voluntario */
+/* Acceso persistente y plegable al apoyo voluntario */
 (()=>{
   if(document.getElementById('pulso-support-widget'))return;
   const widget=document.createElement('aside');
@@ -4661,23 +4677,45 @@ if(/github\.io$/i.test(location.hostname)){const gs=document.createElement('scri
         <button class="pulso-support-min" type="button" aria-label="Minimizar ventana" title="Minimizar">−</button>
       </header>
       <div class="pulso-support-body">
-        <p>Ayúdanos a mantener y mejorar esta herramienta gratuita para el aprendizaje clínico. Cualquier aportación voluntaria suma.</p>
-        <div class="pulso-support-clabe"><span><small>BBVA · SPEI</small><br><code>012180015000044189</code></span></div>
-        <button class="pri pulso-support-copy" type="button">Copiar CLABE</button>
-        <p class="pulso-support-foot" role="status" aria-live="polite">Aportación voluntaria; no desbloquea funciones Premium.</p>
+        <p class="pulso-support-intro">Ayúdanos a mantener y mejorar esta herramienta para el aprendizaje clínico. Tu aportación voluntaria hace la diferencia.</p>
+        <div class="pulso-support-actions">
+          <button class="pulso-support-toggle" type="button" aria-expanded="false" aria-controls="pulso-support-transfer">
+            <span>Quiero apoyar a Pulso</span><span class="pulso-support-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="pulso-support-panel" id="pulso-support-transfer" hidden>
+            <p><strong>Transferencia SPEI · BBVA</strong></p>
+            <div class="pulso-support-clabe"><code>012180015000044189</code></div>
+            <button class="pri pulso-support-copy" type="button">Copiar CLABE</button>
+            <p class="pulso-support-foot" role="status" aria-live="polite">Concepto sugerido: APOYO PULSO. Verifica los datos y el beneficiario antes de confirmar.</p>
+          </div>
+          <button class="pulso-support-toggle" type="button" aria-expanded="false" aria-controls="pulso-support-purpose">
+            <span>¿Para qué se utiliza el apoyo?</span><span class="pulso-support-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="pulso-support-panel" id="pulso-support-purpose" hidden>
+            <p>Contribuye a cubrir herramientas de desarrollo, revisión académica y elaboración de nuevos casos clínicos.</p>
+            <p>La aportación es voluntaria y no desbloquea funciones Premium ni constituye una suscripción.</p>
+          </div>
+        </div>
       </div>
     </section>
     <button class="pulso-support-launcher" type="button" aria-label="Abrir Apoya a Pulso">
       <span class="pulso-support-launcher-mark" aria-hidden="true">P</span><span>Apoya a Pulso</span>
     </button>`;
   document.body.append(widget);
-  const panel=widget.querySelector('.pulso-support-card');
   const minimize=widget.querySelector('.pulso-support-min');
   const launcher=widget.querySelector('.pulso-support-launcher');
-  const copy=widget.querySelector('.pulso-support-copy');
-  const status=widget.querySelector('[role="status"]');
   minimize.addEventListener('click',()=>{widget.classList.add('is-minimized');launcher.focus()});
   launcher.addEventListener('click',()=>{widget.classList.remove('is-minimized');minimize.focus()});
+  widget.querySelectorAll('.pulso-support-toggle').forEach(button=>{
+    button.addEventListener('click',()=>{
+      const panel=document.getElementById(button.getAttribute('aria-controls'));
+      const expanded=button.getAttribute('aria-expanded')==='true';
+      button.setAttribute('aria-expanded',String(!expanded));
+      panel.hidden=expanded;
+    });
+  });
+  const copy=widget.querySelector('.pulso-support-copy');
+  const status=widget.querySelector('[role="status"]');
   copy.addEventListener('click',async()=>{
     const value='012180015000044189';
     try{
@@ -4693,7 +4731,6 @@ if(/github\.io$/i.test(location.hostname)){const gs=document.createElement('scri
     }
   });
 })();
-
 estFoot();
 {const rl=$('#repolink');if(rl)rl.href='https://github.com/'+LIB}nav();if(sb){sb.auth.onAuthStateChange((event,session)=>{if(session?.user){cloudLogin(session.user);if(event==='PASSWORD_RECOVERY')setTimeout(()=>auth('recovery'),0)}else if(event==='SIGNED_OUT'&&me()?.cloud){active=null;ls.set(AK,null);mine=[];nav()}});sb.auth.getSession().then(({data})=>{if(data.session?.user)cloudLogin(data.session.user);}).catch(console.warn)}openShared().then(ok=>{if(!ok)lib()});loadRepo();
 }
