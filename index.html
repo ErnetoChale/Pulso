@@ -931,6 +931,39 @@ footer.foot b,
 .pulso-support-panel .pulso-support-copy{margin-top:8px}
 .pulso-support-panel .pulso-support-clabe{margin-bottom:0}
 @media(prefers-reduced-motion:reduce){.pulso-support-chevron{transition:none}}
+
+/* Navegación plegable y jerarquía visual de filtros y planes */
+.fbar{gap:9px;margin-top:18px;padding:12px 0}
+.library-filter{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.library-filter>summary,.plan-expand>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px;padding:11px 15px;list-style:none;cursor:pointer}
+.library-filter>summary::-webkit-details-marker,.plan-expand>summary::-webkit-details-marker{display:none}
+.library-filter>summary:after,.plan-expand>summary:after{content:'+';display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;border:1px solid var(--line);border-radius:50%;color:var(--muted);font-size:17px;line-height:1}
+.library-filter[open]>summary:after,.plan-expand[open]>summary:after{content:'−'}
+.library-filter>summary>span:first-child{display:grid;gap:3px}
+.library-filter>summary b{font-size:13px;font-weight:700}
+.library-filter>summary small{font-size:11px;color:var(--muted)}
+.filter-current{margin-left:auto;color:var(--muted);font-size:12px;text-align:right}
+.library-filter-content{padding:0 14px 13px;border-top:1px solid var(--line)}
+.specialty-options{display:flex;flex-wrap:wrap;max-height:220px;overflow:auto;padding:12px 2px 3px}
+.library-filter .chip{min-height:34px}
+.library-filter .seg{margin-top:12px}
+.library-filter summary:focus-visible,.plan-expand summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.plan-card{gap:10px}
+.plan-card.featured{box-shadow:inset 0 3px 0 var(--accent)}
+.plan-expand{margin-top:auto;border-top:1px solid var(--line)}
+.plan-expand>summary{min-height:45px;padding:10px 0;font-size:12px;font-weight:700;color:var(--accent)}
+.plan-expand>div{padding:0 0 4px}
+.plan-expand ul{padding-left:18px;margin:5px 0 12px}
+.plan-expand .small{margin:0}
+.plans-intro .lede{max-width:68ch}
+@media(max-width:760px){
+ .plans-page{width:min(100% - 28px,1120px);padding:34px 0 56px}
+ .plans-grid{grid-template-columns:1fr;gap:10px;margin:18px 0 24px}
+ .plan-card{padding:18px}
+ .library-filter>summary{min-height:54px;padding:10px 12px}
+ .filter-current{max-width:48%;font-size:11px}
+ .specialty-options{max-height:190px}
+}
 </style>
 <script>
 (()=> {
@@ -3384,11 +3417,15 @@ function lib(){
   <section class="libsec">
     <div class="libhead"><div><p class="eyebrow">Biblioteca · <span id="libn">${pad(filtered().length)}</span> de ${pad(list.length)} casos</p><h2 style="font-size:clamp(34px,4vw,52px)">Biblioteca de casos clínicos</h2></div>
     <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="libq" type="search" placeholder="Buscar por diagnóstico, síntoma o fuente" value="${esc(LF.q)}" aria-label="Buscar casos"></label></div>
-    <div class="fbar">
-      <div class="frow"><span class="flabel">Especialidad</span>
-        <div class="srail" role="group" aria-label="Especialidad">${['',...specs].map(s=>`<button class="chip" data-sp="${esc(s)}" aria-pressed="${LF.sp===s}">${esc(s||'Todas')}<small>${s?cnt[s]:list.length}</small></button>`).join('')}</div></div>
-      <div class="frow"><span class="flabel">Dificultad</span>
-        <div class="seg" role="group" aria-label="Dificultad">${['',...Object.keys(TRI)].map(l=>`<button data-lv="${esc(l)}" aria-pressed="${LF.lv===l}" style="--tri:${TRI[l]||'transparent'}">${l?'<i></i>':''}${esc(l||'Todas')}</button>`).join('')}</div></div>
+    <div class="fbar" aria-label="Filtros de la biblioteca">
+      <details class="library-filter" id="specialty-filter">
+        <summary><span><b>Especialidad</b><small>Filtra los casos por área médica</small></span><span class="filter-current">${esc(LF.sp||'Todas las especialidades')} · ${specs.length}</span></summary>
+        <div class="library-filter-content"><div class="srail specialty-options" role="group" aria-label="Especialidad">${['',...specs].map(s=>`<button class="chip" data-sp="${esc(s)}" aria-pressed="${LF.sp===s}">${esc(s||'Todas')}<small>${s?cnt[s]:list.length}</small></button>`).join('')}</div></div>
+      </details>
+      <details class="library-filter" id="difficulty-filter">
+        <summary><span><b>Dificultad</b><small>Elige el nivel de complejidad</small></span><span class="filter-current">${esc(LF.lv||'Todos los niveles')}</span></summary>
+        <div class="library-filter-content"><div class="seg" role="group" aria-label="Dificultad">${['',...Object.keys(TRI)].map(l=>`<button data-lv="${esc(l)}" aria-pressed="${LF.lv===l}" style="--tri:${TRI[l]||'transparent'}">${l?'<i></i>':''}${esc(l||'Todas')}</button>`).join('')}</div></div>
+      </details>
     </div>
     <div class="libtools"><label class="small mute" for="libsort">Ordenar por <select id="libsort" aria-label="Ordenar casos"><option value="relevance">Orden original</option><option value="title-asc">Nombre: A–Z</option><option value="title-desc">Nombre: Z–A</option><option value="difficulty">Dificultad</option><option value="specialty">Especialidad</option></select></label><div class="seg" role="group" aria-label="Vista de casos"><button type="button" id="view-grid" aria-pressed="${LF.view!=='list'}">Tarjetas</button><button type="button" id="view-list" aria-pressed="${LF.view==='list'}">Lista</button></div></div>
      <div class="bento ${LF.view==='list'?'list-mode':''}" id="bento">${cardsOf(filtered())}</div>
@@ -4533,28 +4570,19 @@ function plans(){
     <p class="eyebrow">Planes de acceso</p>
     <div class="plans-grid">
       <article class="plan-card">
-        <span class="plan-state">Acceso esencial</span>
-        <h2>Pulso Gratis</h2>
-        <div class="plan-price">Gratis</div>
+        <span class="plan-state">Acceso esencial</span><h2>Pulso Gratis</h2><div class="plan-price">Gratis</div>
         <p class="mute">La experiencia central para practicar razonamiento clínico.</p>
-        <ul><li>Simulación de casos clínicos</li><li>Biblioteca inicial y retroalimentación</li><li>Creación y exploración de casos</li><li>Herramientas básicas de aprendizaje</li></ul>
-        <p class="small mute">La base gratuita seguirá siendo útil por sí misma.</p>
+        <details class="plan-expand"><summary>Conoce lo que incluye</summary><div><ul><li>Simulación de casos clínicos</li><li>Biblioteca inicial y retroalimentación</li><li>Creación y exploración de casos</li><li>Herramientas básicas de aprendizaje</li></ul><p class="small mute">La base gratuita seguirá siendo útil por sí misma.</p></div></details>
       </article>
       <article class="plan-card featured">
-        <span class="plan-state">Propuesta para estudiantes</span>
-        <h2>Pulso Pro</h2>
-        <div class="plan-price">$69 <span class="small mute">MXN / mes*</span></div>
+        <span class="plan-state">Propuesta para estudiantes</span><h2>Pulso Pro</h2><div class="plan-price">$69 <span class="small mute">MXN / mes*</span></div>
         <p class="mute">Una experiencia ampliada para quienes quieren entrenar de forma constante.</p>
-        <ul><li>Biblioteca ampliada y casos avanzados</li><li>Rutas de aprendizaje por especialidad</li><li>Estadísticas y seguimiento del desempeño</li><li>Cuaderno de razonamiento con herramientas avanzadas</li><li>Práctica orientada a ENARM y evaluaciones</li></ul>
-        <p class="small mute">*Precio piloto de referencia, sujeto a validación. No representa una suscripción disponible actualmente.</p>
+        <details class="plan-expand"><summary>Conoce lo que incluiría</summary><div><ul><li>Biblioteca ampliada y casos avanzados</li><li>Rutas de aprendizaje por especialidad</li><li>Estadísticas y seguimiento del desempeño</li><li>Cuaderno de razonamiento con herramientas avanzadas</li><li>Práctica orientada a ENARM y evaluaciones</li></ul><p class="small mute">*Precio piloto de referencia, sujeto a validación. No representa una suscripción disponible actualmente.</p></div></details>
       </article>
       <article class="plan-card">
-        <span class="plan-state">Universidades y organizaciones</span>
-        <h2>Pulso Institucional</h2>
-        <div class="plan-price">A cotizar</div>
+        <span class="plan-state">Universidades y organizaciones</span><h2>Pulso Institucional</h2><div class="plan-price">A cotizar</div>
         <p class="mute">Herramientas para integrar simulación clínica en cursos y programas formativos.</p>
-        <ul><li>Licencias por grupo, semestre o institución</li><li>Panel docente y seguimiento de cohortes</li><li>Reportes académicos y progreso agregado</li><li>Casos personalizados y rutas curriculares</li><li>Acompañamiento para implementación</li></ul>
-        <p class="small mute">La oferta institucional se diseñará con cada institución.</p>
+        <details class="plan-expand"><summary>Explorar soluciones institucionales</summary><div><ul><li>Licencias por grupo, semestre o institución</li><li>Panel docente y seguimiento de cohortes</li><li>Reportes académicos y progreso agregado</li><li>Casos personalizados y rutas curriculares</li><li>Acompañamiento para implementación</li></ul><p class="small mute">La oferta institucional se diseñará con cada institución.</p></div></details>
       </article>
     </div>
     <div class="plan-note"><b>Transparencia:</b> los planes Pro e Institucional son propuestas de desarrollo. Pulso no procesa pagos ni activa funciones de suscripción en este momento. La evolución de los planes dependerá de pruebas con estudiantes y docentes.</div>
