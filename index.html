@@ -4145,7 +4145,7 @@ function auth(mode='in',then){
  }catch(err){say(/invalid login credentials/i.test(err.message)?'Correo o contraseña incorrectos.':/email not confirmed/i.test(err.message)?'Confirma tu correo antes de entrar.':err.message||'Ocurrió un error.')}finally{if(document.body.contains(ov))btn.disabled=false}};q('#em')?.focus()};
  document.body.append(ov);draw();
 }
-function cloudLogin(user){let p=profiles.find(x=>x.id===user.id);const name=user.user_metadata?.display_name||user.email?.split('@')[0]||'Usuario';if(!p){p={id:user.id,name,email:user.email||'',created:user.created_at||new Date().toISOString(),history:[],cases:[],cloud:true};profiles.push(p)}else{p.name=name;p.email=user.email||p.email;p.cloud=true;p.history=p.history||[];p.cases=p.cases||[]}saveAll();login(p);loadCloudWorkspace(p)}
+function cloudLogin(user){let p=profiles.find(x=>x.id===user.id);const name=user.user_metadata?.display_name||user.email?.split('@')[0]||'Usuario';if(!p){p={id:user.id,name,email:user.email||'',created:user.created_at||new Date().toISOString(),history:[],cases:[],cloud:true};profiles.push(p)}else{p.name=name;p.email=user.email||p.email;p.cloud=true;p.history=p.history||[];p.cases=p.cases||[]}login(p);loadCloudWorkspace(p)}
 function cloudProfile(p){
   stopMon();S=null;app.dataset.view='me';scrollTo(0,0);
   const candidates=profiles.filter(x=>!x.cloud&&x.id!==p.id&&((x.history||[]).length||(x.cases||[]).length||(x.cards||[]).length));
