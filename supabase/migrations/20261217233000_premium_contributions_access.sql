@@ -7,7 +7,7 @@ create table if not exists public.case_submissions (
   title text not null check (char_length(btrim(title)) between 5 and 140),
   specialty text not null check (char_length(btrim(specialty)) between 2 and 80),
   summary text not null check (char_length(btrim(summary)) between 20 and 1600),
-  content_path text not null,
+  content_path text not null check (content_path like user_id::text || '/%'),
   status text not null default 'pending'
     check (status in ('pending','approved','rejected')),
   reviewer_note text check (reviewer_note is null or char_length(reviewer_note) <= 2000),
@@ -115,7 +115,10 @@ create policy case_submission_read_own_folder
   on storage.objects for select to authenticated
   using (
     bucket_id = 'case-submissions'
-    and (storage.foldername(name))[1] = (select auth.uid())::text
+    and (
+      (storage.foldername(name))[1] = (select auth.uid())::text
+      or exists (select 1 from public.profiles p where p.id = (select auth.uid()) and p.is_admin = true)
+    )
   );
 
 -- Sólo el equipo con profiles.is_admin=true puede resolver una aportación.
