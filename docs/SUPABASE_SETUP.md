@@ -27,11 +27,18 @@ El esquema aplica Row Level Security. Los clientes no pueden aprobar pagos, camb
 
 ## 3. Configurar Auth
 
+La interfaz ya está preparada en esta rama para usar Supabase Auth (registro, inicio de sesión, cierre de sesión y recuperación de contraseña).
+
 1. Abre **Authentication → URL Configuration**.
-2. En Site URL coloca la URL de GitHub Pages de Pulso: `https://ernetochale.github.io/Pulso/`.
-3. Añade esa URL y las rutas de retorno que usemos a **Redirect URLs**.
-4. En **Authentication → Providers → Email**, deja habilitado Email.
-5. Para pruebas, puedes desactivar temporalmente la confirmación de correo solo en un entorno de prueba; antes de producción debe quedar habilitada y con correo transaccional fiable.
+2. En **Site URL** coloca: `https://ernetochale.github.io/Pulso/`.
+3. En **Redirect URLs**, agrega estas dos direcciones:
+   - `https://ernetochale.github.io/Pulso/`
+   - `https://ernetochale.github.io/Pulso/?recovery=1`
+4. En **Authentication → Sign In / Providers → Email**, confirma que Email esté habilitado.
+5. Mantén habilitada la confirmación de correo para producción. El proveedor SMTP predeterminado puede tener límites de envío; antes de abrir el registro al público conviene configurar SMTP transaccional propio y probar entrega, spam y enlaces.
+6. El trigger `on_auth_user_created` crea automáticamente el perfil en `public.profiles` usando el nombre enviado durante el registro.
+
+El cliente se inicializa desde `supabase-config.js` con la publishable key. Esa clave es pública y está protegida por RLS; no debe sustituirse por una Secret key ni por `service_role`.
 
 ## 4. Obtener los datos de conexión
 
@@ -43,9 +50,15 @@ La publishable key está diseñada para el navegador, siempre junto con RLS. **N
 
 No pegues aquí contraseñas ni claves secretas. Cuando termines, puedes compartir solo la Project URL y la publishable key, o indicarme que ya están listas y te guío para agregarlas de forma segura.
 
-## 5. Qué conectaremos después
+## 5. Estado de integración
 
-- Registro/inicio de sesión real con Supabase Auth.
+- Registro, inicio de sesión, cierre de sesión y recuperación de contraseña están implementados en esta rama.
+- Los perfiles anteriores de este navegador se conservan y siguen disponibles desde la opción de perfil local.
+- Los historiales y casos personalizados siguen siendo locales; su sincronización requiere una fase posterior.
+
+## 6. Qué conectaremos después
+
+- Sincronización de historiales y casos personalizados.
 - Migración gradual desde las cuentas locales: no borraremos ni sobreescribiremos los datos locales sin una estrategia de migración.
 - Catálogo público de casos gratuitos y entrega de casos Premium desde Storage privado tras verificar la suscripción.
 - Solicitud de pago, referencia única y carga privada de comprobante.
