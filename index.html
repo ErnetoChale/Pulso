@@ -887,6 +887,83 @@ footer.foot b,
   .primary-tabs button{transition:none}
 }
 
+
+/* Asistente flotante de apoyo a Pulso */
+.pulso-support-widget{position:fixed;right:22px;bottom:22px;z-index:1200;width:min(340px,calc(100vw - 28px));font-family:inherit}
+.pulso-support-card{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--surface,#fff);color:var(--ink);box-shadow:0 14px 42px #10182824}
+.pulso-support-head{display:flex;align-items:center;gap:10px;padding:13px 15px;background:var(--surface-2,#f5f7fa);border-bottom:1px solid var(--line)}
+.pulso-support-mark{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--accent);color:#fff;font-size:15px;font-weight:750}
+.pulso-support-heading{min-width:0;flex:1}
+.pulso-support-heading strong{display:block;font-size:13px;line-height:1.3}
+.pulso-support-heading span{display:block;margin-top:2px;color:var(--muted);font-size:11px}
+.pulso-support-min{width:30px;height:30px;min-height:30px;padding:0;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font-size:18px;line-height:1}
+.pulso-support-body{padding:15px}
+.pulso-support-body p{margin:0 0 12px;font-size:13px;line-height:1.55;color:var(--muted)}
+.pulso-support-clabe{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2,#f5f7fa)}
+.pulso-support-clabe code{font-size:12px;letter-spacing:.035em;overflow-wrap:anywhere}
+.pulso-support-copy{width:100%;min-height:38px;border-radius:9px}
+.pulso-support-foot{margin-top:9px!important;margin-bottom:0!important;font-size:10px!important}
+.pulso-support-launcher{display:none;margin-left:auto;align-items:center;gap:9px;padding:11px 15px;border:1px solid var(--line);border-radius:999px;background:var(--surface,#fff);color:var(--ink);box-shadow:0 8px 28px #10182824;font-size:12px;font-weight:700}
+.pulso-support-widget.is-minimized .pulso-support-card{display:none}
+.pulso-support-widget.is-minimized .pulso-support-launcher{display:flex}
+.pulso-support-launcher-mark{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff}
+@media(max-width:640px){
+ .pulso-support-widget{right:12px;bottom:12px;width:min(310px,calc(100vw - 24px))}
+ .pulso-support-body{padding:12px}
+ .pulso-support-card{border-radius:14px}
+ .pulso-support-launcher{padding:9px 12px}
+}
+@media(prefers-reduced-motion:reduce){.pulso-support-widget *{transition:none!important}}
+
+
+/* Flujo plegable del asistente de apoyo */
+.pulso-support-intro{margin:0 0 12px!important}
+.pulso-support-actions{display:grid;gap:7px}
+.pulso-support-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:42px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2,#f5f7fa);color:var(--ink);text-align:left;font:600 12px inherit;cursor:pointer}
+.pulso-support-toggle:hover{border-color:var(--accent)}
+.pulso-support-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pulso-support-chevron{flex:0 0 auto;color:var(--muted);transition:transform .18s ease}
+.pulso-support-toggle[aria-expanded="true"] .pulso-support-chevron{transform:rotate(180deg)}
+.pulso-support-panel{margin-top:8px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--surface,#fff)}
+.pulso-support-panel[hidden]{display:none}
+.pulso-support-panel p{margin:0 0 9px;font-size:12px;line-height:1.5;color:var(--muted)}
+.pulso-support-panel p:last-child{margin-bottom:0}
+.pulso-support-panel .pulso-support-copy{margin-top:8px}
+.pulso-support-panel .pulso-support-clabe{margin-bottom:0}
+@media(prefers-reduced-motion:reduce){.pulso-support-chevron{transition:none}}
+
+/* Navegación plegable y jerarquía visual de filtros y planes */
+.fbar{gap:9px;margin-top:18px;padding:12px 0}
+.library-filter{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.library-filter>summary,.plan-expand>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px;padding:11px 15px;list-style:none;cursor:pointer}
+.library-filter>summary::-webkit-details-marker,.plan-expand>summary::-webkit-details-marker{display:none}
+.library-filter>summary:after,.plan-expand>summary:after{content:'+';display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;border:1px solid var(--line);border-radius:50%;color:var(--muted);font-size:17px;line-height:1}
+.library-filter[open]>summary:after,.plan-expand[open]>summary:after{content:'−'}
+.library-filter>summary>span:first-child{display:grid;gap:3px}
+.library-filter>summary b{font-size:13px;font-weight:700}
+.library-filter>summary small{font-size:11px;color:var(--muted)}
+.filter-current{margin-left:auto;color:var(--muted);font-size:12px;text-align:right}
+.library-filter-content{padding:0 14px 13px;border-top:1px solid var(--line)}
+.specialty-options{display:flex;flex-wrap:wrap;max-height:220px;overflow:auto;padding:12px 2px 3px}
+.library-filter .chip{min-height:34px}
+.library-filter .seg{margin-top:12px}
+.library-filter summary:focus-visible,.plan-expand summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.plan-card{gap:10px}
+.plan-card.featured{box-shadow:inset 0 3px 0 var(--accent)}
+.plan-expand{margin-top:auto;border-top:1px solid var(--line)}
+.plan-expand>summary{min-height:45px;padding:10px 0;font-size:12px;font-weight:700;color:var(--accent)}
+.plan-expand>div{padding:0 0 4px}
+.plan-expand ul{padding-left:18px;margin:5px 0 12px}
+.plan-expand .small{margin:0}
+.plans-intro .lede{max-width:68ch}
+@media(max-width:760px){
+ .plans-page{width:min(100% - 28px,1120px);padding:34px 0 56px}
+ .plans-grid{grid-template-columns:1fr;gap:10px;margin:18px 0 24px}
+ .plan-card{padding:18px}
+ .library-filter>summary{min-height:54px;padding:10px 12px}
+ .filter-current{max-width:48%;font-size:11px}
+ .specialty-options{max-height:190px}
+}
 </style>
 <script>
 (()=> {
@@ -3303,7 +3380,30 @@ function lib(){
   stopMon();stopRT();S=null;app.dataset.view='lib';
   const best=id=>{const s=(me()?.history||[]).filter(x=>x.caseId===id);return s.length?Math.max(...s.map(x=>x.score)):null};
   const list=all(),pad=n=>String(n).padStart(2,'0');
-  const tags=c=>[...new Set(String(c.specialty||'General').split(/\s*[·\/,]\s*/).map(s=>s.trim().replace(/^Medicina de Urgencias$/i,'Urgencias')).filter(Boolean))];
+  const specialtyAliases={
+    cardio:'Cardiología',cardiologia:'Cardiología',cardiología:'Cardiología',
+    onco:'Oncología',oncologia:'Oncología',oncología:'Oncología',
+    nefro:'Nefrología',neumologia:'Neumología',neumología:'Neumología',
+    neuro:'Neurología',neurologia:'Neurología',neurología:'Neurología',
+    endócrino:'Endocrinología',endocrino:'Endocrinología',endocrinologia:'Endocrinología',endocrinología:'Endocrinología',
+    gastro:'Gastroenterología',hema:'Hematología',hemato:'Hematología',
+    infecto:'Infectología',reuma:'Reumatología',derma:'Dermatología',
+    gineco:'Ginecología',pedia:'Pediatría',pediatria:'Pediatría',pediatría:'Pediatría',
+    urg:'Urgencias',uci:'Medicina Crítica'
+  };
+  const specialtyKey=s=>String(s||'').trim().toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const tags=c=>{
+    const raw=String(c.specialty||'General').trim();
+    const parts=raw.split(/\s*(?:[·/,;+|]|\by\b)\s*/i).map(s=>s.trim()).filter(Boolean);
+    const result=[];
+    parts.forEach(part=>{
+      const words=part.split(/\s+/).filter(Boolean),keys=words.map(specialtyKey);
+      const known=keys.map(k=>specialtyAliases[k]||null);
+      if(words.length>1&&known.every(Boolean))result.push(...known);
+      else result.push(specialtyAliases[specialtyKey(part)]||part.replace(/^Medicina de Urgencias$/i,'Urgencias'));
+    });
+    return [...new Set(result.length?result:['General'])];
+  };
   const cnt={};list.forEach(c=>tags(c).forEach(t=>cnt[t]=(cnt[t]||0)+1));
   const specs=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b,'es'));
   const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -3340,11 +3440,15 @@ function lib(){
   <section class="libsec">
     <div class="libhead"><div><p class="eyebrow">Biblioteca · <span id="libn">${pad(filtered().length)}</span> de ${pad(list.length)} casos</p><h2 style="font-size:clamp(34px,4vw,52px)">Biblioteca de casos clínicos</h2></div>
     <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="libq" type="search" placeholder="Buscar por diagnóstico, síntoma o fuente" value="${esc(LF.q)}" aria-label="Buscar casos"></label></div>
-    <div class="fbar">
-      <div class="frow"><span class="flabel">Especialidad</span>
-        <div class="srail" role="group" aria-label="Especialidad">${['',...specs].map(s=>`<button class="chip" data-sp="${esc(s)}" aria-pressed="${LF.sp===s}">${esc(s||'Todas')}<small>${s?cnt[s]:list.length}</small></button>`).join('')}</div></div>
-      <div class="frow"><span class="flabel">Dificultad</span>
-        <div class="seg" role="group" aria-label="Dificultad">${['',...Object.keys(TRI)].map(l=>`<button data-lv="${esc(l)}" aria-pressed="${LF.lv===l}" style="--tri:${TRI[l]||'transparent'}">${l?'<i></i>':''}${esc(l||'Todas')}</button>`).join('')}</div></div>
+    <div class="fbar" aria-label="Filtros de la biblioteca">
+      <details class="library-filter" id="specialty-filter">
+        <summary><span><b>Especialidad</b><small>Filtra los casos por área médica</small></span><span class="filter-current">${esc(LF.sp||'Todas las especialidades')} · ${specs.length}</span></summary>
+        <div class="library-filter-content"><div class="srail specialty-options" role="group" aria-label="Especialidad">${['',...specs].map(s=>`<button class="chip" data-sp="${esc(s)}" aria-pressed="${LF.sp===s}">${esc(s||'Todas')}<small>${s?cnt[s]:list.length}</small></button>`).join('')}</div></div>
+      </details>
+      <details class="library-filter" id="difficulty-filter">
+        <summary><span><b>Dificultad</b><small>Elige el nivel de complejidad</small></span><span class="filter-current">${esc(LF.lv||'Todos los niveles')}</span></summary>
+        <div class="library-filter-content"><div class="seg" role="group" aria-label="Dificultad">${['',...Object.keys(TRI)].map(l=>`<button data-lv="${esc(l)}" aria-pressed="${LF.lv===l}" style="--tri:${TRI[l]||'transparent'}">${l?'<i></i>':''}${esc(l||'Todas')}</button>`).join('')}</div></div>
+      </details>
     </div>
     <div class="libtools"><label class="small mute" for="libsort">Ordenar por <select id="libsort" aria-label="Ordenar casos"><option value="relevance">Orden original</option><option value="title-asc">Nombre: A–Z</option><option value="title-desc">Nombre: Z–A</option><option value="difficulty">Dificultad</option><option value="specialty">Especialidad</option></select></label><div class="seg" role="group" aria-label="Vista de casos"><button type="button" id="view-grid" aria-pressed="${LF.view!=='list'}">Tarjetas</button><button type="button" id="view-list" aria-pressed="${LF.view==='list'}">Lista</button></div></div>
      <div class="bento ${LF.view==='list'?'list-mode':''}" id="bento">${cardsOf(filtered())}</div>
@@ -3360,7 +3464,11 @@ function lib(){
   const cl=$('#clrf');if(cl)cl.onclick=()=>{LF.q='';LF.sp='';LF.lv='';lib();$('#bento').scrollIntoView({block:'start'})}};
   const refresh=()=>{const f=filtered(),B=$('#bento');B.innerHTML=cardsOf(f);B.classList.toggle('list-mode',LF.view==='list');$('#libn').textContent=pad(f.length);$('#libsort').value=LF.sort;
     $('#view-grid').setAttribute('aria-pressed',LF.view!=='list');$('#view-list').setAttribute('aria-pressed',LF.view==='list');
-    app.querySelectorAll('[data-sp]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sp===LF.sp));app.querySelectorAll('[data-lv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===LF.lv));bind()};
+    app.querySelectorAll('[data-sp]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sp===LF.sp));app.querySelectorAll('[data-lv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===LF.lv));
+    const sf=$('#specialty-filter .filter-current'),df=$('#difficulty-filter .filter-current');
+    if(sf)sf.textContent=(LF.sp||'Todas las especialidades')+' · '+specs.length;
+    if(df)df.textContent=LF.lv||'Todos los niveles';
+    bind()};
   $('#libq').oninput=e=>{LF.q=e.target.value;refresh()};
   $('#libsort').onchange=e=>{LF.sort=e.target.value;refresh()};
   $('#view-grid').onclick=()=>{LF.view='grid';refresh()};$('#view-list').onclick=()=>{LF.view='list';refresh()};
@@ -4489,28 +4597,19 @@ function plans(){
     <p class="eyebrow">Planes de acceso</p>
     <div class="plans-grid">
       <article class="plan-card">
-        <span class="plan-state">Acceso esencial</span>
-        <h2>Pulso Gratis</h2>
-        <div class="plan-price">Gratis</div>
+        <span class="plan-state">Acceso esencial</span><h2>Pulso Gratis</h2><div class="plan-price">Gratis</div>
         <p class="mute">La experiencia central para practicar razonamiento clínico.</p>
-        <ul><li>Simulación de casos clínicos</li><li>Biblioteca inicial y retroalimentación</li><li>Creación y exploración de casos</li><li>Herramientas básicas de aprendizaje</li></ul>
-        <p class="small mute">La base gratuita seguirá siendo útil por sí misma.</p>
+        <details class="plan-expand"><summary>Conoce lo que incluye</summary><div><ul><li>Simulación de casos clínicos</li><li>Biblioteca inicial y retroalimentación</li><li>Creación y exploración de casos</li><li>Herramientas básicas de aprendizaje</li></ul><p class="small mute">La base gratuita seguirá siendo útil por sí misma.</p></div></details>
       </article>
       <article class="plan-card featured">
-        <span class="plan-state">Propuesta para estudiantes</span>
-        <h2>Pulso Pro</h2>
-        <div class="plan-price">$69 <span class="small mute">MXN / mes*</span></div>
+        <span class="plan-state">Propuesta para estudiantes</span><h2>Pulso Pro</h2><div class="plan-price">$69 <span class="small mute">MXN / mes*</span></div>
         <p class="mute">Una experiencia ampliada para quienes quieren entrenar de forma constante.</p>
-        <ul><li>Biblioteca ampliada y casos avanzados</li><li>Rutas de aprendizaje por especialidad</li><li>Estadísticas y seguimiento del desempeño</li><li>Cuaderno de razonamiento con herramientas avanzadas</li><li>Práctica orientada a ENARM y evaluaciones</li></ul>
-        <p class="small mute">*Precio piloto de referencia, sujeto a validación. No representa una suscripción disponible actualmente.</p>
+        <details class="plan-expand"><summary>Conoce lo que incluiría</summary><div><ul><li>Biblioteca ampliada y casos avanzados</li><li>Rutas de aprendizaje por especialidad</li><li>Estadísticas y seguimiento del desempeño</li><li>Cuaderno de razonamiento con herramientas avanzadas</li><li>Práctica orientada a ENARM y evaluaciones</li></ul><p class="small mute">*Precio piloto de referencia, sujeto a validación. No representa una suscripción disponible actualmente.</p></div></details>
       </article>
       <article class="plan-card">
-        <span class="plan-state">Universidades y organizaciones</span>
-        <h2>Pulso Institucional</h2>
-        <div class="plan-price">A cotizar</div>
+        <span class="plan-state">Universidades y organizaciones</span><h2>Pulso Institucional</h2><div class="plan-price">A cotizar</div>
         <p class="mute">Herramientas para integrar simulación clínica en cursos y programas formativos.</p>
-        <ul><li>Licencias por grupo, semestre o institución</li><li>Panel docente y seguimiento de cohortes</li><li>Reportes académicos y progreso agregado</li><li>Casos personalizados y rutas curriculares</li><li>Acompañamiento para implementación</li></ul>
-        <p class="small mute">La oferta institucional se diseñará con cada institución.</p>
+        <details class="plan-expand"><summary>Explorar soluciones institucionales</summary><div><ul><li>Licencias por grupo, semestre o institución</li><li>Panel docente y seguimiento de cohortes</li><li>Reportes académicos y progreso agregado</li><li>Casos personalizados y rutas curriculares</li><li>Acompañamiento para implementación</li></ul><p class="small mute">La oferta institucional se diseñará con cada institución.</p></div></details>
       </article>
     </div>
     <div class="plan-note"><b>Transparencia:</b> los planes Pro e Institucional son propuestas de desarrollo. Pulso no procesa pagos ni activa funciones de suscripción en este momento. La evolución de los planes dependerá de pruebas con estudiantes y docentes.</div>
@@ -4617,6 +4716,76 @@ if(/github\.io$/i.test(location.hostname)){
 }
 {const b=$('#nav-inst');if(b)b.onclick=async()=>{if(!installEvt)return;installEvt.prompt();await installEvt.userChoice.catch(()=>{});installEvt=null;b.hidden=true}}
 if(/github\.io$/i.test(location.hostname)){const gs=document.createElement('script');gs.async=true;gs.src='https://gc.zgo.at/count.js';gs.dataset.goatcounter='https://ernestochale.goatcounter.com/count';document.head.append(gs)}
+
+/* Acceso persistente y plegable al apoyo voluntario */
+(()=>{
+  if(document.getElementById('pulso-support-widget'))return;
+  const widget=document.createElement('aside');
+  widget.id='pulso-support-widget';
+  widget.className='pulso-support-widget';
+  widget.setAttribute('aria-label','Apoyo voluntario a Pulso');
+  widget.innerHTML=`
+    <section class="pulso-support-card" aria-label="Apoya a Pulso">
+      <header class="pulso-support-head">
+        <span class="pulso-support-mark" aria-hidden="true">P</span>
+        <div class="pulso-support-heading"><strong>Apoya a Pulso</strong><span>Una iniciativa académica independiente</span></div>
+        <button class="pulso-support-min" type="button" aria-label="Minimizar ventana" title="Minimizar">−</button>
+      </header>
+      <div class="pulso-support-body">
+        <p class="pulso-support-intro">Ayúdanos a mantener y mejorar esta herramienta para el aprendizaje clínico. Tu aportación voluntaria hace la diferencia.</p>
+        <div class="pulso-support-actions">
+          <button class="pulso-support-toggle" type="button" aria-expanded="false" aria-controls="pulso-support-transfer">
+            <span>Quiero apoyar a Pulso</span><span class="pulso-support-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="pulso-support-panel" id="pulso-support-transfer" hidden>
+            <p><strong>Transferencia SPEI · BBVA</strong></p>
+            <div class="pulso-support-clabe"><code>012180015000044189</code></div>
+            <button class="pri pulso-support-copy" type="button">Copiar CLABE</button>
+            <p class="pulso-support-foot" role="status" aria-live="polite">Concepto sugerido: APOYO PULSO. Verifica los datos y el beneficiario antes de confirmar.</p>
+          </div>
+          <button class="pulso-support-toggle" type="button" aria-expanded="false" aria-controls="pulso-support-purpose">
+            <span>¿Para qué se utiliza el apoyo?</span><span class="pulso-support-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="pulso-support-panel" id="pulso-support-purpose" hidden>
+            <p>Contribuye a cubrir herramientas de desarrollo, revisión académica y elaboración de nuevos casos clínicos.</p>
+            <p>La aportación es voluntaria y no desbloquea funciones Premium ni constituye una suscripción.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <button class="pulso-support-launcher" type="button" aria-label="Abrir Apoya a Pulso">
+      <span class="pulso-support-launcher-mark" aria-hidden="true">P</span><span>Apoya a Pulso</span>
+    </button>`;
+  document.body.append(widget);
+  const minimize=widget.querySelector('.pulso-support-min');
+  const launcher=widget.querySelector('.pulso-support-launcher');
+  minimize.addEventListener('click',()=>{widget.classList.add('is-minimized');launcher.focus()});
+  launcher.addEventListener('click',()=>{widget.classList.remove('is-minimized');minimize.focus()});
+  widget.querySelectorAll('.pulso-support-toggle').forEach(button=>{
+    button.addEventListener('click',()=>{
+      const panel=document.getElementById(button.getAttribute('aria-controls'));
+      const expanded=button.getAttribute('aria-expanded')==='true';
+      button.setAttribute('aria-expanded',String(!expanded));
+      panel.hidden=expanded;
+    });
+  });
+  const copy=widget.querySelector('.pulso-support-copy');
+  const status=widget.querySelector('[role="status"]');
+  copy.addEventListener('click',async()=>{
+    const value='012180015000044189';
+    try{
+      if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(value);
+      else{
+        const field=document.createElement('textarea');field.value=value;field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();
+        const copied=document.execCommand('copy');field.remove();if(!copied)throw new Error('copy unavailable');
+      }
+      status.textContent='CLABE copiada. Verifica el beneficiario y los datos antes de confirmar.';
+      copy.textContent='CLABE copiada';
+    }catch(e){
+      status.textContent='No fue posible copiarla automáticamente. Selecciona la CLABE y cópiala manualmente.';
+    }
+  });
+})();
 estFoot();
 {const rl=$('#repolink');if(rl)rl.href='https://github.com/'+LIB}nav();if(sb){sb.auth.onAuthStateChange((event,session)=>{if(session?.user){cloudLogin(session.user);if(event==='PASSWORD_RECOVERY')setTimeout(()=>auth('recovery'),0)}else if(event==='SIGNED_OUT'&&me()?.cloud){active=null;ls.set(AK,null);mine=[];nav()}});sb.auth.getSession().then(({data})=>{if(data.session?.user)cloudLogin(data.session.user);}).catch(console.warn)}openShared().then(ok=>{if(!ok)lib()});loadRepo();
 }
