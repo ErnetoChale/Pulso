@@ -59,6 +59,14 @@ Hay tres formas:
 
 El token se guarda solo en el navegador donde lo escribes. No lo pongas en ningún archivo del repositorio.
 
+## Página de inicio
+
+- **Portada:** mensaje principal, monitor animado con etiquetas flotantes y cifras de la biblioteca (casos, especialidades, preguntas ENARM).
+- **Tu progreso:** casos resueltos, promedio, mejor puntaje y días seguidos, más 8 insignias (primer paciente, constancia, diez guardias, ojo clínico, manos seguras, explorador, nadie se fue, excelencia). Se calculan con el historial de la cuenta; sin cuenta se muestran bloqueadas.
+- **Caso del día:** cambia cada día y es el mismo para todos.
+- **Cómo funciona** en 3 pasos y **Explora por especialidad**: cada especialidad tiene ícono y color propios (también en las tarjetas de la biblioteca) y al tocarla filtra la biblioteca.
+- Las secciones aparecen con animaciones suaves que se desactivan si el sistema pide reducir movimiento. En el celular, la ventana «Apoya a Pulso» inicia minimizada.
+
 ## Sala del paciente
 
 La pantalla del caso es una sala a pantalla completa:

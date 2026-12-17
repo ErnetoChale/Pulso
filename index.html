@@ -964,6 +964,117 @@ footer.foot b,
  .filter-current{max-width:48%;font-size:11px}
  .specialty-options{max-height:190px}
 }
+
+/* ===== Inicio rediseñado: clínico moderno ===== */
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+.hero2{position:relative;isolation:isolate}
+.hero2::before{content:"";position:absolute;inset:-40px -30vw 0;z-index:-1;pointer-events:none;
+  background:radial-gradient(520px 320px at 78% 38%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),
+  radial-gradient(420px 260px at 8% 12%,color-mix(in srgb,var(--success) 10%,transparent),transparent 70%),
+  linear-gradient(color-mix(in srgb,var(--accent) 6%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--accent) 6%,transparent) 1px,transparent 1px);
+  background-size:auto,auto,32px 32px,32px 32px;mask-image:linear-gradient(#000 70%,transparent)}
+.hero-pill{display:inline-flex;align-items:center;gap:9px;margin:0 0 22px;padding:7px 14px 7px 10px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--surface) 80%,transparent);backdrop-filter:blur(6px);font-size:12.5px;font-weight:650;color:var(--ink)}
+.hero-pill .live{position:relative;width:8px;height:8px;border-radius:50%;background:var(--success)}
+.hero-pill .live::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--success);opacity:0;animation:h2ping 1.8s ease-out infinite}
+@keyframes h2ping{0%{transform:scale(.4);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+.hero2 h1 em{background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--success)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding:0;list-style:none}
+.hero-stats li{display:flex;flex-direction:column;gap:2px;min-width:108px;padding:11px 15px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--surface) 88%,transparent)}
+.hero-stats b{font:750 22px/1.1 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
+.hero-stats span{font-size:11.5px;color:var(--muted)}
+.hero2 .row button,.prog-cta button,.cod .pri,.hero2 .who button{border-radius:999px}
+.hero2 .hero-vis{position:relative;padding:34px 0}
+.hero2 .mini{position:relative;border-radius:18px;transform:perspective(1200px) rotateY(-6deg) rotateX(2deg);transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 40px 80px -30px #14284a66,0 0 0 1px #ffffff14 inset}
+.hero2 .hero-vis:hover .mini{transform:none}
+.hero2 .mini .wavebox path{stroke-dasharray:2600;stroke-dashoffset:2600;animation:h2draw 3.2s linear infinite}
+@keyframes h2draw{to{stroke-dashoffset:0}}
+.hero2 .mini .hr{position:relative}
+.hero2 .mini .hr::after{content:"";position:absolute;top:2px;right:-2px;width:8px;height:8px;border-radius:50%;background:#ff6b6b;animation:h2beat 1s ease-in-out infinite}
+@keyframes h2beat{0%,100%{transform:scale(.7);opacity:.6}20%{transform:scale(1.25);opacity:1}}
+.fchip{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid color-mix(in srgb,var(--line) 80%,transparent);border-radius:14px;background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(10px);box-shadow:0 14px 34px -14px #14284a55;font-size:12.5px;font-weight:650;color:var(--ink);white-space:nowrap;animation:h2float 6s ease-in-out infinite}
+.fchip svg{flex:none;color:var(--accent)}
+.fchip small{display:block;font-weight:500;color:var(--muted);font-size:11px}
+.fchip.c1{top:0;left:-18px}
+.fchip.c2{top:44%;right:0;animation-delay:-2s}
+.fchip.c3{bottom:2px;left:8%;animation-delay:-4s}
+.fchip.alert{top:-4px;right:10%;color:var(--danger);animation-delay:-1s}
+.fchip.alert svg{color:var(--danger)}
+.fchip.alert i{width:8px;height:8px;border-radius:50%;background:var(--danger);animation:h2beat 1s infinite}
+@keyframes h2float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hsec{width:min(100% - 64px,1360px);margin:0 auto;padding:46px 0 10px}
+.hsec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.hsec-head h2{margin:6px 0 0;font-size:clamp(26px,3vw,38px)}
+.hsec-head p{margin:6px 0 0;color:var(--muted);max-width:60ch}
+.prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}
+.pstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pstat{padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.pstat b{display:block;font:780 34px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink)}
+.pstat span{display:block;margin-top:6px;font-size:12.5px;color:var(--muted)}
+.pstat.hl{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 60%,#38b2ac));border-color:transparent}
+.pstat.hl b,.pstat.hl span{color:#fff}
+.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.badge{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 6px;border-radius:14px;text-align:center;font-size:11.5px;line-height:1.3;color:var(--muted)}
+.badge .bic{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--surface-2);color:var(--muted);border:1px dashed var(--line)}
+.badge b{font-size:12px;color:var(--ink)}
+.badge.on .bic{background:linear-gradient(135deg,#f6c453,#f08a24);color:#fff;border:0;box-shadow:0 8px 18px -8px #f08a24}
+.badge:not(.on){opacity:.62}
+.prog-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;grid-column:1/-1;padding:14px 18px;border-radius:16px;background:var(--accent-soft);font-size:14px}
+.duo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+.cod{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:26px;border-radius:22px;color:#fff;background:linear-gradient(140deg,var(--sc,#2857a4),color-mix(in srgb,var(--sc,#2857a4) 55%,#0b1a33));box-shadow:0 30px 60px -30px color-mix(in srgb,var(--sc,#2857a4) 80%,#000)}
+.cod .bigic{position:absolute;right:-20px;bottom:-28px;opacity:.16;color:#fff}
+.cod .tagrow{display:flex;gap:8px;flex-wrap:wrap}
+.cod .tag{padding:5px 11px;border-radius:999px;background:#ffffff2e;color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.04em}
+.cod h3{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.15;color:#fff;max-width:26ch}
+.cod p{margin:0;color:#ffffffd9;max-width:52ch}
+.cod small{color:#ffffffb3}
+.cod .pri{align-self:flex-start;margin-top:auto;background:#fff;border-color:#fff;color:#14284a;font-weight:700}
+.cod .pri:hover:not(:disabled){background:#eef3fb;color:#14284a}
+.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:st}
+.steps li{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 14px;align-items:start;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.steps .sic{grid-row:span 2;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--accent-soft);color:var(--accent)}
+.steps b{font-size:15px}
+.steps span{color:var(--muted);font-size:13.5px;line-height:1.5}
+.specgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.spec{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:118px;padding:16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,color-mix(in srgb,var(--sc) 14%,var(--surface)),var(--surface) 70%);color:var(--ink);text-align:left;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,border-color .2s}
+.spec:hover{transform:translateY(-3px);border-color:var(--sc);box-shadow:0 16px 30px -18px var(--sc)}
+.spec .sic{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--sc) 18%,var(--surface));color:var(--sc)}
+.spec b{font-size:14px}
+.spec small{color:var(--muted);font-size:12px}
+.bento .card,.bento .card.big,.bento .card.wide{background:linear-gradient(180deg,color-mix(in srgb,var(--sc,var(--accent)) 9%,var(--surface)),var(--surface) 120px)}
+.bento .card:hover,.bento .card.big:hover,.bento .card.wide:hover{background:linear-gradient(180deg,color-mix(in srgb,var(--sc,var(--accent)) 15%,var(--surface)),var(--surface) 150px);border-color:var(--sc,var(--accent));transform:translateY(-2px);box-shadow:0 18px 36px -24px var(--sc,var(--accent))}
+.bento .card{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,border-color .2s}
+.card .cic{display:inline-grid;place-items:center;width:38px;height:38px;margin-right:10px;border-radius:11px;background:color-mix(in srgb,var(--sc,var(--accent)) 16%,var(--surface));color:var(--sc,var(--accent));vertical-align:middle}
+.card .numwrap{display:flex;align-items:center}
+.bento .card.big .cbig{position:absolute;right:22px;top:18px;opacity:.1;color:var(--sc,var(--accent));pointer-events:none}
+.bento.list-mode .card .cbig{display:none}
+button{transition:transform .12s ease,background-color .15s,border-color .15s,color .15s}
+button:active:not(:disabled){transform:scale(.97)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0)*70ms)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:1020px){.prog,.duo{grid-template-columns:1fr}}
+@media(max-width:900px){.fchip.c1{left:0}.fchip.c2{right:0}.hero2 .mini{transform:none}}
+@media(max-width:640px){
+ .hsec{width:calc(100% - 36px);padding:34px 0 4px}
+ .hero-pill{font-size:11.5px}
+ .hero-stats li{min-width:0;flex:1 1 30%;padding:9px 10px}
+ .hero-stats b{font-size:18px}
+ .fchip{font-size:11px;padding:7px 10px}.fchip small{display:none}
+ .fchip.c2{display:none}
+ .fchip.alert{top:auto;bottom:2px;right:0}
+ .fchip.c3{left:0}
+ .badges{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:10px}
+ .badge{padding:8px 2px;font-size:10.5px}.badge .bic{width:38px;height:38px}.badge b{font-size:10.5px}
+ .pstat{padding:14px}.pstat b{font-size:26px}
+ .cod{padding:20px}
+ .specgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .spec{min-height:104px;padding:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .reveal{opacity:1;transform:none;transition:none}
+ .fchip,.hero-pill .live::after,.hero2 .mini .wavebox path,.hero2 .mini .hr::after,.fchip.alert i{animation:none!important}
+ .hero2 .mini .wavebox path{stroke-dashoffset:0}
+ .spec,.bento .card,button{transition:none}
+}
 </style>
 <script>
 (()=> {
@@ -3376,6 +3487,55 @@ function normalize(c){
 const TRI={'Básico':'#2e9d4f','Intermedio':'#f2b705','Avanzado':'#e4572e','Experto':'#c8102e'};
 function stripPath(){let d='M0 60',x=0;const beat=[[18,60],[24,52],[30,60],[44,60],[48,66],[54,8],[60,82],[66,60],[84,60],[96,46],[108,60]];
   while(x<1200){for(const[a,y] of beat)d+=` L${x+a} ${y}`;d+=` L${x+160} 60`;x+=160}return d}
+
+/* Portadas por especialidad: ícono propio y color */
+const SPEC_UI={
+ 'Cardiología':['#d64550','<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/><path d="M5 12h3l1.5-2.5 2 5L13 12h3"/>'],
+ 'Neumología':['#2f8fcf','<path d="M12 4v8m0 0-3 2m3-2 3 2"/><path d="M9 8c-3 0-5 4-5 8 0 2 1 3 3 3s2-1 2-3V8Zm6 0c3 0 5 4 5 8 0 2-1 3-3 3s-2-1-2-3V8Z"/>'],
+ 'Nefrología':['#8a5cc2','<path d="M9 4c-3 0-5 3-5 7s2 8 5 8 3-3 3-5-2-2-2-4 2-2 2-3-1-3-3-3Z"/><path d="M15 4c3 0 5 3 5 7s-2 8-5 8"/>'],
+ 'Neurología':['#6a5acd','<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1Z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>'],
+ 'Endocrinología':['#d98a1f','<path d="M12 3v4"/><path d="M7 9c0-1.7 2.2-3 5-3s5 1.3 5 3c0 2-2 3-2 6h-6c0-3-2-4-2-6Z"/><path d="M9 18h6M10 21h4"/>'],
+ 'Gastroenterología':['#c0753a','<path d="M8 3v4c0 2 2 3 4 3h1a4 4 0 0 1 4 4v1a6 6 0 0 1-6 6H9a4 4 0 0 1-4-4"/><path d="M5 17c0-2 2-3 4-3"/>'],
+ 'Hepatología':['#a0522d','<path d="M4 9c0-2 2-4 6-4h7c2 0 3 2 3 4 0 4-5 9-10 9-3 0-6-3-6-9Z"/><path d="M12 9v4"/>'],
+ 'Hematología':['#c0392b','<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11Z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/>'],
+ 'Infectología':['#3a9a5b','<circle cx="12" cy="12" r="4"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M5.6 18.4l2.1-2.1m8.6-8.6 2.1-2.1"/>'],
+ 'Reumatología':['#b0569a','<circle cx="12" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M12 8.5v7"/><path d="M8 12h8"/>'],
+ 'Dermatología':['#c98a6b','<path d="M4 8c2-2 4-2 6 0s4 2 6 0 3-1 4 0v10H4Z"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="13" r="1"/>'],
+ 'Ginecología':['#d1477a','<circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/>'],
+ 'Obstetricia':['#e0679b','<circle cx="12" cy="5" r="2"/><path d="M10 9h3a4 4 0 0 1 4 4c0 3-2 4-4 4h-1v4M10 9v12"/>'],
+ 'Pediatría':['#f29b38','<circle cx="12" cy="8" r="4"/><path d="M10 7.5h.01M14 7.5h.01M10.5 10a2 2 0 0 0 3 0"/><path d="M6 21c0-3 3-6 6-6s6 3 6 6"/>'],
+ 'Urgencias':['#e4572e','<rect x="3" y="7" width="18" height="11" rx="2"/><path d="M12 9v7M8.5 12.5h7"/><path d="M8 7V5h8v2"/>'],
+ 'Medicina Crítica':['#2a6f97','<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M6 11h3l1.5-3 2 6 1.5-3h4"/><path d="M9 21h6M12 17v4"/>'],
+ 'Medicina Interna':['#2857a4','<path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/>'],
+ 'Medicina Familiar':['#2e9d8f','<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M12 12v5M9.5 14.5h5"/>'],
+ 'Geriatría':['#7a8a99','<circle cx="10" cy="5" r="2"/><path d="M10 8v6l-2 7M10 14l3 7M10 10l-3 3"/><path d="M15 11v10M15 11c0-1 1-2 2-1"/>'],
+ 'Cirugía General':['#4b7b8c','<path d="M4 20 14 10"/><path d="M14 10l3-6 3 3-6 3Z"/><path d="M8 16l-2-2"/>'],
+ 'Oncología':['#9b59b6','<path d="M12 3c3 0 4 3 3 6l-6 12M12 3c-3 0-4 3-3 6l6 12"/>'],
+ 'Angiología':['#c0392b','<path d="M12 3v18M12 8c-3 0-5 2-6 4M12 8c3 0 5 2 6 4M12 14c-2 0-4 2-5 4M12 14c2 0 4 2 5 4"/>'],
+ 'Nutrición':['#3e9e4f','<path d="M12 8c-4-3-8 0-7 5 1 4 4 8 7 6 3 2 6-2 7-6 1-5-3-8-7-5Z"/><path d="M12 8c0-2 1-4 3-5"/>'],
+ 'General':['#5b6b82','<path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/>']
+};
+const specUI=s=>SPEC_UI[s]||SPEC_UI.General;
+const specIcon=(s,n=22,w=1.8)=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${specUI(s)[1]}</svg>`;
+const UI_IC={
+ chat:'<path d="M4 5h16v11H8l-4 4Z"/><path d="M8 9h8M8 12h5"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M8 7h7"/>',
+ alert:'<path d="M12 3 2 20h20Z"/><path d="M12 9v5M12 17h.01"/>',
+ star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/>',
+ fire:'<path d="M12 3c1 4 6 5 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-6 1-9Z"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/>',
+ compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
+ steth:'<path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/>'
+};
+const uiIcon=(k,n=20)=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${UI_IC[k]}</svg>`;
+/* Progreso: racha de días e insignias a partir del historial de la cuenta */
+function streakOf(h){const days=new Set(h.map(x=>{const d=new Date(x.date);return isNaN(d)?null:d.toDateString()}).filter(Boolean));let n=0;const d=new Date();if(!days.has(d.toDateString()))d.setDate(d.getDate()-1);while(days.has(d.toDateString())){n++;d.setDate(d.getDate()-1)}return n}
+function revealIn(root){const els=[...root.querySelectorAll('.reveal')];if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(e=>e.classList.add('in'));return}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -40px 0px'});els.forEach(e=>io.observe(e))}
 function lib(){
   stopMon();stopRT();S=null;app.dataset.view='lib';
   const best=id=>{const s=(me()?.history||[]).filter(x=>x.caseId===id);return s.length?Math.max(...s.map(x=>x.score)):null};
@@ -3434,8 +3594,9 @@ function lib(){
   const specs=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b,'es'));
   const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const filtered=()=>{const a=list.filter(c=>(!LF.sp||tags(c).includes(LF.sp))&&(!LF.lv||c.level===LF.lv)&&(!LF.q||norm([c.title,c.specialty,c.patient?.cc,c.source,c.intro].join(' ')).includes(norm(LF.q))));const rank=Object.keys(TRI);return a.sort((x,y)=>{if(LF.sort==='title-asc')return String(x.title||'').localeCompare(String(y.title||''),'es');if(LF.sort==='title-desc')return String(y.title||'').localeCompare(String(x.title||''),'es');if(LF.sort==='difficulty')return rank.indexOf(x.level)-rank.indexOf(y.level)||String(x.title||'').localeCompare(String(y.title||''),'es');if(LF.sort==='specialty')return String(x.specialty||'General').localeCompare(String(y.specialty||'General'),'es')||String(x.title||'').localeCompare(String(y.title||''),'es');return 0})};
-  const cardsOf=arr=>arr.map((c,i)=>{const own=mine.some(m=>m.id===c.id),b=best(c.id),size=i===0?'big':(i>=3&&i%2===1?'wide':'');return `<article class="card ${size}" style="--i:${i};--tri:${TRI[c.level]||'#8a8a8a'}">
-    <div class="row" style="justify-content:space-between;align-items:flex-start"><span class="num">${pad(i+1)}</span><span class="tri"><i></i>${esc(c.level||'')}</span></div>
+  const cardsOf=arr=>arr.map((c,i)=>{const own=mine.some(m=>m.id===c.id),b=best(c.id),size=i===0?'big':(i>=3&&i%2===1?'wide':''),sp=tags(c)[0];return `<article class="card ${size}" style="--i:${i};--tri:${TRI[c.level]||'#8a8a8a'};--sc:${specUI(sp)[0]}">
+    ${size==='big'?`<span class="cbig">${specIcon(sp,150,1.2)}</span>`:''}
+    <div class="row" style="justify-content:space-between;align-items:flex-start"><span class="numwrap"><span class="cic" title="${esc(sp)}">${specIcon(sp,20)}</span><span class="num">${pad(i+1)}</span></span><span class="tri"><i></i>${esc(c.level||'')}</span></div>
     <span class="meta">${esc(c.specialty||'General')}</span>
     <h3>${esc(c.title)}</h3>
     <div class="mute">${esc(c.patient.cc||'')}</div>
@@ -3445,22 +3606,60 @@ function lib(){
     <div class="row" style="margin-top:auto;padding-top:10px"><button class="pri" data-play="${esc(c.id)}">Iniciar caso</button>${c._shared&&me()?`<button data-keep="${esc(c.id)}">Guardar en mis casos</button>`:''}
     <button class="ghost" data-copy="${esc(c.id)}">Copiar JSON</button>${own?`<button class="ghost" data-del="${esc(c.id)}">Eliminar</button>`:''}</div></article>`}).join('')||`<div class="empty"><p class="num">00</p><p>Ningún caso coincide con tu búsqueda.</p><button id="clrf">Quitar filtros</button></div>`;
   const done=(me()?.history||[]).length;
-  app.innerHTML=`<section class="hero">
+  const H=me()?.history||[],avg=H.length?Math.round(H.reduce((t,x)=>t+(+x.score||0),0)/H.length):null,top=H.length?Math.max(...H.map(x=>+x.score||0)):null,streak=streakOf(H);
+  const hspecs=new Set(H.map(x=>tags({specialty:x.spec||''})[0]).filter(t=>t&&t!=='General'));
+  const BADGES=[['Primer paciente','Termina tu primer caso','heart',H.length>=1],['Constancia','Racha de 3 días','fire',streak>=3],['Diez guardias','10 casos resueltos','clock',H.length>=10],['Ojo clínico','5 diagnósticos correctos','target',H.filter(x=>x.dx===true).length>=5],['Manos seguras','90+ sin errores','shield',H.some(x=>(+x.score||0)>=90&&!x.harms)],['Explorador','5 especialidades','compass',hspecs.size>=5],['Nadie se fue','5 casos sin muertes','steth',H.filter(x=>!x.death).length>=5],['Excelencia','Puntaje de 100','star',H.some(x=>(+x.score||0)>=100)]];
+  const today=new Date(),dkey=today.getFullYear()*10000+(today.getMonth()+1)*100+today.getDate();
+  const pool=list.filter(c=>c.patient&&c.title),cod=pool.length?pool[(dkey*2654435761>>>0)%pool.length]:null,codSp=cod?tags(cod)[0]:'General';
+  const steps=[['chat','Interroga y explora','Escribe tus preguntas como en consulta y revisa al paciente por regiones.'],['clock','Decide a tiempo','Pide estudios y trata: cada acción cuesta minutos y el paciente evoluciona.'],['book','Aprende al cerrar','Diagnóstico, destino, retroalimentación con referencias y 3 preguntas tipo ENARM.']];
+  app.innerHTML=`<section class="hero hero2">
     <div class="hero-txt">
-      <p class="eyebrow">Simulador clínico</p>
-      <h1>Razonamiento clínico, llevado a la <em>práctica</em></h1>
-      <p class="lede">Una experiencia de simulación diseñada para entrenar decisiones clínicas. Explora, solicita estudios, interviene y analiza las consecuencias de cada decisión.</p>
-      <div class="row"><button class="pri" id="rnd">Caso al azar</button><button id="toadd">Agregar un caso</button><span class="small mute" id="lmsg"></span></div>
+      <p class="hero-pill reveal"><span class="live" aria-hidden="true"></span>${list.length} casos basados en guías y artículos publicados</p>
+      <h1 class="reveal" style="--d:1">Razonamiento clínico, llevado a la <em>práctica</em></h1>
+      <p class="lede reveal" style="--d:2">Atiende pacientes virtuales que evolucionan con tus decisiones. Pregunta, explora, pide estudios, trata a tiempo y aprende con retroalimentación al final de cada caso.</p>
+      <div class="row reveal" style="--d:3"><button class="pri" id="rnd">Caso al azar</button><button id="tolib">Ver biblioteca</button><button class="ghost" id="toadd">Agregar un caso</button><span class="small mute" id="lmsg"></span></div>
+      <ul class="hero-stats reveal" style="--d:4"><li><b>${list.length}</b><span>casos clínicos</span></li><li><b>${specs.length}</b><span>especialidades</span></li><li><b>3</b><span>preguntas ENARM por caso</span></li></ul>
       ${me()?`<p class="who"><b>Hola, ${esc(me().name)}.</b> Llevas ${done} caso${done===1?'':'s'} resuelto${done===1?'':'s'}.</p>`:`<p class="who"><b>Sin cuenta</b> no se guardan tus puntajes. <button id="cta" style="margin-left:6px">Crear cuenta</button></p>`}
     </div>
     <div class="hero-vis" aria-hidden="true">
       <span class="bignum">${pad(list.length)}</span>
+      <span class="fchip c1">${uiIcon('chat',18)}<span>Interrogatorio libre<small>Pregunta con tus palabras</small></span></span>
+      <span class="fchip alert"><i></i>FC 124 · taquicardia</span>
+      <span class="fchip c2">${uiIcon('check',18)}<span>Acción crítica a tiempo<small>ECG en 10 min</small></span></span>
+      <span class="fchip c3">${uiIcon('book',18)}<span>Pregunta tipo ENARM<small>Al cerrar el caso</small></span></span>
       <div class="mini">
         <div class="monbar" style="padding-right:20px"><span>Box 3 · Urgencias</span><span>FC 124</span></div>
         <div class="wavebox"><svg viewBox="0 0 1200 150" preserveAspectRatio="none"><path d="${stripPath().replace(/ (\d+)(?= L|$)/g,(m,y)=>' '+(+y*1.3+8))}"/></svg></div>
         <div class="vrow"><div class="hr"><small>FC</small>124</div><div class="bp"><small>PA</small>96/58</div><div class="sp"><small>SpO₂</small>98</div><div class="rr"><small>FR</small>30</div></div>
       </div>
     </div>
+  </section>
+  <section class="hsec" aria-labelledby="prog-t">
+    <div class="hsec-head reveal"><div><p class="eyebrow">Tu progreso</p><h2 id="prog-t">${me()?'Así vas, '+esc(me().name):'Gana insignias mientras practicas'}</h2></div></div>
+    <div class="prog">
+      <div class="pstats">
+        <div class="pstat hl reveal"><b>${me()?H.length:'—'}</b><span>casos resueltos</span></div>
+        <div class="pstat reveal" style="--d:1"><b>${avg??'—'}</b><span>puntaje promedio</span></div>
+        <div class="pstat reveal" style="--d:2"><b>${top??'—'}</b><span>mejor puntaje</span></div>
+        <div class="pstat reveal" style="--d:3"><b>${me()?streak:'—'}</b><span>días seguidos practicando</span></div>
+      </div>
+      <div class="badges reveal" style="--d:2" role="list" aria-label="Insignias">${BADGES.map(([t,d,ic,on])=>`<div class="badge${on?' on':''}" role="listitem" title="${esc(d)}"><span class="bic">${uiIcon(ic,22)}</span><b>${esc(t)}</b><span>${on?'Lograda':esc(d)}</span></div>`).join('')}</div>
+      ${me()?'':`<div class="prog-cta reveal"><span><b>Crea tu cuenta gratis</b> para guardar tus puntajes, tu racha y tus insignias.</span><button class="pri" id="cta2">Crear cuenta</button></div>`}
+    </div>
+  </section>
+  <section class="hsec" aria-labelledby="cod-t">
+    <div class="duo">
+      ${cod?`<article class="cod reveal" style="--sc:${specUI(codSp)[0]}"><span class="bigic">${specIcon(codSp,220,1.1)}</span>
+        <div class="tagrow"><span class="tag">Caso del día</span><span class="tag">${esc(codSp)}</span><span class="tag">${esc(cod.level||'')}</span></div>
+        <h3 id="cod-t">${esc(cod.title)}</h3><p>${esc(cod.patient.cc||cod.intro||'')}</p>${cod.source?`<small>${esc(cod.source)}</small>`:''}
+        <button class="pri" data-play="${esc(cod.id)}">Jugar el caso del día</button></article>`:''}
+      <div class="reveal" style="--d:1"><p class="eyebrow">Cómo funciona</p><h2 style="margin:6px 0 16px;font-size:clamp(24px,2.6vw,32px)">Tres pasos, como en la guardia</h2>
+        <ol class="steps">${steps.map(([ic,t,d])=>`<li><span class="sic">${uiIcon(ic,22)}</span><b>${t}</b><span>${d}</span></li>`).join('')}</ol></div>
+    </div>
+  </section>
+  <section class="hsec" aria-labelledby="spec-t">
+    <div class="hsec-head reveal"><div><p class="eyebrow">Explora por especialidad</p><h2 id="spec-t">Elige tu área</h2></div><p>Toca una especialidad para ver solo sus casos en la biblioteca.</p></div>
+    <div class="specgrid">${specs.filter(x=>x!=='General').slice(0,12).map((x,i)=>`<button class="spec reveal" style="--sc:${specUI(x)[0]};--d:${i%6}" data-gosp="${esc(x)}"><span class="sic">${specIcon(x,22)}</span><span><b>${esc(x)}</b><br><small>${cnt[x]} caso${cnt[x]===1?'':'s'}</small></span></button>`).join('')}</div>
   </section>
   <svg class="divider" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 L420 50 L440 42 L455 50 L500 50 L510 56 L526 4 L542 66 L552 50 L610 50 L640 34 L670 50 L1200 50 L1200 70 L0 70 Z"/></svg>
   <section class="libsec">
@@ -3482,6 +3681,12 @@ function lib(){
   for(const ns of [mine,BUILTIN])for(const c of ns)normalize(c);
   $('#rnd').onclick=()=>{const a=all();play(a[Math.floor(Math.random()*a.length)].id)};
   $('#toadd').onclick=add;$('#cta')&&($('#cta').onclick=()=>auth('new'));
+  $('#cta2')&&($('#cta2').onclick=()=>auth('new'));
+  const goLib=()=>{const t=document.querySelector('.libsec');t&&t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
+  $('#tolib').onclick=goLib;
+  app.querySelectorAll('.cod [data-play]').forEach(b=>b.onclick=()=>play(b.dataset.play));
+  app.querySelectorAll('[data-gosp]').forEach(b=>b.onclick=()=>{LF.sp=b.dataset.gosp;refresh();const d=$('#specialty-filter');goLib()});
+  revealIn(app);
   const bind=()=>{const B=$('#bento');
   B.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>play(b.dataset.play));
   B.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const c=all().find(x=>x.id===b.dataset.copy);try{await navigator.clipboard.writeText(JSON.stringify(clean(c),null,2));b.textContent='Copiado'}catch(e){b.textContent='No se pudo copiar'}});
@@ -4782,6 +4987,7 @@ if(/github\.io$/i.test(location.hostname)){const gs=document.createElement('scri
     <button class="pulso-support-launcher" type="button" aria-label="Abrir Apoya a Pulso">
       <span class="pulso-support-launcher-mark" aria-hidden="true">P</span><span>Apoya a Pulso</span>
     </button>`;
+  if(matchMedia('(max-width:640px)').matches)widget.classList.add('is-minimized');
   document.body.append(widget);
   const minimize=widget.querySelector('.pulso-support-min');
   const launcher=widget.querySelector('.pulso-support-launcher');
