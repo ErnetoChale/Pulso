@@ -1,0 +1,329 @@
+{
+  "id": "ehh-adulto-mayor-01",
+  "v": 1,
+  "title": "Hombre de 78 años confundido tras cinco días de orinar mucho",
+  "specialty": "Urgencias · Endocrinología",
+  "level": "Intermedio",
+  "source": "Caso modelo basado en: ADA, Standards of Care in Diabetes—2027, sección 16 «Diabetes Care in the Hospital» (cetoacidosis y estado hiperglucémico hiperosmolar)",
+  "setting": "Urgencias de hospital general, 07:40 h",
+  "patient": {
+    "name": "Rogelio M.",
+    "age": 78,
+    "sex": "M",
+    "weight": 64,
+    "cc": "Confusión y somnolencia desde ayer"
+  },
+  "intro": "Lo trae su hija. Vive solo; lo encontró en la cama, desorientado, con la boca seca y la ropa mojada de orina. Dice que llevaba días «tomando mucha agua y orinando a cada rato» y que desde anteayer tose.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Ingreso: deshidratación grave e hiperosmolaridad",
+      "v": { "hr": 118, "sbp": 92, "dbp": 54, "rr": 24, "spo2": 93, "t": 38.2 },
+      "d": "Somnoliento, abre los ojos al llamado y responde con frases incoherentes. Mucosas secas, piel con turgencia disminuida. Respiración rápida pero no profunda; no huele a cetonas.",
+      "worse": { "after": 35, "to": "choque" }
+    },
+    "choque": {
+      "label": "Choque hipovolémico y estupor",
+      "v": { "hr": 134, "sbp": 74, "dbp": 40, "rr": 28, "spo2": 91, "t": 38.4 },
+      "d": "Estuporoso, solo responde al dolor. Extremidades frías, llenado capilar de 5 s. No ha orinado desde que llegó.",
+      "worse": { "after": 30, "to": "muerte" }
+    },
+    "volumen": {
+      "label": "Reposición de volumen en curso",
+      "v": { "hr": 104, "sbp": 108, "dbp": 62, "rr": 22, "spo2": 94, "t": 38.1 },
+      "d": "Mejoran la presión y el pulso; empieza a orinar. Sigue desorientado. La glucosa baja algo solo con líquidos, pero la hiperosmolaridad persiste.",
+      "worse": { "after": 50, "to": "inicial" }
+    },
+    "corrigiendo": {
+      "label": "Insulina IV y líquidos: corrección gradual",
+      "v": { "hr": 98, "sbp": 114, "dbp": 66, "rr": 22, "spo2": 93, "t": 38.3 },
+      "d": "Uresis adecuada y glucosa en descenso gradual. Persisten fiebre y estertores en la base derecha: el desencadenante sigue sin tratarse.",
+      "worse": { "after": 50, "to": "choque" }
+    },
+    "estable": {
+      "label": "Corrección hiperosmolar en curso con causa tratada",
+      "goal": true,
+      "v": { "hr": 90, "sbp": 120, "dbp": 70, "rr": 20, "spo2": 95, "t": 37.6 },
+      "d": "Más despierto, reconoce a su hija. Uresis mayor de 0.5 mL/kg/h, glucosa y osmolaridad bajando de forma gradual, antibiótico en curso. Pasa a cuidados intermedios con insulina IV y laboratorios cada 2–4 h."
+    },
+    "muerte": {
+      "label": "Paro cardiaco",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": { "hr": 0, "sbp": 0, "dbp": 0, "rr": 0, "spo2": 0, "t": 37.9 },
+      "d": "Choque refractario con deterioro neurológico profundo que termina en paro cardiaco sin respuesta a la reanimación."
+    }
+  },
+  "history": [
+    { "id": "h1", "q": "¿Qué le pasó y cómo empezó?", "a": "Hija: «Desde hace unos cinco días tomaba agua a cada rato y orinaba muchísimo. Anteayer empezó con tos y calentura. Ayer ya no comió y hoy amaneció así, sin saber dónde estaba»." },
+    { "id": "h2", "q": "¿Qué enfermedades tiene?", "a": "Diabetes tipo 2 desde hace 15 años e hipertensión. Nunca ha tenido cetoacidosis ni lo han internado por el azúcar." },
+    { "id": "h3", "q": "¿Qué medicamentos toma?", "a": "Metformina 850 mg dos veces al día, glibenclamida 5 mg en la mañana e hidroclorotiazida 25 mg diarios. No usa insulina." },
+    { "id": "h4", "q": "¿Cuánto líquido ha tomado y cuánto come?", "a": "«Vive solo y camina con bastón; creo que los últimos dos días casi no se levantó ni para tomar agua.»" },
+    { "id": "h5", "q": "¿Tiene alergias?", "a": "Ninguna conocida." },
+    { "id": "h6", "q": "¿Fuma, toma alcohol o usa drogas?", "a": "Dejó de fumar hace 20 años. No toma alcohol." },
+    { "id": "h7", "q": "¿Cómo tenía el azúcar últimamente?", "a": "No se medía. En su última consulta, hace 8 meses, le dijeron que la hemoglobina glucosilada estaba «en 9 y algo»." },
+    { "id": "h8", "q": "¿Ha tenido vómito, dolor de abdomen o falta de aire?", "a": "Sin vómito ni dolor abdominal. Tos con flemas amarillas y algo de falta de aire desde ayer." }
+  ],
+  "exam": [
+    { "id": "e1", "n": "Estado de conciencia (Glasgow)", "f": "Glasgow 12 (O3 V4 M5). Desorientado en tiempo y lugar. Sin rigidez de nuca." },
+    { "id": "e2", "n": "Piel y mucosas (hidratación)", "f": "Mucosa oral muy seca, ojos hundidos, turgencia de piel disminuida. Sin aliento cetónico." },
+    { "id": "e3", "n": "Tórax y auscultación pulmonar", "f": "Estertores crepitantes y soplo tubario en la base derecha. Respiración superficial, sin patrón de Kussmaul." },
+    { "id": "e4", "n": "Cardiovascular y perfusión", "f": "Taquicardia rítmica, pulsos débiles, llenado capilar de 3 s. Yugulares planas." },
+    { "id": "e5", "n": "Exploración neurológica", "f": "Mueve las cuatro extremidades, sin asimetría facial ni de fuerza evidente. Reflejos simétricos. Pupilas iguales y reactivas." },
+    { "id": "e6", "n": "Abdomen", "f": "Blando, depresible, sin dolor ni datos de irritación peritoneal. Peristalsis presente." }
+  ],
+  "tests": [
+    {
+      "id": "t_gluc",
+      "n": "Glucemia capilar",
+      "min": 2,
+      "r": {
+        "inicial": "Glucemia «HI» (mayor de 600 mg/dL)",
+        "choque": "Glucemia «HI» (mayor de 600 mg/dL)",
+        "volumen": "Glucemia 640 mg/dL",
+        "corrigiendo": "Glucemia 505 mg/dL",
+        "estable": "Glucemia 430 mg/dL",
+        "*": "Glucemia «HI» (mayor de 600 mg/dL)"
+      }
+    },
+    {
+      "id": "t_qs",
+      "n": "Química sanguínea y electrolitos séricos",
+      "min": 20,
+      "r": {
+        "volumen": "Glucosa 650 mg/dL · Na 150 mEq/L · K 4.2 mEq/L · Cl 114 mEq/L · BUN 58 mg/dL · Creatinina 2.0 mg/dL",
+        "corrigiendo": "Glucosa 505 mg/dL · Na 151 mEq/L · K 4.1 mEq/L · Cl 115 mEq/L · BUN 52 mg/dL · Creatinina 1.8 mg/dL",
+        "estable": "Glucosa 430 mg/dL · Na 150 mEq/L · K 4.3 mEq/L · Cl 115 mEq/L · BUN 48 mg/dL · Creatinina 1.6 mg/dL",
+        "*": "Glucosa 912 mg/dL · Na 149 mEq/L · K 4.6 mEq/L · Cl 114 mEq/L · BUN 64 mg/dL · Creatinina 2.3 mg/dL. Creatinina basal hace 8 meses: 1.0 mg/dL."
+      }
+    },
+    {
+      "id": "t_osm",
+      "n": "Osmolaridad sérica efectiva (calculada: 2 × Na + glucosa en mmol/L)",
+      "min": 20,
+      "r": {
+        "volumen": "Osmolaridad efectiva 336 mOsm/kg",
+        "corrigiendo": "Osmolaridad efectiva 330 mOsm/kg",
+        "estable": "Osmolaridad efectiva 324 mOsm/kg. Desciende de forma gradual.",
+        "*": "Osmolaridad efectiva 349 mOsm/kg. Criterio de EHH: mayor de 300 mOsm/kg."
+      }
+    },
+    {
+      "id": "t_gaso",
+      "n": "Gasometría venosa con lactato",
+      "min": 10,
+      "r": {
+        "choque": "pH 7.29 · pCO₂ 36 mmHg · HCO₃⁻ 17 mEq/L · Lactato 4.6 mmol/L",
+        "*": "pH 7.36 · pCO₂ 38 mmHg · HCO₃⁻ 21 mEq/L · Lactato 2.1 mmol/L"
+      }
+    },
+    { "id": "t_bhb", "n": "β-hidroxibutirato sérico", "min": 15, "r": "β-hidroxibutirato 0.9 mmol/L. Sin cetonemia significativa (menor de 3.0 mmol/L)." },
+    { "id": "t_bh", "n": "Biometría hemática", "min": 20, "r": "Hemoglobina 16.8 g/dL · Leucocitos 17 400 /µL · Bandas 9 % · Plaquetas 248 000 /µL" },
+    { "id": "t_rx", "n": "Radiografía de tórax portátil", "min": 20, "r": "Consolidación en el lóbulo inferior derecho con broncograma aéreo. Sin derrame." },
+    { "id": "t_ego", "n": "Examen general de orina", "min": 15, "r": "Glucosa 4+, cetonas trazas, sin nitritos, leucocitos 2–4 por campo." },
+    { "id": "t_tac", "n": "Tomografía simple de cráneo", "min": 40, "r": "Sin hemorragia, sin lesiones isquémicas agudas. Atrofia cortical acorde a la edad." }
+  ],
+  "treatments": [
+    {
+      "id": "r_liq",
+      "n": "Solución salina 0.9 % 1 L/h (hipovolemia grave) y luego ritmo para reponer 50 % del déficit en 8–12 h",
+      "min": 5,
+      "delay": 15,
+      "effects": [
+        { "when": ["inicial"], "goto": "volumen", "note": "Primer litro en curso. Mejoran el pulso y la presión." },
+        { "when": ["choque"], "goto": "inicial", "note": "Recupera algo de presión con los primeros litros, pero sigue muy deshidratado." },
+        { "when": ["volumen", "corrigiendo", "estable"], "note": "Se ajusta el ritmo según la presión, la uresis y la osmolaridad." }
+      ],
+      "note": "Cristaloide isotónico por dos accesos periféricos."
+    },
+    {
+      "id": "r_sonda",
+      "n": "Sonda vesical y cuantificación horaria de uresis (meta ~0.5 mL/kg/h)",
+      "min": 5,
+      "note": "Uresis horaria registrada. La función renal debe asegurarse antes de reponer potasio."
+    },
+    {
+      "id": "r_insulina",
+      "n": "Insulina regular IV en infusión a 0.05 U/kg/h (3.2 U/h), sin bolo",
+      "min": 5,
+      "effects": [
+        { "when": ["volumen"], "ifDone": ["r_abx"], "goto": "estable", "note": "La glucosa baja de forma gradual y la osmolaridad empieza a corregirse." },
+        { "when": ["volumen"], "goto": "corrigiendo", "note": "La glucosa empieza a bajar de forma gradual. Meta en EHH: 200–250 mg/dL hasta la resolución." },
+        { "when": ["inicial", "choque"], "note": "Sin volumen previo, la insulina tiene poco efecto y puede agravar la hipotensión: primero los líquidos." }
+      ],
+      "note": "Infusión por bomba con glucemia capilar cada hora."
+    },
+    {
+      "id": "r_k",
+      "n": "Agregar KCl 20 mmol a cada litro de solución (K 3.5–5.0) con meta de K 4–5",
+      "min": 3,
+      "harm": {
+        "when": ["inicial", "choque"],
+        "msg": "Antes de reponer potasio hay que asegurar la función renal (uresis) y conocer el K sérico."
+      },
+      "note": "Se agrega potasio a las soluciones; control de K cada 2–4 h."
+    },
+    {
+      "id": "r_abx",
+      "n": "Hemocultivos y antibiótico empírico para neumonía adquirida en la comunidad",
+      "min": 5,
+      "effects": [
+        { "when": ["corrigiendo"], "goto": "estable", "note": "Se trata el desencadenante. La fiebre empieza a ceder." }
+      ],
+      "note": "Se toman cultivos y se inicia el antibiótico según la guía local."
+    },
+    {
+      "id": "r_norepi",
+      "n": "Norepinefrina en infusión",
+      "min": 5,
+      "effects": [
+        { "when": ["choque"], "ifDone": ["r_liq"], "goto": "inicial", "note": "Sube la presión con el vasopresor mientras continúa la reposición de volumen." }
+      ],
+      "harm": {
+        "when": ["inicial", "volumen", "corrigiendo", "estable"],
+        "msg": "El problema es la hipovolemia: el vasopresor no sustituye la reposición de líquidos."
+      },
+      "note": "Se inicia por catéter."
+    },
+    {
+      "id": "r_bolo",
+      "n": "Bolo de insulina 0.1 U/kg IV y luego 0.1 U/kg/h antes de los líquidos (esquema de CAD)",
+      "min": 5,
+      "harm": {
+        "msg": "En el EHH la guía inicia insulina a 0.05 U/kg/h sin bolo y después de empezar los líquidos; algunos expertos esperan a que la glucosa deje de bajar solo con volumen. Insulina intensa sin volumen desplaza agua al interior de las células y agrava el choque."
+      },
+      "effects": [
+        { "when": ["inicial", "volumen"], "goto": "choque", "note": "La presión cae a 74/40 y deja de orinar." }
+      ],
+      "note": "Se administra."
+    },
+    {
+      "id": "r_bicarb",
+      "n": "Bicarbonato de sodio IV para «corregir la acidosis»",
+      "min": 5,
+      "harm": {
+        "msg": "El EHH no cursa con acidosis importante (pH ≥7.3). Aun en cetoacidosis, el bicarbonato solo se considera con pH menor de 7.0."
+      },
+      "note": "Se suspende tras revisar la gasometría."
+    },
+    {
+      "id": "r_fosfato",
+      "n": "Fosfato de potasio IV de rutina",
+      "min": 5,
+      "harm": {
+        "msg": "El fosfato no se repone de rutina: solo con debilidad muscular, compromiso respiratorio y fósforo menor de 1.0 mg/dL."
+      },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_dext",
+      "n": "Dextrosa al 5 % desde el inicio junto con la insulina",
+      "min": 3,
+      "harm": {
+        "when": ["inicial", "choque", "volumen", "corrigiendo"],
+        "msg": "La dextrosa se agrega cuando la glucosa baja de 250 mg/dL; en el EHH la meta es 200–250 mg/dL hasta la resolución."
+      },
+      "note": "Se suspende: la glucosa sigue muy por arriba de 250 mg/dL."
+    },
+    {
+      "id": "r_orales",
+      "n": "Continuar metformina y glibenclamida por vía oral",
+      "min": 2,
+      "harm": {
+        "msg": "Con lesión renal aguda (creatinina 2.3, TFGe menor de 30) la metformina está contraindicada, y la glibenclamida no se recomienda en daño renal ni en adultos mayores. En la crisis se maneja con insulina IV."
+      },
+      "note": "Se suspenden por indicación del adscrito."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Cetoacidosis diabética grave desencadenada por neumonía",
+      "Evento vascular cerebral isquémico con hiperglucemia de estrés",
+      "Estado hiperglucémico hiperosmolar desencadenado por neumonía",
+      "Crisis mixta: cetoacidosis y estado hiperosmolar simultáneos",
+      "Choque séptico de origen pulmonar con delirium hipoactivo",
+      "Hipernatremia hipovolémica por diurético sin crisis glucémica"
+    ],
+    "correct": 2
+  },
+  "disposition": {
+    "options": [
+      "Alta a domicilio con ajuste de hipoglucemiantes orales",
+      "Observación 6 horas en urgencias y alta si mejora",
+      "Cuidados intermedios o intensivos con insulina IV y laboratorios cada 2–4 h",
+      "Hospitalización en piso con insulina subcutánea por escala",
+      "Traslado a neurología para estudio de deterioro cognitivo"
+    ],
+    "correct": 2,
+    "why": "Un EHH con alteración del estado de alerta, lesión renal aguda y neumonía requiere infusión de insulina IV y vigilancia estrecha (electrolitos, función renal, osmolaridad y glucosa cada 2–4 h) hasta la resolución y la transición puenteada a insulina subcutánea."
+  },
+  "scoring": {
+    "critical": [
+      { "label": "Glucemia capilar en los primeros 10 min", "a": ["t_gluc"], "by": 10 },
+      { "label": "Iniciar cristaloide isotónico en los primeros 15 min", "a": ["r_liq"], "by": 15 },
+      { "label": "Pedir electrolitos y calcular la osmolaridad efectiva en los primeros 30 min", "a": ["t_qs", "t_osm"], "by": 30 },
+      { "label": "Descartar cetoacidosis (β-hidroxibutirato o gasometría)", "a": ["t_bhb", "t_gaso"], "by": 40 },
+      { "label": "Iniciar líquidos antes de la insulina", "a": ["r_liq"], "before": "r_insulina" },
+      { "label": "Insulina IV a 0.05 U/kg/h sin bolo", "a": ["r_insulina"], "by": 60 },
+      { "label": "Reponer potasio en las soluciones (K 3.5–5.0, meta 4–5)", "a": ["r_k"] },
+      { "label": "Tratar el desencadenante (neumonía) en la primera hora", "a": ["r_abx"], "by": 60 }
+    ],
+    "avoid": [
+      { "state": "choque", "label": "Evitó el choque hipovolémico" },
+      { "state": "muerte", "label": "Evitó la muerte" }
+    ]
+  },
+  "debrief": {
+    "summary": "Adulto mayor con diabetes tipo 2 que vive solo, con neumonía, poca ingesta de agua y diurético tiazídico: glucosa de 912 mg/dL, osmolaridad efectiva de 349 mOsm/kg, β-hidroxibutirato de 0.9 mmol/L y pH 7.36. Es un estado hiperglucémico hiperosmolar (EHH). Lo prioritario es reponer volumen; después, insulina IV a dosis baja, potasio y tratamiento del desencadenante.",
+    "points": [
+      "Criterios de EHH (tabla 16.1): glucosa ≥600 mg/dL, osmolaridad efectiva mayor de 300 mOsm/kg [2 × Na + glucosa (mmol/L)], β-hidroxibutirato menor de 3.0 mmol/L y pH ≥7.3 con bicarbonato ≥15 mEq/L.",
+      "El EHH se instala en días a una semana, casi siempre con otra enfermedad aguda y con cambios del estado de alerta; la CAD se instala en horas y suele haber alerta, vómito, dolor abdominal y Kussmaul. Un tercio de las crisis son mixtas.",
+      "Primero el volumen: con hipovolemia grave, cristaloide a 1 L/h; después, un ritmo que reponga el 50 % del déficit en 8–12 h. Asegura una uresis de alrededor de 0.5 mL/kg/h.",
+      "Insulina en EHH: infusión IV a 0.05 U/kg/h, sin bolo. Algunos expertos esperan a que la glucosa deje de bajar solo con líquidos. Meta de glucosa: 200–250 mg/dL hasta la resolución; al bajar de 250 mg/dL se agrega dextrosa al 5 o 10 %.",
+      "Potasio: si es menor de 3.5 mEq/L, no inicies insulina y repón 10–20 mmol/h; entre 3.5 y 5.0, agrega 10–20 mmol por litro con meta de 4–5; si es mayor de 5.0, inicia insulina sin potasio y mide el K cada 2 h.",
+      "Bicarbonato solo con pH menor de 7.0. Fosfato solo con debilidad muscular, compromiso respiratorio y fósforo menor de 1.0 mg/dL.",
+      "Resolución del EHH: osmolaridad menor de 300 mOsm/kg, uresis mayor de 0.5 mL/kg/h y glucosa menor de 250 mg/dL. Para pasar a insulina subcutánea, aplica la basal 2 h antes de suspender la infusión.",
+      "Siempre busca y trata el desencadenante (infección, infarto, EVC). Al egreso, educa para reconocer y prevenir otra crisis y revisa los fármacos: en daño renal, evita la metformina si la TFGe es menor de 30 y evita la glibenclamida."
+    ],
+    "refs": [
+      "American Diabetes Association Professional Practice Committee for Diabetes. 16. Diabetes care in the hospital: Standards of Care in Diabetes—2027. Diabetes Care 2027;50(Suppl. 1):S383–S399. https://doi.org/10.2337/dc27-S016",
+      "Umpierrez GE, Davis GM, ElSayed NA, et al. Hyperglycemic crises in adults with diabetes: a consensus report. Diabetes Care 2024;47:1257–1275",
+      "American Diabetes Association Professional Practice Committee for Diabetes. 6. Glycemic goals, hypoglycemia, and hyperglycemic crises: Standards of Care in Diabetes—2027. Diabetes Care 2027;50(Suppl. 1):S144–S171. https://doi.org/10.2337/dc27-S006"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "¿Cuál de estos hallazgos NO corresponde a los criterios diagnósticos de estado hiperglucémico hiperosmolar?",
+      "options": [
+        "Glucosa plasmática ≥600 mg/dL",
+        "β-hidroxibutirato ≥3.0 mmol/L",
+        "Osmolaridad efectiva mayor de 300 mOsm/kg",
+        "pH ≥7.3 y bicarbonato ≥15 mEq/L"
+      ],
+      "correct": 1,
+      "why": "En el EHH no hay cetonemia significativa: el β-hidroxibutirato es menor de 3.0 mmol/L (o tira urinaria menor de 2+). Un valor ≥3.0 orienta a CAD o a una crisis mixta."
+    },
+    {
+      "q": "Adulto de 70 kg con EHH que ya recibe cristaloide y tiene K de 4.4 mEq/L. ¿Cómo se inicia la insulina según la guía?",
+      "options": [
+        "Bolo de 0.1 U/kg y luego 0.1 U/kg/h IV",
+        "Insulina subcutánea de acción rápida cada 2 h",
+        "Insulina glargina subcutánea 0.5 U/kg",
+        "Infusión IV a 0.05 U/kg/h, sin bolo"
+      ],
+      "correct": 3,
+      "why": "El algoritmo de la figura 16.1 indica, en el EHH, una infusión fija de insulina de acción corta a 0.05 U/kg/h (o un protocolo de enfermería con ritmo variable). El bolo y 0.1 U/kg/h corresponden a la CAD moderada o grave."
+    },
+    {
+      "q": "Durante el tratamiento de un EHH, la glucosa baja a 240 mg/dL. ¿Qué corresponde?",
+      "options": [
+        "Agregar dextrosa al 5–10 % y mantener la glucosa en 200–250 mg/dL",
+        "Suspender la infusión de insulina de inmediato",
+        "Cambiar a solución salina al 3 %",
+        "Mantener todo igual hasta normalizar la glucosa"
+      ],
+      "correct": 0,
+      "why": "Al bajar de 250 mg/dL se agrega dextrosa al 5 o 10 % y se ajusta la insulina; en el EHH la meta es 200–250 mg/dL hasta la resolución. La infusión se suspende solo 2 h después de aplicar la insulina basal subcutánea."
+    }
+  ]
+}

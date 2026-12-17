@@ -1,0 +1,473 @@
+{
+  "id": "epoc-estable-grupo-e-01",
+  "v": 1,
+  "title": "Mujer de 63 años que cocinó con leña y ya se cansa al subir a la combi",
+  "specialty": "Medicina familiar · Neumología",
+  "level": "Intermedio",
+  "source": "Caso modelo basado en: GOLD 2027 Report, capítulos 2 y 3 (diagnóstico, evaluación ABE y tratamiento farmacológico inicial)",
+  "setting": "Consulta externa de medicina familiar, 10:30 h",
+  "patient": {
+    "name": "Hermelinda T.",
+    "age": 63,
+    "sex": "F",
+    "weight": 58,
+    "cc": "Falta de aire al caminar y tos con flema desde hace años"
+  },
+  "intro": "Viene sola a consulta programada. Camina despacio y se detiene a descansar al entrar al consultorio. Trae una radiografía de tórax de hace un año y un salbutamol que le recetaron en urgencias.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Consulta: sin diagnóstico ni tratamiento",
+      "v": {
+        "hr": 88,
+        "sbp": 128,
+        "dbp": 76,
+        "rr": 20,
+        "spo2": 94,
+        "t": 36.6
+      },
+      "d": "Disnea al caminar en plano a su paso, tos productiva matutina. Solo usa salbutamol cuando se ahoga.",
+      "worse": {
+        "after": 70,
+        "to": "exacerbacion"
+      }
+    },
+    "tratada": {
+      "label": "Mantenimiento iniciado",
+      "v": {
+        "hr": 84,
+        "sbp": 126,
+        "dbp": 76,
+        "rr": 18,
+        "spo2": 95,
+        "t": 36.6
+      },
+      "d": "Ya tiene tratamiento de mantenimiento, pero falta asegurar la técnica del inhalador, las vacunas y el plan de seguimiento.",
+      "worse": {
+        "after": 60,
+        "to": "exacerbacion"
+      }
+    },
+    "plan": {
+      "label": "Plan integral a 3 meses",
+      "goal": true,
+      "v": {
+        "hr": 80,
+        "sbp": 124,
+        "dbp": 74,
+        "rr": 17,
+        "spo2": 95,
+        "t": 36.5
+      },
+      "d": "En la revisión a los 3 meses: CAAT de 19 a 11, sin exacerbaciones, usa bien el inhalador y acude a rehabilitación pulmonar."
+    },
+    "exacerbacion": {
+      "label": "Exacerbación grave meses después",
+      "v": {
+        "hr": 116,
+        "sbp": 138,
+        "dbp": 82,
+        "rr": 30,
+        "spo2": 84,
+        "t": 37.9
+      },
+      "d": "Cuatro meses después la internan por una exacerbación grave tras una influenza (no estaba vacunada). Pasa 7 días hospitalizada y queda con más disnea que antes."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasa y desde cuándo empezó?",
+      "a": "Hace unos 4 años se cansa al caminar; ahora tiene que pararse a descansar cuando camina a su paso en plano y al subir a la combi. Tose con flema blanca casi todas las mañanas."
+    },
+    {
+      "id": "h2",
+      "q": "¿Ha estado expuesta a humo de leña o a cigarro?",
+      "a": "Cocinó con leña en el rancho por casi 30 años, en cocina cerrada. Fumó 10 cigarros al día por 20 años; lo dejó hace 6 años."
+    },
+    {
+      "id": "h3",
+      "q": "¿Ha tenido crisis en el último año?",
+      "a": "En marzo tuvo un «resfriado que se le bajó al pecho»; en el centro de salud le dieron prednisona y antibiótico por 5 días. No la internaron."
+    },
+    {
+      "id": "h4",
+      "q": "¿Qué medicamentos toma?",
+      "a": "Salbutamol en spray cuando se ahoga, unas 3 o 4 veces por semana. Nunca le han hecho una prueba de soplido ni le han dado tratamiento diario."
+    },
+    {
+      "id": "h5",
+      "q": "¿Tuvo asma o alergias de niña?",
+      "a": "No. Nunca tuvo asma, rinitis ni alergias. Los síntomas empezaron después de los 55 años y no tienen días «buenos» y «malos» muy marcados."
+    },
+    {
+      "id": "h6",
+      "q": "¿Qué otras enfermedades tiene?",
+      "a": "Ninguna diagnosticada. No tiene diabetes ni hipertensión conocidas. No ha bajado de peso."
+    },
+    {
+      "id": "h7",
+      "q": "¿Tiene alergias a medicamentos?",
+      "a": "Ninguna."
+    },
+    {
+      "id": "h8",
+      "q": "¿Qué vacunas tiene?",
+      "a": "No se ha puesto la de la influenza ni la del neumococo. Recuerda la de tétanos «hace muchos años»."
+    },
+    {
+      "id": "h9",
+      "q": "¿Cómo le afecta la falta de aire en su vida diaria?",
+      "a": "Ya no va al mercado sola, duerme mal por la tos y se siente con poca energía. En el cuestionario CAAT obtiene 19 puntos; en la escala mMRC, grado 2."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto general e IMC",
+      "f": "Alerta, eupneica en reposo, disnea leve al hablar seguido. IMC 23.6 kg/m²."
+    },
+    {
+      "id": "e2",
+      "n": "Tórax y auscultación",
+      "f": "Diámetro anteroposterior aumentado, murmullo vesicular disminuido en forma difusa, espiración prolongada y algunos roncus que se modifican con la tos. Sin estertores crepitantes."
+    },
+    {
+      "id": "e3",
+      "n": "Cardiovascular",
+      "f": "Ruidos cardiacos rítmicos, sin soplos ni galope. Sin ingurgitación yugular."
+    },
+    {
+      "id": "e4",
+      "n": "Extremidades",
+      "f": "Sin edema, sin acropaquias, sin cianosis."
+    },
+    {
+      "id": "e5",
+      "n": "Técnica del inhalador",
+      "f": "Dispara el salbutamol mientras inhala rápido y no sostiene la respiración; no usa espaciador. Gran parte del medicamento se queda en la boca."
+    },
+    {
+      "id": "e6",
+      "n": "Oximetría en reposo",
+      "f": "SpO₂ 94 % al aire ambiente en reposo."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_espiro",
+      "n": "Espirometría pre y posbroncodilatador",
+      "min": 20,
+      "r": "Prebroncodilatador: FEV₁/FVC 0.61 · FEV₁ 54 % del predicho. Posbroncodilatador (salbutamol 400 µg): FEV₁/FVC 0.63 · FEV₁ 58 % del predicho (+90 mL). Obstrucción persistente después del broncodilatador."
+    },
+    {
+      "id": "t_bh",
+      "n": "Biometría hemática con eosinófilos",
+      "min": 15,
+      "r": "Hemoglobina 14.1 g/dL · Hematocrito 43 % · Leucocitos 7.6 ×10³/µL · Eosinófilos 0.34 ×10³/µL (340 células/µL) · Plaquetas 245 ×10³/µL"
+    },
+    {
+      "id": "t_rx",
+      "n": "Radiografía de tórax",
+      "min": 15,
+      "r": "Hiperinsuflación, aplanamiento diafragmático y engrosamiento de paredes bronquiales. Sin nódulos, masas ni consolidaciones. Silueta cardiaca normal."
+    },
+    {
+      "id": "t_ecg",
+      "n": "Electrocardiograma",
+      "min": 5,
+      "r": "Ritmo sinusal a 86 lpm, eje normal, sin datos de crecimiento de cavidades ni isquemia."
+    },
+    {
+      "id": "t_gaso",
+      "n": "Gasometría arterial en reposo",
+      "min": 15,
+      "r": "pH 7.41 · PaCO₂ 41 mmHg · PaO₂ 71 mmHg · HCO₃⁻ 25 mmol/L. Sin criterios de oxígeno domiciliario."
+    },
+    {
+      "id": "t_ntprobnp",
+      "n": "NT-proBNP",
+      "min": 20,
+      "r": "NT-proBNP 68 pg/mL (normal)"
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_triple",
+      "n": "Triple terapia en un solo inhalador: LABA + LAMA + corticoide inhalado (ICS), una vez al día",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "ifDone": [
+            "t_espiro",
+            "t_bh"
+          ],
+          "goto": "tratada",
+          "note": "Grupo E (una exacerbación moderada en el último año) con eosinófilos ≥ 300/µL: se considera la triple terapia de inicio."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "note": "Primero confirma la obstrucción con espirometría posbroncodilatador y mide los eosinófilos: sin eso no puedes decidir si el ICS está indicado."
+        }
+      ],
+      "note": "Se indica con salbutamol de rescate."
+    },
+    {
+      "id": "r_dual",
+      "n": "LABA + LAMA en un solo inhalador, una vez al día",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "ifDone": [
+            "t_espiro"
+          ],
+          "goto": "tratada",
+          "note": "Opción válida para el grupo E, aunque con eosinófilos ≥ 300/µL la guía sugiere considerar añadir ICS desde el inicio."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "note": "Primero confirma el diagnóstico con espirometría posbroncodilatador."
+        }
+      ],
+      "note": "Se indica con salbutamol de rescate."
+    },
+    {
+      "id": "r_tecnica",
+      "n": "Enseñar y verificar la técnica del inhalador y dar plan de acción por escrito",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "tratada"
+          ],
+          "ifDone": [
+            "r_vac"
+          ],
+          "goto": "plan"
+        }
+      ],
+      "note": "Demuestra correctamente la técnica con el dispositivo nuevo y sabe qué hacer si aumenta la disnea o cambia el color del esputo."
+    },
+    {
+      "id": "r_vac",
+      "n": "Vacunas: influenza anual, neumococo conjugada (PCV20 o PCV21), VSR, Tdap, herpes zóster y COVID-19",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "tratada"
+          ],
+          "ifDone": [
+            "r_tecnica"
+          ],
+          "goto": "plan"
+        }
+      ],
+      "note": "Se aplican las disponibles y se programan las demás."
+    },
+    {
+      "id": "r_rehab",
+      "n": "Referir a rehabilitación pulmonar y fomentar actividad física",
+      "min": 3,
+      "delay": 10,
+      "note": "Mejora disnea, tolerancia al ejercicio y calidad de vida."
+    },
+    {
+      "id": "r_laba_ics",
+      "n": "Inhalador combinado LABA + ICS (sin LAMA)",
+      "min": 5,
+      "harm": {
+        "msg": "GOLD no recomienda LABA + ICS en EPOC: si hay indicación de ICS, la triple terapia (LABA + LAMA + ICS) es superior. LABA + ICS se reserva para asma."
+      },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_pred_cronica",
+      "n": "Prednisona 10 mg VO diaria como mantenimiento",
+      "min": 3,
+      "harm": {
+        "msg": "Los glucocorticoides orales no tienen papel en el tratamiento diario de la EPOC estable: no dan beneficio y causan miopatía, osteoporosis, hiperglucemia e infecciones."
+      },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_o2casa",
+      "n": "Oxígeno domiciliario 15 h al día",
+      "min": 5,
+      "harm": {
+        "msg": "Con SpO₂ 94 % y PaO₂ 71 mmHg no cumple criterios de oxigenoterapia crónica (PaO₂ ≤ 55 mmHg o SaO₂ ≤ 88 %, o PaO₂ 55–60 con hipertensión pulmonar, edema o policitemia)."
+      },
+      "note": "Se solicita el concentrador."
+    },
+    {
+      "id": "r_teofilina",
+      "n": "Teofilina de liberación prolongada",
+      "min": 3,
+      "harm": {
+        "msg": "La teofilina tiene margen terapéutico estrecho, muchas interacciones y aumenta el riesgo de arritmias; no es tratamiento inicial en la EPOC."
+      },
+      "note": "Se indica."
+    },
+    {
+      "id": "r_salbu_solo",
+      "n": "Continuar solo con salbutamol a demanda y revalorar en un año",
+      "min": 3,
+      "harm": {
+        "msg": "Con síntomas importantes (CAAT 19, mMRC 2) y una exacerbación en el último año necesita tratamiento de mantenimiento con broncodilatadores de acción prolongada."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "exacerbacion"
+        }
+      ],
+      "note": "Se va con la misma receta."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Asma de inicio tardío con eosinofilia",
+      "EPOC GOLD 2, grupo E, con eosinófilos ≥ 300/µL",
+      "Pre-EPOC por exposición a biomasa sin obstrucción",
+      "EPOC GOLD 3, grupo B, sin riesgo de exacerbación",
+      "Bronquiectasias no relacionadas con fibrosis quística",
+      "Insuficiencia cardiaca con fracción de expulsión conservada"
+    ],
+    "correct": 1
+  },
+  "disposition": {
+    "options": [
+      "Hospitalización para estudio",
+      "Alta sin seguimiento programado",
+      "Seguimiento en medicina familiar en 1–3 meses con rehabilitación pulmonar",
+      "Referencia urgente a neumología de tercer nivel",
+      "Urgencias para nebulizaciones"
+    ],
+    "correct": 2,
+    "why": "Está estable: se maneja en primer nivel con revisión de síntomas, exacerbaciones, técnica y adherencia en la siguiente consulta, espirometría al menos anual y rehabilitación pulmonar."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Preguntar por exposición a humo de leña y tabaco",
+        "a": [
+          "h2"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Preguntar por exacerbaciones en el último año",
+        "a": [
+          "h3"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Confirmar el diagnóstico con espirometría posbroncodilatador",
+        "a": [
+          "t_espiro"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Medir eosinófilos en sangre antes de decidir el ICS",
+        "a": [
+          "t_bh"
+        ],
+        "by": 40
+      },
+      {
+        "label": "Iniciar tratamiento de mantenimiento según grupo E y eosinófilos",
+        "a": [
+          "r_triple"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Revisar la técnica del inhalador",
+        "a": [
+          "e5",
+          "r_tecnica"
+        ]
+      },
+      {
+        "label": "Indicar vacunas recomendadas",
+        "a": [
+          "r_vac"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "exacerbacion",
+        "label": "Evitó una exacerbación grave en los meses siguientes"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "EPOC por exposición a biomasa y tabaco: FEV₁/FVC posbroncodilatador 0.63 (obstrucción confirmada), FEV₁ 58 % (GOLD 2), CAAT 19 y una exacerbación moderada en el último año (grupo E), con eosinófilos de 340/µL. GOLD sugiere considerar LABA + LAMA + ICS de inicio, además de técnica inhalatoria, vacunas, rehabilitación y seguimiento.",
+    "points": [
+      "El diagnóstico exige espirometría con FEV₁/FVC < 0.7 después del broncodilatador en una persona con síntomas y factores de riesgo. La leña (biomasa) es un factor de riesgo frecuente en México, sobre todo en mujeres.",
+      "La gravedad de la obstrucción se clasifica con el FEV₁ posbroncodilatador: GOLD 1 ≥ 80 %, GOLD 2 50–79 %, GOLD 3 30–49 %, GOLD 4 < 30 %.",
+      "Herramienta ABE: grupo E si hubo ≥ 1 exacerbación moderada o grave en el año previo; si no, A (mMRC 0–1 o CAAT < 10) o B (mMRC ≥ 2 o CAAT ≥ 10).",
+      "Tratamiento inicial: A, un broncodilatador (de preferencia LAMA); B, LABA + LAMA; E, LABA + LAMA, y considerar LABA + LAMA + ICS si eosinófilos ≥ 300/µL. Todos reciben broncodilatador de rescate.",
+      "El efecto del ICS para prevenir exacerbaciones aumenta con los eosinófilos: poco o nulo con < 100/µL y máximo con ≥ 300/µL. No se recomienda LABA + ICS en EPOC.",
+      "Una respuesta pequeña al broncodilatador o eosinófilos altos no diferencian asma de EPOC; la historia (inicio tardío, sin atopia, exposición) orienta. Si coexiste asma, se trata como asma.",
+      "Antes de escalar el tratamiento revisa técnica inhalatoria y adherencia en cada consulta.",
+      "Vacunas recomendadas: influenza, neumococo (PCV20 o PCV21), VSR, Tdap si no se aplicó en la adolescencia, herpes zóster y COVID-19. Rehabilitación pulmonar y actividad física para todos los sintomáticos.",
+      "El oxígeno crónico solo se indica con PaO₂ ≤ 55 mmHg o SaO₂ ≤ 88 % (o 55–60 mmHg con hipertensión pulmonar, edema o policitemia). Los esteroides orales no tienen papel en la EPOC estable."
+    ],
+    "refs": [
+      "Global Initiative for Chronic Obstructive Lung Disease (GOLD). Global Strategy for the Diagnosis, Management, and Prevention of Chronic Obstructive Pulmonary Disease: 2027 Report. GOLD; 2026. www.goldcopd.org",
+      "Lipson DA, Barnhart F, Brealey N, et al. Once-Daily Single-Inhaler Triple versus Dual Therapy in Patients with COPD. N Engl J Med 2018; 378(18): 1671-80.",
+      "Oba Y, Keeney E, Ghatehorde N, Dias S. Dual combination therapy versus long-acting bronchodilators alone for chronic obstructive pulmonary disease (COPD): a systematic review and network meta-analysis. Cochrane Database Syst Rev 2018; 12(12): CD012620."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "¿Qué hallazgo es indispensable para establecer el diagnóstico de EPOC?",
+      "options": [
+        "Radiografía de tórax con hiperinsuflación",
+        "Eosinófilos en sangre ≥ 300 células/µL",
+        "FEV₁/FVC < 0.7 después del broncodilatador",
+        "SpO₂ en reposo menor de 92 %"
+      ],
+      "correct": 2,
+      "why": "La espirometría con FEV₁/FVC < 0.7 posbroncodilatador es obligatoria para confirmar la obstrucción persistente. La radiografía y la oximetría apoyan, pero no diagnostican."
+    },
+    {
+      "q": "Paciente con EPOC recién diagnosticada, CAAT 8, mMRC 1 y dos exacerbaciones tratadas con prednisona y antibiótico en el último año. ¿En qué grupo GOLD queda?",
+      "options": [
+        "Grupo A, porque tiene pocos síntomas",
+        "Grupo E",
+        "Grupo B, porque la disnea es leve",
+        "No se clasifica hasta tener FEV₁ < 50 %"
+      ],
+      "correct": 1,
+      "why": "En la herramienta ABE, una o más exacerbaciones moderadas o graves en el año previo definen el grupo E, sin importar el nivel de síntomas."
+    },
+    {
+      "q": "Paciente del grupo E con eosinófilos de 60 células/µL. ¿Cuál es el tratamiento inicial preferido?",
+      "options": [
+        "LABA + LAMA",
+        "LABA + ICS",
+        "LABA + LAMA + ICS",
+        "ICS en monoterapia"
+      ],
+      "correct": 0,
+      "why": "LABA + LAMA es la opción preferida en el grupo E. Con eosinófilos < 100/µL el ICS tiene poco o ningún efecto y aumenta el riesgo de neumonía. LABA + ICS no se recomienda en EPOC."
+    }
+  ]
+}

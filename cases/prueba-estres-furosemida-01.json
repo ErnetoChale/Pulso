@@ -1,0 +1,497 @@
+{
+  "id": "prueba-estres-furosemida-01",
+  "v": 1,
+  "title": "Paciente que salió del choque pero pesa 9 kilos más y oxigena peor cada día",
+  "specialty": "Medicina crítica · Nefrología",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Nasa P, Mitra S, Teboul JL, Malbrain MLNG. Furosemide stress test and de-resuscitation. Ann Intensive Care 2026",
+  "setting": "Unidad de cuidados intensivos, 09:00 h (pase de visita)",
+  "patient": {
+    "name": "Gloria R.",
+    "age": 67,
+    "sex": "F",
+    "weight": 79,
+    "cc": "Oxigenación y función renal que empeoran tras la resolución del choque séptico"
+  },
+  "intro": "Quinto día en UCI tras una operación de Hartmann por diverticulitis perforada con choque séptico. La norepinefrina se suspendió hace 20 horas. Pesaba 70 kg al ingreso y hoy pesa 79. Sigue intubada, la FiO₂ subió de 0.35 a 0.45 en dos días y la orina disminuyó.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Acumulación de líquidos con disfunción orgánica",
+      "v": {
+        "hr": 94,
+        "sbp": 124,
+        "dbp": 64,
+        "rr": 24,
+        "spo2": 91,
+        "t": 37.2
+      },
+      "d": "Sin vasopresor, llenado capilar de 2 s, lactato normal. Edema generalizado con fóvea, estertores bilaterales. Diuresis de 0.3 mL/kg/h en las últimas 12 h.",
+      "worse": {
+        "after": 60,
+        "to": "congestion"
+      }
+    },
+    "congestion": {
+      "label": "Congestión progresiva",
+      "v": {
+        "hr": 108,
+        "sbp": 132,
+        "dbp": 70,
+        "rr": 28,
+        "spo2": 86,
+        "t": 37.3
+      },
+      "d": "FiO₂ 0.80 con PEEP 12, casi anúrica, creatinina en ascenso. Más derrame pleural y edema de pared.",
+      "worse": {
+        "after": 60,
+        "to": "muerte"
+      }
+    },
+    "respondedor": {
+      "label": "Respondedora a furosemida",
+      "v": {
+        "hr": 92,
+        "sbp": 122,
+        "dbp": 64,
+        "rr": 23,
+        "spo2": 92,
+        "t": 37.2
+      },
+      "d": "Orinó 460 mL en 2 h tras la prueba (índice de respuesta 5.8 mL/mg). Presión estable, sin datos de hipoperfusión.",
+      "worse": {
+        "after": 60,
+        "to": "inicial"
+      }
+    },
+    "estable": {
+      "label": "Desreanimación en curso",
+      "goal": true,
+      "v": {
+        "hr": 86,
+        "sbp": 120,
+        "dbp": 66,
+        "rr": 20,
+        "spo2": 95,
+        "t": 37.0
+      },
+      "d": "Balance de −1 800 mL en 12 h sin hipotensión ni elevación del lactato. FiO₂ 0.35, menos líneas B y edema. Se vigilan electrolitos."
+    },
+    "muerte": {
+      "label": "Hipoxemia refractaria",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 37.0
+      },
+      "d": "Hipoxemia refractaria con falla orgánica múltiple; paro cardiaco que no responde a la reanimación."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasó y cómo ha evolucionado?",
+      "a": "Ingresó hace 5 días con peritonitis fecal por diverticulitis perforada y choque séptico; recibió unos 6 L de cristaloides el primer día. El choque se resolvió y la norepinefrina se suspendió hace 20 h."
+    },
+    {
+      "id": "h2",
+      "q": "¿Cuánto líquido ha recibido y cuál es el balance?",
+      "a": "Balance acumulado de +8.9 L. Hoy sigue con solución de mantenimiento a 80 mL/h más diluciones de antibióticos y sedación."
+    },
+    {
+      "id": "h3",
+      "q": "¿Ha recibido furosemida u otro diurético?",
+      "a": "No ha recibido diuréticos en esta hospitalización ni en la última semana."
+    },
+    {
+      "id": "h4",
+      "q": "¿Qué enfermedades tenía antes?",
+      "a": "Hipertensión arterial controlada con losartán. Sin insuficiencia cardiaca ni enfermedad renal conocidas. Creatinina previa de 0.8 mg/dL."
+    },
+    {
+      "id": "h5",
+      "q": "¿Toma medicamentos en casa?",
+      "a": "Losartán 50 mg al día, suspendido desde el ingreso."
+    },
+    {
+      "id": "h6",
+      "q": "¿Es alérgica a algún medicamento?",
+      "a": "Alergia a la penicilina (exantema). No tiene alergia a sulfonamidas."
+    },
+    {
+      "id": "h7",
+      "q": "¿Fuma o toma alcohol?",
+      "a": "No fuma. Alcohol ocasional."
+    },
+    {
+      "id": "h8",
+      "q": "¿Cómo está la herida y el abdomen?",
+      "a": "Herida limpia, colostomía funcional con gasto normal. Tolera nutrición enteral a dosis trófica."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto general y piel",
+      "f": "Edema generalizado con fóvea ++ en manos, párpados, pared abdominal y piernas."
+    },
+    {
+      "id": "e2",
+      "n": "Perfusión",
+      "f": "Extremidades tibias, llenado capilar de 2 s, sin moteado."
+    },
+    {
+      "id": "e3",
+      "n": "Auscultación pulmonar",
+      "f": "Estertores crepitantes bilaterales hasta campos medios; hipoventilación en ambas bases."
+    },
+    {
+      "id": "e4",
+      "n": "Cardiovascular y yugulares",
+      "f": "Ritmo regular, sin soplos. Ingurgitación yugular difícil de valorar por el edema de cuello."
+    },
+    {
+      "id": "e5",
+      "n": "Abdomen",
+      "f": "Distendido, blando, con edema de pared; colostomía rosada y funcional."
+    },
+    {
+      "id": "e6",
+      "n": "Ventilador",
+      "f": "Volumen control, VT 6 mL/kg de peso predicho, PEEP 10, FiO₂ 0.45. Meseta 25 cmH₂O."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_epp",
+      "n": "Elevación pasiva de piernas con gasto cardiaco (VTI por eco)",
+      "min": 5,
+      "r": "VTI aórtico 19.0 → 19.5 cm (+3 %): prueba negativa, sin respuesta a precarga."
+    },
+    {
+      "id": "t_vexus",
+      "n": "Ultrasonido de congestión venosa (VExUS) y ecocardiograma",
+      "min": 8,
+      "r": "VCI 2.4 cm sin colapso, flujo portal con pulsatilidad del 40 %, flujo venoso renal bifásico: VExUS grado 2. FEVI 60 %, VD normal."
+    },
+    {
+      "id": "t_uspulm",
+      "n": "Ultrasonido pulmonar",
+      "min": 6,
+      "r": {
+        "estable": "Menos líneas B; derrames pleurales pequeños.",
+        "*": "Líneas B difusas en ambos hemitórax y derrame pleural bilateral moderado."
+      }
+    },
+    {
+      "id": "t_gaso",
+      "n": "Gasometría arterial y lactato",
+      "min": 5,
+      "r": {
+        "estable": "pH 7.42 · pCO₂ 40 mmHg · pO₂ 88 mmHg · HCO₃ 26 mEq/L · Lactato 1.0 mmol/L",
+        "congestion": "pH 7.31 · pCO₂ 49 mmHg · pO₂ 58 mmHg · HCO₃ 24 mEq/L · Lactato 1.6 mmol/L",
+        "*": "pH 7.36 · pCO₂ 42 mmHg · pO₂ 69 mmHg · HCO₃ 23 mEq/L · Lactato 1.1 mmol/L. PaO₂/FiO₂ 153."
+      }
+    },
+    {
+      "id": "t_lab",
+      "n": "Química sanguínea y biometría",
+      "min": 20,
+      "r": "Creatinina 2.0 mg/dL · BUN 38 mg/dL · Sodio 133 mEq/L · Potasio 4.1 mEq/L · Hemoglobina 8.9 g/dL · Albúmina 2.2 g/dL. Hemoglobina de ingreso 12.6 g/dL: hemodilución."
+    },
+    {
+      "id": "t_bal",
+      "n": "Balance de líquidos y peso",
+      "min": 2,
+      "r": "Balance acumulado +8 900 mL. Peso 79 kg contra 70 kg al ingreso: aumento del 12.9 %."
+    },
+    {
+      "id": "t_pia",
+      "n": "Presión intraabdominal (vesical)",
+      "min": 5,
+      "r": "14 mmHg: hipertensión intraabdominal grado I."
+    },
+    {
+      "id": "t_elec",
+      "n": "Electrolitos de control tras la diuresis",
+      "min": 20,
+      "r": {
+        "estable": "Sodio 137 mEq/L · Potasio 3.2 mEq/L · Magnesio 1.5 mg/dL · HCO₃ 29 mEq/L. Hipopotasemia, hipomagnesemia y alcalosis leve por la diuresis.",
+        "*": "Sodio 133 mEq/L · Potasio 4.1 mEq/L · Magnesio 1.9 mg/dL · HCO₃ 23 mEq/L"
+      }
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_stopliq",
+      "n": "Suspender la solución de mantenimiento y concentrar infusiones (desescalamiento)",
+      "min": 3,
+      "delay": 15,
+      "note": "Se reduce el aporte a lo indispensable."
+    },
+    {
+      "id": "r_fst",
+      "n": "Prueba de estrés con furosemida: 1 mg/kg IV (80 mg) y diuresis horaria por 2 h sin reponer la orina",
+      "min": 15,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "respondedor",
+          "note": "A las 2 h: 460 mL (índice de respuesta 5.8 mL/mg). Respondedora."
+        },
+        {
+          "when": [
+            "congestion"
+          ],
+          "goto": "inicial",
+          "note": "A las 2 h: 260 mL. Responde, aunque menos; la congestión cede un poco."
+        }
+      ],
+      "note": "Dosis de 1 mg/kg por lesión renal aguda establecida y sin diurético en los 7 días previos."
+    },
+    {
+      "id": "r_deres",
+      "n": "Furosemida en bolos o infusión titulada para balance negativo, con vigilancia de perfusión",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "respondedor"
+          ],
+          "goto": "estable"
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "respondedor",
+          "note": "Orina más, pero sin una prueba estandarizada no se definió qué tan respondedora es ni la dosis efectiva."
+        },
+        {
+          "when": [
+            "congestion"
+          ],
+          "goto": "inicial",
+          "note": "Mejora parcial."
+        }
+      ],
+      "note": "Meta de balance negativo diario con PAM, lactato y llenado capilar como límites."
+    },
+    {
+      "id": "r_kmg",
+      "n": "Reponer potasio y magnesio según los controles",
+      "min": 3,
+      "note": "Se ajusta la reposición a los electrolitos de control."
+    },
+    {
+      "id": "r_bolo",
+      "n": "Bolo de cristaloide 500 mL por oliguria",
+      "min": 10,
+      "goto": "congestion",
+      "when": [
+        "inicial",
+        "respondedor"
+      ],
+      "harm": {
+        "msg": "La oliguria aquí no es por falta de volumen: no hay hipoperfusión y la elevación de piernas es negativa. Más líquido agrava la congestión renal y pulmonar."
+      },
+      "note": "Se administra; la SpO₂ baja a 88 %."
+    },
+    {
+      "id": "r_repone",
+      "n": "Reponer la orina volumen a volumen con cristaloide tras la furosemida",
+      "min": 3,
+      "goto": "inicial",
+      "when": [
+        "respondedor",
+        "estable"
+      ],
+      "harm": {
+        "msg": "Reponer la orina era parte del protocolo original para predecir la progresión de la LRA; en la desreanimación la orina no se repone porque la meta es un balance negativo."
+      },
+      "note": "El balance vuelve a quedar en cero."
+    },
+    {
+      "id": "r_trrc",
+      "n": "Colocar catéter e iniciar TRRC con ultrafiltración hoy",
+      "min": 20,
+      "effects": [
+        {
+          "when": [
+            "congestion"
+          ],
+          "goto": "inicial",
+          "note": "La ultrafiltración inicia; mejora un poco la oxigenación."
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "respondedor",
+          "estable"
+        ],
+        "msg": "La TRRC para retirar líquido se reserva para LRA oligoanúrica que empeora o para falla al diurético; iniciarla antes no mostró beneficio en supervivencia y agrega riesgos del catéter."
+      },
+      "note": "Se programa el procedimiento."
+    },
+    {
+      "id": "r_nore",
+      "n": "Reiniciar norepinefrina «para proteger el riñón»",
+      "min": 3,
+      "harm": {
+        "msg": "Sin hipotensión ni hipoperfusión el vasopresor no está indicado y no trata la congestión renal."
+      },
+      "note": "Se inicia a dosis baja; no cambia la diuresis."
+    },
+    {
+      "id": "r_alb",
+      "n": "Albúmina al 20 % junto con la furosemida",
+      "min": 5,
+      "note": "Puede aumentar un poco y de forma transitoria la diuresis en hipoalbuminemia, pero la evidencia es inconsistente; no sustituye a la prueba ni a la titulación."
+    },
+    {
+      "id": "r_bsn",
+      "n": "Agregar bloqueo secuencial de la nefrona (tiazida o acetazolamida)",
+      "min": 3,
+      "note": "Es una opción si hay resistencia al diurético de asa; esta paciente aún no se ha probado con furosemida."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Choque séptico persistente con hipovolemia relativa",
+      "Lesión renal aguda prerrenal por deshidratación",
+      "Insuficiencia cardiaca descompensada con FEVI reducida",
+      "Síndrome de acumulación de líquidos tras la reanimación del choque séptico",
+      "Síndrome compartimental abdominal posquirúrgico",
+      "Neumonía asociada a ventilación con derrame paraneumónico"
+    ],
+    "correct": 3
+  },
+  "disposition": {
+    "options": [
+      "Extubar hoy y pasar a piso de cirugía",
+      "Continuar en UCI con desreanimación guiada y reevaluación cada 12 h",
+      "Trasladar a hemodiálisis intermitente en nefrología",
+      "Regresar a quirófano para relaparotomía",
+      "Alta a piso con furosemida oral"
+    ],
+    "correct": 1,
+    "why": "Sigue intubada con disfunción respiratoria y renal: requiere UCI con metas diarias de balance, vigilancia de perfusión, electrolitos y función renal."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Cuantificar la acumulación (balance y peso)",
+        "a": [
+          "t_bal",
+          "h2"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Confirmar que no hay hipoperfusión ni respuesta a precarga (elevación de piernas)",
+        "a": [
+          "t_epp"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Suspender los líquidos de mantenimiento",
+        "a": [
+          "r_stopliq"
+        ],
+        "by": 25
+      },
+      {
+        "label": "Hacer la prueba de estrés con furosemida antes de la desreanimación",
+        "a": [
+          "r_fst"
+        ],
+        "before": "r_deres",
+        "by": 45
+      },
+      {
+        "label": "Preguntar por uso previo de diuréticos (define la dosis de la prueba)",
+        "a": [
+          "h3"
+        ],
+        "before": "r_fst"
+      },
+      {
+        "label": "Vigilar electrolitos durante la diuresis",
+        "a": [
+          "t_elec",
+          "r_kmg"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "congestion",
+        "label": "Evitó la progresión de la congestión"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Síndrome de acumulación de líquidos (balance +8.9 L, peso +12.9 %, peor oxigenación y LRA) en una paciente que ya salió del choque. Sin hipoperfusión y con elevación de piernas negativa, era candidata a desreanimación. La prueba de estrés con furosemida (1 mg/kg por LRA y sin diurético previo) mostró buena respuesta y permitió titular la diuresis hacia un balance negativo.",
+    "points": [
+      "Síndrome de acumulación de líquidos: disfunción orgánica nueva o que empeora con cualquier grado de acumulación. Un balance > 5 % del peso al día 3 se asocia casi al doble de eventos renales mayores.",
+      "Desescalamiento: limitar líquidos innecesarios (mantenimiento, diluciones). Desreanimación: retirar activamente el exceso con diurético y, si falla, con TRRC.",
+      "Antes de desreanimar: sin choque o con choque en resolución, sin hipoperfusión tisular y sin respuesta a precarga (elevación de piernas negativa).",
+      "Valoración multimodal: peso y balance, edema, hemodilución, líneas B, VExUS, PVC, agua pulmonar extravascular y presión intraabdominal.",
+      "Prueba de estrés con furosemida: 1 mg/kg si no ha recibido diurético en 7 días y 1.5 mg/kg si sí; en acumulación sin LRA se proponen 0.25–0.5 mg/kg.",
+      "Respuesta propuesta: > 200 mL en 2 h o índice de respuesta > 4 mL/mg. Una diuresis ≤ 200 mL en 2 h predice progresión de la LRA y necesidad de TRRC.",
+      "En la desreanimación no se repone la orina. Una prueba negativa no obliga a dar líquidos: obliga a revisar la causa, la hemodinamia y considerar bloqueo secuencial de la nefrona o TRRC.",
+      "Durante la diuresis vigila potasio, magnesio, sodio y bicarbonato: son frecuentes la hipopotasemia, la hipomagnesemia y la alcalosis.",
+      "El marco de la prueba para guiar la desreanimación es una propuesta que aún requiere validación prospectiva."
+    ],
+    "refs": [
+      "Nasa P, Mitra S, Teboul JL, Malbrain MLNG. Furosemide stress test and de-resuscitation. Ann Intensive Care. 2026;16:100202. doi:10.1016/j.aicoj.2026.100202",
+      "Chawla LS, Davison DL, Brasha-Mitchell E, et al. Development and standardization of a furosemide stress test to predict the severity of acute kidney injury. Crit Care. 2013;17(5):R207.",
+      "Ostermann M, Alshamsi F, Artigas Raventos A, et al. European Society of Intensive Care Medicine Clinical Practice Guideline on fluid therapy in adult critically ill patients: part 3-fluid removal at de-escalation phase. Intensive Care Med. 2025;51(10):1749–63.",
+      "Malbrain MLNG, Martin G, Ostermann M. Everything you need to know about deresuscitation. Intensive Care Med. 2022;48(12):1781–6."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Paciente con LRA establecida que no ha recibido diuréticos en la última semana. ¿Qué dosis de furosemida se usa en la prueba de estrés estandarizada?",
+      "options": [
+        "0.5 mg/kg IV",
+        "1 mg/kg IV",
+        "1.5 mg/kg IV",
+        "3 mg/kg IV"
+      ],
+      "correct": 1,
+      "why": "1 mg/kg en pacientes sin furosemida en los 7 días previos y 1.5 mg/kg si la recibieron (Chawla 2013)."
+    },
+    {
+      "q": "¿Qué resultado de la prueba de estrés con furosemida predice mejor progresión de la LRA y necesidad de TRRC?",
+      "options": [
+        "Diuresis ≤ 200 mL en 2 h",
+        "Diuresis > 1 000 mL en 6 h",
+        "Sodio urinario > 40 mEq/L",
+        "Caída de la PAM > 10 mmHg"
+      ],
+      "correct": 0,
+      "why": "En el estudio original, una diuresis ≤ 200 mL en 2 h predijo progresión a estadio 3 y necesidad de TRRC con AUROC de 0.87."
+    },
+    {
+      "q": "¿Cuál es requisito antes de iniciar la desreanimación activa?",
+      "options": [
+        "Que la creatinina sea normal",
+        "Que el paciente esté extubado",
+        "Ausencia de hipoperfusión y de respuesta a precarga",
+        "Que el balance acumulado sea mayor de 10 L"
+      ],
+      "correct": 2,
+      "why": "Retirar líquido en un paciente con hipoperfusión o respuesta a precarga puede causar hipotensión y empeorar la función orgánica; por eso se exige perfusión adecuada y elevación de piernas negativa."
+    }
+  ]
+}

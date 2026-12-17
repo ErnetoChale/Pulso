@@ -1,0 +1,621 @@
+{
+  "id": "dm2-erc-cardiorrenal-01",
+  "v": 1,
+  "title": "Hombre de 61 años con diabetes que trae laboratorios «con el riñón alterado»",
+  "specialty": "Medicina interna · Endocrinología",
+  "level": "Intermedio",
+  "source": "Caso modelo basado en: ADA, Standards of Care in Diabetes—2027, sección 11 «Chronic Kidney Disease and Risk Management»",
+  "setting": "Consulta externa de medicina interna, 11:00 h",
+  "patient": {
+    "name": "Javier R.",
+    "age": 61,
+    "sex": "M",
+    "weight": 92,
+    "cc": "Revisión de laboratorios de control"
+  },
+  "intro": "Llega a su cita con una carpeta de estudios. «El laboratorio me marcó en rojo lo del riñón. Mi doctor anterior me dijo que mientras no me duela, no pasa nada.» Se ve bien y no tiene molestias.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Consulta: riesgo cardiorrenal sin atender",
+      "v": {
+        "hr": 78,
+        "sbp": 148,
+        "dbp": 90,
+        "rr": 16,
+        "spo2": 97,
+        "t": 36.6
+      },
+      "d": "Asintomático. Edema maleolar leve. Toma losartán a dosis media, glibenclamida y naproxeno casi diario por dolor de rodilla. No recibe ningún fármaco con beneficio renal o cardiovascular demostrado más allá del ARA II.",
+      "worse": {
+        "after": 50,
+        "to": "progresion"
+      }
+    },
+    "parcial": {
+      "label": "Optimización parcial",
+      "v": {
+        "hr": 76,
+        "sbp": 140,
+        "dbp": 86,
+        "rr": 16,
+        "spo2": 97,
+        "t": 36.6
+      },
+      "d": "Ya se agregó una parte de la protección cardiorrenal, pero faltan piezas: bloqueo del SRA a dosis máxima, iSGLT2 y un tercer pilar con beneficio demostrado (AR GLP-1 o ARM no esteroideo).",
+      "worse": {
+        "after": 50,
+        "to": "progresion"
+      }
+    },
+    "objetivo": {
+      "label": "Plan cardiorrenal completo",
+      "goal": true,
+      "v": {
+        "hr": 74,
+        "sbp": 128,
+        "dbp": 78,
+        "rr": 16,
+        "spo2": 98,
+        "t": 36.6
+      },
+      "d": "Losartán a dosis máxima tolerada, iSGLT2 y un tercer fármaco con beneficio renal y cardiovascular demostrado, con control de potasio y creatinina programado. A los 6 meses, la albuminuria bajó más del 30 %, la TFGe está estable, la presión está en meta y la HbA1c es de 7.1 %."
+    },
+    "progresion": {
+      "label": "Progresión a un año sin protección cardiorrenal",
+      "v": {
+        "hr": 92,
+        "sbp": 156,
+        "dbp": 92,
+        "rr": 22,
+        "spo2": 93,
+        "t": 36.7
+      },
+      "d": "Regresa al año: TFGe de 27 mL/min/1.73 m², albuminuria de 1 450 mg/g y un internamiento por insuficiencia cardiaca. El riesgo que no se atendió en la consulta se convirtió en daño renal y cardiovascular."
+    },
+    "hiperk": {
+      "label": "Hiperkalemia y lesión renal aguda",
+      "v": {
+        "hr": 54,
+        "sbp": 132,
+        "dbp": 80,
+        "rr": 18,
+        "spo2": 97,
+        "t": 36.6
+      },
+      "d": "A las 2 semanas acude a urgencias con debilidad. Potasio de 6.5 mEq/L, creatinina de 2.3 mg/dL y ondas T picudas en el ECG."
+    },
+    "hipoglucemia": {
+      "label": "Hipoglucemia grave",
+      "v": {
+        "hr": 112,
+        "sbp": 150,
+        "dbp": 88,
+        "rr": 18,
+        "spo2": 97,
+        "t": 36.2
+      },
+      "d": "A los 10 días lo llevan a urgencias sudoroso y confundido de madrugada: glucemia de 38 mg/dL. La glibenclamida se acumula cuando la función renal está disminuida."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le trae hoy y cómo se ha sentido?",
+      "a": "«Vengo por mis resultados. Me siento bien; solo se me hinchan un poco los tobillos en la tarde y me duele la rodilla derecha.»"
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué enfermedades tiene y desde cuándo?",
+      "a": "Diabetes tipo 2 desde hace 14 años e hipertensión desde hace 10. Le dijeron que tiene «la vista dañada por el azúcar». No ha tenido infarto ni embolia."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué medicamentos toma y a qué dosis?",
+      "a": "Metformina 850 mg cada 12 h, glibenclamida 5 mg cada 12 h, losartán 50 mg al día y atorvastatina 20 mg. Además toma naproxeno 500 mg «casi diario» para la rodilla."
+    },
+    {
+      "id": "h4",
+      "q": "¿Ha tenido bajones de azúcar?",
+      "a": "«A veces en la tarde me tiembla el cuerpo y sudo; me como un pan y se me quita.»"
+    },
+    {
+      "id": "h5",
+      "q": "¿Tiene alergias a medicamentos?",
+      "a": "Ninguna."
+    },
+    {
+      "id": "h6",
+      "q": "¿Fuma o toma alcohol?",
+      "a": "Fumó 20 años; lo dejó hace 5. Cerveza ocasional los fines de semana."
+    },
+    {
+      "id": "h7",
+      "q": "¿Alguien en su familia tiene enfermedad de los riñones?",
+      "a": "Su papá era diabético y terminó en diálisis a los 68 años."
+    },
+    {
+      "id": "h8",
+      "q": "¿Ha orinado con sangre, espuma o ha tenido infecciones urinarias?",
+      "a": "Nota la orina «con espuma» desde hace un año. Nunca ha visto sangre ni ha tenido infecciones urinarias."
+    },
+    {
+      "id": "h9",
+      "q": "¿Cómo está su alimentación y actividad física?",
+      "a": "Come mucha tortilla y pan, refresco dos veces por semana y no hace ejercicio. Le cuesta bajar de peso."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Signos vitales y somatometría",
+      "f": "PA 148/90 mmHg (promedio de dos tomas), FC 78. Peso 92 kg, talla 1.72 m, IMC 31.1 kg/m²."
+    },
+    {
+      "id": "e2",
+      "n": "Fondo de ojo",
+      "f": "Microaneurismas y hemorragias en flama en ambos ojos: retinopatía diabética no proliferativa."
+    },
+    {
+      "id": "e3",
+      "n": "Cardiovascular y pulmonar",
+      "f": "Ruidos cardiacos rítmicos, sin soplos ni tercer ruido. Campos pulmonares limpios. Yugulares sin ingurgitación."
+    },
+    {
+      "id": "e4",
+      "n": "Extremidades y edema",
+      "f": "Edema maleolar bilateral +. Pulsos pedios presentes. Rodilla derecha con crepitación, sin derrame."
+    },
+    {
+      "id": "e5",
+      "n": "Pies (sensibilidad)",
+      "f": "Monofilamento con sensibilidad disminuida en ambos antepiés. Sin úlceras."
+    },
+    {
+      "id": "e6",
+      "n": "Abdomen",
+      "f": "Obeso, sin soplos abdominales ni masas palpables."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_qs",
+      "n": "Química sanguínea y electrolitos",
+      "min": 3,
+      "r": {
+        "hiperk": "Creatinina 2.3 mg/dL · K 6.5 mEq/L · Na 137 mEq/L · BUN 46 mg/dL. TFGe 30 mL/min/1.73 m².",
+        "hipoglucemia": "Glucosa 38 mg/dL · Creatinina 1.70 mg/dL · K 4.7 mEq/L · Na 138 mEq/L",
+        "progresion": "Creatinina 2.5 mg/dL · K 5.2 mEq/L · Na 136 mEq/L · BUN 52 mg/dL. TFGe 27 mL/min/1.73 m².",
+        "*": "Glucosa 168 mg/dL · Creatinina 1.75 mg/dL · K 4.6 mEq/L · Na 139 mEq/L · BUN 30 mg/dL. TFGe (CKD-EPI) 42 mL/min/1.73 m²; hace 5 meses era de 45."
+      }
+    },
+    {
+      "id": "t_uacr",
+      "n": "Cociente albúmina/creatinina en orina (UACR)",
+      "min": 3,
+      "r": {
+        "objetivo": "UACR 410 mg/g (antes 680 mg/g): descenso mayor del 30 %.",
+        "progresion": "UACR 1 450 mg/g.",
+        "*": "UACR 680 mg/g hoy y 720 mg/g hace 4 meses: albuminuria muy aumentada (A3) confirmada en dos muestras."
+      }
+    },
+    {
+      "id": "t_a1c",
+      "n": "Hemoglobina glucosilada (HbA1c)",
+      "min": 3,
+      "r": "HbA1c 8.4 %."
+    },
+    {
+      "id": "t_ego",
+      "n": "Examen general de orina",
+      "min": 3,
+      "r": "Proteínas 2+, glucosa 1+, sin eritrocitos, sin cilindros, sin leucocitos."
+    },
+    {
+      "id": "t_lip",
+      "n": "Perfil de lípidos",
+      "min": 3,
+      "r": "Colesterol total 182 mg/dL, LDL 98 mg/dL, HDL 38 mg/dL, triglicéridos 230 mg/dL."
+    },
+    {
+      "id": "t_usg",
+      "n": "Ultrasonido renal",
+      "min": 20,
+      "r": "Riñones de tamaño normal (11.0 y 11.2 cm) con aumento leve de la ecogenicidad. Sin obstrucción ni quistes."
+    },
+    {
+      "id": "t_ecg",
+      "n": "Electrocardiograma",
+      "min": 5,
+      "r": {
+        "hiperk": "Bradicardia sinusal de 54 lpm con ondas T altas y picudas en precordiales.",
+        "*": "Ritmo sinusal a 76 lpm, criterios de voltaje de hipertrofia ventricular izquierda, sin ondas Q."
+      }
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_ara_max",
+      "n": "Titular losartán a 100 mg/día (dosis máxima tolerada) con K y creatinina en 1–2 semanas",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "parcial"
+          ],
+          "ifDone": [
+            "r_isglt2",
+            "r_glp1"
+          ],
+          "goto": "objetivo"
+        },
+        {
+          "when": [
+            "parcial"
+          ],
+          "ifDone": [
+            "r_isglt2",
+            "r_fine"
+          ],
+          "goto": "objetivo"
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "parcial",
+          "note": "Se maximiza el bloqueo del SRA. Se le explica que una baja de la TFGe de hasta 30 % sin hipovolemia es esperada y no obliga a suspenderlo."
+        },
+        {
+          "when": [
+            "parcial"
+          ],
+          "note": "Bloqueo del SRA al máximo. Aún falta completar el esquema."
+        }
+      ],
+      "note": "Se ajusta la receta."
+    },
+    {
+      "id": "r_isglt2",
+      "n": "Iniciar iSGLT2 con beneficio renal demostrado (dapagliflozina 10 mg/día)",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "parcial"
+          ],
+          "ifDone": [
+            "r_ara_max",
+            "r_glp1"
+          ],
+          "goto": "objetivo"
+        },
+        {
+          "when": [
+            "parcial"
+          ],
+          "ifDone": [
+            "r_ara_max",
+            "r_fine"
+          ],
+          "goto": "objetivo"
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "parcial",
+          "note": "Se inicia con TFGe de 42 (se puede iniciar con TFGe ≥20). Se explica el descenso inicial esperado de la TFGe, la higiene genital y suspenderlo en días de enfermedad aguda o ayuno."
+        },
+        {
+          "when": [
+            "parcial"
+          ],
+          "note": "iSGLT2 iniciado. Aún falta completar el esquema."
+        }
+      ],
+      "note": "Se agrega a la receta."
+    },
+    {
+      "id": "r_glp1",
+      "n": "Agregar semaglutida subcutánea semanal con escalamiento hasta 1 mg",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "parcial"
+          ],
+          "ifDone": [
+            "r_ara_max",
+            "r_isglt2"
+          ],
+          "goto": "objetivo",
+          "note": "Se completa el tercer pilar: reduce la progresión renal y los eventos cardiovasculares, y ayuda con el peso y la HbA1c."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "parcial",
+          "note": "Se inicia con dosis bajas y escalamiento progresivo para mejorar la tolerancia gastrointestinal."
+        },
+        {
+          "when": [
+            "parcial"
+          ],
+          "note": "AR GLP-1 iniciado. Aún falta completar el esquema."
+        }
+      ],
+      "note": "Se enseña la aplicación con pluma."
+    },
+    {
+      "id": "r_fine",
+      "n": "Agregar finerenona 10 mg/día con potasio de control al mes",
+      "min": 3,
+      "effects": [
+        {
+          "when": [
+            "parcial"
+          ],
+          "ifDone": [
+            "r_ara_max",
+            "r_isglt2"
+          ],
+          "goto": "objetivo",
+          "note": "ARM no esteroideo con UACR mayor de 100 mg/g y TFGe de 30–90 sobre iSGLT2 y ARA II. Se sube a 20 mg al mes si el K es ≤4.8 y la TFGe está estable."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "note": "Se puede considerar, pero primero maximiza el bloqueo del SRA y agrega el iSGLT2."
+        },
+        {
+          "when": [
+            "parcial"
+          ],
+          "note": "Finerenona indicada. Aún falta completar el esquema."
+        }
+      ],
+      "note": "Se agrega con control de potasio."
+    },
+    {
+      "id": "r_glib",
+      "n": "Suspender glibenclamida (no se recomienda en ERC)",
+      "min": 2,
+      "note": "Se suspende. Las hipoglucemias de la tarde probablemente eran por glibenclamida acumulada. El iSGLT2 y el AR GLP-1 casi no causan hipoglucemia."
+    },
+    {
+      "id": "r_aine",
+      "n": "Suspender naproxeno y ofrecer paracetamol y fisioterapia para la rodilla",
+      "min": 2,
+      "note": "Se le explica que los antiinflamatorios dañan el riñón y elevan la presión y el potasio."
+    },
+    {
+      "id": "r_metf",
+      "n": "Mantener metformina ajustada a la TFGe y vigilar la TFGe periódicamente",
+      "min": 2,
+      "note": "Con TFGe de 30–44 se reevalúa el riesgo-beneficio y se ajusta la dosis; se suspende si la TFGe baja de 30 y antes de un medio de contraste yodado."
+    },
+    {
+      "id": "r_dual",
+      "n": "Agregar enalapril al losartán para «bloquear más» la proteinuria",
+      "min": 2,
+      "harm": {
+        "msg": "El uso combinado de IECA y ARA II no aporta beneficio renal ni cardiovascular y aumenta la hiperkalemia y la lesión renal aguda: debe evitarse."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "parcial",
+            "objetivo"
+          ],
+          "goto": "hiperk"
+        }
+      ],
+      "note": "Se agrega a la receta."
+    },
+    {
+      "id": "r_glib_up",
+      "n": "Subir glibenclamida a 10 mg cada 12 h para bajar la HbA1c",
+      "min": 2,
+      "harm": {
+        "msg": "La glibenclamida tiene acción prolongada y metabolitos activos que se eliminan por el riñón: en ERC y en adultos mayores causa hipoglucemia grave y debe evitarse."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "parcial",
+            "objetivo"
+          ],
+          "goto": "hipoglucemia"
+        }
+      ],
+      "note": "Se ajusta la dosis."
+    },
+    {
+      "id": "r_stop",
+      "n": "Suspender losartán y metformina «para proteger el riñón» y citar en un año",
+      "min": 2,
+      "harm": {
+        "msg": "El ARA II es la base del tratamiento de la ERC con albuminuria. Suspenderlo y no agregar iSGLT2 ni otro fármaco con beneficio cardiorrenal deja el riesgo sin atender."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "parcial"
+          ],
+          "goto": "progresion"
+        }
+      ],
+      "note": "Se le entrega la receta nueva."
+    },
+    {
+      "id": "r_rescate",
+      "n": "Atender la complicación en urgencias y retirar el fármaco causal",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "hiperk"
+          ],
+          "goto": "inicial",
+          "note": "Se trata la hiperkalemia y se suspende el enalapril. Regresa a consulta: hay que replantear el esquema."
+        },
+        {
+          "when": [
+            "hipoglucemia"
+          ],
+          "goto": "inicial",
+          "note": "Recibe glucosa y se suspende la glibenclamida. Regresa a consulta: hay que replantear el esquema."
+        }
+      ],
+      "note": "Se envía a urgencias."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Nefritis intersticial por AINE sin daño renal previo",
+      "Nefroesclerosis hipertensiva sin albuminuria importante",
+      "Glomerulonefritis rápidamente progresiva por vasculitis",
+      "ERC asociada a diabetes, G3b A3, con alto riesgo cardiorrenal",
+      "Lesión renal aguda prerrenal por deshidratación",
+      "Estenosis bilateral de arterias renales por aterosclerosis"
+    ],
+    "correct": 3
+  },
+  "disposition": {
+    "options": [
+      "Control de K y creatinina en 1–2 semanas y luego UACR y TFGe cada 3–4 meses",
+      "Cita en un año con laboratorios de control",
+      "Hospitalizar para ajustar el tratamiento",
+      "Referencia urgente a hemodiálisis",
+      "Dar de alta de primer nivel y que solo lo vea nefrología"
+    ],
+    "correct": 0,
+    "why": "Al iniciar o subir ARA II, ARM o iSGLT2 hay que vigilar el potasio y la TFGe. Con ERC G3b A3, la UACR y la TFGe se miden de 1 a 4 veces al año según el estadio. Se refiere a nefrología si la TFGe baja de 30, si la albuminuria sube o la TFGe cae rápido, o si la causa es dudosa."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Revisar TFGe y UACR confirmada al inicio de la consulta",
+        "a": [
+          "t_qs",
+          "t_uacr"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Revisar todos los medicamentos, incluidos los AINE",
+        "a": [
+          "h3"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Maximizar el bloqueo del SRA (ARA II a dosis máxima tolerada)",
+        "a": [
+          "r_ara_max"
+        ],
+        "by": 45
+      },
+      {
+        "label": "Iniciar un iSGLT2 con beneficio renal demostrado",
+        "a": [
+          "r_isglt2"
+        ],
+        "by": 45
+      },
+      {
+        "label": "Agregar un tercer pilar con beneficio demostrado (AR GLP-1 o finerenona)",
+        "a": [
+          "r_glp1",
+          "r_fine"
+        ],
+        "by": 50
+      },
+      {
+        "label": "Suspender la glibenclamida",
+        "a": [
+          "r_glib"
+        ]
+      },
+      {
+        "label": "Suspender el AINE",
+        "a": [
+          "r_aine"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "progresion",
+        "label": "Evitó la progresión renal y cardiovascular"
+      },
+      {
+        "state": "hiperk",
+        "label": "Evitó la hiperkalemia por doble bloqueo"
+      },
+      {
+        "state": "hipoglucemia",
+        "label": "Evitó la hipoglucemia por sulfonilurea"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Diabetes tipo 2 de 14 años con retinopatía, TFGe de 42 mL/min/1.73 m² y UACR de 680–720 mg/g en dos muestras: enfermedad renal crónica asociada a diabetes, G3b A3, con riesgo muy alto de progresión y de eventos cardiovasculares. El tratamiento ya no se elige solo por la HbA1c: ARA II a dosis máxima tolerada, iSGLT2, AR GLP-1 o finerenona, y retirar lo que daña (AINE y glibenclamida).",
+    "points": [
+      "Mide UACR y TFGe al menos una vez al año en toda persona con diabetes tipo 2. Por su variabilidad, la albuminuria se confirma con 2 de 3 muestras en 3 a 6 meses.",
+      "La presentación típica de la ERC por diabetes es larga evolución, retinopatía, albuminuria sin hematuria y descenso gradual de la TFGe. Si falta alguno de estos datos, considera otra causa y refiere a nefrología.",
+      "IECA o ARA II a la dosis máxima tolerada con UACR ≥300 mg/g o TFGe menor de 60. No los combines: el doble bloqueo aumenta la hiperkalemia y la lesión renal aguda sin dar más beneficio.",
+      "Un descenso de la TFGe de hasta 30 % al iniciar un IECA, ARA II, ARM no esteroideo, iSGLT2 o AR GLP-1 es hemodinámico y no debe confundirse con lesión renal aguda; continúa si no hay hipovolemia.",
+      "iSGLT2 con beneficio demostrado en toda persona con diabetes tipo 2 y ERC: se inicia con TFGe ≥20 y se continúa hasta la diálisis o el trasplante.",
+      "AR GLP-1 con beneficio demostrado (p. ej., semaglutida 1 mg semanal en FLOW) para reducir la progresión renal y los eventos cardiovasculares.",
+      "Finerenona si hay albuminuria y TFGe ≥25, con potasio al mes. Se puede iniciar junto con el iSGLT2 si la UACR es ≥100 mg/g y la TFGe está entre 30 y 90 con bloqueo del SRA.",
+      "Metformina: no se inicia con TFGe menor de 45; se reevalúa entre 30 y 44 y está contraindicada con menos de 30. Evita la glibenclamida en la ERC y reduce la exposición a AINE y medios de contraste.",
+      "Metas: PA menor de 130/80 mmHg y descenso de la albuminuria de al menos 30 % cuando la UACR es ≥300 mg/g. Refiere a nefrología con TFGe menor de 30 o progresión rápida."
+    ],
+    "refs": [
+      "American Diabetes Association Professional Practice Committee for Diabetes. 11. Chronic kidney disease and risk management: Standards of Care in Diabetes—2027. Diabetes Care 2027;50(Suppl. 1):S279–S295. https://doi.org/10.2337/dc27-S011",
+      "American Diabetes Association Professional Practice Committee for Diabetes. 9. Pharmacologic approaches to glycemic treatment: Standards of Care in Diabetes—2027. Diabetes Care 2027;50(Suppl. 1):S209–S246. https://doi.org/10.2337/dc27-S009"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Paciente con diabetes tipo 2 y ERC. ¿A partir de qué TFGe se puede iniciar un iSGLT2 según los Standards of Care 2027?",
+      "options": [
+        "≥60 mL/min/1.73 m²",
+        "≥20 mL/min/1.73 m²",
+        "≥45 mL/min/1.73 m²",
+        "Solo si no hay albuminuria"
+      ],
+      "correct": 1,
+      "why": "La recomendación 11.11 indica iniciar el iSGLT2 con TFGe ≥20 y continuarlo con seguridad hasta la diálisis o el trasplante renal."
+    },
+    {
+      "q": "Dos semanas después de subir el losartán y agregar un iSGLT2, la creatinina sube de 1.75 a 2.0 mg/dL (TFGe −15 %), sin datos de hipovolemia y con K de 4.8. ¿Qué haces?",
+      "options": [
+        "Suspender ambos fármacos de inmediato",
+        "Cambiar el losartán por enalapril",
+        "Referir a urgencias para hemodiálisis",
+        "Continuar ambos y repetir laboratorios"
+      ],
+      "correct": 3,
+      "why": "Una baja de la TFGe de hasta 30 % por el efecto hemodinámico del bloqueo del SRA o del iSGLT2 es esperada y no es lesión renal aguda. Si no hay hipovolemia, se continúa el tratamiento (recomendación 11.10c)."
+    },
+    {
+      "q": "En una persona con diabetes tipo 2 y TFGe de 38 mL/min/1.73 m² que no toma metformina, ¿qué es correcto?",
+      "options": [
+        "No se debe iniciar metformina",
+        "Se inicia metformina a dosis completa",
+        "La metformina solo se contraindica con TFGe menor de 15",
+        "La metformina se ajusta por creatinina, no por TFGe"
+      ],
+      "correct": 0,
+      "why": "Según la guía de la FDA citada por la ADA, la metformina no se inicia con TFGe menor de 45, se reevalúa entre 30 y 44 y está contraindicada con menos de 30. Se guía por la TFGe, no por la creatinina."
+    }
+  ]
+}

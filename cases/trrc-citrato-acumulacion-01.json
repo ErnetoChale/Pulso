@@ -1,0 +1,522 @@
+{
+  "id": "trrc-citrato-acumulacion-01",
+  "v": 1,
+  "title": "Paciente en hemodiálisis continua que cada vez pide más calcio",
+  "specialty": "Medicina crítica · Nefrología",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Passi NN, Kirwan CJ. JICS Education: Continuous renal replacement therapy. J Intensive Care Soc 2026",
+  "setting": "Unidad de cuidados intensivos, 06:00 h",
+  "patient": {
+    "name": "Ernesto V.",
+    "age": 58,
+    "sex": "M",
+    "weight": 82,
+    "cc": "Acidosis que empeora e hipocalcemia persistente durante la terapia de reemplazo renal continua"
+  },
+  "intro": "Enfermería te avisa que tuvo que subir tres veces la infusión de calcio de la máquina de hemodiálisis continua en la noche y aun así el calcio iónico del paciente sigue bajo. Está en choque séptico por colangitis, con daño hepático isquémico, y lleva 30 h en hemodiálisis venovenosa continua (CVVHD) con anticoagulación regional con citrato.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Hipocalcemia y acidosis en TRRC",
+      "v": {
+        "hr": 108,
+        "sbp": 96,
+        "dbp": 54,
+        "rr": 26,
+        "spo2": 94,
+        "t": 37.8
+      },
+      "d": "Norepinefrina 0.25 µg/kg/min. Parestesias no valorables por sedación. QTc prolongado en el monitor. El filtro funciona sin alarmas.",
+      "worse": {
+        "after": 40,
+        "to": "grave"
+      }
+    },
+    "grave": {
+      "label": "Hipocalcemia grave con inestabilidad",
+      "rhythm": "ectopia",
+      "v": {
+        "hr": 124,
+        "sbp": 78,
+        "dbp": 40,
+        "rr": 28,
+        "spo2": 92,
+        "t": 37.8
+      },
+      "d": "Calcio iónico sistémico muy bajo, hipotensión que no responde a subir la norepinefrina y extrasístoles ventriculares frecuentes con QTc muy largo.",
+      "worse": {
+        "after": 15,
+        "to": "muerte"
+      }
+    },
+    "calcio": {
+      "label": "Calcio repuesto, citrato sin corregir",
+      "v": {
+        "hr": 102,
+        "sbp": 104,
+        "dbp": 58,
+        "rr": 25,
+        "spo2": 94,
+        "t": 37.8
+      },
+      "d": "El bolo de calcio sube transitoriamente el calcio iónico y mejora la presión, pero el citrato sigue acumulándose: el efecto durará poco.",
+      "worse": {
+        "after": 20,
+        "to": "inicial"
+      }
+    },
+    "estable": {
+      "label": "Citrato corregido",
+      "goal": true,
+      "v": {
+        "hr": 94,
+        "sbp": 112,
+        "dbp": 64,
+        "rr": 22,
+        "spo2": 95,
+        "t": 37.6
+      },
+      "d": "Calcio iónico sistémico de 1.08 mmol/L, la relación calcio total/iónico baja hacia 2.3 y la brecha aniónica disminuye. Norepinefrina en descenso. El filtro sigue funcionando."
+    },
+    "muerte": {
+      "label": "Fibrilación ventricular",
+      "end": "muerte",
+      "rhythm": "fv",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 37.6
+      },
+      "d": "Taquicardia ventricular polimórfica que degenera en fibrilación ventricular refractaria por hipocalcemia grave."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué pasó y cómo empezó el problema?",
+      "a": "Enfermería refiere que desde las 22 h el calcio iónico del paciente baja en cada control y tuvo que subir tres veces la reposición de calcio. El bicarbonato también va bajando."
+    },
+    {
+      "id": "h2",
+      "q": "¿Por qué se inició la hemodiálisis continua?",
+      "a": "Lesión renal aguda KDIGO 3 con anuria, potasio de 6.8 mEq/L y acidosis en choque séptico por colangitis. Por la inestabilidad se eligió terapia continua."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué anticoagulación tiene el circuito?",
+      "a": "Citrato regional con meta de calcio iónico posfiltro de 0.2–0.4 mmol/L y reposición de calcio al final del circuito."
+    },
+    {
+      "id": "h4",
+      "q": "¿Cómo está el hígado?",
+      "a": "Desde el ingreso tiene transaminasas en miles por hígado de choque; ayer el INR subió a 1.9."
+    },
+    {
+      "id": "h5",
+      "q": "¿Qué enfermedades tenía antes?",
+      "a": "Diabetes tipo 2 y litiasis vesicular. No tenía enfermedad renal ni hepática conocida."
+    },
+    {
+      "id": "h6",
+      "q": "¿Qué medicamentos toma o recibe ahora?",
+      "a": "Antes tomaba metformina. Ahora recibe meropenem, norepinefrina, fentanilo y propofol en infusión."
+    },
+    {
+      "id": "h7",
+      "q": "¿Es alérgico a algún medicamento?",
+      "a": "No tiene alergias conocidas."
+    },
+    {
+      "id": "h8",
+      "q": "¿Toma alcohol?",
+      "a": "Sí, alcohol ocasional, sin consumo intenso."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Aspecto y neurológico",
+      "f": "Sedado (RASS −3). Sin crisis convulsivas. Ictericia leve."
+    },
+    {
+      "id": "e2",
+      "n": "Cardiovascular y perfusión",
+      "f": "Taquicardia rítmica con extrasístoles aisladas. Llenado capilar de 3 s. Extremidades tibias."
+    },
+    {
+      "id": "e3",
+      "n": "Circuito de TRRC",
+      "f": "CVVHD con flujo de sangre de 120 mL/min, dializante 2 000 mL/h y extracción neta de 50 mL/h. Citrato a 4 mmol/L de sangre. Filtro sin coágulos visibles, presiones estables."
+    },
+    {
+      "id": "e4",
+      "n": "Acceso vascular",
+      "f": "Catéter de hemodiálisis yugular derecho de 15 cm, funcional, sin datos de infección."
+    },
+    {
+      "id": "e5",
+      "n": "Abdomen",
+      "f": "Hepatomegalia dolorosa leve; drenaje biliar percutáneo con bilis clara."
+    },
+    {
+      "id": "e6",
+      "n": "Pulmonar",
+      "f": "Ventilación mecánica con FiO₂ 0.40; murmullo vesicular simétrico con estertores basales finos."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_gaso",
+      "n": "Gasometría arterial y electrolitos",
+      "min": 5,
+      "r": {
+        "estable": "pH 7.32 · pCO₂ 34 mmHg · HCO₃ 18 mEq/L · Lactato 1.8 mmol/L · Sodio 140 mEq/L · Cloro 104 mEq/L · Brecha aniónica 18 mEq/L",
+        "grave": "pH 7.14 · pCO₂ 33 mmHg · HCO₃ 11 mEq/L · Lactato 2.4 mmol/L · Sodio 143 mEq/L · Cloro 104 mEq/L · Brecha aniónica 28 mEq/L",
+        "*": "pH 7.21 · pCO₂ 34 mmHg · HCO₃ 13 mEq/L · Lactato 2.2 mmol/L · Sodio 141 mEq/L · Cloro 104 mEq/L · Brecha aniónica 24 mEq/L"
+      }
+    },
+    {
+      "id": "t_ca",
+      "n": "Calcio total y calcio iónico sistémico",
+      "min": 5,
+      "r": {
+        "estable": "Calcio total 2.50 mmol/L · Calcio iónico 1.08 mmol/L · Relación total/iónico 2.3",
+        "calcio": "Calcio total 2.65 mmol/L · Calcio iónico 0.96 mmol/L · Relación total/iónico 2.8",
+        "grave": "Calcio total 2.55 mmol/L · Calcio iónico 0.64 mmol/L · Relación total/iónico 4.0",
+        "*": "Calcio total 2.40 mmol/L · Calcio iónico 0.80 mmol/L · Relación total/iónico 3.0. Una relación mayor de 2.5 sugiere acumulación de citrato."
+      }
+    },
+    {
+      "id": "t_post",
+      "n": "Calcio iónico posfiltro",
+      "min": 3,
+      "r": "0.31 mmol/L: dentro de la meta del circuito (0.2–0.4). El problema está en el paciente, no en la anticoagulación del filtro."
+    },
+    {
+      "id": "t_presc",
+      "n": "Revisar la prescripción de la TRRC",
+      "min": 3,
+      "r": "CVVHD con dializante 2 000 mL/h + extracción neta 50 mL/h ≈ 25 mL/kg/h (peso ideal 80 kg), dializante con bicarbonato, meta de balance −500 mL/día, citrato regional. La reposición de calcio subió de 1.2 a 2.4 mmol/h en 10 h."
+    },
+    {
+      "id": "t_hep",
+      "n": "Pruebas de función hepática y coagulación",
+      "min": 20,
+      "r": "AST 2 850 U/L · ALT 3 120 U/L · Bilirrubina 3.4 mg/dL · INR 1.9 · Plaquetas 142 000 /µL"
+    },
+    {
+      "id": "t_ecg",
+      "n": "Electrocardiograma de 12 derivaciones",
+      "min": 4,
+      "r": {
+        "estable": "Ritmo sinusal, QTc 450 ms.",
+        "grave": "Taquicardia sinusal con extrasístoles ventriculares frecuentes; QTc 560 ms.",
+        "*": "Taquicardia sinusal; QTc 510 ms por alargamiento del segmento ST. Sin cambios isquémicos."
+      }
+    },
+    {
+      "id": "t_k",
+      "n": "Potasio, magnesio y fósforo",
+      "min": 20,
+      "r": "Potasio 4.3 mEq/L · Magnesio 1.8 mg/dL · Fósforo 2.9 mg/dL"
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_ca",
+      "n": "Bolo de gluconato de calcio al 10 % 20 mL IV y aumentar la reposición de calcio",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "calcio"
+          ],
+          "ifDone": [
+            "r_bajacit"
+          ],
+          "goto": "estable"
+        },
+        {
+          "when": [
+            "inicial",
+            "calcio"
+          ],
+          "ifDone": [
+            "r_heparina"
+          ],
+          "goto": "estable"
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "calcio"
+        },
+        {
+          "when": [
+            "grave"
+          ],
+          "goto": "inicial",
+          "note": "Mejoran la presión y las extrasístoles, pero el calcio sigue bajo."
+        },
+        {
+          "when": [
+            "calcio"
+          ],
+          "note": "Se repite; el efecto vuelve a ser transitorio."
+        }
+      ],
+      "note": "Por vía central, con monitoreo electrocardiográfico."
+    },
+    {
+      "id": "r_bajacit",
+      "n": "Reducir la carga de citrato: bajar el flujo de sangre y subir el flujo de dializante",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "calcio"
+          ],
+          "goto": "estable"
+        },
+        {
+          "when": [
+            "inicial",
+            "grave"
+          ],
+          "note": "Entra menos citrato y sale más por el filtro, pero el calcio sistémico sigue bajo: hay que reponerlo."
+        }
+      ],
+      "delay": 15,
+      "note": "Flujo de sangre 100 mL/min y dializante 2 500 mL/h; se ajusta la reposición de calcio."
+    },
+    {
+      "id": "r_heparina",
+      "n": "Suspender el citrato y cambiar a heparina no fraccionada en el circuito",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "calcio"
+          ],
+          "goto": "estable"
+        },
+        {
+          "when": [
+            "inicial",
+            "grave"
+          ],
+          "note": "Deja de entrar citrato, pero el calcio sistémico sigue bajo: hay que reponerlo."
+        }
+      ],
+      "delay": 15,
+      "note": "Alternativa sugerida cuando el citrato no se tolera; vigilar sangrado y TTPa o anti-Xa."
+    },
+    {
+      "id": "r_subeqb",
+      "n": "Subir el flujo de sangre a 200 mL/min para mejorar la depuración",
+      "min": 3,
+      "goto": "grave",
+      "when": [
+        "inicial",
+        "calcio"
+      ],
+      "harm": {
+        "msg": "Con citrato regional, más flujo de sangre significa más citrato infundido: empeora la acumulación. Para reducirla se baja el flujo de sangre o se sube el dializante."
+      },
+      "note": "Se ajusta la máquina."
+    },
+    {
+      "id": "r_subecit",
+      "n": "Aumentar la dosis de citrato para que no se coagule el filtro",
+      "min": 3,
+      "goto": "grave",
+      "when": [
+        "inicial",
+        "calcio"
+      ],
+      "harm": {
+        "msg": "El filtro funciona y el calcio posfiltro está en meta; más citrato en un hígado que no lo metaboliza agrava la acidosis y la hipocalcemia."
+      },
+      "note": "Se sube el citrato a 5 mmol/L."
+    },
+    {
+      "id": "r_bicarb",
+      "n": "Bicarbonato de sodio al 8.4 % 100 mL IV para corregir la acidosis",
+      "min": 5,
+      "goto": "grave",
+      "when": [
+        "inicial",
+        "calcio"
+      ],
+      "harm": {
+        "msg": "La acidosis se debe a citrato no metabolizado. El bicarbonato no trata la causa, agrega sodio y la alcalinización baja aún más el calcio iónico."
+      },
+      "note": "Se administra."
+    },
+    {
+      "id": "r_ihd",
+      "n": "Suspender la TRRC y pasar a hemodiálisis intermitente de 4 h",
+      "min": 10,
+      "goto": "grave",
+      "when": [
+        "inicial",
+        "calcio"
+      ],
+      "harm": {
+        "msg": "Con choque y vasopresor la terapia continua es la preferida porque causa menos inestabilidad; la intermitente provoca hipotensión."
+      },
+      "note": "Al iniciar la sesión la presión cae a 70/38 mmHg."
+    },
+    {
+      "id": "r_nore",
+      "n": "Subir la norepinefrina para PAM ≥ 65 mmHg",
+      "min": 3,
+      "delay": 5,
+      "note": "Sube un poco la presión; la hipotensión mejora más al corregir el calcio."
+    },
+    {
+      "id": "r_stop",
+      "n": "Detener la TRRC y vigilar la diuresis",
+      "min": 3,
+      "harm": {
+        "msg": "Sigue anúrico, con acidosis y necesidad de balance negativo: las indicaciones de reemplazo renal persisten. El problema es el citrato, no la terapia."
+      },
+      "note": "Se detiene la máquina; el potasio empieza a subir."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Sobrecarga de citrato por exceso de aporte con alcalosis metabólica",
+      "Acidosis láctica por choque séptico refractario",
+      "Hipocalcemia por pancreatitis aguda biliar",
+      "Dosis insuficiente de TRRC con acidosis urémica",
+      "Acumulación de citrato por metabolismo hepático alterado",
+      "Coagulación del filtro con pérdida de la depuración"
+    ],
+    "correct": 4
+  },
+  "disposition": {
+    "options": [
+      "Trasladar a hemodiálisis intermitente en la unidad de nefrología",
+      "Trasladar a piso con hemodiálisis tres veces por semana",
+      "Suspender la terapia de reemplazo renal y esperar recuperación",
+      "Continuar en UCI con TRRC ajustada y control de calcio y gasometría frecuente",
+      "Limitar el esfuerzo terapéutico"
+    ],
+    "correct": 3,
+    "why": "Sigue en choque con lesión renal anúrica: necesita TRRC en UCI con calcio iónico, relación calcio total/iónico y gasometría seriados."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Medir calcio total e iónico y calcular la relación",
+        "a": [
+          "t_ca"
+        ],
+        "by": 10
+      },
+      {
+        "label": "Revisar el circuito y la prescripción de la TRRC",
+        "a": [
+          "e3",
+          "t_presc"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Reponer calcio IV de inmediato",
+        "a": [
+          "r_ca"
+        ],
+        "by": 25
+      },
+      {
+        "label": "Reducir o suspender el citrato",
+        "a": [
+          "r_bajacit",
+          "r_heparina"
+        ],
+        "by": 35
+      },
+      {
+        "label": "Electrocardiograma para buscar QT largo",
+        "a": [
+          "t_ecg"
+        ],
+        "by": 25
+      },
+      {
+        "label": "Preguntar por la función hepática",
+        "a": [
+          "h4",
+          "t_hep"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "grave",
+        "label": "Evitó la hipocalcemia grave con inestabilidad"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Acumulación de citrato en un paciente con choque e hígado de choque: el citrato no se metaboliza, el calcio iónico sistémico cae, la brecha aniónica sube y la relación calcio total/iónico pasa de 2.5. La primera pista fue la necesidad creciente de reposición de calcio. Se corrigió reponiendo calcio y reduciendo la carga de citrato (o cambiando de anticoagulación).",
+    "points": [
+      "En UCI se prefiere la terapia continua cuando hay inestabilidad hemodinámica, lesión cerebral aguda o edema cerebral; no hay diferencia de mortalidad frente a la intermitente.",
+      "Indicaciones de reemplazo renal: hiperpotasemia o acidosis graves o refractarias, edema pulmonar, uremia sintomática y algunas intoxicaciones.",
+      "Prescripción: dosis, líquido de reposición, meta de balance y anticoagulación. Dosis de 20–25 mL/kg/h (se prescriben 25–30 por las interrupciones); dosis altas no mejoran la supervivencia.",
+      "El citrato regional (meta de calcio iónico posfiltro 0.2–0.4 mmol/L) es de primera elección: menos sangrado y filtros más duraderos. Se repone calcio para mantener el sistémico en 1.1–1.2 mmol/L.",
+      "El citrato se metaboliza a bicarbonato en hígado, riñón y músculo. Riesgo de acumulación: falla hepática aguda o crónica agudizada, choque con hipoperfusión e intoxicación por metformina o paracetamol, entre otros.",
+      "Acumulación: acidosis con brecha aniónica alta, hipocalcemia iónica y relación calcio total/iónico > 2.5; la primera señal suele ser que se necesita más calcio.",
+      "Sobrecarga (no acumulación): exceso de aporte con metabolismo normal; da alcalosis metabólica.",
+      "Ambas se tratan bajando la concentración de citrato: menos flujo de sangre, más dializante o menos citrato; si no basta, cambiar a heparina.",
+      "Acceso: yugular interna derecha de 15 cm es la primera opción; luego femoral (25 cm) y yugular izquierda (20 cm)."
+    ],
+    "refs": [
+      "Passi NN, Kirwan CJ. JICS Education: Continuous renal replacement therapy. J Intensive Care Soc. 2026:1–11. doi:10.1177/17511437261483952",
+      "KDIGO Clinical Practice Guideline for Acute Kidney Injury. 2012. https://kdigo.org/wp-content/uploads/2016/10/KDIGO-2012-AKI-Guideline-English.pdf",
+      "Schneider AG, Journois D, Rimmelé T. Complications of regional citrate anticoagulation: accumulation or overload? Crit Care. 2017;21(1):281."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Durante la TRRC con citrato regional, ¿qué dato sugiere acumulación de citrato?",
+      "options": [
+        "Alcalosis metabólica con calcio iónico normal",
+        "Relación calcio total/calcio iónico mayor de 2.5",
+        "Calcio iónico posfiltro de 0.3 mmol/L",
+        "Presión transmembrana alta"
+      ],
+      "correct": 1,
+      "why": "En la acumulación, el calcio unido a citrato eleva el calcio total mientras el iónico cae; una relación > 2.5 es característica, junto con acidosis de brecha aniónica alta."
+    },
+    {
+      "q": "¿Qué dosis de TRRC recomiendan las guías KDIGO para la lesión renal aguda?",
+      "options": [
+        "10–15 mL/kg/h",
+        "35–48 mL/kg/h",
+        "20–25 mL/kg/h",
+        "50 mL/kg/h"
+      ],
+      "correct": 2,
+      "why": "KDIGO recomienda 20–25 mL/kg/h; en la práctica se prescriben 25–30 para compensar interrupciones. Las dosis altas no mejoraron la supervivencia."
+    },
+    {
+      "q": "Para corregir la acumulación de citrato sin suspender la anticoagulación regional, ¿qué ajuste es correcto?",
+      "options": [
+        "Aumentar el flujo de sangre",
+        "Aumentar la concentración de citrato",
+        "Dar bicarbonato de sodio en bolo",
+        "Disminuir el flujo de sangre o aumentar el dializante"
+      ],
+      "correct": 3,
+      "why": "Menos flujo de sangre reduce el citrato que entra; más dializante o filtración aumenta el que sale por el filtro."
+    }
+  ]
+}

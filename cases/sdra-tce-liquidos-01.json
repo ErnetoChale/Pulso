@@ -1,0 +1,506 @@
+{
+  "id": "sdra-tce-liquidos-01",
+  "v": 1,
+  "title": "Joven con traumatismo craneal y pulmones blancos al que «secaron» durante la noche",
+  "specialty": "Medicina crítica · Neurointensivismo",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Ziaka M, Exadaktylos A. Fluid management strategies in critically ill patients with ARDS: a narrative review. Eur J Med Res 2025",
+  "setting": "Unidad de cuidados intensivos, 07:00 h (pase de visita)",
+  "patient": {
+    "name": "Diego M.",
+    "age": 29,
+    "sex": "M",
+    "weight": 72,
+    "cc": "Caída de la presión de perfusión cerebral tras balance negativo nocturno"
+  },
+  "intro": "Tercer día en UCI tras un accidente en motocicleta con traumatismo craneoencefálico grave (Glasgow 6 al ingreso) y monitor de presión intracraneal. Ayer se diagnosticó SDRA. El turno nocturno indicó restricción de líquidos y furosemida en bolos para «secar el pulmón». Ahora la presión arterial va a la baja y la presión intracraneal sube.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Hipoperfusión cerebral",
+      "v": {
+        "hr": 116,
+        "sbp": 90,
+        "dbp": 52,
+        "rr": 24,
+        "spo2": 91,
+        "t": 37.4
+      },
+      "d": "PAM 65 mmHg, PIC 24 mmHg, presión de perfusión cerebral (PPC) 41 mmHg. Balance de las últimas 24 h: −1 900 mL. Orina concentrada y escasa.",
+      "worse": {
+        "after": 25,
+        "to": "hic"
+      }
+    },
+    "hic": {
+      "label": "Hipertensión intracraneal",
+      "v": {
+        "hr": 58,
+        "sbp": 84,
+        "dbp": 46,
+        "rr": 24,
+        "spo2": 90,
+        "t": 37.6
+      },
+      "d": "PAM 59 mmHg, PIC 34 mmHg, PPC 25 mmHg. Pupila derecha de 5 mm y lenta. Bradicardia relativa.",
+      "worse": {
+        "after": 20,
+        "to": "muerte"
+      }
+    },
+    "parcial": {
+      "label": "Perfusión cerebral en mejoría",
+      "v": {
+        "hr": 104,
+        "sbp": 104,
+        "dbp": 60,
+        "rr": 24,
+        "spo2": 91,
+        "t": 37.4
+      },
+      "d": "PAM 75 mmHg, PIC 22 mmHg, PPC 53 mmHg. Mejora la diuresis, pero la PPC aún no llega a la meta.",
+      "worse": {
+        "after": 40,
+        "to": "inicial"
+      }
+    },
+    "estable": {
+      "label": "Normovolemia y PPC en meta",
+      "goal": true,
+      "v": {
+        "hr": 92,
+        "sbp": 118,
+        "dbp": 70,
+        "rr": 24,
+        "spo2": 92,
+        "t": 37.3
+      },
+      "d": "PAM 86 mmHg, PIC 19 mmHg, PPC 67 mmHg con norepinefrina a dosis baja. Balance neutro planeado, diuresis 0.8 mL/kg/h, lactato normal. Oxigenación sin cambios."
+    },
+    "muerte": {
+      "label": "Herniación cerebral",
+      "end": "muerte",
+      "rhythm": "asistolia",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 37.2
+      },
+      "d": "Midriasis bilateral arreactiva y paro cardiaco por herniación transtentorial."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué pasó y cómo ha evolucionado?",
+      "a": "Accidente en motocicleta hace 3 días con contusiones frontales y edema cerebral, sin indicación quirúrgica. Ayer empeoró la oxigenación con infiltrados bilaterales y se diagnosticó SDRA."
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué se le hizo durante la noche?",
+      "a": "Se dejaron soluciones al mínimo y se dieron 3 bolos de furosemida 40 mg IV «como en el estudio FACTT». Balance de −1 900 mL."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué soluciones ha recibido?",
+      "a": "Solución salina al 0.9 % de mantenimiento, que se suspendió anoche. Alguien propuso cambiar a Hartmann porque «es más fisiológica»."
+    },
+    {
+      "id": "h4",
+      "q": "¿Qué enfermedades tenía antes?",
+      "a": "Ninguna. Sano."
+    },
+    {
+      "id": "h5",
+      "q": "¿Toma medicamentos o tiene alergias?",
+      "a": "No toma medicamentos. Sin alergias conocidas."
+    },
+    {
+      "id": "h6",
+      "q": "¿Consumía alcohol o drogas?",
+      "a": "Alcohol los fines de semana; el día del accidente tenía aliento alcohólico. Niega drogas."
+    },
+    {
+      "id": "h7",
+      "q": "¿Cuál es la meta de presión de perfusión cerebral indicada?",
+      "a": "Neurocirugía indicó mantener la PPC por arriba de 60 mmHg y la PIC por debajo de 22 mmHg."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Neurológico y pupilas",
+      "f": "Sedación profunda (RASS −4). Pupilas de 3 mm, simétricas y reactivas. Sin movimientos espontáneos."
+    },
+    {
+      "id": "e2",
+      "n": "Monitor de presión intracraneal",
+      "f": "PIC 24 mmHg con ondas de amplitud aumentada; PPC calculada 41 mmHg (PAM 65 − PIC 24)."
+    },
+    {
+      "id": "e3",
+      "n": "Cardiovascular y perfusión",
+      "f": "Taquicardia, llenado capilar de 3 s, extremidades frescas. Mucosas secas."
+    },
+    {
+      "id": "e4",
+      "n": "Auscultación pulmonar",
+      "f": "Estertores crepitantes bilaterales finos. Sin sibilancias."
+    },
+    {
+      "id": "e5",
+      "n": "Ventilador",
+      "f": "Volumen control, VT 400 mL (6 mL/kg de peso predicho), PEEP 10, FiO₂ 0.60, meseta 26 cmH₂O. Cabecera a 30°."
+    },
+    {
+      "id": "e6",
+      "n": "Balance y diuresis",
+      "f": "Balance acumulado desde el ingreso: +600 mL; últimas 24 h: −1 900 mL. Diuresis de la última hora: 20 mL."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_gaso",
+      "n": "Gasometría arterial, lactato y ScvO₂",
+      "min": 5,
+      "r": {
+        "estable": "pH 7.38 · pCO₂ 38 mmHg · pO₂ 72 mmHg · HCO₃ 22 mEq/L · Lactato 1.3 mmol/L · ScvO₂ 72 %",
+        "parcial": "pH 7.37 · pCO₂ 38 mmHg · pO₂ 70 mmHg · HCO₃ 22 mEq/L · Lactato 1.9 mmol/L · ScvO₂ 66 %",
+        "*": "pH 7.36 · pCO₂ 38 mmHg · pO₂ 68 mmHg · HCO₃ 21 mEq/L · Lactato 2.6 mmol/L · ScvO₂ 61 %"
+      }
+    },
+    {
+      "id": "t_qs",
+      "n": "Química sanguínea y electrolitos",
+      "min": 20,
+      "r": "Sodio 151 mEq/L · Potasio 3.3 mEq/L · Cloro 112 mEq/L · Creatinina 1.4 mg/dL · BUN 32 mg/dL · Glucosa 132 mg/dL. Creatinina basal 0.9 mg/dL."
+    },
+    {
+      "id": "t_vpp",
+      "n": "Variación de la presión de pulso (VPP) y prueba de volumen corriente",
+      "min": 5,
+      "r": "VPP 9 % con VT 6 mL/kg; al subir el VT a 8 mL/kg por 1 minuto, la VPP aumenta a 15 %: sugiere respuesta a volumen. La elevación pasiva de piernas se evita porque puede subir la PIC."
+    },
+    {
+      "id": "t_pvc",
+      "n": "Presión venosa central",
+      "min": 3,
+      "r": "PVC 7 mmHg. Por sí sola no predice la respuesta a líquidos; no debe guiar la terapia de forma aislada."
+    },
+    {
+      "id": "t_eco",
+      "n": "Ecocardiograma a pie de cama",
+      "min": 10,
+      "r": "VI hiperdinámico con FEVI 65 %, colapso sistólico de cavidades. VD de tamaño normal. VCI con variación respiratoria."
+    },
+    {
+      "id": "t_rx",
+      "n": "Radiografía de tórax",
+      "min": 20,
+      "r": "Opacidades bilaterales en parches, sin cardiomegalia ni derrame. Sin cambios respecto a ayer."
+    },
+    {
+      "id": "t_tac",
+      "n": "TAC de cráneo de control",
+      "min": 45,
+      "r": "Contusiones frontales bilaterales con edema perilesional; cisternas basales parcialmente comprimidas. Sin nuevas lesiones quirúrgicas."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_stopfuro",
+      "n": "Suspender la furosemida y la meta de balance negativo; plantear normovolemia",
+      "min": 2,
+      "delay": 10,
+      "note": "Se replantea la meta: balance neutro guiado por presión arterial, balance de líquidos y perfusión."
+    },
+    {
+      "id": "r_ss",
+      "n": "Solución salina 0.9 % 500 mL IV en bolo y reevaluar",
+      "min": 10,
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "parcial"
+        },
+        {
+          "when": [
+            "hic"
+          ],
+          "goto": "inicial",
+          "note": "Sube la PAM, pero la PIC sigue alta."
+        },
+        {
+          "when": [
+            "parcial"
+          ],
+          "note": "Mejora poco: sin más respuesta a volumen, conviene apoyarse en vasopresor y no seguir con cargas."
+        }
+      ],
+      "harm": {
+        "when": [
+          "estable"
+        ],
+        "msg": "Más volumen en normovolemia y SDRA solo agrega edema pulmonar."
+      },
+      "note": "Bolo de 500 mL con reevaluación de PAM, PPC y oxigenación."
+    },
+    {
+      "id": "r_nore",
+      "n": "Norepinefrina IV titulada a PPC ≥ 60 mmHg",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "parcial"
+          ],
+          "goto": "estable"
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "parcial",
+          "note": "Sube la PAM, pero el paciente sigue hipovolémico tras el balance negativo."
+        },
+        {
+          "when": [
+            "hic"
+          ],
+          "goto": "inicial",
+          "note": "Sube la PAM; persiste la hipoperfusión."
+        }
+      ],
+      "note": "Por catéter central, con línea arterial."
+    },
+    {
+      "id": "r_furo",
+      "n": "Otro bolo de furosemida 40 mg IV para mejorar la oxigenación",
+      "min": 3,
+      "goto": "hic",
+      "when": [
+        "inicial",
+        "parcial"
+      ],
+      "harm": {
+        "msg": "En SDRA con lesión cerebral aguda no se recomienda buscar un balance negativo: la hipovolemia baja la PAM y la PPC, provoca vasodilatación cerebral y sube la PIC."
+      },
+      "note": "Se administra."
+    },
+    {
+      "id": "r_rl",
+      "n": "Ringer lactato (Hartmann) 1 000 mL IV",
+      "min": 10,
+      "harm": {
+        "msg": "En traumatismo craneoencefálico se prefiere solución salina isotónica; los cristaloides balanceados ligeramente hipotónicos como el Ringer lactato se asocian a peor desenlace y pueden aumentar el edema cerebral."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "parcial",
+          "note": "Mejora la presión, pero con más riesgo de edema cerebral."
+        }
+      ],
+      "note": "Se administra."
+    },
+    {
+      "id": "r_alb4",
+      "n": "Albúmina al 4 % 500 mL IV",
+      "min": 10,
+      "harm": {
+        "msg": "En el subanálisis SAFE-TBI la albúmina al 4 % aumentó la mortalidad en traumatismo craneoencefálico frente a solución salina."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "goto": "parcial"
+        }
+      ],
+      "note": "Se administra."
+    },
+    {
+      "id": "r_sg5",
+      "n": "Solución glucosada al 5 % de mantenimiento para bajar el sodio",
+      "min": 3,
+      "goto": "hic",
+      "when": [
+        "inicial",
+        "parcial"
+      ],
+      "harm": {
+        "msg": "El agua libre pasa la barrera hematoencefálica dañada: bajar rápido la osmolaridad aumenta el edema cerebral y la PIC."
+      },
+      "note": "Se inicia la solución."
+    },
+    {
+      "id": "r_ppc80",
+      "n": "Meta de PPC de 80 mmHg con cargas repetidas de volumen",
+      "min": 15,
+      "harm": {
+        "msg": "Metas altas de PPC a base de volumen aumentan el daño pulmonar sin mejorar el desenlace neurológico; la hipervolemia empeora el SDRA y el edema cerebral."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "parcial"
+          ],
+          "goto": "parcial",
+          "note": "La SpO₂ baja a 87 % y hay que subir la FiO₂ a 0.80."
+        }
+      ],
+      "note": "Se pasan 2 000 mL en una hora."
+    },
+    {
+      "id": "r_epp",
+      "n": "Elevación pasiva de piernas para evaluar respuesta a volumen",
+      "min": 3,
+      "harm": {
+        "msg": "Usar con precaución en lesión cerebral aguda: la maniobra puede elevar la PIC y alterar la autorregulación. Hay alternativas (VPP con prueba de volumen corriente, ecocardiograma)."
+      },
+      "note": "La PIC sube a 28 mmHg durante la maniobra."
+    },
+    {
+      "id": "r_vpp",
+      "n": "Mantener ventilación protectora (VT 6 mL/kg, meseta ≤ 30) y normocapnia",
+      "min": 2,
+      "note": "Sin cambios en los parámetros; pCO₂ en 35–40 mmHg."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Choque cardiogénico por contusión miocárdica con edema pulmonar",
+      "SDRA con hipovolemia iatrogénica que reduce la perfusión cerebral en TCE grave",
+      "Diabetes insípida central con choque hipovolémico",
+      "Choque neurogénico por lesión medular cervical no diagnosticada",
+      "Edema pulmonar neurogénico con sobrecarga de volumen",
+      "Choque séptico por neumonía asociada a ventilación"
+    ],
+    "correct": 1
+  },
+  "disposition": {
+    "options": [
+      "Trasladar a piso de neurocirugía",
+      "Llevar a quirófano para craniectomía inmediata",
+      "Continuar en UCI con metas de PPC, normovolemia y ventilación protectora",
+      "Trasladar a otro hospital para ECMO",
+      "Limitar el esfuerzo terapéutico"
+    ],
+    "correct": 2,
+    "why": "Sigue con SDRA y lesión cerebral grave: necesita UCI con monitoreo de PIC/PPC, balance neutro y ventilación protectora. La TAC no muestra lesión quirúrgica."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Calcular la PPC y revisar la PIC al llegar",
+        "a": [
+          "e2"
+        ],
+        "by": 5
+      },
+      {
+        "label": "Suspender el diurético y la meta de balance negativo",
+        "a": [
+          "r_stopfuro"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Valorar la respuesta a volumen sin depender solo de la PVC",
+        "a": [
+          "t_vpp",
+          "t_eco"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Bolo de solución salina isotónica con reevaluación",
+        "a": [
+          "r_ss"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Norepinefrina para llevar la PPC a la meta",
+        "a": [
+          "r_nore"
+        ],
+        "by": 40
+      },
+      {
+        "label": "Preguntar qué se hizo durante la noche",
+        "a": [
+          "h2"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "hic",
+        "label": "Evitó la hipertensión intracraneal descontrolada"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Paciente con TCE grave y SDRA al que se aplicó una estrategia restrictiva con diuréticos pensada para SDRA aislado. El balance negativo produjo hipovolemia, caída de la PAM y de la PPC, con aumento de la PIC. En SDRA con lesión cerebral aguda la meta es la normovolemia guiada por varias variables, con solución salina isotónica y vasopresor, no el balance negativo.",
+    "points": [
+      "En SDRA aislado, la estrategia conservadora (FACTT) con restricción y diuréticos aumenta los días sin ventilador una vez que el paciente está hemodinámicamente estable.",
+      "En SDRA con lesión cerebral aguda la prioridad cambia: hay que mantener la normovolemia para sostener la presión de perfusión cerebral. No se recomienda buscar un balance negativo.",
+      "La hipotensión baja la PPC, provoca vasodilatación cerebral y empeora la hipertensión intracraneal. Un balance muy negativo se ha asociado a peor desenlace en TCE grave.",
+      "La hipervolemia también daña: empeora el edema cerebral y el pulmonar. Buscar PPC de 70 en lugar de 60 a base de volumen aumentó el daño pulmonar sin beneficio.",
+      "Guía multimodal: presión arterial y balance de líquidos como metas principales, más gasto cardiaco, ScvO₂, lactato y diuresis. No uses la PVC como guía única.",
+      "Usa índices dinámicos de respuesta a volumen. La elevación pasiva de piernas puede subir la PIC; con VT bajo, la VPP mejora con la prueba de volumen corriente.",
+      "Líquido de elección en TCE: solución salina isotónica. Evita el Ringer lactato, las soluciones hipotónicas y la albúmina al 4 % (SAFE-TBI).",
+      "Fases de la reanimación: rescate, optimización, estabilización y desescalamiento. El retiro activo de líquido se hace solo con estabilidad hemodinámica."
+    ],
+    "refs": [
+      "Ziaka M, Exadaktylos A. Fluid management strategies in critically ill patients with ARDS: a narrative review. Eur J Med Res. 2025;30:401. doi:10.1186/s40001-025-02661-w",
+      "Investigators SS, et al. Saline or albumin for fluid resuscitation in patients with traumatic brain injury. N Engl J Med. 2007;357(9):874–84.",
+      "Ziaka M, Exadaktylos A. Brain–lung interactions and mechanical ventilation in patients with isolated brain injury. Crit Care. 2021;25(1):358."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "En un paciente con SDRA y lesión cerebral aguda, ¿cuál es la meta de balance de líquidos recomendada?",
+      "options": [
+        "Balance negativo intenso con diuréticos",
+        "Hipervolemia profiláctica",
+        "Restricción a 500 mL al día",
+        "Normovolemia guiada por varias variables hemodinámicas"
+      ],
+      "correct": 3,
+      "why": "El consenso de expertos recomienda normovolemia con abordaje multimodal; desaconseja el balance negativo y el uso de la PVC como guía única."
+    },
+    {
+      "q": "¿Qué solución es la de elección para reanimar a un adulto con traumatismo craneoencefálico?",
+      "options": [
+        "Ringer lactato",
+        "Solución salina al 0.9 %",
+        "Albúmina al 4 %",
+        "Solución glucosada al 5 %"
+      ],
+      "correct": 1,
+      "why": "Se recomienda solución salina isotónica; el Ringer lactato se asocia a peor desenlace, la albúmina al 4 % aumentó la mortalidad en SAFE-TBI y la glucosada aporta agua libre."
+    },
+    {
+      "q": "Paciente con TCE: PAM 65 mmHg y PIC 24 mmHg. ¿Cuál es su presión de perfusión cerebral?",
+      "options": [
+        "41 mmHg",
+        "89 mmHg",
+        "65 mmHg",
+        "24 mmHg"
+      ],
+      "correct": 0,
+      "why": "PPC = PAM − PIC = 65 − 24 = 41 mmHg, por debajo de la meta habitual de 60 mmHg."
+    }
+  ]
+}

@@ -1,0 +1,593 @@
+{
+  "id": "choque-mixto-vasoplejico-01",
+  "v": 1,
+  "title": "Mujer de 71 años con insuficiencia cardiaca, fiebre y presión muy baja",
+  "specialty": "Urgencias · Cardiología crítica",
+  "level": "Avanzado",
+  "source": "Caso modelo basado en: Choudhary MJ, Kramer JA, Greenwood JC. The Non-invasive Hemodynamic Profile: a modern approach to ADHF-related cardiogenic shock with point-of-care ultrasound. Emerg Med Clin N Am 2026",
+  "setting": "Sala de choque de urgencias, 16:20 h",
+  "patient": {
+    "name": "Graciela N.",
+    "age": 71,
+    "sex": "F",
+    "weight": 64,
+    "cc": "Fiebre, ardor al orinar y confusión desde ayer"
+  },
+  "intro": "La trae su hijo porque desde ayer tiene fiebre y hoy está «ida». Tiene insuficiencia cardiaca con fracción de expulsión baja. Está sudorosa, contesta con lentitud y la presión en triaje fue de 72/36.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Choque al ingreso",
+      "v": {
+        "hr": 120,
+        "sbp": 72,
+        "dbp": 36,
+        "rr": 26,
+        "spo2": 92,
+        "t": 38.7
+      },
+      "d": "Somnolienta pero responde. Manos tibias, rodillas moteadas, llenado capilar de 4 s. Yugulares ingurgitadas a 45°.",
+      "worse": {
+        "after": 30,
+        "to": "grave"
+      }
+    },
+    "grave": {
+      "label": "Choque refractario",
+      "v": {
+        "hr": 134,
+        "sbp": 62,
+        "dbp": 30,
+        "rr": 30,
+        "spo2": 89,
+        "t": 38.9
+      },
+      "d": "Estuporosa, moteado hasta los muslos, anúrica. Lactato en ascenso.",
+      "worse": {
+        "after": 20,
+        "to": "paro"
+      }
+    },
+    "congestion": {
+      "label": "Edema pulmonar tras sobrecarga de volumen",
+      "v": {
+        "hr": 128,
+        "sbp": 70,
+        "dbp": 34,
+        "rr": 34,
+        "spo2": 82,
+        "t": 38.7
+      },
+      "d": "Tras los líquidos aparecen estertores en ambos campos y espuma rosada; la presión no mejoró y la vena cava está aún más dilatada.",
+      "worse": {
+        "after": 20,
+        "to": "grave"
+      }
+    },
+    "presor": {
+      "label": "Presión recuperada, gasto aún bajo",
+      "v": {
+        "hr": 116,
+        "sbp": 96,
+        "dbp": 52,
+        "rr": 24,
+        "spo2": 93,
+        "t": 38.5
+      },
+      "d": "Con norepinefrina la PAM llega a 66 mmHg, pero sigue moteada, oligúrica y el VTI no mejora: el corazón no aumenta el gasto.",
+      "worse": {
+        "after": 40,
+        "to": "grave"
+      }
+    },
+    "combinado": {
+      "label": "Presión y gasto mejoran",
+      "v": {
+        "hr": 112,
+        "sbp": 100,
+        "dbp": 56,
+        "rr": 22,
+        "spo2": 94,
+        "t": 38.4
+      },
+      "d": "Con vasopresor e inotrópico el VTI sube y mejora el llenado capilar, pero aún no recibe tratamiento para la causa de la vasoplejía.",
+      "worse": {
+        "after": 45,
+        "to": "grave"
+      }
+    },
+    "estable": {
+      "label": "Choque mixto en control",
+      "goal": true,
+      "v": {
+        "hr": 104,
+        "sbp": 104,
+        "dbp": 58,
+        "rr": 20,
+        "spo2": 95,
+        "t": 38.0
+      },
+      "d": "PAM 70 mmHg con norepinefrina y dobutamina, VTI 15 cm, llenado capilar de 2.5 s, diuresis 0.6 mL/kg/h y lactato a la baja. Antibiótico en curso."
+    },
+    "paro": {
+      "label": "Paro cardiaco",
+      "end": "muerte",
+      "rhythm": "fv",
+      "v": {
+        "hr": 0,
+        "sbp": 0,
+        "dbp": 0,
+        "rr": 0,
+        "spo2": 0,
+        "t": 38.5
+      },
+      "d": "Fibrilación ventricular por hipoperfusión coronaria; no responde a la reanimación."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Qué le pasó y cómo empezó?",
+      "a": "Hace 3 días empezó con ardor al orinar y orina turbia. Ayer, fiebre de 39 °C con escalofríos y dolor en la espalda derecha. Hoy casi no ha orinado y está confundida."
+    },
+    {
+      "id": "h2",
+      "q": "¿Qué enfermedades tiene?",
+      "a": "Insuficiencia cardiaca desde un infarto hace 6 años; en su último eco la fracción de expulsión era de 25 %. Diabetes tipo 2 e hipertensión."
+    },
+    {
+      "id": "h3",
+      "q": "¿Qué medicamentos toma?",
+      "a": "Sacubitril-valsartán, carvedilol, espironolactona, dapagliflozina, furosemida 40 mg al día y metformina. Los tomó hoy en la mañana."
+    },
+    {
+      "id": "h4",
+      "q": "¿Es alérgica a algún medicamento?",
+      "a": "Penicilina: le dio ronchas hace años."
+    },
+    {
+      "id": "h5",
+      "q": "¿Fuma, toma alcohol o usa drogas?",
+      "a": "Exfumadora desde hace 10 años. No toma alcohol."
+    },
+    {
+      "id": "h6",
+      "q": "¿Ha tenido dolor de pecho, más falta de aire o se le hinchan las piernas?",
+      "a": "No ha tenido dolor de pecho. Duerme con dos almohadas, igual que siempre. Las piernas se le hinchan un poco en las tardes."
+    },
+    {
+      "id": "h7",
+      "q": "¿Ha tenido vómito o diarrea?",
+      "a": "Vomitó una vez ayer. No ha tenido diarrea."
+    },
+    {
+      "id": "h8",
+      "q": "¿Hay enfermedades del corazón en su familia?",
+      "a": "Su padre murió de un infarto a los 65 años."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Perfusión periférica",
+      "f": "Manos tibias, rodillas y muslos distales moteados, llenado capilar de 4 s."
+    },
+    {
+      "id": "e2",
+      "n": "Cuello",
+      "f": "Ingurgitación yugular a 45° hasta el ángulo de la mandíbula, reflujo hepatoyugular positivo."
+    },
+    {
+      "id": "e3",
+      "n": "Pulmones",
+      "f": "Estertores finos en ambas bases, sin sibilancias."
+    },
+    {
+      "id": "e4",
+      "n": "Corazón",
+      "f": "Taquicardia rítmica, tercer ruido, soplo holosistólico mitral 2/6."
+    },
+    {
+      "id": "e5",
+      "n": "Abdomen y fosas renales",
+      "f": "Puño percusión derecha muy dolorosa. Abdomen blando, sin irritación peritoneal."
+    },
+    {
+      "id": "e6",
+      "n": "Estado neurológico",
+      "f": "Somnolienta, desorientada en tiempo, sin focalización."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_lact",
+      "n": "Gasometría venosa con lactato",
+      "min": 5,
+      "r": {
+        "grave": "pH 7.18 · HCO₃⁻ 12 mmol/L · Lactato 7.8 mmol/L",
+        "congestion": "pH 7.20 · HCO₃⁻ 13 mmol/L · Lactato 6.6 mmol/L",
+        "presor": "pH 7.27 · HCO₃⁻ 16 mmol/L · Lactato 5.0 mmol/L",
+        "combinado": "pH 7.31 · HCO₃⁻ 18 mmol/L · Lactato 3.6 mmol/L",
+        "estable": "pH 7.34 · HCO₃⁻ 19 mmol/L · Lactato 2.8 mmol/L",
+        "*": "pH 7.26 · HCO₃⁻ 15 mmol/L · Lactato 5.4 mmol/L"
+      }
+    },
+    {
+      "id": "t_lab",
+      "n": "Biometría, química, troponina y NT-proBNP",
+      "min": 30,
+      "r": "Leucocitos 21 800 /µL · Neutrófilos 91 % · Hb 11.6 g/dL · Plaquetas 118 000 /µL · Creatinina 2.4 mg/dL · ALT 168 U/L · Glucosa 212 mg/dL · Troponina I 0.09 ng/mL · NT-proBNP 14 200 pg/mL"
+    },
+    {
+      "id": "t_ego",
+      "n": "Examen general de orina",
+      "min": 15,
+      "r": "Leucocitos incontables por campo, nitritos positivos, bacterias abundantes, cilindros leucocitarios. Glucosuria +++ (efecto de la dapagliflozina)."
+    },
+    {
+      "id": "t_ecg",
+      "n": "Electrocardiograma de 12 derivaciones",
+      "min": 5,
+      "r": "Taquicardia sinusal a 120 lpm, ondas Q en V1–V4 antiguas, sin elevación del ST nueva."
+    },
+    {
+      "id": "t_eco",
+      "n": "Ecocardiograma enfocado: 5 vistas (paraesternal larga y corta, apical 4 cámaras, subxifoidea y VCI)",
+      "min": 6,
+      "r": "VI dilatado con hipocinesia global grave (FEVI visual ≈ 20 %) y acinesia anterior antigua sin cambios nuevos. Sin derrame pericárdico. VD de tamaño normal (VD:VI < 1:2), TAPSE 18 mm. Insuficiencia mitral moderada."
+    },
+    {
+      "id": "t_vti",
+      "n": "Gasto cardiaco por ecocardiograma (diámetro del TSVI y VTI)",
+      "min": 5,
+      "r": {
+        "grave": "TSVI 2.0 cm (área 3.14 cm²) · VTI 8 cm · VS 25 mL · FC 134 · GC 3.4 L/min · IC 2.0 L/min/m²",
+        "congestion": "TSVI 2.0 cm · VTI 9 cm · VS 28 mL · FC 128 · GC 3.6 L/min · IC 2.1 L/min/m²",
+        "presor": "TSVI 2.0 cm · VTI 9 cm · VS 28 mL · FC 116 · GC 3.3 L/min · IC 1.9 L/min/m². La presión subió, el flujo no.",
+        "combinado": "TSVI 2.0 cm · VTI 14 cm · VS 44 mL · FC 112 · GC 4.9 L/min · IC 2.9 L/min/m²",
+        "estable": "TSVI 2.0 cm · VTI 15 cm · VS 47 mL · FC 104 · GC 4.9 L/min · IC 2.9 L/min/m²",
+        "*": "TSVI 2.0 cm (área 3.14 cm²) · VTI 10 cm (normal 17–23) · VS 31 mL · FC 120 · GC 3.8 L/min · IC 2.2 L/min/m²"
+      }
+    },
+    {
+      "id": "t_vci",
+      "n": "Vena cava inferior (diámetro y colapso inspiratorio)",
+      "min": 3,
+      "r": {
+        "congestion": "VCI 27 mm sin colapso: presión de aurícula derecha ≈ 20 mmHg.",
+        "*": "VCI 24 mm con colapso < 50 %: presión de aurícula derecha estimada ≈ 15 mmHg."
+      }
+    },
+    {
+      "id": "t_rvs",
+      "n": "Calcular resistencia vascular sistémica: 80 × (PAM − PAD) / GC",
+      "min": 2,
+      "r": {
+        "grave": "PAM 41, PAD 15, GC 3.4 → RVS ≈ 610 dyn·s·cm⁻⁵ (muy baja).",
+        "presor": "PAM 66, PAD 15, GC 3.3 → RVS ≈ 1240 dyn·s·cm⁻⁵: el tono vascular se recuperó, el gasto sigue bajo.",
+        "combinado": "PAM 70, PAD 14, GC 4.9 → RVS ≈ 910 dyn·s·cm⁻⁵",
+        "estable": "PAM 73, PAD 13, GC 4.9 → RVS ≈ 980 dyn·s·cm⁻⁵",
+        "*": "PAM 48, PAD 15, GC 3.8 → RVS ≈ 700 dyn·s·cm⁻⁵ (< 800: vasoplejía). Con IC ≤ 2.2 y PAD alta: perfil mixto cardiogénico-vasopléjico."
+      }
+    },
+    {
+      "id": "t_plr",
+      "n": "Elevación pasiva de piernas midiendo el VTI",
+      "min": 4,
+      "r": "VTI de 10.0 a 10.3 cm (+3 %): sin respuesta a volumen. Con VCI pletórica, más líquido no aumentará el gasto."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_o2",
+      "n": "Oxígeno por puntas nasales para SpO₂ ≥ 92 % y monitoreo continuo",
+      "min": 2,
+      "note": "SpO₂ sube a 94 %."
+    },
+    {
+      "id": "r_nora",
+      "n": "Norepinefrina 0.1 µg/kg/min IV, titular a PAM ≥ 65 mmHg",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "grave",
+            "congestion"
+          ],
+          "goto": "presor"
+        },
+        {
+          "when": [
+            "presor",
+            "combinado",
+            "estable"
+          ],
+          "note": "Se mantiene la infusión titulada."
+        }
+      ],
+      "note": "Se inicia por vía periférica mientras se coloca un catéter central."
+    },
+    {
+      "id": "r_dobu",
+      "n": "Dobutamina 2.5 µg/kg/min IV y titular según VTI y perfusión",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "presor"
+          ],
+          "ifDone": [
+            "r_abx"
+          ],
+          "goto": "estable"
+        },
+        {
+          "when": [
+            "presor"
+          ],
+          "goto": "combinado"
+        },
+        {
+          "when": [
+            "inicial",
+            "grave",
+            "congestion"
+          ],
+          "goto": "grave",
+          "note": "Sin vasopresor, el inodilatador baja aún más la resistencia vascular y la presión cae."
+        }
+      ],
+      "harm": {
+        "when": [
+          "inicial",
+          "grave",
+          "congestion"
+        ],
+        "msg": "En el choque mixto la resistencia vascular está baja: un inodilatador sin vasopresor agrava la hipotensión. Primero restaura el tono con norepinefrina."
+      },
+      "note": "Se inicia la infusión."
+    },
+    {
+      "id": "r_abx",
+      "n": "Hemocultivos y urocultivo, luego antibiótico IV de amplio espectro sin betalactámico penicilínico",
+      "min": 5,
+      "effects": [
+        {
+          "when": [
+            "combinado"
+          ],
+          "goto": "estable"
+        }
+      ],
+      "note": "Se toman cultivos e inicia el antibiótico considerando la alergia a penicilina."
+    },
+    {
+      "id": "r_liq",
+      "n": "Cristaloide 30 mL/kg (≈ 2 L) en bolos rápidos",
+      "min": 15,
+      "harm": {
+        "msg": "VCI pletórica, PAD alta y sin respuesta en la elevación de piernas: el volumen no aumenta el gasto y precipita edema pulmonar en un ventrículo con FEVI de 20 %."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "presor",
+            "combinado",
+            "grave"
+          ],
+          "goto": "congestion"
+        }
+      ],
+      "note": "Se pasan los bolos."
+    },
+    {
+      "id": "r_furo",
+      "n": "Furosemida 80 mg IV por la congestión",
+      "min": 3,
+      "harm": {
+        "when": [
+          "inicial",
+          "grave",
+          "congestion"
+        ],
+        "msg": "Con PAM de 48 mmHg, el diurético no corrige el problema y empeora la hipotensión; primero restaura presión y gasto."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "congestion"
+          ],
+          "goto": "grave"
+        },
+        {
+          "when": [
+            "presor",
+            "combinado",
+            "estable"
+          ],
+          "note": "Con la presión restaurada, se da diurético a dosis bajas vigilando diuresis."
+        }
+      ],
+      "note": "Se aplica."
+    },
+    {
+      "id": "r_ntg",
+      "n": "Nitroglicerina IV en infusión para reducir poscarga",
+      "min": 3,
+      "harm": {
+        "msg": "Los vasodilatadores son para el perfil caliente y húmedo con resistencias altas; aquí la resistencia ya está baja y la paciente está hipotensa."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "presor",
+            "combinado",
+            "congestion"
+          ],
+          "goto": "grave"
+        }
+      ],
+      "note": "Se inicia."
+    },
+    {
+      "id": "r_hemo",
+      "n": "Activar hemodinamia para coronariografía urgente",
+      "min": 5,
+      "harm": {
+        "msg": "No hay elevación del ST nueva ni alteraciones de la movilidad nuevas; la causa de la descompensación es la sepsis urinaria. El traslado retrasa el tratamiento."
+      },
+      "note": "Hemodinamia solicita reevaluar: no hay criterios de oclusión coronaria."
+    },
+    {
+      "id": "r_sonda",
+      "n": "Sonda Foley para diuresis horaria",
+      "min": 3,
+      "note": "Sale orina turbia, 10 mL en la primera hora."
+    },
+    {
+      "id": "r_suspender",
+      "n": "Suspender antihipertensivos, carvedilol, diurético, metformina y dapagliflozina",
+      "min": 2,
+      "note": "Se suspenden mientras dure el choque."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Choque séptico puro con función ventricular conservada",
+      "Choque mixto cardiogénico-vasopléjico por pielonefritis",
+      "Choque cardiogénico clásico, frío y húmedo",
+      "Choque hipovolémico por vómito y diuréticos",
+      "Falla predominante del ventrículo derecho"
+    ],
+    "correct": 1
+  },
+  "disposition": {
+    "options": [
+      "Hospitalización en piso de cardiología",
+      "Observación en urgencias 12 h",
+      "Sala de hemodinamia",
+      "Unidad de cuidados intensivos",
+      "Alta con antibiótico oral"
+    ],
+    "correct": 3,
+    "why": "Choque con vasopresor e inotrópico, lactato elevado y falla orgánica: requiere UCI con monitoreo invasivo, mediciones seriadas de VTI y control de la fuente."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Ecocardiograma enfocado en los primeros 15 min",
+        "a": [
+          "t_eco"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Medir el gasto con VTI del TSVI",
+        "a": [
+          "t_vti"
+        ],
+        "by": 25
+      },
+      {
+        "label": "Estimar la PAD con la vena cava inferior",
+        "a": [
+          "t_vci"
+        ],
+        "by": 25
+      },
+      {
+        "label": "Norepinefrina en los primeros 30 min",
+        "a": [
+          "r_nora"
+        ],
+        "by": 30
+      },
+      {
+        "label": "Agregar inotrópico tras el vasopresor",
+        "a": [
+          "r_dobu"
+        ]
+      },
+      {
+        "label": "Antibiótico tras cultivos en la primera hora",
+        "a": [
+          "r_abx"
+        ],
+        "by": 60
+      },
+      {
+        "label": "Calcular la resistencia vascular sistémica",
+        "a": [
+          "t_rvs"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "grave",
+        "label": "Evitó el choque refractario"
+      },
+      {
+        "state": "congestion",
+        "label": "Evitó el edema pulmonar por sobrecarga de volumen"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Mujer con insuficiencia cardiaca de FEVI baja y pielonefritis que se presenta en choque. El perfil hemodinámico no invasivo con ultrasonido muestra gasto bajo (VTI 10 cm, IC 2.2), presión de aurícula derecha alta (VCI 24 mm sin colapso) y resistencia vascular baja (≈ 700 dyn·s·cm⁻⁵): choque mixto cardiogénico-vasopléjico. Requiere vasopresor para el tono vascular, inotrópico para el gasto y tratar la causa (sepsis), sin cargas de volumen.",
+    "points": [
+      "El choque cardiogénico puede ser normotenso o mixto; la presión y el lactato solos no definen el fenotipo. La exploración física tiene valor predictivo bajo para un índice cardiaco bajo.",
+      "Perfil no invasivo: gasto con diámetro del TSVI × VTI × FC (VTI normal 17–23 cm; < 15 cm sugiere volumen sistólico bajo), PAD con diámetro y colapso de la VCI, y RVS = 80 × (PAM − PAD) / GC.",
+      "VCI > 21 mm con colapso < 50 % estima una PAD de ≈ 15 mmHg; no la interpretes aislada (insuficiencia tricuspídea, hipertensión pulmonar, PEEP alta).",
+      "Hasta 25 % de los choques cardiogénicos son mixtos: IC < 2.2 L/min/m² con RVS < 800 dyn·s·cm⁻⁵. Tienen más falla orgánica y mortalidad; cada 100 unidades por debajo de 800 se asocian a 20 % más mortalidad.",
+      "Tratamiento del choque mixto: vasopresor para restaurar el tono, inotrópico para aumentar el gasto y tratamiento de la causa (p. ej., sepsis).",
+      "Un inodilatador sin vasopresor baja aún más la RVS; los vasodilatadores son para el perfil caliente y húmedo con resistencias altas.",
+      "Con VCI pletórica y sin respuesta del VTI a la elevación de piernas, los bolos de líquido no aumentan el gasto y empeoran la congestión.",
+      "Repite el VTI para medir la respuesta a cada intervención; el área del TSVI es constante."
+    ],
+    "refs": [
+      "Choudhary MJ, Kramer JA, Greenwood JC. The Non-invasive Hemodynamic Profile: A Modern Approach to the Evaluation and Management of Acute Decompensated Heart Failure-Related Cardiogenic Shock with Point-of-Care Ultrasound. Emerg Med Clin N Am 44 (2026) 759–774. https://doi.org/10.1016/j.emc.2026.04.005",
+      "Chavez MA, Anderson M, Kyriakopoulos CP, et al. Pathophysiologic vasodilation in cardiogenic shock and its impact on mortality. Circ: Heart Fail 2024;17(9). https://doi.org/10.1161/circheartfailure.124.011827",
+      "Waksman R, Pahuja M, van Diepen S, et al. Standardized definitions for cardiogenic shock research and mechanical circulatory support devices: scientific expert panel from the shock academic research consortium (SHARC). Circulation 2023;148(14):1113–26."
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Paciente con IC y fiebre: IC 1.9 L/min/m², VCI 25 mm sin colapso y RVS 650 dyn·s·cm⁻⁵. ¿Qué tratamiento corresponde a este perfil?",
+      "options": [
+        "Diurético IV y nitroglicerina",
+        "Cargas de cristaloide hasta que colapse la VCI",
+        "Dobutamina sola",
+        "Vasopresor más inotrópico y tratar la sepsis"
+      ],
+      "correct": 3,
+      "why": "Gasto bajo, PAD alta y RVS baja definen el choque mixto cardiogénico-vasopléjico: requiere vasopresor para el tono, inotrópico para el gasto y tratar la causa."
+    },
+    {
+      "q": "¿Cuál es el rango normal del VTI del tracto de salida del ventrículo izquierdo en adultos?",
+      "options": [
+        "8–12 cm",
+        "17–23 cm",
+        "25–30 cm",
+        "35–40 cm"
+      ],
+      "correct": 1,
+      "why": "El VTI normal es de 17 a 23 cm; menos de 15 cm sugiere volumen sistólico bajo. Multiplicado por el área del TSVI da el volumen sistólico."
+    },
+    {
+      "q": "En el ultrasonido, la vena cava inferior mide 24 mm y colapsa menos de 50 % con la inspiración. ¿Qué presión de aurícula derecha se estima?",
+      "options": [
+        "≈ 15 mmHg",
+        "≈ 3 mmHg",
+        "≈ 8 mmHg",
+        "No se puede estimar"
+      ],
+      "correct": 0,
+      "why": "VCI > 21 mm con colapso < 50 % corresponde a una PAD elevada de ≈ 15 mmHg (10–20); si mide > 25 mm, ≈ 20 mmHg."
+    }
+  ]
+}

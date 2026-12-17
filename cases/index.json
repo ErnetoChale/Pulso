@@ -57,5 +57,22 @@
   "sdra-spo2-fio2-01.json",
   "sindrome-hepatorrenal-lra-01.json",
   "torsade-qt-largo-01.json",
-  "trombocitemia-extrema-01.json"
+  "trombocitemia-extrema-01.json",
+  "cad-euglucemica-embarazo-01.json",
+  "choque-mixto-vasoplejico-01.json",
+  "coma-mixedematoso-01.json",
+  "diabetes-gestacional-01.json",
+  "dm2-erc-cardiorrenal-01.json",
+  "ehh-adulto-mayor-01.json",
+  "epoc-estable-grupo-e-01.json",
+  "epoc-exacerbacion-hipercapnica-01.json",
+  "hiponatremia-sobrecorreccion-01.json",
+  "hta-tabaco-riesgo-femenino-01.json",
+  "neumonia-asociada-ventilador-01.json",
+  "neumotorax-tension-vm-01.json",
+  "presion-pico-alta-ventilador-01.json",
+  "prevencion-cac-estatina-01.json",
+  "prueba-estres-furosemida-01.json",
+  "sdra-tce-liquidos-01.json",
+  "trrc-citrato-acumulacion-01.json"
 ]

@@ -1,0 +1,494 @@
+{
+  "id": "diabetes-gestacional-01",
+  "v": 1,
+  "title": "Embarazada de 26 semanas que acude a su control prenatal",
+  "specialty": "Ginecología y obstetricia · Endocrinología",
+  "level": "Básico",
+  "source": "Caso modelo basado en: ADA, Standards of Care in Diabetes—2027, sección 15 «Management of Diabetes in Pregnancy» (y criterios de la sección 2)",
+  "setting": "Consulta de control prenatal, 09:00 h",
+  "patient": {
+    "name": "Mariana G.",
+    "age": 31,
+    "sex": "F",
+    "weight": 84,
+    "cc": "Control prenatal de las 26 semanas"
+  },
+  "intro": "Acude sola a su cita mensual. Se siente bien. Trae el carnet prenatal: en la primera consulta, a las 10 semanas, su glucosa en ayuno fue de 88 mg/dL. Desde entonces no le han hecho más estudios de glucosa.",
+  "start": "inicial",
+  "states": {
+    "inicial": {
+      "label": "Semana 26 sin tamizaje de diabetes gestacional",
+      "v": {
+        "hr": 84,
+        "sbp": 116,
+        "dbp": 72,
+        "rr": 16,
+        "spo2": 98,
+        "t": 36.6
+      },
+      "d": "Asintomática. Embarazo de 26 semanas con factores de riesgo: obesidad, un hijo previo de 4.1 kg y madre con diabetes tipo 2. Es el momento de tamizar.",
+      "worse": {
+        "after": 55,
+        "to": "lga"
+      }
+    },
+    "bitacora": {
+      "label": "Revisión a las 2 semanas: no alcanza metas solo con nutrición",
+      "v": {
+        "hr": 82,
+        "sbp": 114,
+        "dbp": 70,
+        "rr": 16,
+        "spo2": 98,
+        "t": 36.6
+      },
+      "d": "Regresa a las 28 semanas. Siguió el plan de alimentación y camina 30 minutos al día. La bitácora muestra ayunos persistentemente por arriba de 95 mg/dL; los posprandiales están casi todos en meta.",
+      "worse": {
+        "after": 40,
+        "to": "lga"
+      }
+    },
+    "controlada": {
+      "label": "Diabetes gestacional en metas",
+      "goal": true,
+      "v": {
+        "hr": 80,
+        "sbp": 112,
+        "dbp": 70,
+        "rr": 16,
+        "spo2": 98,
+        "t": 36.6
+      },
+      "d": "Con insulina basal nocturna titulada según los ayunos, más nutrición y actividad física, los ayunos quedan en 82–92 mg/dL y los posprandiales de 1 h por debajo de 140 mg/dL. El crecimiento fetal se mantiene en percentiles adecuados."
+    },
+    "lga": {
+      "label": "Semana 35: feto grande y polihidramnios",
+      "v": {
+        "hr": 92,
+        "sbp": 124,
+        "dbp": 78,
+        "rr": 18,
+        "spo2": 98,
+        "t": 36.7
+      },
+      "d": "Regresa a las 35 semanas con la glucosa sin control: ayuno de 118 mg/dL. El ultrasonido muestra un feto grande para la edad gestacional (percentil 97) y polihidramnios. Aumenta el riesgo de distocia de hombros, cesárea e hipoglucemia neonatal."
+    }
+  },
+  "history": [
+    {
+      "id": "h1",
+      "q": "¿Cómo se ha sentido y qué le trae hoy?",
+      "a": "«Bien, vengo a mi cita de cada mes. Tengo más sed que antes, pero creo que es por el calor.»"
+    },
+    {
+      "id": "h2",
+      "q": "¿Cómo fueron sus embarazos anteriores?",
+      "a": "Es su segundo embarazo. Su primer hijo nació hace 3 años por cesárea porque «venía muy grande»: pesó 4.1 kg. En ese embarazo no le hicieron la curva de tolerancia."
+    },
+    {
+      "id": "h3",
+      "q": "¿Alguien en su familia tiene diabetes?",
+      "a": "Su mamá y un hermano tienen diabetes tipo 2."
+    },
+    {
+      "id": "h4",
+      "q": "¿Qué medicamentos toma?",
+      "a": "Ácido fólico y hierro prenatales. Nada más."
+    },
+    {
+      "id": "h5",
+      "q": "¿Tiene alergias a medicamentos?",
+      "a": "Ninguna."
+    },
+    {
+      "id": "h6",
+      "q": "¿Fuma, toma alcohol o usa alguna droga?",
+      "a": "No fuma ni toma alcohol. Nunca ha usado drogas."
+    },
+    {
+      "id": "h7",
+      "q": "¿Cuál fue la fecha de su última regla y cuántas semanas tiene?",
+      "a": "FUM confiable, concordante con un ultrasonido de las 9 semanas: hoy cursa 26.1 semanas."
+    },
+    {
+      "id": "h8",
+      "q": "¿Cómo es su alimentación y actividad física?",
+      "a": "Toma refresco o jugo casi diario y cena pan dulce. Trabaja sentada en una oficina y no hace ejercicio."
+    },
+    {
+      "id": "h9",
+      "q": "¿Ha tenido dolor de cabeza, ver lucecitas, sangrado o pérdida de líquido?",
+      "a": "Ninguno. Siente bien los movimientos del bebé."
+    }
+  ],
+  "exam": [
+    {
+      "id": "e1",
+      "n": "Somatometría e índice de masa corporal",
+      "f": "Peso 84 kg, talla 1.62 m. IMC antes del embarazo: 30.5 kg/m² (obesidad grado 1)."
+    },
+    {
+      "id": "e2",
+      "n": "Presión arterial",
+      "f": "116/72 mmHg en dos tomas, sentada."
+    },
+    {
+      "id": "e3",
+      "n": "Altura de fondo uterino",
+      "f": "28 cm, algo mayor de lo esperado para 26 semanas."
+    },
+    {
+      "id": "e4",
+      "n": "Frecuencia cardiaca fetal",
+      "f": "144 lpm por Doppler, rítmica."
+    },
+    {
+      "id": "e5",
+      "n": "Extremidades y edema",
+      "f": "Sin edema. Reflejos normales."
+    },
+    {
+      "id": "e6",
+      "n": "Piel",
+      "f": "Acantosis nigricans en el cuello y las axilas."
+    }
+  ],
+  "tests": [
+    {
+      "id": "t_ctog",
+      "n": "Curva de tolerancia oral a la glucosa con 75 g (en ayuno, 1 h y 2 h)",
+      "min": 15,
+      "r": "Glucosa ayuno 97 mg/dL · Glucosa 1 h 192 mg/dL · Glucosa 2 h 160 mg/dL. Basta un valor igual o mayor que 92, 180 o 153 mg/dL para diagnosticar diabetes gestacional; aquí están alterados los tres."
+    },
+    {
+      "id": "t_50g",
+      "n": "Prueba de carga con 50 g (sin ayuno), glucosa a la hora",
+      "min": 10,
+      "r": "Glucosa 1 h 168 mg/dL. Tamizaje positivo: en la estrategia de dos pasos se debe confirmar con una curva de 100 g."
+    },
+    {
+      "id": "t_a1c",
+      "n": "Hemoglobina glucosilada (HbA1c)",
+      "min": 5,
+      "r": "HbA1c 5.6 %. En el embarazo, la HbA1c es algo más baja por el mayor recambio de eritrocitos; no sirve para diagnosticar diabetes gestacional."
+    },
+    {
+      "id": "t_bitacora",
+      "n": "Revisar la bitácora de glucosa capilar",
+      "min": 3,
+      "r": {
+        "inicial": "No tiene glucómetro ni registros.",
+        "bitacora": "Ayunos 98–108 mg/dL (12 de 14 días por arriba de 95). Posprandiales de 1 h: 124–142 mg/dL.",
+        "controlada": "Ayunos 82–92 mg/dL. Posprandiales de 1 h: 118–136 mg/dL. Sin hipoglucemias.",
+        "lga": "Llevó registros solo unos días: ayunos 112–124 mg/dL y posprandiales de 1 h de 150–170 mg/dL.",
+        "*": "Sin registros."
+      }
+    },
+    {
+      "id": "t_usg",
+      "n": "Ultrasonido obstétrico con biometría fetal",
+      "min": 20,
+      "r": {
+        "inicial": "Feto único vivo, biometría acorde a 26.4 semanas, peso estimado en percentil 78, líquido amniótico normal.",
+        "bitacora": "Peso fetal estimado en percentil 82, líquido amniótico normal.",
+        "controlada": "Peso fetal estimado en percentil 74, líquido amniótico normal.",
+        "lga": "Peso fetal estimado en percentil 97, circunferencia abdominal mayor del percentil 99, índice de líquido amniótico de 26 cm (polihidramnios).",
+        "*": "Feto único vivo, crecimiento en percentil 78."
+      }
+    },
+    {
+      "id": "t_ego",
+      "n": "Examen general de orina",
+      "min": 10,
+      "r": "Glucosa 1+, proteínas negativas, sin nitritos ni bacterias."
+    }
+  ],
+  "treatments": [
+    {
+      "id": "r_mnt",
+      "n": "Terapia médica nutricia con nutrióloga (carbohidratos de calidad, sin bebidas azucaradas) y actividad física diaria",
+      "min": 5,
+      "needs": [
+        "t_ctog"
+      ],
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "ifDone": [
+            "r_glucometria"
+          ],
+          "goto": "bitacora",
+          "note": "Se cita en 2 semanas con la bitácora."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "note": "Plan de alimentación entregado. Falta enseñarle a medir su glucosa y sus metas para saber si funciona."
+        },
+        {
+          "when": [
+            "bitacora",
+            "controlada"
+          ],
+          "note": "Se refuerza el plan; ya lo sigue bien."
+        }
+      ],
+      "note": "La nutrición y la actividad física son la base del tratamiento; la mayoría de las pacientes alcanzan las metas solo con ellas."
+    },
+    {
+      "id": "r_glucometria",
+      "n": "Automonitoreo de glucosa capilar en ayuno y 1 h después de cada comida (metas: menos de 95 y menos de 140 mg/dL)",
+      "min": 5,
+      "needs": [
+        "t_ctog"
+      ],
+      "effects": [
+        {
+          "when": [
+            "inicial"
+          ],
+          "ifDone": [
+            "r_mnt"
+          ],
+          "goto": "bitacora",
+          "note": "Se cita en 2 semanas con la bitácora."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "note": "Aprende a usar el glucómetro. Falta el plan de nutrición y actividad física."
+        }
+      ],
+      "note": "Se le entrega glucómetro y bitácora."
+    },
+    {
+      "id": "r_insulina",
+      "n": "Iniciar insulina basal nocturna (NPH o glargina) y titularla según los ayunos",
+      "min": 5,
+      "needs": [
+        "t_ctog"
+      ],
+      "effects": [
+        {
+          "when": [
+            "bitacora"
+          ],
+          "goto": "controlada",
+          "note": "La insulina no cruza la placenta y es el fármaco preferido en diabetes gestacional. Se enseña a reconocer y tratar la hipoglucemia."
+        },
+        {
+          "when": [
+            "inicial"
+          ],
+          "note": "Aún no se ha probado la terapia nutricia con automonitoreo, que es el tratamiento inicial; la insulina se agrega si no se alcanzan las metas."
+        },
+        {
+          "when": [
+            "lga"
+          ],
+          "note": "Se inicia, pero tarde: el crecimiento fetal excesivo ya ocurrió."
+        }
+      ],
+      "note": "Se enseña la técnica de aplicación."
+    },
+    {
+      "id": "r_tele",
+      "n": "Seguimiento con telemedicina entre consultas para revisar la bitácora",
+      "min": 3,
+      "delay": 15,
+      "note": "Combinada con consultas presenciales, la telemedicina mejora los desenlaces en diabetes gestacional."
+    },
+    {
+      "id": "r_postparto",
+      "n": "Plan posparto: curva con 75 g a las 4–12 semanas y tamizaje de por vida cada 1–3 años",
+      "min": 3,
+      "note": "Se anota en el carnet. Si tiene prediabetes después del parto: intervención intensiva en el estilo de vida o metformina."
+    },
+    {
+      "id": "r_metf",
+      "n": "Iniciar metformina como primer fármaco",
+      "min": 3,
+      "harm": {
+        "msg": "La metformina no es de primera línea en el embarazo: cruza la placenta y puede no alcanzar las metas. La insulina es el fármaco preferido en diabetes gestacional."
+      },
+      "note": "Se suspende por indicación del adscrito."
+    },
+    {
+      "id": "r_glib",
+      "n": "Iniciar glibenclamida como primer fármaco",
+      "min": 3,
+      "harm": {
+        "msg": "La glibenclamida cruza la placenta, se asocia con más hipoglucemia neonatal y puede no alcanzar las metas: no es de primera línea en el embarazo."
+      },
+      "note": "Se suspende por indicación del adscrito."
+    },
+    {
+      "id": "r_semaglutida",
+      "n": "Agregar un AR GLP-1 semanal para frenar el aumento de peso",
+      "min": 3,
+      "harm": {
+        "msg": "Los antidiabéticos orales y los inyectables no insulínicos no tienen datos de seguridad a largo plazo en el embarazo y no se recomiendan."
+      },
+      "note": "Se cancela la receta."
+    },
+    {
+      "id": "r_dieta_estricta",
+      "n": "Dieta muy baja en carbohidratos y alta en grasa",
+      "min": 3,
+      "harm": {
+        "msg": "Sustituir carbohidratos por grasa puede aumentar la lipólisis y los ácidos grasos libres y empeorar la resistencia a la insulina. En el embarazo se recomienda una dieta balanceada con carbohidratos de calidad."
+      },
+      "note": "La nutrióloga corrige el plan."
+    },
+    {
+      "id": "r_repetir",
+      "n": "Repetir la curva en 4 semanas «para confirmar» antes de tratar",
+      "min": 3,
+      "harm": {
+        "msg": "Con la curva de 75 g basta un valor alterado para el diagnóstico. Retrasar el tratamiento expone al feto a hiperglucemia y a crecimiento excesivo."
+      },
+      "effects": [
+        {
+          "when": [
+            "inicial",
+            "bitacora"
+          ],
+          "goto": "lga",
+          "note": "La paciente no regresa sino hasta las 35 semanas."
+        }
+      ],
+      "note": "Se le da cita."
+    }
+  ],
+  "diagnosis": {
+    "options": [
+      "Diabetes tipo 2 preexistente no diagnosticada (diabetes franca)",
+      "Glucosuria fisiológica del embarazo sin alteración de la glucosa",
+      "Intolerancia a la glucosa que requiere repetir la curva en 4 semanas",
+      "Diabetes gestacional diagnosticada con curva de 75 g",
+      "Diabetes tipo 1 de inicio durante el embarazo",
+      "Prediabetes gestacional sin indicación de tratamiento"
+    ],
+    "correct": 3
+  },
+  "disposition": {
+    "options": [
+      "Seguir su control prenatal habitual cada 4 semanas",
+      "Hospitalizar para iniciar un esquema intensivo de insulina",
+      "Interrumpir el embarazo a las 34 semanas por diabetes gestacional",
+      "Enviar solo a endocrinología y suspender el control obstétrico",
+      "Control de alto riesgo con nutrición, educación y revisión frecuente de la bitácora (presencial o por telemedicina)"
+    ],
+    "correct": 4,
+    "why": "La diabetes gestacional se maneja de forma ambulatoria con un equipo (obstetricia, nutrición, educación en diabetes), revisando con frecuencia la bitácora para agregar insulina en cuanto no se alcancen las metas. Combinar la telemedicina con las consultas presenciales mejora los desenlaces."
+  },
+  "scoring": {
+    "critical": [
+      {
+        "label": "Identificar los factores de riesgo (macrosomía previa, antecedente familiar)",
+        "a": [
+          "h2",
+          "h3"
+        ],
+        "by": 15
+      },
+      {
+        "label": "Tamizar con la curva de 75 g a las 24–28 semanas",
+        "a": [
+          "t_ctog",
+          "t_50g"
+        ],
+        "by": 20
+      },
+      {
+        "label": "Iniciar la terapia médica nutricia y la actividad física",
+        "a": [
+          "r_mnt"
+        ],
+        "by": 40
+      },
+      {
+        "label": "Enseñar el automonitoreo con metas de embarazo",
+        "a": [
+          "r_glucometria"
+        ],
+        "by": 40
+      },
+      {
+        "label": "Agregar insulina al no alcanzar las metas",
+        "a": [
+          "r_insulina"
+        ],
+        "by": 80
+      },
+      {
+        "label": "Programar la curva posparto y el tamizaje de por vida",
+        "a": [
+          "r_postparto"
+        ]
+      }
+    ],
+    "avoid": [
+      {
+        "state": "lga",
+        "label": "Evitó el crecimiento fetal excesivo y el polihidramnios"
+      }
+    ]
+  },
+  "debrief": {
+    "summary": "Embarazada de 26 semanas con obesidad, un hijo macrosómico previo y antecedente familiar de diabetes. La curva de 75 g muestra 97, 192 y 160 mg/dL: diabetes gestacional. Se trata primero con nutrición, actividad física y automonitoreo; como a las 2 semanas no alcanza la meta de ayuno, se agrega insulina, el fármaco preferido en el embarazo.",
+    "points": [
+      "Antes de las 15 semanas, tamiza con los criterios habituales a quien tenga factores de riesgo, para detectar diabetes preexistente. A todas las demás tamízalas para diabetes gestacional a las 24–28 semanas.",
+      "Estrategia de un paso: curva de 75 g en ayuno (al menos 8 h), con glucosa en ayuno, a la 1 h y a las 2 h. Basta un valor ≥92, ≥180 o ≥153 mg/dL.",
+      "Estrategia de dos pasos: carga de 50 g sin ayuno; si a la hora es mayor de 130–140 mg/dL, se hace una curva de 100 g (Carpenter-Coustan: dos valores ≥95, 180, 155 o 140 mg/dL).",
+      "La HbA1c es más baja en el embarazo y no diagnostica diabetes gestacional. La meta de HbA1c en el embarazo es menor de 6 % si se logra sin hipoglucemia.",
+      "Metas de glucosa: ayuno menor de 95 mg/dL y, además, 1 h posprandial menor de 140 mg/dL o 2 h menor de 120 mg/dL.",
+      "La terapia médica nutricia y la actividad física son el tratamiento inicial: entre el 70 y el 85 % de las pacientes alcanzan las metas solo con ellas. Usa carbohidratos de calidad; no los sustituyas por grasa.",
+      "Si no se alcanzan las metas, se agrega insulina. La metformina y la glibenclamida no son de primera línea porque cruzan la placenta, y los demás fármacos no insulínicos no se recomiendan.",
+      "Posparto: curva de 75 g a las 4–12 semanas con criterios de no embarazada y, después, tamizaje de por vida cada 1–3 años. Si tiene prediabetes y sobrepeso: estilo de vida intensivo o metformina."
+    ],
+    "refs": [
+      "American Diabetes Association Professional Practice Committee for Diabetes. 15. Management of diabetes in pregnancy: Standards of Care in Diabetes—2027. Diabetes Care 2027;50(Suppl. 1):S362–S382. https://doi.org/10.2337/dc27-S015",
+      "American Diabetes Association Professional Practice Committee for Diabetes. 2. Diagnosis and classification of diabetes: Standards of Care in Diabetes—2027. Diabetes Care 2027;50(Suppl. 1):S27–S52. https://doi.org/10.2337/dc27-S002"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Con la estrategia de un paso (curva de 75 g), ¿qué valores diagnostican diabetes gestacional?",
+      "options": [
+        "Ayuno ≥126, 2 h ≥200 mg/dL",
+        "Dos valores: ayuno ≥95, 1 h ≥180, 2 h ≥155",
+        "Uno o más: ayuno ≥92, 1 h ≥180, 2 h ≥153",
+        "Solo 2 h ≥140 mg/dL"
+      ],
+      "correct": 2,
+      "why": "Tabla 2.9: en la estrategia de un paso basta un solo valor igual o mayor que 92 mg/dL en ayuno, 180 mg/dL a la hora o 153 mg/dL a las 2 h. Los valores 95, 180, 155 y 140 corresponden a la curva de 100 g (Carpenter-Coustan)."
+    },
+    {
+      "q": "Paciente con diabetes gestacional que tras 2 semanas de nutrición y ejercicio mantiene ayunos de 100–108 mg/dL. ¿Cuál es el siguiente paso?",
+      "options": [
+        "Iniciar insulina",
+        "Iniciar glibenclamida",
+        "Iniciar metformina",
+        "Esperar 4 semanas más con la dieta"
+      ],
+      "correct": 0,
+      "why": "La insulina es el fármaco preferido en la diabetes gestacional (recomendación 15.16). La metformina y la glibenclamida cruzan la placenta y no son de primera línea (15.19)."
+    },
+    {
+      "q": "¿Cuál es el seguimiento metabólico adecuado después del parto en una mujer que tuvo diabetes gestacional?",
+      "options": [
+        "Glucosa en ayuno a los 6 meses y, si es normal, alta",
+        "HbA1c a las 2 semanas del parto",
+        "No requiere seguimiento si la glucosa se normalizó al nacer el bebé",
+        "Curva de 75 g a las 4–12 semanas y tamizaje cada 1–3 años de por vida"
+      ],
+      "correct": 3,
+      "why": "Recomendaciones 15.28 y 15.29: curva de 75 g a las 4–12 semanas posparto con criterios de no embarazada y tamizaje de diabetes o prediabetes de por vida cada 1–3 años."
+    }
+  ]
+}
