@@ -3076,7 +3076,68 @@ const sb=window.PULSO_SUPABASE||null;
 let profiles=ls.get(PK,[]),active=ls.get(AK,null),repo=[],shared=[];
 const me=()=>profiles.find(p=>p.id===active)||null;
 let mine=me()?me().cases:[];
-const saveAll=()=>ls.set(PK,profiles);
+let workspaceLoading=new Set(),workspaceLoaded=new Set(),workspaceSyncTimer=null,workspaceSyncBusy=false,workspaceSyncAgain=false,suppressWorkspaceSync=false;
+let workspaceMessage='Sincronización pendiente.';
+const workspacePayload=p=>({version:1,history:p.history||[],cases:p.cases||[],cards:p.cards||[]});
+function mergeWorkspaceList(remote,local,kind){
+  const key=x=>kind==='history'?(x.id||[x.caseId,x.date,x.score].join('|')):kind==='cases'?(x.id||JSON.stringify(x).slice(0,180)):(x.id||[x.front,x.back].join('|'));
+  const out=[],seen=new Set();
+  for(const x of [...(Array.isArray(remote)?remote:[]),...(Array.isArray(local)?local:[])]){
+    if(!x||typeof x!=='object')continue;
+    const k=key(x);if(seen.has(k))continue;seen.add(k);out.push(x);
+  }
+  return out;
+}
+async function pushCloudWorkspace(){
+  const p=me();if(!sb||!p?.cloud||!workspaceLoaded.has(p.id))return;
+  if(workspaceSyncBusy){workspaceSyncAgain=true;return}
+  workspaceSyncBusy=true;workspaceSyncAgain=false;
+  try{
+    const {data:{user},error:authError}=await sb.auth.getUser();
+    if(authError||!user||user.id!==p.id)throw authError||new Error('La sesión no corresponde a esta cuenta.');
+    const payload=workspacePayload(p),serialized=JSON.stringify(payload);
+    if(new TextEncoder().encode(serialized).length>4*1024*1024)throw new Error('El espacio de trabajo supera 4 MB. Tus datos siguen guardados en este dispositivo; moveremos archivos e imágenes a Storage en una etapa posterior.');
+    const {error}=await sb.from('user_workspaces').upsert({user_id:p.id,data:payload,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+    if(error)throw error;
+    workspaceMessage='Sincronizado con tu cuenta.';
+  }catch(err){workspaceMessage='No se pudo sincronizar: '+(err?.message||'error desconocido');console.warn('Pulso workspace sync:',err)}
+  finally{
+    workspaceSyncBusy=false;
+    const m=document.querySelector('#wsmsg');if(m)m.textContent=workspaceMessage;
+    if(workspaceSyncAgain){workspaceSyncAgain=false;queueWorkspaceSync()}
+  }
+}
+function queueWorkspaceSync(){
+  const p=me();if(!p?.cloud||!workspaceLoaded.has(p.id)||suppressWorkspaceSync)return;
+  clearTimeout(workspaceSyncTimer);workspaceSyncTimer=setTimeout(()=>pushCloudWorkspace(),700);
+}
+async function loadCloudWorkspace(p){
+  if(!sb||!p?.cloud||workspaceLoading.has(p.id)||workspaceLoaded.has(p.id))return;
+  workspaceLoading.add(p.id);workspaceMessage='Buscando tus datos sincronizados…';
+  try{
+    const {data,error}=await sb.from('user_workspaces').select('data,updated_at').eq('user_id',p.id).maybeSingle();
+    if(error)throw error;
+    const remote=data?.data||{};
+    suppressWorkspaceSync=true;
+    p.history=mergeWorkspaceList(remote.history,p.history,'history');
+    p.cases=mergeWorkspaceList(remote.cases,p.cases,'cases');
+    p.cards=mergeWorkspaceList(remote.cards,p.cards,'cards');
+    if(me()?.id===p.id)mine=p.cases;
+    ls.set(PK,profiles);
+    suppressWorkspaceSync=false;
+    workspaceLoaded.add(p.id);
+    workspaceMessage=data?'Datos de tu cuenta cargados.':'Preparado para sincronizar tus datos.';
+    queueWorkspaceSync();
+  }catch(err){
+    suppressWorkspaceSync=false;
+    workspaceMessage='No se pudieron cargar los datos sincronizados: '+(err?.message||'error desconocido');
+    console.warn('Pulso workspace load:',err);
+  }finally{
+    workspaceLoading.delete(p.id);
+    const m=document.querySelector('#wsmsg');if(m)m.textContent=workspaceMessage;
+  }
+}
+const saveAll=()=>{const ok=ls.set(PK,profiles);if(ok)queueWorkspaceSync();return ok};
 const saveMine=()=>{const p=me();if(p){p.cases=mine;saveAll()}};
 const legacy=ls.get(KEY,[]);
 const othersPublic=()=>profiles.filter(p=>p.id!==active).flatMap(p=>(p.cases||[]).filter(c=>c._pub));
@@ -4084,8 +4145,24 @@ function auth(mode='in',then){
  }catch(err){say(/invalid login credentials/i.test(err.message)?'Correo o contraseña incorrectos.':/email not confirmed/i.test(err.message)?'Confirma tu correo antes de entrar.':err.message||'Ocurrió un error.')}finally{if(document.body.contains(ov))btn.disabled=false}};q('#em')?.focus()};
  document.body.append(ov);draw();
 }
-function cloudLogin(user){let p=profiles.find(x=>x.id===user.id);const name=user.user_metadata?.display_name||user.email?.split('@')[0]||'Usuario';if(!p){p={id:user.id,name,email:user.email||'',created:user.created_at||new Date().toISOString(),history:[],cases:[],cloud:true};profiles.push(p)}else{p.name=name;p.email=user.email||p.email;p.cloud=true;p.history=p.history||[];p.cases=p.cases||[]}saveAll();login(p)}
-function cloudProfile(p){stopMon();S=null;app.dataset.view='me';scrollTo(0,0);app.innerHTML=`<section class="band"><p class="eyebrow">Cuenta Pulso</p><h1>${esc(p.name)}</h1><p class="mute">${esc(p.email)} · Cuenta sincronizada</p><div class="modal" style="position:static;margin-top:24px;max-height:none;box-shadow:none"><h2>Cambiar contraseña</h2><form id="cpw"><label class="fld">Nueva contraseña<input id="npw" type="password" minlength="8" required></label><label class="fld">Repite la contraseña<input id="npw2" type="password" minlength="8" required></label><p class="msg" id="cmsg"></p><div class="row"><button class="pri" type="submit">Actualizar contraseña</button><button type="button" class="ghost" id="cout">Cerrar sesión</button></div></form></div><p class="small mute">Historial y casos personalizados conservados en este navegador; sincronización de ese contenido pendiente.</p><button id="cback">Volver a la biblioteca</button></section>`;$('#cback').onclick=lib;$('#cout').onclick=async()=>{const {error}=await sb.auth.signOut();if(error){$('#cmsg').textContent=error.message;return}active=null;ls.set(AK,null);mine=[];nav();lib()};$('#cpw').onsubmit=async e=>{e.preventDefault();const m=$('#cmsg'),v=$('#npw').value;if(v.length<8||v!==$('#npw2').value){m.textContent='Las contraseñas deben coincidir y tener al menos 8 caracteres.';return}const {error}=await sb.auth.updateUser({password:v});m.textContent=error?error.message:'Contraseña actualizada.';if(!error)e.target.reset()}}
+function cloudLogin(user){let p=profiles.find(x=>x.id===user.id);const name=user.user_metadata?.display_name||user.email?.split('@')[0]||'Usuario';if(!p){p={id:user.id,name,email:user.email||'',created:user.created_at||new Date().toISOString(),history:[],cases:[],cloud:true};profiles.push(p)}else{p.name=name;p.email=user.email||p.email;p.cloud=true;p.history=p.history||[];p.cases=p.cases||[]}saveAll();login(p);loadCloudWorkspace(p)}
+function cloudProfile(p){
+  stopMon();S=null;app.dataset.view='me';scrollTo(0,0);
+  const candidates=profiles.filter(x=>!x.cloud&&x.id!==p.id&&((x.history||[]).length||(x.cases||[]).length||(x.cards||[]).length));
+  const importOptions=candidates.map(x=>`<option value="${esc(x.id)}">${esc(x.name)} · ${(x.history||[]).length} resultados · ${(x.cases||[]).length} casos</option>`).join('')+(legacy.length?'<option value="__legacy__">Datos antiguos · '+legacy.length+' casos</option>':'');
+  const importPanel=importOptions?`<div class="modal" style="position:static;margin-top:18px;max-height:none;box-shadow:none"><h2>Importar datos de este navegador</h2><p class="small mute">Puedes incorporar el historial, los casos personalizados y las tarjetas de un perfil local. El perfil original no se elimina ni se modifica.</p><label class="fld">Perfil de origen<select id="wsource">${importOptions}</select></label><button type="button" class="pri" id="wimport">Importar y sincronizar</button></div>`:'';
+  app.innerHTML=`<section class="band"><p class="eyebrow">Cuenta Pulso</p><h1>${esc(p.name)}</h1><p class="mute">${esc(p.email)} · Cuenta sincronizada</p><div class="modal" style="position:static;margin-top:24px;max-height:none;box-shadow:none"><h2>Cambiar contraseña</h2><form id="cpw"><label class="fld">Nueva contraseña<input id="npw" type="password" minlength="8" required></label><label class="fld">Repite la contraseña<input id="npw2" type="password" minlength="8" required></label><p class="msg" id="cmsg"></p><div class="row"><button class="pri" type="submit">Actualizar contraseña</button><button type="button" class="ghost" id="cout">Cerrar sesión</button></div></form></div>${importPanel}<p class="small mute" id="wsmsg">${esc(workspaceMessage)}</p><button id="cback">Volver a la biblioteca</button></section>`;
+  $('#cback').onclick=lib;
+  $('#cout').onclick=async()=>{const {error}=await sb.auth.signOut();if(error){$('#cmsg').textContent=error.message;return}active=null;ls.set(AK,null);mine=[];nav();lib()};
+  $('#cpw').onsubmit=async e=>{e.preventDefault();const m=$('#cmsg'),v=$('#npw').value;if(v.length<8||v!==$('#npw2').value){m.textContent='Las contraseñas deben coincidir y tener al menos 8 caracteres.';return}const {error}=await sb.auth.updateUser({password:v});m.textContent=error?error.message:'Contraseña actualizada.';if(!error)e.target.reset()};
+  $('#wimport')?.addEventListener('click',()=>{
+    const id=$('#wsource').value,src=id==='__legacy__'?null:profiles.find(x=>x.id===id);
+    if(id==='__legacy__'){p.cases=mergeWorkspaceList(p.cases,legacy,'cases');}
+    else if(src){p.history=mergeWorkspaceList(p.history,src.history,'history');p.cases=mergeWorkspaceList(p.cases,src.cases,'cases');p.cards=mergeWorkspaceList(p.cards,src.cards,'cards');}
+    if(me()?.id===p.id)mine=p.cases;
+    saveAll();workspaceMessage='Datos locales incorporados. Sincronizando…';$('#wsmsg').textContent=workspaceMessage;queueWorkspaceSync();
+  });
+}
 
 function imgManager(c){
   const ov=document.createElement('div');ov.className='overlay';
