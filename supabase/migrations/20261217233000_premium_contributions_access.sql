@@ -62,6 +62,11 @@ alter table public.case_submissions enable row level security;
 alter table public.contribution_credits enable row level security;
 alter table public.case_entitlements enable row level security;
 
+drop policy if exists premium_case_catalog_metadata_read on public.case_catalog;
+create policy premium_case_catalog_metadata_read
+  on public.case_catalog for select to anon, authenticated
+  using (is_published = true and access_tier = 'premium');
+
 drop policy if exists case_submissions_read_own_or_admin on public.case_submissions;
 create policy case_submissions_read_own_or_admin
   on public.case_submissions for select to authenticated
@@ -119,6 +124,14 @@ create policy case_submission_read_own_folder
       (storage.foldername(name))[1] = (select auth.uid())::text
       or exists (select 1 from public.profiles p where p.id = (select auth.uid()) and p.is_admin = true)
     )
+  );
+
+drop policy if exists case_submission_delete_own_folder on storage.objects;
+create policy case_submission_delete_own_folder
+  on storage.objects for delete to authenticated
+  using (
+    bucket_id = 'case-submissions'
+    and (storage.foldername(name))[1] = (select auth.uid())::text
   );
 
 -- Sólo el equipo con profiles.is_admin=true puede resolver una aportación.
