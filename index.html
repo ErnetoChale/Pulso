@@ -3381,7 +3381,7 @@ function lib(){
   const best=id=>{const s=(me()?.history||[]).filter(x=>x.caseId===id);return s.length?Math.max(...s.map(x=>x.score)):null};
   const list=all(),pad=n=>String(n).padStart(2,'0');
   // Catálogo controlado: los filtros muestran especialidades, no diagnósticos ni procedimientos.
-  const specialtyKey=s=>String(s||'').trim().toLocaleLowerCase('es').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/\\s+/g,' ');
+  const specialtyKey=s=>String(s||'').trim().toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');
   const specialtyAliases={
     cardiologia:'Cardiología',cardio:'Cardiología','cardiologia preventiva':'Cardiología','cardiologia critica':'Cardiología',
     oncologia:'Oncología',onco:'Oncología','oncologia toracica':'Oncología',
@@ -3415,14 +3415,14 @@ function lib(){
   };
   const tags=c=>{
     const raw=String(c.specialty||'General').trim();
-    const parts=raw.split(/\\s*(?:[·/,;+|]|\\by\\b)\\s*/i).map(s=>s.trim()).filter(Boolean);
+    const parts=raw.split(/\s*(?:[·/,;+|]|\by\b)\s*/i).map(s=>s.trim()).filter(Boolean);
     const result=[];
     parts.forEach(part=>{
       const key=specialtyKey(part);
       const canonical=specialtyAliases[key]||topicAliases[key];
       if(canonical)result.push(canonical);
       else {
-        const words=key.split(/\\s+/).filter(Boolean);
+        const words=key.split(/\s+/).filter(Boolean);
         const mapped=words.map(w=>specialtyAliases[w]||topicAliases[w]).filter(Boolean);
         if(mapped.length===words.length&&words.length>1)result.push(...mapped);
         else result.push('General');
