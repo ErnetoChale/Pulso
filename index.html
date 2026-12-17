@@ -4484,6 +4484,25 @@ function plans(){
       </article>
     </div>
     <div class="plan-note"><b>Transparencia:</b> los planes Pro e Institucional son propuestas de desarrollo. Pulso no procesa pagos ni activa funciones de suscripción en este momento. La evolución de los planes dependerá de pruebas con estudiantes y docentes.</div>
+    <section class="sponsor-panel" id="support-pulso" style="margin:28px 0;align-items:center">
+      <div>
+        <p class="eyebrow">Apoyo voluntario</p>
+        <h2>Apoya a Pulso</h2>
+        <p class="mute">Tu contribución ayuda a cubrir herramientas de desarrollo, revisión académica y creación de nuevos casos clínicos. Cualquier cantidad es bienvenida.</p>
+        <p class="small mute">La aportación es voluntaria y no otorga acceso Premium ni beneficios de suscripción.</p>
+      </div>
+      <div>
+        <h3>Transferencia SPEI</h3>
+        <p class="small mute">Banco: BBVA</p>
+        <p class="small mute" style="margin-bottom:6px">CLABE interbancaria</p>
+        <div class="row" style="align-items:center;gap:8px;flex-wrap:wrap">
+          <code id="support-clabe" style="font-size:15px;letter-spacing:.04em;overflow-wrap:anywhere">012180015000044189</code>
+          <button class="pri" type="button" id="support-copy">Copiar CLABE</button>
+        </div>
+        <p class="small mute" id="support-copy-status" role="status" aria-live="polite" style="margin-top:8px">Puedes aportar la cantidad que desees. En el concepto escribe «APOYO PULSO».</p>
+        <p class="small mute">Antes de confirmar, tu aplicación bancaria podría mostrar el nombre registrado del beneficiario.</p>
+      </div>
+    </section>
     <section class="sponsor-panel">
       <div>
         <p class="eyebrow">Alianzas y difusión</p>
@@ -4518,6 +4537,13 @@ function plans(){
   const back=()=>lib();
   const a=document.getElementById('plans-cases'),b=document.getElementById('plans-cases-bottom');
   if(a)a.onclick=back;if(b)b.onclick=back;
+  const supportCopy=document.getElementById('support-copy');
+  if(supportCopy)supportCopy.onclick=async()=>{
+    const value=document.getElementById('support-clabe')?.textContent?.trim()||'';
+    const status=document.getElementById('support-copy-status');
+    try{await navigator.clipboard.writeText(value);if(status)status.textContent='CLABE copiada. Verifica los datos antes de confirmar tu transferencia.'}
+    catch(e){if(status)status.textContent='No fue posible copiar automáticamente. Selecciona y copia la CLABE manualmente.'}
+  };
 }
 
 $('#nav-lib').onclick=lib;$('#nav-notes').onclick=notebook;$('#nav-add').onclick=add;$('#nav-plans').onclick=plans;const fp=$('#footer-plans');if(fp)fp.onclick=e=>{e.preventDefault();plans()};$('#nav-me').onclick=()=>me()?profile():auth('in');
