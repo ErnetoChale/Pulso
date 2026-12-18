@@ -190,7 +190,7 @@ Pulso contempla un modelo freemium, sujeto a validación con estudiantes, docent
 - **Pulso Pro:** propuesta de precio piloto de referencia de **$69 MXN al mes**, todavía no habilitada. La propuesta contempla una biblioteca ampliada, rutas por especialidad, analítica de desempeño, herramientas avanzadas del cuaderno y práctica orientada a ENARM.
 - **Pulso Institucional:** licencias por grupo, semestre o institución, con desarrollo futuro de panel docente, seguimiento de cohortes, reportes agregados y casos personalizados. Se cotizará de acuerdo con el alcance.
 
-La página «Planes» de la aplicación presenta estas propuestas. No existe actualmente procesamiento de pagos ni una suscripción activa. La cifra de Pulso Pro es orientativa y deberá validarse antes de ofrecerse comercialmente.
+Estas propuestas ya no se muestran en la aplicación (se retiró la página «Planes»). No existe actualmente procesamiento de pagos ni una suscripción activa. La cifra de Pulso Pro es orientativa y deberá validarse antes de ofrecerse comercialmente.
 
 ### Publicidad y patrocinio
 
