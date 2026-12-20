@@ -1833,7 +1833,7 @@ pre{font-size:12.5px;line-height:1.65}
 }
 
  
-/* Pulso · sala clínica: composición final por áreas funcionales */
+/* Pulso · sala clínica: paciente al centro y consola unificada */
 .fc-sim .fc-bar{background:#172b43;min-height:72px;padding:12px clamp(18px,3vw,42px);gap:22px}
 .fc-sim .fc-case{min-width:54px;padding-right:18px;border-right:1px solid #ffffff35}
 .fc-sim .fc-case small{font-size:10px;letter-spacing:.12em;text-transform:uppercase}
@@ -1841,55 +1841,56 @@ pre{font-size:12.5px;line-height:1.65}
 .fc-sim .fc-title h1{font-size:clamp(17px,1.6vw,22px);font-weight:620;letter-spacing:-.025em}
 .fc-sim .fc-title span{margin-top:5px;font-size:12px;color:#c3d0df}
 .fc-sim .fc-clock{padding:0 12px}
-.fc-sim .fc-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,390px);gap:18px;max-width:1680px;margin:0 auto;padding:22px clamp(16px,2.6vw,38px) 30px;align-items:start;background:#f4f6f8;min-height:calc(100dvh - 72px)}
-.fc-sim .fc-sim-visual{position:relative;display:flex;flex-direction:column;min-width:0;min-height:690px;border:1px solid #dce3e9;border-radius:10px;background:#fff;overflow:hidden}
-.fc-sim .fc-visual-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 20px;border-bottom:1px solid #e8edf1}
+.fc-sim .fc-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:1500px;margin:0 auto;padding:20px clamp(16px,3vw,42px) 30px;background:#f3f5f7;min-height:calc(100dvh - 72px)}
+.fc-sim .fc-sim-visual{position:relative;display:flex;flex-direction:column;min-width:0;border:1px solid #dce3e9;border-radius:10px;background:#fff;overflow:hidden}
+.fc-sim .fc-visual-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid #e8edf1}
 .fc-sim .fc-visual-head>div,.fc-sim .fc-console-heading>div{display:grid;gap:4px}
 .fc-sim .fc-visual-head strong,.fc-sim .fc-console-heading strong{font-size:14px;font-weight:650;color:#23364b}
 .fc-sim .fc-kicker{display:block;color:#78899a;font-size:9px;font-weight:750;letter-spacing:.12em;line-height:1.2}
 .fc-sim .fc-live{display:inline-flex;align-items:center;gap:7px;color:#52677c;font-size:10px;font-weight:650;white-space:nowrap}
 .fc-sim .fc-live i{width:7px;height:7px;border-radius:50%;background:#23966d;display:inline-block}
-.fc-sim .fc-sim-visual .scene{position:relative;inset:auto;flex:1;min-height:480px;display:grid;place-items:center;margin:0;padding:18px;background:#edf1f4;overflow:hidden}
-.fc-sim .fc-sim-visual .scene>svg.clean-scene{display:block;width:min(100%,1040px);height:auto;max-height:100%;object-fit:contain}
-.fc-sim .fc-people{position:absolute;left:18px;right:18px;bottom:58px;display:flex;justify-content:space-between;pointer-events:none}
+.fc-sim .fc-patient-stage{position:relative;display:flex;flex-direction:column;align-items:center;min-height:480px;padding:12px 18px 0;background:#edf1f4}
+.fc-sim .fc-stage-status{width:min(100%,1040px);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 4px 8px;color:#52677c;font-size:11px}
+.fc-sim .fc-sim-visual .scene{position:relative;inset:auto;flex:1;width:100%;min-height:420px;display:grid;place-items:center;margin:0;padding:10px;background:#edf1f4;overflow:hidden}
+.fc-sim .fc-sim-visual .scene>svg.clean-scene{display:block;width:min(100%,1080px);height:auto;max-height:100%;object-fit:contain}
+.fc-sim .fc-people{position:absolute;left:clamp(16px,5vw,64px);right:clamp(16px,5vw,64px);bottom:54px;display:flex;justify-content:space-between;pointer-events:none}
 .fc-sim .fc-person{position:static;display:flex;align-items:center;gap:9px;padding:7px 10px;border:1px solid #dce3e9;border-radius:7px;background:#fff;pointer-events:auto;box-shadow:0 2px 8px #1c33450b}
 .fc-sim .fc-person svg{width:34px;height:34px;border:0;box-shadow:none}
 .fc-sim .fc-person span{padding:0;border:0;background:transparent;box-shadow:none;color:#42576c;font-size:11px}
-.fc-sim .fc-visual-foot{display:flex;justify-content:space-between;gap:12px;padding:11px 18px;color:#8795a3;font-size:9px;letter-spacing:.06em;border-top:1px solid #e8edf1}
-.fc-sim .fc-console{display:grid;gap:12px;min-width:0}
-.fc-sim .fc-console-monitor,.fc-sim .fc-now,.fc-sim .fc-console-tools,.fc-sim .fc-pill{position:static;inset:auto;translate:none;width:auto;max-width:none;margin:0;padding:15px;border:1px solid #dce3e9;border-radius:9px;background:#fff;box-shadow:none}
-.fc-sim .fc-console-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-.fc-sim .fc-monitor{position:static;width:100%;max-width:none;margin:0;padding:10px;border-radius:6px;background:#101c2a;border:1px solid #26394f;box-shadow:none}
+.fc-sim .fc-visual-foot{width:100%;display:flex;justify-content:space-between;gap:12px;padding:10px 18px;color:#8795a3;font-size:9px;letter-spacing:.04em;border-top:1px solid #e0e6eb;background:#fff}
+.fc-sim .fc-console{display:grid;gap:10px;min-width:0}
+.fc-sim .fc-console-top{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:10px;align-items:stretch}
+.fc-sim .fc-console-monitor,.fc-sim .fc-now,.fc-sim .fc-console-tools{position:static;inset:auto;translate:none;width:auto;max-width:none;min-width:0;margin:0;padding:14px;border:1px solid #dce3e9;border-radius:9px;background:#fff;box-shadow:none}
+.fc-sim .fc-console-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.fc-sim .fc-monitor{position:static;width:100%;max-width:none;margin:0;padding:9px;border-radius:6px;background:#101c2a;border:1px solid #26394f;box-shadow:none}
 .fc-sim .fc-monitor .sim-monitor-title{display:flex;justify-content:space-between;gap:8px;margin-bottom:7px}
 .fc-sim .fc-monitor .mon{padding:4px;background:#101c2a}
-.fc-sim .fc-monitor .wave{height:66px}
+.fc-sim .fc-monitor .wave{height:58px}
 .fc-sim .fc-now p{margin:0;color:#33495f;font-size:13px;line-height:1.55}
 .fc-sim .fc-now .banner{margin-top:10px}
 .fc-sim .fc-last{margin-top:10px;border-radius:6px;font-size:11px}
-.fc-sim .fc-console-tools .fc-rail{position:static;inset:auto;transform:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.fc-sim .fc-console-tools .fc-tab,.fc-sim .fc-console-tools .fc-left .fc-tab,.fc-sim .fc-console-tools .fc-right .fc-tab{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;min-height:42px;max-height:none;padding:8px 9px;writing-mode:horizontal-tb;transform:none;border:1px solid #e0e6ec;border-radius:6px!important;background:#fff;color:#33495f;box-shadow:none;text-align:left;font-size:11px;white-space:normal}
+.fc-sim .fc-tool-hint{color:#8290a0;font-size:10px}
+.fc-sim .fc-tool-groups{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:start}
+.fc-sim .fc-tool-group{min-width:0}
+.fc-sim .fc-tool-label{display:block;margin:0 0 8px;color:#718196;font-size:9px;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+.fc-sim .fc-console-tools .fc-rail{position:static;inset:auto;transform:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.fc-sim .fc-console-tools .fc-tab,.fc-sim .fc-console-tools .fc-left .fc-tab,.fc-sim .fc-console-tools .fc-right .fc-tab{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;min-height:40px;max-height:none;padding:7px 9px;writing-mode:horizontal-tb;transform:none;border:1px solid #e0e6ec;border-radius:6px!important;background:#fff;color:#33495f;box-shadow:none;text-align:left;font-size:11px;white-space:normal}
 .fc-sim .fc-console-tools .fc-tab:hover,.fc-sim .fc-console-tools .fc-tab.active{border-color:#527ca7;background:#f0f5fa;color:#244e78}
 .fc-sim .fc-console-tools .fc-badge{position:static;margin:0;padding:2px 5px;border-radius:4px;font-size:9px;white-space:nowrap}
-.fc-sim .fc-console-tools .fc-handoff{grid-column:1/-1;justify-content:center;background:#203b59;color:#fff;border-color:#203b59;font-weight:700}
-.fc-sim .fc-console-heading-sub{margin-top:17px;padding-top:14px;border-top:1px solid #edf0f3}
-.fc-sim .fc-pill{display:grid;gap:9px}
-.fc-sim .fc-time-buttons{display:flex;flex-wrap:wrap;gap:6px}
-.fc-sim .fc-pill button{min-height:36px;min-width:0;padding:7px 10px;border:1px solid #dce3e9;border-radius:5px;background:#fff;color:#344b63;font-size:11px;font-weight:650}
-.fc-sim .fc-pill button:hover{background:#f0f5fa;color:#244e78}
+.fc-sim .fc-console-tools .fc-handoff{grid-column:auto;justify-content:center;background:#203b59;color:#fff;border-color:#203b59;font-weight:700}
+.fc-sim .fc-tool-time .fc-time-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.fc-sim .fc-tool-time button{min-height:38px;min-width:0;padding:7px 9px;border:1px solid #dce3e9;border-radius:5px;background:#fff;color:#344b63;font-size:11px;font-weight:650}
+.fc-sim .fc-tool-time button:hover{background:#f0f5fa;color:#244e78}
+.fc-sim .fc-tool-time #fin{grid-column:1/-1;background:#203b59;color:#fff;border-color:#203b59}
 .fc-sim .fc-toast{position:static;margin:0;padding:10px 12px;border:1px solid #b9d9ce;border-radius:7px;background:#f2faf6;color:#245b48}
 .fc-sim .fc-toast button{margin-left:auto}
-@media(max-width:1050px){
- .fc-sim .fc-workspace{grid-template-columns:minmax(0,1fr) 330px;gap:12px;padding:14px}
- .fc-sim .fc-sim-visual{min-height:640px}
-}
-@media(max-width:820px){
- .fc-sim .fc-workspace{grid-template-columns:minmax(0,1fr);padding:12px}
- .fc-sim .fc-sim-visual{min-height:0}
+@media(max-width:900px){
+ .fc-sim .fc-patient-stage{min-height:400px}
  .fc-sim .fc-sim-visual .scene{min-height:340px}
- .fc-sim .fc-people{bottom:50px}
- .fc-sim .fc-console{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
- .fc-sim .fc-console-monitor,.fc-sim .fc-console-tools{grid-column:1/-1}
- .fc-sim .fc-now,.fc-sim .fc-pill{grid-column:span 1}
+ .fc-sim .fc-console-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .fc-sim .fc-tool-groups{grid-template-columns:1fr 1fr}
+ .fc-sim .fc-tool-time{grid-column:1/-1}
+ .fc-sim .fc-tool-time .fc-time-buttons{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(max-width:560px){
  .fc-sim .fc-bar{gap:9px;padding:10px 12px;min-height:62px}
@@ -1901,15 +1902,21 @@ pre{font-size:12.5px;line-height:1.65}
  .fc-sim .fc-clock b{font-size:14px}
  .fc-sim .fc-workspace{padding:8px;gap:9px}
  .fc-sim .fc-visual-head{padding:12px}
- .fc-sim .fc-sim-visual .scene{min-height:250px;padding:7px}
+ .fc-sim .fc-patient-stage{min-height:300px;padding:10px 8px 0}
+ .fc-sim .fc-sim-visual .scene{min-height:260px;padding:5px}
  .fc-sim .fc-people{left:8px;right:8px;bottom:42px;gap:6px}
  .fc-sim .fc-person{gap:5px;padding:5px 6px}
  .fc-sim .fc-person svg{width:27px;height:27px}
  .fc-sim .fc-person span{font-size:9px}
+ .fc-sim .fc-stage-status{font-size:9px}
  .fc-sim .fc-visual-foot{padding:8px 10px;font-size:8px}
- .fc-sim .fc-console{grid-template-columns:minmax(0,1fr)}
- .fc-sim .fc-console-monitor,.fc-sim .fc-console-tools,.fc-sim .fc-now,.fc-sim .fc-pill{grid-column:1}
- .fc-sim .fc-console-tools .fc-rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fc-sim .fc-console-top{grid-template-columns:minmax(0,1fr)}
+ .fc-sim .fc-console-monitor,.fc-sim .fc-now{grid-column:1}
+ .fc-sim .fc-tool-groups{grid-template-columns:minmax(0,1fr)}
+ .fc-sim .fc-tool-time{grid-column:1}
+ .fc-sim .fc-tool-time .fc-time-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fc-sim .fc-console-tools{padding:12px}
+ .fc-sim .fc-tool-hint{display:none}
 }
 
 </style>
@@ -5010,35 +5017,41 @@ function renderSim(){
     <div class="fc-workspace">
       <main class="fc-sim-visual">
         <div class="fc-visual-head"><div><span class="fc-kicker">ÁREA DE ATENCIÓN</span><strong>Unidad de simulación clínica</strong></div><span class="fc-live"><i></i> Monitorización activa</span></div>
-        <div class="scene" id="scene">${sceneHTML()}</div>
-        <div class="fc-people">
-          <button class="fc-person fc-attending" data-window="record" title="Expediente y evolución">${avatar('#2f5f9e')}<span>Médico adscrito</span></button>
-          <button class="fc-person fc-nurse" data-window="nurse" title="Hablar con enfermería">${avatar('#3e8f7a')}<span>Enfermería</span></button>
+        <div class="fc-patient-stage">
+          <div class="fc-stage-status"><span class="fc-kicker">PACIENTE EN OBSERVACIÓN</span><span>${esc(s.label||S.st)}</span></div>
+          <div class="scene" id="scene">${sceneHTML()}</div>
+          <div class="fc-people">
+            <button class="fc-person fc-attending" data-window="record" title="Expediente y evolución">${avatar('#2f5f9e')}<span>Médico adscrito</span></button>
+            <button class="fc-person fc-nurse" data-window="nurse" title="Hablar con enfermería">${avatar('#3e8f7a')}<span>Enfermería</span></button>
+          </div>
+          <div class="fc-visual-foot"><span>ESCENA CLÍNICA</span><span>Seleccione al paciente o utilice la consola inferior</span></div>
         </div>
-        <div class="fc-visual-foot"><span>ESCENA CLÍNICA</span><span>Seleccione una zona o utilice las herramientas de atención</span></div>
       </main>
-      <aside class="fc-console">
-        <section class="fc-console-monitor">
-          <div class="fc-console-heading"><div><span class="fc-kicker">SIGNOS VITALES</span><strong>Monitor del paciente</strong></div><span class="fc-live"><i></i> En vivo</span></div>
-          <div class="sim-monitor-wrap fc-monitor${S.over?'':Math.max(...vLv(s.v))===2?' mon-crit':Math.max(...vLv(s.v))===1?' mon-warn':''}${S._flash?(S._flash=0,' mon-flash'):''}"><div class="sim-monitor-title"><span class="meta">Monitor</span><span class="small mute mon-st">${!S.over&&Math.max(...vLv(s.v))?'<i class="mon-dot" aria-hidden="true"></i>':''}${esc(s.label||S.st)}</span></div>
-            <div class="mon" role="group" aria-label="Monitor de signos vitales"><div class="scr"><div class="wave"><canvas id="cv"></canvas></div><div class="vit" id="vit"></div></div></div>${pendDock()}</div>
-        </section>
+      <section class="fc-console" aria-label="Consola de atención clínica">
+        <div class="fc-console-top">
+          <section class="fc-console-monitor">
+            <div class="fc-console-heading"><div><span class="fc-kicker">SIGNOS VITALES</span><strong>Monitor del paciente</strong></div><span class="fc-live"><i></i> En vivo</span></div>
+            <div class="sim-monitor-wrap fc-monitor${S.over?'':Math.max(...vLv(s.v))===2?' mon-crit':Math.max(...vLv(s.v))===1?' mon-warn':''}${S._flash?(S._flash=0,' mon-flash'):''}"><div class="sim-monitor-title"><span class="meta">Monitor</span><span class="small mute mon-st">${!S.over&&Math.max(...vLv(s.v))?'<i class="mon-dot" aria-hidden="true"></i>':''}${esc(s.label||S.st)}</span></div>
+              <div class="mon" role="group" aria-label="Monitor de signos vitales"><div class="scr"><div class="wave"><canvas id="cv"></canvas></div><div class="vit" id="vit"></div></div></div>${pendDock()}</div>
+          </section>
+          <section class="fc-now"><div class="fc-console-heading"><div><span class="fc-kicker">EVOLUCIÓN</span><strong>Estado actual</strong></div></div><p>${esc(s.d||'Sin cambios clínicos descritos.')}</p>${banner}
+            ${last&&last.k!=='s'?`<button class="fc-last" data-window="record"><b>${esc(last.title||'')}</b> ${esc(String(last.txt||'').slice(0,140))}${String(last.txt||'').length>140?'…':''}</button>`:''}</section>
+        </div>
         ${S._toast&&Date.now()-S._toast.at<6000&&!S.over?`<div class="fc-toast" role="status"><span class="ic" aria-hidden="true">✓</span><span><b>Resultado listo</b>${esc(S._toast.names.join(', '))}</span><button data-window="res">Ver</button></div>`:''}
-        <section class="fc-now"><div class="fc-console-heading"><div><span class="fc-kicker">EVOLUCIÓN</span><strong>Estado actual</strong></div></div><p>${esc(s.d||'Sin cambios clínicos descritos.')}</p>${banner}
-          ${last&&last.k!=='s'?`<button class="fc-last" data-window="record"><b>${esc(last.title||'')}</b> ${esc(String(last.txt||'').slice(0,140))}${String(last.txt||'').length>140?'…':''}</button>`:''}</section>
-        <section class="fc-console-tools"><div class="fc-console-heading"><div><span class="fc-kicker">FLUJO DE TRABAJO</span><strong>Atención del paciente</strong></div></div>
-          <nav class="fc-rail fc-left" aria-label="Atención del paciente">${left.map(([k,l,b])=>tab(k,l,b,S.over&&k!=='reason')).join('')}</nav>
-          <div class="fc-console-heading fc-console-heading-sub"><div><span class="fc-kicker">DIAGNÓSTICO Y APOYO</span><strong>Estudios y comunicación</strong></div></div>
-          <nav class="fc-rail fc-right" aria-label="Estudios y comunicación">${right.map(([k,l,b])=>tab(k,l,b,S.over&&k==='t')).join('')}
-            <button class="fc-tab fc-handoff" id="fin"><span>${S.over?'Ver retroalimentación':'Entrega'}</span></button></nav>
+        <section class="fc-console-tools">
+          <div class="fc-console-heading"><div><span class="fc-kicker">CONSOLA CLÍNICA</span><strong>Herramientas de atención</strong></div><span class="fc-tool-hint">Seleccione una acción para continuar</span></div>
+          <div class="fc-tool-groups">
+            <div class="fc-tool-group"><span class="fc-tool-label">Valoración y manejo</span><nav class="fc-rail fc-left" aria-label="Valoración y manejo">${left.map(([k,l,b])=>tab(k,l,b,S.over&&k!=='reason')).join('')}</nav></div>
+            <div class="fc-tool-group"><span class="fc-tool-label">Estudios y comunicación</span><nav class="fc-rail fc-right" aria-label="Estudios y comunicación">${right.map(([k,l,b])=>tab(k,l,b,S.over&&k==='t')).join('')}</nav></div>
+            <div class="fc-tool-group fc-tool-time"><span class="fc-tool-label">Tiempo y cierre</span><div class="fc-time-buttons">
+              <button data-window="record" title="Expediente" aria-label="Expediente">Expediente</button>
+              ${[5,15,30].map(m=>`<button data-wait="${m}" ${S.over?'disabled':''}>+${m} min</button>`).join('')}
+              ${pend&&!S.over?`<button data-wait="${Math.max(1,Math.min(...S.pending.map(x=>x.due))-S.t)}">Siguiente resultado</button>`:''}
+              <button class="fc-tab fc-handoff" id="fin"><span>${S.over?'Ver retroalimentación':'Entrega'}</span></button>
+            </div></div>
+          </div>
         </section>
-        <section class="fc-pill" role="group" aria-label="Tiempo y registro">
-          <span class="fc-kicker">CONTROL DEL TIEMPO</span>
-          <div class="fc-time-buttons"><button data-window="record" title="Expediente" aria-label="Expediente">Expediente</button>
-          ${[5,15,30].map(m=>`<button data-wait="${m}" ${S.over?'disabled':''}>+${m} min</button>`).join('')}
-          ${pend&&!S.over?`<button data-wait="${Math.max(1,Math.min(...S.pending.map(x=>x.due))-S.t)}">Siguiente resultado</button>`:''}</div>
-        </section>
-      </aside>
+      </section>
     </div>${simDrawerHTML()}</section>`;
   const lb=$('#fc-lib');if(lb)lb.onclick=()=>{stopMon();stopRT();lib()};
   if(S.window){const dr=app.querySelector('.sim-drawer'),bd=app.querySelector('.sim-drawer-backdrop');if(sameWin){dr&&dr.classList.add('still');bd&&bd.classList.add('still')}const nb=app.querySelector('.sim-drawer-body');if(nb&&keepTop)nb.scrollTop=keepTop;if(!sameWin&&dr){const f=dr.querySelector('.sim-close');f&&f.focus({preventScroll:true})}}
