@@ -1894,7 +1894,7 @@ pre{font-size:12.5px;line-height:1.65}
 .fc-tool-groups .fc-handoff{display:none}
 .fc-tools-section>.fc-handoff{display:block;width:100%;min-height:42px;margin-top:11px;padding:9px 12px;border:1px solid #274b75;border-radius:7px;background:#274b75;color:#fff;text-align:center;font-size:12px;font-weight:700}
 .fc-tools-section>.fc-handoff:hover{background:#1e3c60}
-.fc-side-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding:12px 0 0}
+.fc-side-footer{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:auto;padding:12px 0 0}
 .fc-side-clock{display:block;margin-top:2px;color:#263d59;font:700 17px var(--mono)}
 .fc-side-footer .fc-menu summary{padding:7px 9px;font-size:10px}
 .fc-toast{position:fixed;z-index:70;right:390px;bottom:24px;max-width:min(420px,calc(100vw - 32px));}
@@ -5070,7 +5070,6 @@ function renderSim(){
           <button class="fc-tab fc-handoff" id="fin"><span>${S.over?'Ver retroalimentación':'Entregar caso'}</span></button>
         </section>
         <section class="fc-side-footer">
-          <div><span class="fc-kicker">Tiempo de simulación</span><b class="fc-side-clock">${hhmm(S.t)}</b></div>
           <details class="fc-menu"><summary aria-label="Opciones de simulación">Opciones</summary><div class="fc-menu-pop">
             <label class="row small"><input type="checkbox" id="rt" ${S.rt?'checked':''} ${S.over?'disabled':''}>Reloj en tiempo real</label>
             <button class="sndbtn" id="snd" aria-pressed="${snd.on}">${snd.on?'Silenciar sonido':'Activar sonido'}</button>
