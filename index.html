@@ -1905,6 +1905,16 @@ pre{font-size:12.5px;line-height:1.65}
  .fc-sidebar{padding-left:14px}
  .fc-team{grid-template-columns:1fr}
 }
+@media(max-width:900px) and (min-width:761px){
+ .fc-stage{display:flex;flex-direction:column;gap:16px;height:auto;min-height:0;max-height:none;overflow:visible;padding:16px}
+ .fc-main{display:grid;grid-template-rows:minmax(340px,48vh) auto auto;gap:12px;padding:0}
+ .fc-main .scene{min-height:340px;max-height:48vh}
+ .sim-room-page .fc-main .scene>svg.clean-scene{width:100%;height:100%;max-height:48vh}
+ .fc-sidebar{display:flex;overflow:visible;padding:16px 0 0;border-left:0;border-top:1px solid #dce3eb}
+ .fc-team{grid-template-columns:1fr 1fr}
+ .fc-tool-groups{grid-template-columns:1fr 1fr}
+ .fc-toast{right:18px;bottom:18px}
+}
 @media(max-width:760px){
  .fc-bar{min-height:66px;gap:10px;padding:9px 12px}
  .fc-case{min-width:42px;padding-right:9px}
