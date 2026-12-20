@@ -1113,6 +1113,59 @@ body:has(#app[data-view="sim"]) .pulso-support-widget{display:none}
 @keyframes toast-in{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
 @media(max-width:900px){.fc-toast{top:12px}.fc-pchip .nm{max-width:140px}}
 @media(prefers-reduced-motion:reduce){.fc-monitor.mon-crit,.fc-monitor.mon-flash,.vit .v.lv2,.mon-dot,.fc-toast{animation:none!important}}
+
+/* Pulso visual system refresh — editorial, clinical, restrained */
+:root{
+  --bg:light-dark(#f6f8fa,#101a27);
+  --surface:light-dark(#ffffff,#172333);
+  --surface-2:light-dark(#eef2f5,#202f40);
+  --line:light-dark(#d9e1e8,#35465a);
+  --ink:light-dark(#1b2d40,#edf3f8);
+  --muted:light-dark(#657586,#a8b6c5);
+  --accent:light-dark(#245b83,#82b5d4);
+  --accent-strong:light-dark(#194766,#a5cbe0);
+  --accent-soft:light-dark(#e8f0f5,#20384b);
+  --success:light-dark(#347b70,#78b9a9);
+  --radius:10px;
+  --radius-sm:7px;
+}
+body{background:var(--bg)}
+.hero2::before{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 4%,transparent),transparent 78%);mask-image:none}
+.hero-pill{border-radius:6px;background:var(--surface);backdrop-filter:none;box-shadow:none}
+.hero-pill .live::after{display:none}
+.hero2 h1 em{background:none;color:var(--accent);-webkit-text-fill-color:var(--accent)}
+.hero-stats{gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:570px}
+.hero-stats li{min-width:0;flex:1;padding:13px 16px;border:0;border-right:1px solid var(--line);border-radius:0;background:transparent}
+.hero-stats li:last-child{border-right:0}
+.hero-stats b{font-size:24px;color:var(--accent)}
+.hero2 .row button,.prog-cta button,.cod .pri,.hero2 .who button{border-radius:7px}
+.hero2 .mini{transform:none;border-radius:9px;box-shadow:0 12px 32px #14284a18;border:1px solid #314a49}
+.hero2 .hero-vis:hover .mini{transform:none}
+.hero2 .mini .wavebox path{animation:none;stroke-dasharray:none;stroke-dashoffset:0}
+.fchip{animation:none;backdrop-filter:none;border-radius:7px;box-shadow:0 5px 18px #14284a12}
+.fchip.c1{left:-8px}
+.fchip.c2{right:-8px}
+.fchip.alert i,.fchip .live::after{animation:none}
+.hsec{padding-top:38px}
+.cod{border-radius:10px;box-shadow:none;background:var(--accent);color:#fff}
+.cod .bigic{opacity:.09}
+.steps li,.spec,.pstat,.badges,.prog-cta{border-radius:9px;box-shadow:none}
+.spec{background:var(--surface);transition:border-color .15s,background-color .15s}
+.spec:hover{transform:none;box-shadow:none;background:var(--accent-soft)}
+.spec .sic{border-radius:8px}
+.bento .card,.bento .card.big,.bento .card.wide{border-radius:9px;box-shadow:none}
+.bento .card:hover,.bento .card.big:hover,.bento .card.wide:hover{transform:none}
+.plan-card,.sponsor-panel,.panel,.state,.band-pt{border-radius:9px;box-shadow:none}
+button,.pill,.pillbtn{border-radius:7px}
+@media(max-width:640px){
+ .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hero-stats li{padding:10px 8px}
+ .hero2 .hero-vis{padding:16px 0}
+ .fchip{font-size:11px;padding:7px 9px}
+}
+@media(prefers-reduced-motion:reduce){
+ .fchip,.hero-pill .live::after,.hero2 .mini .wavebox path{animation:none!important}
+}
 </style>
 <script>
 (()=> {
