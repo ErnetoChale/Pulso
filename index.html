@@ -1334,6 +1334,230 @@ pre{font-size:12.5px;line-height:1.65}
  .spec .sic{width:30px;height:30px}
 }
 
+
+/* Pulso · etapa 2: biblioteca como catálogo clínico */
+.libsec{
+  padding:52px max(24px,calc((100vw - var(--content))/2)) 76px;
+  background:var(--bg);
+  border-top:1px solid var(--line);
+}
+.libhead{
+  grid-template-columns:minmax(0,1fr) minmax(280px,390px);
+  gap:32px;
+  align-items:end;
+}
+.libhead h2{
+  max-width:18ch;
+  margin:5px 0 0;
+  font-size:clamp(30px,3.6vw,43px)!important;
+  line-height:1.12;
+  letter-spacing:-.04em;
+  font-weight:720;
+}
+.libhead .eyebrow{
+  margin:0;
+  color:var(--accent);
+  font-size:11px;
+  font-weight:750;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+.libhead .search{
+  min-height:48px;
+  padding:0 15px;
+  border-radius:7px;
+  background:var(--surface);
+  box-shadow:none;
+}
+.libhead .search:focus-within{
+  outline:2px solid color-mix(in srgb,var(--accent) 24%,transparent);
+  border-color:var(--accent);
+}
+.libhead .search input{font-size:14px}
+.libhead .search input::placeholder{color:var(--muted);opacity:.85}
+.libsec .fbar{
+  grid-template-columns:minmax(0,1.35fr) minmax(230px,.65fr);
+  gap:10px;
+  margin-top:26px;
+  padding:0;
+  border:0;
+}
+.libsec .library-filter{
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:var(--surface);
+}
+.libsec .library-filter>summary{
+  min-height:66px;
+  padding:12px 15px;
+}
+.libsec .library-filter>summary:after{
+  width:23px;height:23px;flex-basis:23px;border-radius:5px;
+  content:'+';font-size:16px;
+}
+.libsec .library-filter[open]>summary:after{content:'−'}
+.libsec .library-filter>summary b{font-size:13px;font-weight:680}
+.libsec .library-filter>summary small{font-size:11px}
+.libsec .filter-current{font-size:11px;font-weight:600}
+.libsec .library-filter-content{padding:0 13px 12px}
+.libsec .specialty-options{gap:6px;max-height:190px}
+.libsec .library-filter .chip{
+  min-height:32px;padding:5px 9px;border-radius:5px;
+  font-size:12px;
+}
+.libsec .library-filter .chip small{
+  min-width:18px;height:18px;border-radius:4px;font-size:10px;
+}
+.libsec .library-filter .seg{margin-top:10px}
+.libsec .library-filter .seg button{min-height:30px;font-size:12px}
+.libsec .libtools{
+  margin-top:18px;padding:13px 0 0;
+  border-top:1px solid var(--line);
+}
+.libsec .libtools label{
+  display:flex;align-items:center;gap:9px;
+  font-size:12px;
+}
+.libsec .libtools select{
+  min-height:36px;border-radius:6px;font-size:12px;
+}
+.libsec .libtools .seg{border-radius:6px;background:var(--surface)}
+.libsec .libtools .seg button{min-height:30px;font-size:12px}
+.libsec .bento{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;
+  margin-top:18px;
+}
+.libsec .bento .card,
+.libsec .bento .card.big,
+.libsec .bento .card.wide{
+  grid-column:span 1;grid-row:auto;
+  min-width:0;min-height:236px;
+  padding:19px;
+  gap:9px;
+  border:1px solid var(--line);
+  border-top:2px solid color-mix(in srgb,var(--accent) 65%,var(--line));
+  border-radius:7px;
+  background:var(--surface);
+  box-shadow:none;
+}
+.libsec .bento .card.big{
+  grid-column:span 2;
+  min-height:250px;
+  padding:21px;
+  border-top-color:var(--accent);
+}
+.libsec .bento .card:hover,
+.libsec .bento .card.big:hover,
+.libsec .bento .card.wide:hover{
+  transform:none;
+  border-color:var(--accent);
+  border-top-color:var(--accent);
+  background:var(--surface);
+  box-shadow:0 8px 24px -20px #14284a55;
+}
+.libsec .bento .card .cbig{display:none}
+.libsec .bento .card .row:first-child{align-items:center!important}
+.libsec .bento .card .cic{
+  width:32px;height:32px;margin-right:8px;
+  border-radius:5px;background:var(--accent-soft);color:var(--accent);
+}
+.libsec .bento .card .num{
+  font:650 18px/1 var(--sans);
+  letter-spacing:-.03em;color:var(--muted);
+}
+.libsec .bento .card .tri{font-size:11px;font-weight:650}
+.libsec .bento .card .meta{
+  font-size:10px;letter-spacing:.075em;font-weight:750;
+}
+.libsec .bento .card h3{
+  font-size:19px;line-height:1.25;letter-spacing:-.025em;
+  font-weight:690;overflow-wrap:anywhere;
+}
+.libsec .bento .card.big h3{font-size:clamp(21px,2.2vw,26px);max-width:34ch}
+.libsec .bento .card>.mute{
+  color:var(--ink);font-size:13px;line-height:1.5;
+}
+.libsec .bento .card .intro{
+  max-width:65ch;margin:0;color:var(--muted);
+  font-size:13px;line-height:1.6;
+}
+.libsec .bento .card>.small{
+  font-size:11px;line-height:1.45;color:var(--muted);
+}
+.libsec .bento .card>.small b{color:var(--accent)}
+.libsec .bento .card>.row:last-child{
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px;
+  margin-top:auto;padding-top:13px!important;
+  border-top:1px solid var(--line);
+}
+.libsec .bento .card>.row:last-child button{
+  min-height:32px;padding:6px 9px;border-radius:5px;
+  font-size:11px;font-weight:650;
+}
+.libsec .bento .card>.row:last-child button.pri{
+  padding-inline:12px;background:var(--accent);border-color:var(--accent);color:#fff;
+}
+.libsec .bento .card>.row:last-child button[data-copy]{
+  border-color:transparent;color:var(--muted);
+}
+.libsec .bento .card>.row:last-child button[data-del]{
+  border-color:color-mix(in srgb,var(--danger) 28%,var(--line));color:var(--danger);
+}
+.libsec .bento.list-mode{
+  grid-template-columns:minmax(0,1fr);gap:7px;
+}
+.libsec .bento.list-mode .card,
+.libsec .bento.list-mode .card.big,
+.libsec .bento.list-mode .card.wide{
+  grid-column:1/-1;grid-row:auto;min-height:0;
+  grid-template-columns:minmax(0,1fr) auto;
+  padding:13px 16px;border:1px solid var(--line);
+  border-left:2px solid var(--accent);border-top:1px solid var(--line);
+  border-radius:6px;box-shadow:none;
+}
+.libsec .bento.list-mode .card>.row:last-child{
+  border-top:0;padding-top:0!important;
+}
+.libsec .empty{
+  grid-column:1/-1;padding:42px 20px;
+  border:1px dashed var(--line);border-radius:7px;
+  background:var(--surface);text-align:center;
+}
+@media(max-width:900px){
+  .libsec .libhead{grid-template-columns:minmax(0,1fr) minmax(240px,.9fr);gap:20px}
+  .libsec .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .libsec .bento .card.big{grid-column:span 2}
+  .libsec .fbar{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .libsec{padding:34px 16px 54px}
+  .libsec .libhead{grid-template-columns:1fr;gap:17px}
+  .libsec .libhead h2{font-size:clamp(29px,8vw,36px)!important}
+  .libsec .libhead .search{min-height:45px}
+  .libsec .fbar{grid-template-columns:1fr;gap:8px;margin-top:19px}
+  .libsec .library-filter>summary{min-height:58px}
+  .libsec .libtools{align-items:flex-start}
+  .libsec .libtools label{flex-wrap:wrap}
+  .libsec .bento{grid-template-columns:1fr;gap:9px;margin-top:14px}
+  .libsec .bento .card,
+  .libsec .bento .card.big,
+  .libsec .bento .card.wide{
+    grid-column:1;min-height:0;padding:16px;
+  }
+  .libsec .bento .card.big h3{font-size:21px}
+  .libsec .bento .card>.row:last-child{gap:5px}
+  .libsec .bento .card>.row:last-child button{font-size:11px}
+  .libsec .bento.list-mode .card,
+  .libsec .bento.list-mode .card.big,
+  .libsec .bento.list-mode .card.wide{
+    display:flex;gap:8px;padding:13px;
+  }
+  .libsec .bento.list-mode .card>.row:last-child{
+    border-top:1px solid var(--line);padding-top:10px!important;
+  }
+}
+
 </style>
 <script>
 (()=> {
