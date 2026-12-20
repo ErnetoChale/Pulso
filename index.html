@@ -5876,18 +5876,19 @@ async function mountPatient(root){
     // El modelo fuente está tumbado: convierte su eje longitudinal en el eje de la cama.
     model.rotation.set(0,0,0);
     model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.side=THREE.DoubleSide}}});
-    const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
-    // Innerscene entrega el cuerpo con longitud en Y, anchura en X y grosor en Z.
+    // Reorienta el GLB: eje longitudinal Y -> X (cama), grosor Z -> Y (vertical), anchura X -> Z.
+    const orient=new THREE.Matrix4().set(0,1,0,0, 0,0,1,0, 1,0,0,0, 0,0,0,1);
+    model.applyMatrix4(orient);
+    const bounds=new THREE.Box3().setFromObject(model),center=bounds.getCenter(new THREE.Vector3());
     model.position.sub(center);
-    model.rotation.set(Math.PI/2,0,-Math.PI/2);
     model.scale.setScalar(1);
     patient.add(model);scene.add(patient);
     patient.updateMatrixWorld(true);
     const fitted=new THREE.Box3().setFromObject(patient),dim=fitted.getSize(new THREE.Vector3());
-    const scale=Math.min(1.68/Math.max(dim.x,dim.z),.88/Math.max(dim.x,dim.z));
+    const scale=Math.min(1.68/dim.x,.88/dim.z);
     patient.scale.setScalar(scale);
     patient.updateMatrixWorld(true);
-    const box=new THREE.Box3().setFromObject(patient),pSize=box.getSize(new THREE.Vector3());
+    const box=new THREE.Box3().setFromObject(patient);
     patient.position.y=.70-box.min.y+.015;
     patient.position.x=-.02;
     camera.lookAt(0,.82,0);
@@ -5903,6 +5904,8 @@ async function mountPatient(root){
     console.warn('Pulso 3D: no fue posible cargar el modelo; se conserva la escena clínica de respaldo.',error);
     root.classList.add('is-fallback');
     status.textContent='Vista alternativa disponible';
+    if(observer)observer.disconnect();if(controls)controls.dispose();
+    if(renderer){renderer.dispose();renderer.domElement.remove()}
   }
   return ()=>{disposed=true;if(raf)cancelAnimationFrame(raf);if(observer)observer.disconnect();if(controls)controls.dispose();if(renderer){renderer.dispose();renderer.domElement.remove()}};
 }
