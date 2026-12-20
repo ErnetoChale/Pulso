@@ -1558,6 +1558,50 @@ pre{font-size:12.5px;line-height:1.65}
   }
 }
 
+
+/* Pulso · etapa 3: sala de simulación clínica
+   Ajustes exclusivamente visuales; se conservan estructura, controles y estados. */
+.fc-sim{font-family:var(--sans,inherit);color:var(--ink)}
+.fc-sim .fc-bar{min-height:64px;padding:10px max(20px,env(safe-area-inset-left,0px));background:#263d59;box-shadow:none}
+.fc-sim .fc-stage{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fc-sim .fc-stage .scene{background:var(--bg)}
+.fc-sim .fc-tab{min-width:42px;border:1px solid var(--line);border-radius:6px!important;background:var(--surface);color:var(--ink);box-shadow:none;font-family:var(--sans,inherit);font-size:13px;font-weight:650}
+.fc-sim .fc-tab:hover,.fc-sim .fc-tab.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);box-shadow:none}
+.fc-sim .fc-badge{border-radius:4px;background:var(--accent);font-size:10px}
+.fc-sim .fc-person svg{width:52px;height:52px;border:2px solid var(--surface);box-shadow:none}
+.fc-sim .fc-person span{border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--muted);box-shadow:none;font-size:11px;font-weight:600}
+.fc-sim .fc-monitor{border:1px solid #26394f;border-radius:7px;box-shadow:none}
+.fc-sim .fc-now{border:1px solid var(--line);border-radius:7px;background:var(--surface);box-shadow:none}
+.fc-sim .fc-last{border-radius:5px;background:var(--bg)}
+.fc-sim .fc-pill{gap:5px;padding:6px;border:1px solid var(--line);border-radius:7px;background:var(--surface);box-shadow:none;backdrop-filter:none}
+.fc-sim .fc-pill button{min-height:36px;min-width:38px;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--ink);font-family:var(--sans,inherit);font-size:12px;font-weight:650}
+.fc-sim .fc-pill button:hover{background:var(--accent-soft);color:var(--accent)}
+.fc-sim .sim-drawer{border-radius:0;box-shadow:-10px 0 28px #15243a12}
+.fc-sim .sim-drawer-head{padding:18px 20px}
+.fc-sim .sim-drawer-head h2{font-family:var(--sans,inherit);font-size:23px;font-weight:680;letter-spacing:-.025em}
+.fc-sim .sim-drawer-body{padding:16px 20px 26px}
+@media(max-width:900px){
+ .fc-sim .fc-stage{border:1px solid var(--line);border-radius:7px;gap:9px;padding:10px}
+ .fc-sim .fc-stage .scene{border:1px solid var(--line);border-radius:5px}
+ .fc-sim .fc-monitor,.fc-sim .fc-now,.fc-sim .fc-pill{border-radius:6px}
+ .fc-sim .fc-tab,.fc-sim .fc-left .fc-tab,.fc-sim .fc-right .fc-tab{min-height:44px;border-radius:5px!important;box-shadow:none}
+}
+@media(max-width:640px){
+ .fc-sim .fc-bar{gap:10px;padding-inline:12px}
+ .fc-sim .fc-case b{font-size:18px}
+ .fc-sim .fc-title h1{font-size:16px}
+ .fc-sim .fc-title span{font-size:10px}
+ .fc-sim .fc-stage{padding:7px;gap:7px}
+ .fc-sim .fc-stage .scene{grid-row:3}
+ .fc-sim .fc-now{grid-row:4}
+ .fc-sim .fc-pill{grid-row:2}
+ .fc-sim .fc-rail{grid-row:5}
+ .fc-sim .fc-tab,.fc-sim .fc-left .fc-tab,.fc-sim .fc-right .fc-tab{min-height:42px;padding:8px 9px;font-size:12px}
+ .fc-sim .sim-drawer-head{padding:15px 16px}
+ .fc-sim .sim-drawer-body{padding:14px 16px 22px}
+}
+@media(prefers-reduced-motion:reduce){.fc-sim .fc-tab,.fc-sim .fc-pill button,.fc-sim .fc-person span{transition:none}}
+
 </style>
 <script>
 (()=> {
