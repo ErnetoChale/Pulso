@@ -5032,10 +5032,6 @@ function renderSim(){
     <header class="fc-bar"><div class="fc-case"><small>Caso</small><b>#${caseNo}</b></div>
       <div class="fc-title"><h1>${esc(c.title||'Caso clínico')}</h1><span>${esc(p.name||'Paciente')} · ${esc(p.age??'')} años · ${esc(c.setting||'')}</span></div>
       <div class="sim-clock fc-clock"><span class="meta">Tiempo</span><b id="clk">${hhmm(S.t)}</b></div>
-      <details class="fc-menu"><summary aria-label="Menú del caso">☰</summary><div class="fc-menu-pop">
-        <label class="row small"><input type="checkbox" id="rt" ${S.rt?'checked':''} ${S.over?'disabled':''}>Reloj en tiempo real</label>
-        <button class="sndbtn" id="snd" aria-pressed="${snd.on}">${snd.on?'Silenciar sonido':'Activar sonido'}</button>
-        <button class="ghost" id="fc-lib">Salir a la biblioteca</button></div></details>
     </header>
     <div class="fc-stage">
       <main class="fc-main" aria-label="Escena clínica">
@@ -5082,7 +5078,7 @@ function renderSim(){
         </section>
       </aside>
       ${S._toast&&Date.now()-S._toast.at<6000&&!S.over?`<div class="fc-toast" role="status"><span class="ic" aria-hidden="true">✓</span><span><b>Resultado listo</b>${esc(S._toast.names.join(', '))}</span><button data-window="res">Ver</button></div>`:''}
-    </div>{simDrawerHTML()}</section>`;
+    </div>${simDrawerHTML()}</section>`;
   const lb=$('#fc-lib');if(lb)lb.onclick=()=>{stopMon();stopRT();lib()};
   if(S.window){const dr=app.querySelector('.sim-drawer'),bd=app.querySelector('.sim-drawer-backdrop');if(sameWin){dr&&dr.classList.add('still');bd&&bd.classList.add('still')}const nb=app.querySelector('.sim-drawer-body');if(nb&&keepTop)nb.scrollTop=keepTop;if(!sameWin&&dr){const f=dr.querySelector('.sim-close');f&&f.focus({preventScroll:true})}}
   if(Math.abs(scrollY-keepY)>2)scrollTo(0,keepY);
