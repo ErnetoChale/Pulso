@@ -5834,87 +5834,51 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js';
 
-const PATIENT_MODEL_URL='https://www.innerscene.com/api/library/kenji-3d-person-lying-flat-a6daa6a9/download';
-let activeRoot=null,activeCleanup=null;
 function makeBed(scene){
-  const mat=(color,roughness=.82)=>new THREE.MeshStandardMaterial({color,roughness});
-  const frame=mat('#dce3e8'),mattress=mat('#f7f8f8'),linen=mat('#e8eff5'),metal=mat('#b7c3cc',.38),floor=mat('#e5e9ec');
-  const addBox=(w,h,d,x,y,z,material,r=0)=>{const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);mesh.position.set(x,y,z);scene.add(mesh);return mesh};
-  addBox(200,.08,200,0,-.06,0,floor);
-  addBox(2.18,.16,1.02,0,.48,0,frame);
-  addBox(2.1,.12,.96,0,.61,0,mattress);
-  addBox(2.08,.025,.94,0,.68,0,linen);
-  addBox(.08,.78,1.08,1.12,.91,0,frame);
-  addBox(.08,.78,1.08,-1.12,.91,0,frame);
-  for(const x of [-.98,.98])for(const z of [-.47,.47]){
-    const leg=new THREE.Mesh(new THREE.CylinderGeometry(.025,.035,.48,12),metal);leg.position.set(x,.22,z);scene.add(leg);
-    const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,.035,16),metal);wheel.rotation.z=Math.PI/2;wheel.position.set(x,.035,z);scene.add(wheel);
-  }
-  for(const z of [-.54,.54]){
-    addBox(1.82,.035,.035,0,.94,z,metal);
-    for(const x of [-.78,-.25,.25,.78]){const post=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.27,8),metal);post.position.set(x,.805,z);scene.add(post)}
-  }
-  addBox(.42,.12,.78,.83,.78,0,linen);
-  // Cabecera clínica y soporte de suero, discretos y secundarios.
-  addBox(.08,.65,1.12,1.23,.86,0,frame);
+  const mat=(color,roughness=.82,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+  const frame=mat('#dce3e8'),mattress=mat('#f7f8f8'),linen=mat('#e8eff5'),metal=mat('#b7c3cc',.38,.55),floor=mat('#e5e9ec');
+  const box=(w,h,d,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o};
+  box(200,.08,200,0,-.06,0,floor);box(2.18,.16,1.02,0,.48,0,frame);box(2.1,.12,.96,0,.61,0,mattress);box(2.08,.025,.94,0,.68,0,linen);
+  for(const x of [-.98,.98])for(const z of [-.47,.47]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.025,.035,.48,12),metal);leg.position.set(x,.22,z);scene.add(leg);const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,.035,16),metal);wheel.rotation.z=Math.PI/2;wheel.position.set(x,.035,z);scene.add(wheel)}
+  for(const z of [-.54,.54]){box(1.82,.035,.035,0,.94,z,metal);for(const x of [-.78,-.25,.25,.78]){const post=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.27,8),metal);post.position.set(x,.805,z);scene.add(post)}}
+  box(.08,.65,1.12,1.23,.86,0,frame);box(.42,.12,.78,.83,.78,0,linen);
   const pole=new THREE.Mesh(new THREE.CylinderGeometry(.012,.016,1.8,10),metal);pole.position.set(-1.32,.92,-.62);scene.add(pole);
   const hook=new THREE.Mesh(new THREE.TorusGeometry(.09,.012,8,24,Math.PI),metal);hook.position.set(-1.32,1.82,-.62);hook.rotation.x=Math.PI/2;scene.add(hook);
 }
+function capsuleBetween(a,b,r,material,scene){
+  const av=new THREE.Vector3(...a),bv=new THREE.Vector3(...b),delta=new THREE.Vector3().subVectors(bv,av);
+  const mesh=new THREE.Mesh(new THREE.CapsuleGeometry(r,Math.max(.01,delta.length()-2*r),6,12),material);
+  mesh.position.copy(av).add(bv).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);return mesh;
+}
+function makePatient(scene){
+  const skin=new THREE.MeshStandardMaterial({color:'#bd896d',roughness:.72}),skin2=new THREE.MeshStandardMaterial({color:'#c99579',roughness:.72}),gown=new THREE.MeshStandardMaterial({color:'#8caec5',roughness:.88}),hair=new THREE.MeshStandardMaterial({color:'#3b302c',roughness:.9}),sheetMat=new THREE.MeshStandardMaterial({color:'#e7edf2',roughness:.95});
+  const sphere=(x,y,z,rx,ry,rz,m)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),m);o.position.set(x,y,z);o.scale.set(rx,ry,rz);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o};
+  // Cuerpo en decúbito supino: cabeza hacia la cabecera y piernas extendidas.
+  capsuleBetween([-.02,.83,0],[-.62,.83,0],.235,gown,scene);
+  sphere(.29,.84,0,.19,.205,.17,skin2);sphere(.31,.985,-.005,.17,.105,.16,hair);
+  capsuleBetween([.11,.84,0],[.22,.84,0],.075,skin,scene);
+  for(const z of [-.245,.245]){capsuleBetween([-.12,.85,z],[-.43,.77,z*1.2],.075,gown,scene);capsuleBetween([-.43,.77,z*1.2],[-.68,.73,z*1.23],.061,skin2,scene);sphere(-.70,.72,z*1.23,.075,.045,.06,skin)}
+  for(const z of [-.115,.115]){capsuleBetween([-.57,.81,z],[-1.02,.77,z],.105,gown,scene);capsuleBetween([-1.02,.77,z],[-1.42,.74,z],.083,skin2,scene);sphere(-1.49,.735,z,.13,.055,.075,skin)}
+  const blanket=new THREE.Mesh(new THREE.BoxGeometry(.83,.075,.56),sheetMat);blanket.position.set(-1.04,.84,0);blanket.castShadow=true;blanket.receiveShadow=true;scene.add(blanket);
+  const eyes=new THREE.MeshStandardMaterial({color:'#3a302d',roughness:.5});sphere(.36,.91,-.065,.018,.012,.012,eyes);sphere(.36,.91,.065,.018,.012,.012,eyes);
+}
 async function mountPatient(root){
-  if(root.dataset.ready==='1')return;
-  root.dataset.ready='1';
-  const canvasHost=root.querySelector('#patient3d-canvas'),status=root.querySelector('#patient3d-status');
+  if(root.dataset.ready==='1')return;root.dataset.ready='1';
+  const host=root.querySelector('#patient3d-canvas'),status=root.querySelector('#patient3d-status');
   let renderer,controls,raf,observer,disposed=false;
   try{
     const scene=new THREE.Scene();scene.background=new THREE.Color('#e9eef2');
-    const camera=new THREE.PerspectiveCamera(32,1,.1,100);camera.position.set(2.65,2.15,3.45);
-    renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});
-    renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;
-    renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-    canvasHost.appendChild(renderer.domElement);
-    scene.add(new THREE.HemisphereLight('#ffffff','#aab7c3',2.0));
+    const camera=new THREE.PerspectiveCamera(32,1,.1,100);camera.position.set(2.55,2.15,3.55);
+    renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;host.appendChild(renderer.domElement);
+    scene.add(new THREE.HemisphereLight('#ffffff','#aab7c3',2));
     const key=new THREE.DirectionalLight('#ffffff',2.2);key.position.set(2.5,4,3);key.castShadow=true;scene.add(key);
     const fill=new THREE.DirectionalLight('#d8e8f7',.8);fill.position.set(-3,2,-2);scene.add(fill);
-    makeBed(scene);
-    const loader=new GLTFLoader();
-    const gltf=await loader.loadAsync(PATIENT_MODEL_URL);
-    if(disposed)return;
-    const patient=new THREE.Group();patient.name='PulsoPatientModel';
-    const model=gltf.scene;
-    // El modelo fuente está tumbado: convierte su eje longitudinal en el eje de la cama.
-    model.rotation.set(0,0,0);
-    model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.side=THREE.DoubleSide}}});
-    // Reorienta el GLB: eje longitudinal Y -> X (cama), grosor Z -> Y (vertical), anchura X -> Z.
-    const orient=new THREE.Matrix4().set(0,1,0,0, 0,0,1,0, 1,0,0,0, 0,0,0,1);
-    model.applyMatrix4(orient);
-    const bounds=new THREE.Box3().setFromObject(model),center=bounds.getCenter(new THREE.Vector3());
-    model.position.sub(center);
-    model.scale.setScalar(1);
-    patient.add(model);scene.add(patient);
-    patient.updateMatrixWorld(true);
-    const fitted=new THREE.Box3().setFromObject(patient),dim=fitted.getSize(new THREE.Vector3());
-    const scale=Math.min(1.68/dim.x,.88/dim.z);
-    patient.scale.setScalar(scale);
-    patient.updateMatrixWorld(true);
-    const box=new THREE.Box3().setFromObject(patient);
-    patient.position.y=.70-box.min.y+.015;
-    patient.position.x=-.02;
-    camera.lookAt(0,.82,0);
+    makeBed(scene);makePatient(scene);camera.lookAt(0,.82,0);
     controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,.82,0);controls.enablePan=false;controls.enableDamping=true;controls.dampingFactor=.07;controls.minDistance=2.8;controls.maxDistance=5.6;controls.minPolarAngle=.45;controls.maxPolarAngle=1.35;controls.update();
-    const resize=()=>{const w=canvasHost.clientWidth,h=canvasHost.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)};
-    observer=new ResizeObserver(resize);observer.observe(canvasHost);resize();
-    status.textContent='Escena tridimensional activa';
-    root.classList.remove('is-fallback');
-    const tick=()=>{if(disposed)return;raf=requestAnimationFrame(tick);controls.update();renderer.render(scene,camera)};
-    tick();
-    root.dataset.loaded='1';
-  }catch(error){
-    console.warn('Pulso 3D: no fue posible cargar el modelo; se conserva la escena clínica de respaldo.',error);
-    root.classList.add('is-fallback');
-    status.textContent='Vista alternativa disponible';
-    if(observer)observer.disconnect();if(controls)controls.dispose();
-    if(renderer){renderer.dispose();renderer.domElement.remove()}
-  }
+    const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)};
+    observer=new ResizeObserver(resize);observer.observe(host);resize();status.textContent='Paciente 3D activo';root.classList.remove('is-fallback');
+    const tick=()=>{if(disposed)return;raf=requestAnimationFrame(tick);controls.update();renderer.render(scene,camera)};tick();root.dataset.loaded='1';
+  }catch(error){console.error('Pulso 3D: error al crear la escena.',error);root.classList.add('is-fallback');status.textContent='Vista alternativa disponible';if(observer)observer.disconnect();if(controls)controls.dispose();if(renderer){renderer.dispose();renderer.domElement.remove()}}
   return ()=>{disposed=true;if(raf)cancelAnimationFrame(raf);if(observer)observer.disconnect();if(controls)controls.dispose();if(renderer){renderer.dispose();renderer.domElement.remove()}};
 }
 const watch=()=>{
