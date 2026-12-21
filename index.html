@@ -5831,8 +5831,9 @@ estFoot();
 <script type="module">
 /* Visor 3D de paciente. El SVG clínico original permanece como respaldo. */
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
-import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+
+let activeRoot=null,activeCleanup=null;
 
 function makeBed(scene){
   const mat=(color,roughness=.82,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
